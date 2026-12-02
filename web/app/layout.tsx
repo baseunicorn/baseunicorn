@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@/components/analytics";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const mono = Geist_Mono({ variable: "--font-mono-display", subsets: ["latin"], weight: ["300", "400", "500", "600"] });
-const body = Manrope({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+// Self-hosted (OFL): Geist Mono for display/labels, Manrope for body. See app/fonts/*-LICENSE.txt.
+const mono = localFont({ src: "./fonts/GeistMono-Variable.woff2", variable: "--font-mono-display", weight: "100 900", display: "swap" });
+const body = localFont({ src: "./fonts/Manrope-Variable.woff2", variable: "--font-body", weight: "200 800", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

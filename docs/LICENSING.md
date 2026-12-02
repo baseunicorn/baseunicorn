@@ -19,3 +19,6 @@
 | invoiceninja (Elastic-2.0), akaunting (BSL), n8n (Sustainable Use), pipeboard meta-ads-mcp (BSL), remotion (company licence) | Restrictive | **Do not include** in the hosted product |
 
 When in doubt, integrate over an API and don't copy code.
+
+## Fonts
+- Geist Mono (Vercel) and Manrope (The Manrope Project Authors) are bundled in `web/app/fonts/` under the SIL Open Font License 1.1; licence texts sit next to the font files.
