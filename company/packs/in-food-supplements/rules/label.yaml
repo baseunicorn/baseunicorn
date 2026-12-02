@@ -1,0 +1,35 @@
+- id: IN-FSSAI-LBL-001
+  title: FSSAI logo and licence number on label
+  severity: blocker
+  check: label.fssai_license_number present (14 digits) with logo
+  source: https://www.fssai.gov.in  # Labelling & Display Regulations 2020 — link exact PDF when verifying
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-FSSAI-LBL-002
+  title: Veg / non-veg symbol
+  severity: blocker
+  check: label.veg_symbol present
+  source: https://www.fssai.gov.in
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-FSSAI-LBL-003
+  title: Nutrition information panel
+  severity: blocker
+  check: label.nutrition present (energy, protein, carbohydrate, sugars, fat, etc. per 100g/ml and per serve as applicable)
+  source: https://www.fssai.gov.in
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-LM-001
+  title: Legal Metrology mandatory declarations (MRP inclusive of taxes, net quantity, manufacturer/packer/importer, month & year of manufacture, consumer care)
+  severity: blocker
+  check: label.mrp and label.net_quantity and label.mfg_month_year and label.customer_care
+  source: https://consumeraffairs.nic.in  # Legal Metrology (Packaged Commodities) Rules 2011, as amended
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-LM-2026-001
+  title: Country of origin shown prominently on e-commerce listings (2026 amendments)
+  severity: major
+  check: listing.country_of_origin visible before checkout
+  source: https://www.legal500.com/intelligence/india/consumer-protection/legal-metrology-(packaged-commodities)-amendment-rules-2026-enhancing-transparency-and-consumer-protection-in-e-commerce
+  as_of: 2026-12-02
+  status: unverified

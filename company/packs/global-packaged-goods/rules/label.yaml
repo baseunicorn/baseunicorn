@@ -1,0 +1,41 @@
+# Baseline label elements. Country packs override with exact legal wording/sizes.
+- id: GL-LBL-001
+  title: Product name / common name declared
+  severity: blocker
+  check: label.product_name present
+  status: baseline
+- id: GL-LBL-002
+  title: Net quantity with unit
+  severity: blocker
+  check: label.net_quantity and label.unit present; matches listing
+  status: baseline
+- id: GL-LBL-003
+  title: Name and address of manufacturer / packer / importer / marketer
+  severity: blocker
+  check: label.manufacturer or label.marketer present with address
+  status: baseline
+- id: GL-LBL-004
+  title: Batch / lot identifier and date of manufacture / expiry (or best before)
+  severity: blocker
+  check: label.batch and (label.mfg_date or label.expiry_date)
+  status: baseline
+- id: GL-LBL-005
+  title: Ingredients / composition list where applicable
+  severity: major
+  check: category in [food, supplements, cosmetics, home-care] -> label.ingredients present
+  status: baseline
+- id: GL-LBL-006
+  title: Country of origin declared
+  severity: major
+  check: label.country_of_origin present
+  status: baseline
+- id: GL-LBL-007
+  title: Consumer care contact
+  severity: major
+  check: label.customer_care (phone or email) present
+  status: baseline
+- id: GL-CLM-001
+  title: Claims are substantiated
+  severity: major
+  check: each claim has evidence in brand-graph claims ledger
+  status: baseline

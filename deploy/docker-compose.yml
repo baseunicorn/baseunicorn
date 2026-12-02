@@ -1,0 +1,25 @@
+# One-command install. v0.1 profile "core". Claude Code: finish per docs/BUILD_PLAN.md task 7.
+# Paperclip has no official image yet. Build from deploy/paperclip.Dockerfile (node:24, non-root user, `npx paperclipai run`).
+services:
+  paperclip:
+    build: { context: ., dockerfile: paperclip.Dockerfile }
+    profiles: [core]
+    user: "1000:1000"           # embedded Postgres refuses root
+    ports: ["3100:3100"]
+    volumes: ["paperclip-data:/home/node/.paperclip", "../company:/app/company:ro"]
+    env_file: ../.env
+  web:
+    build: ../web
+    profiles: [core]
+    ports: ["3000:3000"]
+    env_file: ../.env
+    depends_on: [postgres, redis, paperclip]
+  postgres:
+    image: postgres:16
+    profiles: [core]
+    environment: { POSTGRES_PASSWORD: mogulos, POSTGRES_DB: mogulos }
+    volumes: ["pg-data:/var/lib/postgresql/data"]
+  redis:
+    image: redis:7
+    profiles: [core]
+volumes: { paperclip-data: {}, pg-data: {} }

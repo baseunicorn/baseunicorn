@@ -1,0 +1,28 @@
+- id: IN-EPR-001
+  title: EPR registration for plastic packaging (brand owners)
+  rule: Brand owners using plastic packaging register on the CPCB EPR portal and meet recycling targets; micro/small brand owners with Udyam certificate may be exempt. FY25-26 returns deferred to 31 Dec 2026.
+  severity: major
+  source: https://eprplastic.cpcb.gov.in
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-TM-001
+  title: Trademark filing fee and timeline
+  rule: ₹4,500 per class (individual/startup/MSME), ₹9,000 (others); registration can take up to ~18 months.
+  severity: minor
+  source: https://www.ipindia.gov.in/pages/trade-marks/learn/forms-and-official-fees
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-ASCI-001
+  title: Health/nutrition influencer qualification disclosure
+  rule: Influencers giving technical health/nutrition advice must hold and disclose relevant qualifications (ASCI, Apr 2025).
+  severity: major
+  source: https://www.ascionline.in/wp-content/uploads/2025/04/Press-Release_Influencer-Guidelines-Update.pdf
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-GST-001
+  title: E-invoicing threshold
+  rule: E-invoicing applies above ₹5 crore aggregate turnover; ≥₹10 crore must report invoices to IRP within 30 days (from 1 Apr 2025).
+  severity: major
+  source: https://tallysolutions.com/business-guides/what-changed-in-e-invoicing-compliance-in-2026/
+  as_of: 2026-12-02
+  status: unverified

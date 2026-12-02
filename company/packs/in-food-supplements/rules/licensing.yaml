@@ -1,0 +1,21 @@
+- id: IN-FSSAI-LIC-001
+  title: FSSAI licence tier by turnover/scope
+  rule: Basic registration below ₹12 lakh turnover; State licence ₹12 lakh–₹20 crore; Central licence above ₹20 crore or for multi-state/import operations. Applied via the FoSCoS portal.
+  severity: blocker
+  source: https://foscos.fssai.gov.in
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-FSSAI-NUTRA-001
+  title: Health supplements / nutraceuticals — extra label requirements
+  rule: Health supplements must carry the category name, recommended daily usage, and mandated advisory/warning statements (e.g. not for medicinal use; not to exceed recommended daily usage) under the Food Safety and Standards (Health Supplements, Nutraceuticals, …) Regulations 2022.
+  severity: blocker
+  source: https://www.fssai.gov.in  # Regulations 2022 gazette — link exact PDF when verifying
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-FSSAI-NOVEL-001
+  title: Non-standard / novel ingredients need product approval
+  rule: Ingredients not in the permitted lists require FSSAI product approval; budget 6–9 months in practice.
+  severity: blocker
+  source: https://www.mondaq.com/india/food-and-drugs-law/1700482/
+  as_of: 2026-12-02
+  status: unverified
