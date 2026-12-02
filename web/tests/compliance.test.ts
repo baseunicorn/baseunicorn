@@ -53,6 +53,12 @@ describe("check_label", () => {
     expect(r.findings.find((f) => f.rule_id === "IN-FSSAI-LBL-002")?.status).toBe("fail");
   });
 
+  it("blocks a label with no allergen declaration (FSS L&D Reg. 5(14))", () => {
+    const r = checkLabel(PACKS, { ...good, allergens: undefined }, { category: "supplements" });
+    expect(r.findings.find((f) => f.rule_id === "IN-FSSAI-LBL-005")?.status).toBe("fail");
+    expect(r.verdict).toBe("BLOCKED");
+  });
+
   it("does not accept Best before in place of Expiry/Use by (FSS L&D Reg. 5(10))", () => {
     const r = checkLabel(PACKS, { ...good, expiry_date: undefined, best_before: "Oct 2028" }, { category: "supplements" });
     expect(r.findings.find((f) => f.rule_id === "IN-FSSAI-LBL-006")?.status).toBe("fail");

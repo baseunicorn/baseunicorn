@@ -45,7 +45,7 @@
 - id: IN-FSSAI-LBL-005
   title: "Allergen declaration (cereals with gluten, crustaceans, milk, eggs, fish, peanuts and tree nuts, soy, sulphite >= 10 mg/kg)"
   rule: "Declare separately as \"Contains: ...\" using the prescribed names (name of the cereal, Crustacean, Milk, Egg, Fish, Nut, Soy, Sulphite). Cross-contamination may be declared as \"May contain: ...\". Not required where the product itself is the allergen."
-  severity: major
+  severity: blocker
   check: label.allergens present
   source: https://fssai.gov.in/upload/uploadfiles/files/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf
   citation: "FSS (Labelling and Display) Regulations, 2020, Reg. 5(14)"
