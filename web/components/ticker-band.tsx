@@ -6,7 +6,7 @@ const TOOLS = ["Shopify", "Razorpay", "Meta Ads", "Google Ads", "Shiprocket", "A
 export function TickerBand({ label = "Plugs into the stack you already run" }: { label?: string }) {
   return (
     <section className="relative isolate overflow-hidden">
-      <PixelBand top="#ffffff" bottom="#1230f2" seed={31} />
+      <PixelBand top="#ffffff" bottom="#07080f" seed={31} />
       <div className="relative isolate overflow-hidden bg-blue py-10 text-white">
         <PixelField seed={8} crown={false} />
         <Rails />
@@ -21,7 +21,7 @@ export function TickerBand({ label = "Plugs into the stack you already run" }: {
           </div>
         </div>
       </div>
-      <PixelBand top="#1230f2" bottom="#ffffff" seed={32} />
+      <PixelBand top="#07080f" bottom="#ffffff" seed={32} />
     </section>
   );
 }
