@@ -18,3 +18,4 @@
 | 2026-12-02 | Supplier seed lists only official registries and manual discovery links | No vetted supplier list was provided; inventing suppliers would be misleading |
 | 2026-12-03 | Web UI follows the mindcase.co visual system (electric blue, mono display type, pixel fields, corner-plus highlights, square cards), with our own crown mark, copy and illustrations | Founder's design direction |
 | 2026-12-03 | Brand-graph uses SQLite in dev; switch the Prisma provider to postgresql for production | Prisma can't switch providers by env var |
+| 2026-12-03 | Install docs say "clone, then import ./mogulos/company" | Verified against Paperclip 2026.824.1: importing from a GitHub URL (ours or the official catalog) brings only the company record; a local import brings all 34 agents and 106 skills. The web "Hire your company" flow was run against a live Paperclip: company created, Brand CEO assigned the kickoff task |

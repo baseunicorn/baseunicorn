@@ -14,11 +14,12 @@ Mogul OS is the open-source operating system a consumer brand runs on. Every dep
 ## 60-second quickstart (hire the company)
 
 ```bash
-npx paperclipai onboard --yes                                              # Paperclip at http://127.0.0.1:3100 (non-root user)
-npx paperclipai company import vr24242/mogulos/company --target new --yes  # 12 teams, 34 agents, 106 skills
+npx paperclipai onboard --yes                                        # Paperclip at http://127.0.0.1:3100 (non-root user)
+git clone https://github.com/vr24242/mogulos
+npx paperclipai company import ./mogulos/company --target new --yes  # 12 teams, 34 agents, 106 skills
 ```
 
-Open the Paperclip dashboard, set your brand variables (`brand_name`, `country`, `category`, `currency`, `channels`, `approval_threshold`) and give the Brand CEO its first task: *"Create our brand kit for &lt;your product idea&gt;"*.
+Import from the local folder: with Paperclip 2026.824.1, importing straight from a GitHub URL brings only the company record, not its agents or skills (the same happens with the official catalog). Then open the Paperclip dashboard, set your brand variables (`brand_name`, `country`, `category`, `currency`, `channels`, `approval_threshold`) and give the Brand CEO its first task: *"Create our brand kit for &lt;your product idea&gt;"*.
 
 ## Run everything (web + Paperclip + MCP) with Docker
 

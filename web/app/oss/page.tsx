@@ -40,7 +40,8 @@ export default function OssPage() {
             </div>
             <div className="flex flex-col gap-8 border border-white/20 bg-white/10 p-5 backdrop-blur-[10px]">
               <CopyCommand agents={false} label="1 · Start Paperclip (Node 20+, non-root user)" command="npx paperclipai onboard --yes" />
-              <CopyCommand agents={false} label="2 · Import Mogul OS" command={SITE.importCommand} />
+              <CopyCommand agents={false} label="2 · Get the package" command={SITE.cloneCommand} />
+              <CopyCommand agents={false} label="3 · Import Mogul OS" command={SITE.importCommand} />
               <CopyCommand label="…or run everything with Docker" command="docker compose -f deploy/docker-compose.yml --profile core up" />
             </div>
           </div>

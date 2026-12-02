@@ -6,6 +6,7 @@ import { categoryBySlug, countryByCode } from "@/lib/catalog";
 import type { KitInput, KitSection } from "@/lib/schemas";
 import { track } from "./analytics";
 import { CopyCommand } from "./copy-command";
+import { CLONE_COMMAND, hireCommand } from "@/lib/commands";
 import { SectionBody } from "./kit-sections";
 import { PixelBand, PixelField, Rails } from "./pixels";
 
@@ -206,7 +207,8 @@ export function KitView(props: {
             <p className="mt-3 text-muted text-sm">Hosted hiring opens with the Starter plan. Until then, it takes two commands with Paperclip (Node 20+):</p>
             <div className="mt-5 space-y-3">
               <CopyCommand tone="light" agents={false} label="1 · Start Paperclip" command="npx paperclipai onboard --yes" />
-              <CopyCommand tone="light" agents={false} label="2 · Hire your company" command={`npx paperclipai company import vr24242/mogulos/company --target new --new-company-name "${brandName.replace(/"/g, "")}" --yes`} />
+              <CopyCommand tone="light" agents={false} label="2 · Get the package" command={CLONE_COMMAND} />
+              <CopyCommand tone="light" agents={false} label="3 · Hire your company" command={hireCommand(brandName)} />
             </div>
             <p className="mt-4 text-sm">Then give the Brand CEO this kit (<a href={`/api/kits/${props.id}/markdown`} className="underline">download .md</a>) with the task <i>&ldquo;Execute the 30-day launch plan in the brand kit&rdquo;</i>.</p>
             <div className="mt-6 flex gap-2">

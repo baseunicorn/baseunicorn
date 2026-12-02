@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { CLONE_COMMAND, hireCommand } from "@/lib/commands";
 import { CopyCommand } from "./copy-command";
 import { PixelField } from "./pixels";
 
@@ -42,7 +43,8 @@ export function HirePanel({ brandId, brandName, status, companyId, log, papercli
             <div className="space-y-4">
               <p className="text-xs text-white/60">This deployment isn&apos;t connected to Paperclip. Run it yourself:</p>
               <CopyCommand agents={false} command="npx paperclipai onboard --yes" />
-              <CopyCommand agents={false} command={`npx paperclipai company import vr24242/mogulos/company --target new --new-company-name "${brandName.replace(/"/g, "")}" --yes`} />
+              <CopyCommand agents={false} command={CLONE_COMMAND} />
+              <CopyCommand agents={false} command={hireCommand(brandName)} />
             </div>
           )}
           {err && <p className="bg-white px-3 py-2 text-sm text-rose">{err}</p>}

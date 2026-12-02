@@ -53,7 +53,7 @@ export default function Home() {
                     The open-source operating system for consumer brands. 12 AI departments, from formulation to fulfilment. You approve, they execute.
                   </p>
                 </div>
-                <CopyCommand label="Paste this into your terminal" command="npx paperclipai company import vr24242/mogulos" />
+                <CopyCommand label="Paste this into your terminal" command={SITE.quickstart} />
               </div>
               <div className="min-w-0 lg:pl-10 lg:pt-[78px]">
                 <HeroDemo />
@@ -168,7 +168,7 @@ export default function Home() {
               not another tool
             </h2>
             <div className="mt-[72px] flex flex-col items-center gap-8 [&>div]:items-center">
-              <CopyCommand label="Paste this into your terminal" command={SITE.importCommand} />
+              <CopyCommand label="Paste this into your terminal" command={SITE.quickstart} />
               <div className="flex flex-wrap justify-center gap-3">
                 <Link href="/start/idea" className="btn btn-white">I have an idea</Link>
                 <Link href="/start/brand" className="btn btn-glass">I have a brand</Link>

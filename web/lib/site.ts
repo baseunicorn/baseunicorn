@@ -1,3 +1,4 @@
+import { CLONE_COMMAND, IMPORT_COMMAND, QUICKSTART_COMMAND, hireCommand } from "./commands";
 import company from "./generated/company.json";
 
 export const SITE = {
@@ -8,7 +9,10 @@ export const SITE = {
   repo: "vr24242/mogulos",
   repoUrl: "https://github.com/vr24242/mogulos",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
-  importCommand: "npx paperclipai company import vr24242/mogulos/company --target new --yes",
+  cloneCommand: CLONE_COMMAND,
+  importCommand: IMPORT_COMMAND,
+  quickstart: QUICKSTART_COMMAND,
+  hireCommand,
 };
 
 export const COUNTS = company.counts as { teams: number; agents: number; skills: number; skillStatus: Record<string, number> };
