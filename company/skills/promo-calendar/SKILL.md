@@ -1,10 +1,30 @@
 ---
-name: promo-calendar
-description: TODO one-line description of when to use promo-calendar
-status: stub
+name: "promo-calendar"
+description: "Plan promotions around sale events with margin floors."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "required before any discount goes live"
 ---
 
-# promo-calendar
+# Promo calendar
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: store-manager
+## Steps
+1. List events; set discount depth per SKU with CM2 floor.
+2. Stock and creative plans.
+
+## Decision rules
+- No promotion below CM2 floor.
+
+## Output
+Promo calendar.
+
+## Approval
+Required: required before any discount goes live. Write the request with what, why, cost, expected impact and the alternative, then wait for the board.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: store-manager_

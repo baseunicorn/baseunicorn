@@ -1,10 +1,30 @@
 ---
-name: product-photo-brief
-description: TODO one-line description of when to use product-photo-brief
-status: stub
+name: "product-photo-brief"
+description: "Brief product photography for listings and ads."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "required before booking a shoot"
 ---
 
-# product-photo-brief
+# Product photo brief
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: designer
+## Steps
+1. Shot list: hero on white, back-of-pack, scale, texture, lifestyle, infographic bases.
+2. Marketplace specs (white background, sizes).
+
+## Decision rules
+- Every listing needs 6+ images incl. back-of-pack.
+
+## Output
+Shot list + specs.
+
+## Approval
+Required: required before booking a shoot. Write the request with what, why, cost, expected impact and the alternative, then wait for the board.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: designer_

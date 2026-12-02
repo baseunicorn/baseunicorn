@@ -1,10 +1,29 @@
 ---
-name: financing-options
-description: TODO one-line description of when to use financing-options
-status: stub
+name: "financing-options"
+description: "Compare financing options: revenue-based financing, working capital, equity, grants."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "applying needs approval"
 ---
 
-# financing-options
+# Financing options
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: finance-lead
+## Steps
+1. Cost of capital, terms, covenants.
+
+## Decision rules
+- Never pledge personal guarantees without explicit founder approval.
+
+## Output
+Options memo.
+
+## Approval
+Required: applying needs approval. Write the request with what, why, cost, expected impact and the alternative, then wait for the board.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: finance-lead_

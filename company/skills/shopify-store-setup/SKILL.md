@@ -1,10 +1,32 @@
 ---
-name: shopify-store-setup
-description: TODO one-line description of when to use shopify-store-setup
-status: stub
+name: "shopify-store-setup"
+description: "Set up the Shopify store through Shopify MCP: theme, products, payments, shipping, policies, analytics."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "required before going live or changing prices"
 ---
 
-# shopify-store-setup
+# Shopify store setup
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: store-manager
+## Steps
+1. Create products with variants, SEO and images.
+2. Configure payments (Razorpay/Shopify Payments), taxes, shipping zones.
+3. Install essential apps only; set up analytics.
+4. Test checkout end to end.
+
+## Decision rules
+- Store stays password-protected until approval.
+
+## Output
+Store checklist + test orders.
+
+## Approval
+Required: required before going live or changing prices. Write the request with what, why, cost, expected impact and the alternative, then wait for the board.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: store-manager_

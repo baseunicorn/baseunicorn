@@ -1,10 +1,30 @@
 ---
-name: identity-system
-description: TODO one-line description of when to use identity-system
-status: stub
+name: "identity-system"
+description: "Turn guidelines into a usable identity kit: logo files, colour tokens, type, templates."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "none"
 ---
 
-# identity-system
+# Identity system
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: designer
+## Steps
+1. Produce logo variants, colour tokens (with accessible contrast), type scale.
+2. Templates for labels, social, ads.
+
+## Decision rules
+- Check contrast ratios ≥ 4.5:1 for text.
+
+## Output
+Identity kit files.
+
+## Approval
+None needed to prepare the work.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: designer_

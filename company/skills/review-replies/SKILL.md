@@ -1,10 +1,29 @@
 ---
-name: review-replies
-description: TODO one-line description of when to use review-replies
-status: stub
+name: "review-replies"
+description: "Reply to public reviews helpfully and fast."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "replies on sensitive issues need approval"
 ---
 
-# review-replies
+# Review replies
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: support-agent
+## Steps
+1. Thank positives; solve negatives publicly then privately.
+
+## Decision rules
+- Never argue; never disclose order details publicly.
+
+## Output
+Replies.
+
+## Approval
+Required: replies on sensitive issues need approval. Write the request with what, why, cost, expected impact and the alternative, then wait for the board.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: support-agent_

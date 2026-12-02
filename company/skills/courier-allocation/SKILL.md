@@ -1,10 +1,30 @@
 ---
-name: courier-allocation
-description: TODO one-line description of when to use courier-allocation
-status: stub
+name: "courier-allocation"
+description: "Allocate couriers by lane performance, not just price."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "none"
 ---
 
-# courier-allocation
+# Courier allocation
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: logistics-coordinator
+## Steps
+1. Score couriers by delivery %, RTO %, speed, fake-attempt rate per lane.
+2. Update allocation rules weekly.
+
+## Decision rules
+- Fake-attempt rate > 5% → shift volume.
+
+## Output
+Allocation rules.
+
+## Approval
+None needed to prepare the work.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: logistics-coordinator_

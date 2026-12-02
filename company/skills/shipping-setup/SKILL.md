@@ -1,10 +1,29 @@
 ---
-name: shipping-setup
-description: TODO one-line description of when to use shipping-setup
-status: stub
+name: "shipping-setup"
+description: "Set up shipping aggregator, rate cards, packaging and pickup."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "contract changes need approval"
 ---
 
-# shipping-setup
+# Shipping setup
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: ops-lead
+## Steps
+1. Integrate aggregator; set weight slabs; test labels.
+
+## Decision rules
+- Volumetric weight checked for every pack.
+
+## Output
+Shipping config.
+
+## Approval
+Required: contract changes need approval. Write the request with what, why, cost, expected impact and the alternative, then wait for the board.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: ops-lead_

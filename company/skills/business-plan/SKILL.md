@@ -1,10 +1,32 @@
 ---
-name: business-plan
-description: TODO one-line description of when to use business-plan
-status: stub
+name: "business-plan"
+description: "Write a lean 12-month business plan: unit economics, launch plan, funding need and milestones."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "none"
 ---
 
-# business-plan
+# Business plan
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: strategy-lead
+## Steps
+1. Use cost-to-mrp, demand-forecast and channel-strategy as inputs.
+2. Build monthly P&L and cash for 12 months (cash-flow-13-week for the first quarter).
+3. Set milestones that unlock spend (e.g. CM2 > 15% before scaling ads).
+
+## Decision rules
+- Every assumption is labelled and linked to evidence or marked a guess.
+- Show a downside case (sales −40%).
+
+## Output
+Plan doc + model in brand-graph.
+
+## Approval
+None needed to prepare the work.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: strategy-lead_

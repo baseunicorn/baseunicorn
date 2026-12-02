@@ -1,10 +1,31 @@
 ---
-name: licence-pack-builder
-description: TODO one-line description of when to use licence-pack-builder
-status: stub
+name: "licence-pack-builder"
+description: "Assemble the document pack for any licence or registration for a human to file."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "filing is done by a human"
 ---
 
-# licence-pack-builder
+# Licence pack builder
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: compliance-officer
+## Steps
+1. Use compliance-engine.required_licences.
+2. Build the checklist of documents with status.
+3. Prepare drafts and a filing summary.
+
+## Decision rules
+- Each requirement shows its source and as-of date.
+
+## Output
+Licence pack folder + checklist.
+
+## Approval
+Required: filing is done by a human. Write the request with what, why, cost, expected impact and the alternative, then wait for the board.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: compliance-officer_

@@ -1,10 +1,29 @@
 ---
-name: attribution-sanity-check
-description: TODO one-line description of when to use attribution-sanity-check
-status: stub
+name: "attribution-sanity-check"
+description: "Sanity-check platform-reported attribution against real sales."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "none"
 ---
 
-# attribution-sanity-check
+# Attribution sanity check
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: data-analyst
+## Steps
+1. Compare platform conversions with Shopify orders; run holdouts where possible.
+
+## Decision rules
+- Trust blended CAC over platform ROAS.
+
+## Output
+Attribution note.
+
+## Approval
+None needed to prepare the work.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: data-analyst_

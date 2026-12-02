@@ -1,10 +1,31 @@
 ---
-name: channel-margin-model
-description: TODO one-line description of when to use channel-margin-model
-status: stub
+name: "channel-margin-model"
+description: "Model contribution margin per channel for every SKU so channel decisions follow the money."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "none"
 ---
 
-# channel-margin-model
+# Channel margmodel
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: pricing-analyst
+## Steps
+1. Pull current fee cards and shipping rates; compute per-channel CM1/CM2 per SKU.
+2. Highlight SKUs that lose money on a channel.
+3. Recommend channel-SKU mix changes.
+
+## Decision rules
+- Recheck when any fee card changes.
+
+## Output
+Channel × SKU margin matrix in brand-graph.
+
+## Approval
+None needed to prepare the work.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: pricing-analyst_

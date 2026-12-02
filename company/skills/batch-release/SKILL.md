@@ -1,10 +1,31 @@
 ---
-name: batch-release
-description: TODO one-line description of when to use batch-release
-status: stub
+name: "batch-release"
+description: "Decide whether a finished batch can be sold, based on COA, retained samples and packaging checks."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "release always needs human sign-off"
 ---
 
-# batch-release
+# Batch release
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: qa-specialist
+## Steps
+1. Confirm coa-check PASS, packaging/label match the approved artwork, batch and dates printed correctly.
+2. Check quantities vs PO; record retained samples.
+3. Request release approval.
+
+## Decision rules
+- Any HOLD/FAIL → quarantine; no exceptions for launch dates.
+
+## Output
+Release record in brand-graph.
+
+## Approval
+Required: release always needs human sign-off. Write the request with what, why, cost, expected impact and the alternative, then wait for the board.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: qa-specialist_

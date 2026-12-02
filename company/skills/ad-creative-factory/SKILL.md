@@ -1,10 +1,31 @@
 ---
-name: ad-creative-factory
-description: TODO one-line description of when to use ad-creative-factory
-status: stub
+name: "ad-creative-factory"
+description: "Produce a weekly batch of ad creatives from proven angles and fresh hooks."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "required before publishing ads"
 ---
 
-# ad-creative-factory
+# Ad creative factory
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: content-producer
+## Steps
+1. Pick 3 angles from reviews/research; write 5 hooks each.
+2. Produce 5–10 variants (static, UGC-style, video).
+3. Hand to creative-testing-loop.
+
+## Decision rules
+- Claims checked by claims-check before production.
+
+## Output
+Creative batch.
+
+## Approval
+Required: required before publishing ads. Write the request with what, why, cost, expected impact and the alternative, then wait for the board.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: content-producer_

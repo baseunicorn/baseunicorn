@@ -1,10 +1,31 @@
 ---
-name: label-design-brief
-description: TODO one-line description of when to use label-design-brief
-status: stub
+name: "label-design-brief"
+description: "Brief the label designer with all mandatory declarations, hierarchy and constraints."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "none"
 ---
 
-# label-design-brief
+# Label design brief
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: designer
+## Steps
+1. List mandatory elements from the pack and their size/placement rules.
+2. Set hierarchy: name, key benefit, proof points.
+3. Provide dieline and print constraints.
+
+## Decision rules
+- Mandatory text is never decorative-font or low-contrast.
+
+## Output
+Design brief.
+
+## Approval
+None needed to prepare the work.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: designer_

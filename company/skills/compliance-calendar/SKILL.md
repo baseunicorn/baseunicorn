@@ -1,10 +1,31 @@
 ---
-name: compliance-calendar
-description: TODO one-line description of when to use compliance-calendar
-status: stub
+name: "compliance-calendar"
+description: "Keep every renewal, return and filing date with reminders."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "none"
 ---
 
-# compliance-calendar
+# Compliance calendar
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: regulatory-lead
+## Steps
+1. Collect dates from licences, GST, EPR, trademarks, contracts.
+2. Use compliance-engine.compliance_calendar.
+3. Remind at 30, 14 and 3 days.
+
+## Decision rules
+- Overdue items appear in every morning brief until closed.
+
+## Output
+Calendar entries.
+
+## Approval
+None needed to prepare the work.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: regulatory-lead_

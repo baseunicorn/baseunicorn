@@ -1,10 +1,31 @@
 ---
-name: marketplace-ads
-description: TODO one-line description of when to use marketplace-ads
-status: stub
+name: "marketplace-ads"
+description: "Run marketplace sponsored ads to break-even ACoS targets."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "budget increases above threshold need approval"
 ---
 
-# marketplace-ads
+# Marketplace ads
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: marketplace-manager
+## Steps
+1. Set break-even ACoS = CM1 ÷ price.
+2. Auto campaigns to harvest keywords; exact-match for winners.
+3. Weekly bid and negative-keyword hygiene.
+
+## Decision rules
+- ACoS above break-even for 2 weeks → cut.
+
+## Output
+Ads report.
+
+## Approval
+Required: budget increases above threshold need approval. Write the request with what, why, cost, expected impact and the alternative, then wait for the board.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: marketplace-manager_

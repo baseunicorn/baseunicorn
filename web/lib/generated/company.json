@@ -519,339 +519,339 @@
  "skills": {
   "3pl-selection": {
    "slug": "3pl-selection",
-   "description": "TODO one-line description of when to use 3pl-selection",
-   "status": "stub",
-   "approval": null
+   "description": "Choose a 3PL/warehouse partner based on cost, SLA and channel integrations.",
+   "status": "draft",
+   "approval": "signing needs approval"
   },
   "ad-creative-factory": {
    "slug": "ad-creative-factory",
-   "description": "TODO one-line description of when to use ad-creative-factory",
-   "status": "stub",
-   "approval": null
+   "description": "Produce a weekly batch of ad creatives from proven angles and fresh hooks.",
+   "status": "draft",
+   "approval": "required before publishing ads"
   },
   "affiliate-program": {
    "slug": "affiliate-program",
-   "description": "TODO one-line description of when to use affiliate-program",
-   "status": "stub",
-   "approval": null
+   "description": "Run an affiliate/referral program for creators and partners.",
+   "status": "draft",
+   "approval": "commission changes need approval"
   },
   "approval-policy": {
    "slug": "approval-policy",
-   "description": "TODO one-line description of when to use approval-policy",
-   "status": "stub",
-   "approval": null
+   "description": "Decide whether an action needs board approval and write the approval request with the numbers, risk and alternatives.",
+   "status": "draft",
+   "approval": "this skill defines approvals; it never self-approves"
   },
   "attribution-sanity-check": {
    "slug": "attribution-sanity-check",
-   "description": "TODO one-line description of when to use attribution-sanity-check",
-   "status": "stub",
-   "approval": null
+   "description": "Sanity-check platform-reported attribution against real sales.",
+   "status": "draft",
+   "approval": "none"
   },
   "b2b-order-desk": {
    "slug": "b2b-order-desk",
-   "description": "TODO one-line description of when to use b2b-order-desk",
-   "status": "stub",
-   "approval": null
+   "description": "Handle B2B orders: quotes, POs, invoicing, dispatch and follow-up.",
+   "status": "draft",
+   "approval": "quotes below floor price need approval"
   },
   "batch-release": {
    "slug": "batch-release",
-   "description": "TODO one-line description of when to use batch-release",
-   "status": "stub",
-   "approval": null
+   "description": "Decide whether a finished batch can be sold, based on COA, retained samples and packaging checks.",
+   "status": "draft",
+   "approval": "release always needs human sign-off"
   },
   "bookkeeping": {
    "slug": "bookkeeping",
-   "description": "TODO one-line description of when to use bookkeeping",
-   "status": "stub",
-   "approval": null
+   "description": "Keep books current: categorise transactions, reconcile bank and gateways.",
+   "status": "draft",
+   "approval": "none"
   },
   "brand-guidelines": {
    "slug": "brand-guidelines",
-   "description": "TODO one-line description of when to use brand-guidelines",
-   "status": "stub",
-   "approval": null
+   "description": "Write the brand guidelines: voice, visual identity, do's and don'ts.",
+   "status": "draft",
+   "approval": "none"
   },
   "brand-kit": {
    "slug": "brand-kit",
-   "description": "TODO one-line description of when to use brand-kit",
-   "status": "stub",
-   "approval": null
+   "description": "Produce the brand kit for a new product idea or an existing brand: product & customer, names, positioning, spec, cost-to-MRP, compliance, suppliers, channels and a 30-day plan.",
+   "status": "draft",
+   "approval": "required before acting on any section (naming, pricing, outreach)"
   },
   "business-plan": {
    "slug": "business-plan",
-   "description": "TODO one-line description of when to use business-plan",
-   "status": "stub",
-   "approval": null
+   "description": "Write a lean 12-month business plan: unit economics, launch plan, funding need and milestones.",
+   "status": "draft",
+   "approval": "none"
   },
   "cash-flow-13-week": {
    "slug": "cash-flow-13-week",
-   "description": "TODO one-line description of when to use cash-flow-13-week",
-   "status": "stub",
-   "approval": null
+   "description": "Maintain a 13-week cash forecast.",
+   "status": "draft",
+   "approval": "none"
   },
   "category-scan": {
    "slug": "category-scan",
-   "description": "TODO one-line description of when to use category-scan",
-   "status": "stub",
-   "approval": null
+   "description": "Size and map a category: demand signals, price bands, leading brands, channels and white space.",
+   "status": "draft",
+   "approval": "none"
   },
   "channel-margin-model": {
    "slug": "channel-margin-model",
-   "description": "TODO one-line description of when to use channel-margin-model",
-   "status": "stub",
-   "approval": null
+   "description": "Model contribution margin per channel for every SKU so channel decisions follow the money.",
+   "status": "draft",
+   "approval": "none"
   },
   "channel-pnl": {
    "slug": "channel-pnl",
-   "description": "TODO one-line description of when to use channel-pnl",
-   "status": "stub",
-   "approval": null
+   "description": "Run a monthly P&L by channel.",
+   "status": "draft",
+   "approval": "none"
   },
   "channel-strategy": {
    "slug": "channel-strategy",
-   "description": "TODO one-line description of when to use channel-strategy",
-   "status": "stub",
-   "approval": null
+   "description": "Choose which channels to open, in what order, based on margin, fit and capability.",
+   "status": "draft",
+   "approval": "required before opening a channel"
   },
   "checkout-and-cod-rules": {
    "slug": "checkout-and-cod-rules",
-   "description": "TODO one-line description of when to use checkout-and-cod-rules",
-   "status": "stub",
-   "approval": null
+   "description": "Configure checkout payment options and COD rules to balance conversion and RTO.",
+   "status": "draft",
+   "approval": "required before changing checkout"
   },
   "claims-check": {
    "slug": "claims-check",
-   "description": "TODO one-line description of when to use claims-check",
-   "status": "stub",
-   "approval": null
+   "description": "Screen marketing and label claims against the pack and claims ledger before they go live.",
+   "status": "draft",
+   "approval": "required before publishing claims"
   },
   "claims-ledger": {
    "slug": "claims-ledger",
-   "description": "TODO one-line description of when to use claims-ledger",
-   "status": "stub",
-   "approval": null
+   "description": "Keep a ledger of every factual claim the brand makes or relies on, with its source and date.",
+   "status": "draft",
+   "approval": "none"
   },
   "claims-substantiation": {
    "slug": "claims-substantiation",
-   "description": "TODO one-line description of when to use claims-substantiation",
-   "status": "stub",
-   "approval": null
+   "description": "Assemble the evidence file for every product claim before it appears on pack or in ads.",
+   "status": "draft",
+   "approval": "required before a claim is published"
   },
   "coa-check": {
    "slug": "coa-check",
-   "description": "TODO one-line description of when to use coa-check",
-   "status": "stub",
-   "approval": null
+   "description": "Check every certificate of analysis (COA) against the approved spec before a batch is released, and catch the failures that make labels lie.",
+   "status": "ready",
+   "approval": "batch release always needs human sign-off (batch-release)"
   },
   "cohort-ltv": {
    "slug": "cohort-ltv",
-   "description": "TODO one-line description of when to use cohort-ltv",
-   "status": "stub",
-   "approval": null
+   "description": "Build monthly cohorts and LTV curves.",
+   "status": "draft",
+   "approval": "none"
   },
   "community-playbook": {
    "slug": "community-playbook",
-   "description": "TODO one-line description of when to use community-playbook",
-   "status": "stub",
-   "approval": null
+   "description": "Build a community around the brand where customers help each other.",
+   "status": "draft",
+   "approval": "none"
   },
   "competitor-teardown": {
    "slug": "competitor-teardown",
-   "description": "TODO one-line description of when to use competitor-teardown",
-   "status": "stub",
-   "approval": null
+   "description": "Tear down 3–5 competitors' product, price, claims, channels, ads and reviews to find where to beat them.",
+   "status": "draft",
+   "approval": "none"
   },
   "compliance-calendar": {
    "slug": "compliance-calendar",
-   "description": "TODO one-line description of when to use compliance-calendar",
-   "status": "stub",
-   "approval": null
+   "description": "Keep every renewal, return and filing date with reminders.",
+   "status": "draft",
+   "approval": "none"
   },
   "consumer-research": {
    "slug": "consumer-research",
-   "description": "TODO one-line description of when to use consumer-research",
-   "status": "stub",
-   "approval": null
+   "description": "Find out what target customers actually want, in their words, before committing to a spec or claims.",
+   "status": "draft",
+   "approval": "required before running paid surveys or contacting customers"
   },
   "contract-drafter": {
    "slug": "contract-drafter",
-   "description": "TODO one-line description of when to use contract-drafter",
-   "status": "stub",
-   "approval": null
+   "description": "Draft CM, NDA, distributor and creator agreements for human legal review.",
+   "status": "draft",
+   "approval": "signing always needs the founder"
   },
   "contribution-margin-guardrails": {
    "slug": "contribution-margin-guardrails",
-   "description": "TODO one-line description of when to use contribution-margin-guardrails",
-   "status": "stub",
-   "approval": null
+   "description": "Set and enforce margin guardrails on ads, discounts and channels.",
+   "status": "draft",
+   "approval": "changing guardrails needs approval"
   },
   "cost-to-mrp": {
    "slug": "cost-to-mrp",
-   "description": "TODO one-line description of when to use cost-to-mrp",
-   "status": "stub",
-   "approval": null
+   "description": "Build the landed-cost and MRP model for a SKU and show contribution margin per channel before anyone commits to a price, a CM or a pack size.",
+   "status": "ready",
+   "approval": "required before an MRP is printed on artwork or published on any channel"
   },
   "courier-allocation": {
    "slug": "courier-allocation",
-   "description": "TODO one-line description of when to use courier-allocation",
-   "status": "stub",
-   "approval": null
+   "description": "Allocate couriers by lane performance, not just price.",
+   "status": "draft",
+   "approval": "none"
   },
   "creative-testing-loop": {
    "slug": "creative-testing-loop",
-   "description": "TODO one-line description of when to use creative-testing-loop",
-   "status": "stub",
-   "approval": null
+   "description": "Test new ad creatives weekly and graduate winners.",
+   "status": "draft",
+   "approval": "publishing needs approval"
   },
   "creator-discovery": {
    "slug": "creator-discovery",
-   "description": "TODO one-line description of when to use creator-discovery",
-   "status": "stub",
-   "approval": null
+   "description": "Find creators whose audience matches the customer, with real engagement.",
+   "status": "draft",
+   "approval": "none"
   },
   "creator-outreach": {
    "slug": "creator-outreach",
-   "description": "TODO one-line description of when to use creator-outreach",
-   "status": "stub",
-   "approval": null
+   "description": "Draft outreach and manage creator deals.",
+   "status": "draft",
+   "approval": "sending messages and fees need approval"
   },
   "cx-sop": {
    "slug": "cx-sop",
-   "description": "TODO one-line description of when to use cx-sop",
-   "status": "stub",
-   "approval": null
+   "description": "Write CX SOPs: response times, tone, refunds/returns policy, escalation.",
+   "status": "draft",
+   "approval": "none"
   },
   "demand-forecast": {
    "slug": "demand-forecast",
-   "description": "TODO one-line description of when to use demand-forecast",
-   "status": "stub",
-   "approval": null
+   "description": "Forecast weekly demand by SKU and channel for inventory and cash planning.",
+   "status": "draft",
+   "approval": "none"
   },
   "dieline-and-artwork-handoff": {
    "slug": "dieline-and-artwork-handoff",
-   "description": "TODO one-line description of when to use dieline-and-artwork-handoff",
-   "status": "stub",
-   "approval": null
+   "description": "Hand off artwork to the printer with the right dieline, specs and proofs, and catch errors before plates are made.",
+   "status": "draft",
+   "approval": "required before release to the printer"
   },
   "distributor-onboarding": {
    "slug": "distributor-onboarding",
-   "description": "TODO one-line description of when to use distributor-onboarding",
-   "status": "stub",
-   "approval": null
+   "description": "Onboard distributors with clear territories, margins and credit terms.",
+   "status": "draft",
+   "approval": "signing and credit limits need approval"
   },
   "email-flows": {
    "slug": "email-flows",
-   "description": "TODO one-line description of when to use email-flows",
-   "status": "stub",
-   "approval": null
+   "description": "Build lifecycle email flows: welcome, abandoned cart, post-purchase, replenishment, win-back.",
+   "status": "draft",
+   "approval": "publishing flows needs approval"
   },
   "epr-packaging-calc": {
    "slug": "epr-packaging-calc",
-   "description": "TODO one-line description of when to use epr-packaging-calc",
-   "status": "stub",
-   "approval": null
+   "description": "Calculate EPR obligations for packaging placed on the market and plan compliance.",
+   "status": "draft",
+   "approval": "required before buying EPR certificates or filing"
   },
   "fefo-expiry-control": {
    "slug": "fefo-expiry-control",
-   "description": "TODO one-line description of when to use fefo-expiry-control",
-   "status": "stub",
-   "approval": null
+   "description": "Run first-expired-first-out and catch near-expiry stock early enough to sell it.",
+   "status": "draft",
+   "approval": "required before discounting or destroying stock"
   },
   "financing-options": {
    "slug": "financing-options",
-   "description": "TODO one-line description of when to use financing-options",
-   "status": "stub",
-   "approval": null
+   "description": "Compare financing options: revenue-based financing, working capital, equity, grants.",
+   "status": "draft",
+   "approval": "applying needs approval"
   },
   "find-contract-manufacturer": {
    "slug": "find-contract-manufacturer",
-   "description": "TODO one-line description of when to use find-contract-manufacturer",
-   "status": "stub",
-   "approval": null
+   "description": "Build a vetted shortlist of 3–6 contract manufacturers for a product, with licences verified before anyone asks for samples.",
+   "status": "ready",
+   "approval": "required before contacting manufacturers (outreach is a third-party message)"
   },
   "go-no-go": {
    "slug": "go-no-go",
-   "description": "TODO one-line description of when to use go-no-go",
-   "status": "stub",
-   "approval": null
+   "description": "Make the go / no-go call on a product idea with explicit criteria and numbers.",
+   "status": "draft",
+   "approval": "the founder makes the final call"
   },
   "google-ads-ops": {
    "slug": "google-ads-ops",
-   "description": "TODO one-line description of when to use google-ads-ops",
-   "status": "stub",
-   "approval": null
+   "description": "Run Google Search/Shopping/PMax through MCP within guardrails.",
+   "status": "draft",
+   "approval": "budget increases above threshold need approval"
   },
   "growth-plan": {
    "slug": "growth-plan",
-   "description": "TODO one-line description of when to use growth-plan",
-   "status": "stub",
-   "approval": null
+   "description": "Write the quarterly growth plan: targets, channel budgets, experiments, guardrails.",
+   "status": "draft",
+   "approval": "budgets need approval"
   },
   "identity-system": {
    "slug": "identity-system",
-   "description": "TODO one-line description of when to use identity-system",
-   "status": "stub",
-   "approval": null
+   "description": "Turn guidelines into a usable identity kit: logo files, colour tokens, type, templates.",
+   "status": "draft",
+   "approval": "none"
   },
   "in-cod-to-prepaid": {
    "slug": "in-cod-to-prepaid",
-   "description": "TODO one-line description of when to use in-cod-to-prepaid",
-   "status": "stub",
-   "approval": null
+   "description": "Shift Indian D2C orders from cash-on-delivery to prepaid with nudges that cost less than the RTO they prevent.",
+   "status": "ready",
+   "approval": "required to change checkout payment options, incentives or COD fees"
   },
   "in-fssai-licensing": {
    "slug": "in-fssai-licensing",
-   "description": "TODO one-line description of when to use in-fssai-licensing",
-   "status": "stub",
-   "approval": null
+   "description": "Work out which FSSAI registration or licence a food or supplement brand needs in India and assemble the FoSCoS application pack for a human to file.",
+   "status": "ready",
+   "approval": "filing is always done by a human; agent prepares documents only"
   },
   "in-gst-compliance": {
    "slug": "in-gst-compliance",
-   "description": "TODO one-line description of when to use in-gst-compliance",
-   "status": "stub",
-   "approval": null
+   "description": "Prepare Indian GST returns and e-invoicing for a human to file.",
+   "status": "draft",
+   "approval": "filing is done by a human/CA"
   },
   "in-legal-metrology-label": {
    "slug": "in-legal-metrology-label",
-   "description": "TODO one-line description of when to use in-legal-metrology-label",
-   "status": "stub",
-   "approval": null
+   "description": "Check Indian Legal Metrology declarations on every package and e-commerce listing.",
+   "status": "draft",
+   "approval": "required before print or listing"
   },
   "in-ndr-rto-recovery": {
    "slug": "in-ndr-rto-recovery",
    "description": "Work the daily failed-delivery (NDR) queue for Indian shipments to stop orders returning to origin (RTO), and tighten COD rules from the results.",
-   "status": "draft",
+   "status": "ready",
    "approval": "required to change COD rules or offer refunds/discounts above threshold"
   },
   "in-quick-commerce-onboarding": {
    "slug": "in-quick-commerce-onboarding",
-   "description": "TODO one-line description of when to use in-quick-commerce-onboarding",
-   "status": "stub",
-   "approval": null
+   "description": "Get a product listed and selling profitably on Indian quick-commerce apps (Blinkit, Zepto, Swiggy Instamart, BB Now) without burning margin on visibility.",
+   "status": "ready",
+   "approval": "required before signing terms, committing inventory or spending on platform ads"
   },
   "in-quick-commerce-po-recon": {
    "slug": "in-quick-commerce-po-recon",
-   "description": "TODO one-line description of when to use in-quick-commerce-po-recon",
-   "status": "stub",
-   "approval": null
+   "description": "Reconcile quick-commerce POs, GRNs, invoices and payouts to recover short payments.",
+   "status": "draft",
+   "approval": "required before raising disputes with financial impact"
   },
   "ingredient-research": {
    "slug": "ingredient-research",
-   "description": "TODO one-line description of when to use ingredient-research",
-   "status": "stub",
-   "approval": null
+   "description": "Check that each ingredient is permitted, at a safe and effective dose, with evidence for the claim.",
+   "status": "draft",
+   "approval": "none"
   },
   "investor-update": {
    "slug": "investor-update",
-   "description": "TODO one-line description of when to use investor-update",
-   "status": "stub",
-   "approval": null
+   "description": "Write the monthly investor update.",
+   "status": "draft",
+   "approval": "sending needs approval"
   },
   "kpi-dashboard": {
    "slug": "kpi-dashboard",
-   "description": "TODO one-line description of when to use kpi-dashboard",
-   "status": "stub",
-   "approval": null
+   "description": "Maintain the KPI dashboard and weekly review.",
+   "status": "draft",
+   "approval": "none"
   },
   "label-check": {
    "slug": "label-check",
@@ -861,297 +861,297 @@
   },
   "label-design-brief": {
    "slug": "label-design-brief",
-   "description": "TODO one-line description of when to use label-design-brief",
-   "status": "stub",
-   "approval": null
+   "description": "Brief the label designer with all mandatory declarations, hierarchy and constraints.",
+   "status": "draft",
+   "approval": "none"
   },
   "licence-pack-builder": {
    "slug": "licence-pack-builder",
-   "description": "TODO one-line description of when to use licence-pack-builder",
-   "status": "stub",
-   "approval": null
+   "description": "Assemble the document pack for any licence or registration for a human to file.",
+   "status": "draft",
+   "approval": "filing is done by a human"
   },
   "loyalty-and-referral": {
    "slug": "loyalty-and-referral",
-   "description": "TODO one-line description of when to use loyalty-and-referral",
-   "status": "stub",
-   "approval": null
+   "description": "Design loyalty and referral programs that pay back.",
+   "status": "draft",
+   "approval": "launch needs approval"
   },
   "marketplace-ads": {
    "slug": "marketplace-ads",
-   "description": "TODO one-line description of when to use marketplace-ads",
-   "status": "stub",
-   "approval": null
+   "description": "Run marketplace sponsored ads to break-even ACoS targets.",
+   "status": "draft",
+   "approval": "budget increases above threshold need approval"
   },
   "marketplace-listing": {
    "slug": "marketplace-listing",
-   "description": "TODO one-line description of when to use marketplace-listing",
-   "status": "stub",
-   "approval": null
+   "description": "Create and optimise marketplace listings (Amazon, Flipkart, others).",
+   "status": "draft",
+   "approval": "required before publishing"
   },
   "meta-ads-ops": {
    "slug": "meta-ads-ops",
-   "description": "TODO one-line description of when to use meta-ads-ops",
-   "status": "stub",
-   "approval": null
+   "description": "Run Meta ads through MCP within budget and margin guardrails.",
+   "status": "draft",
+   "approval": "budget increases above threshold need approval"
   },
   "moq-negotiation-prep": {
    "slug": "moq-negotiation-prep",
-   "description": "TODO one-line description of when to use moq-negotiation-prep",
-   "status": "stub",
-   "approval": null
+   "description": "Prepare the negotiation brief to bring a supplier's MOQ, price or advance down to what a launch budget can carry.",
+   "status": "ready",
+   "approval": "required before making any offer or commitment"
   },
   "morning-brief": {
    "slug": "morning-brief",
-   "description": "TODO one-line description of when to use morning-brief",
-   "status": "stub",
-   "approval": null
+   "description": "Publish a 60-second morning brief: yesterday's numbers, what broke, what needs the founder today.",
+   "status": "draft",
+   "approval": "none"
   },
   "naming": {
    "slug": "naming",
-   "description": "TODO one-line description of when to use naming",
-   "status": "stub",
-   "approval": null
+   "description": "Generate and shortlist brand or product names that are memorable, ownable and available.",
+   "status": "draft",
+   "approval": "required before filing or buying domains"
   },
   "npd-stage-gate": {
    "slug": "npd-stage-gate",
-   "description": "TODO one-line description of when to use npd-stage-gate",
-   "status": "stub",
-   "approval": null
+   "description": "Run new products through stage gates (brief → samples → tests → label & licence → pilot → launch) with clear pass criteria.",
+   "status": "draft",
+   "approval": "every gate is a board approval"
   },
   "nps-and-surveys": {
    "slug": "nps-and-surveys",
-   "description": "TODO one-line description of when to use nps-and-surveys",
-   "status": "stub",
-   "approval": null
+   "description": "Run NPS and post-purchase surveys and route insights.",
+   "status": "draft",
+   "approval": "none"
   },
   "organic-social-calendar": {
    "slug": "organic-social-calendar",
-   "description": "TODO one-line description of when to use organic-social-calendar",
-   "status": "stub",
-   "approval": null
+   "description": "Plan and produce the organic social calendar.",
+   "status": "draft",
+   "approval": "publishing needs approval"
   },
   "packaging-sourcing": {
    "slug": "packaging-sourcing",
-   "description": "TODO one-line description of when to use packaging-sourcing",
-   "status": "stub",
-   "approval": null
+   "description": "Source primary and secondary packaging that fits the product, the budget and the label rules, with lead times that don't block launch.",
+   "status": "ready",
+   "approval": "required before placing packaging orders or paying for print plates/tooling"
   },
   "payables": {
    "slug": "payables",
-   "description": "TODO one-line description of when to use payables",
-   "status": "stub",
-   "approval": null
+   "description": "Manage supplier payables and payment runs.",
+   "status": "draft",
+   "approval": "every payment needs approval"
   },
   "payout-reconciliation": {
    "slug": "payout-reconciliation",
-   "description": "TODO one-line description of when to use payout-reconciliation",
-   "status": "stub",
-   "approval": null
+   "description": "Reconcile payment-gateway and marketplace payouts against orders.",
+   "status": "draft",
+   "approval": "disputes with money impact need approval"
   },
   "policy-pages": {
    "slug": "policy-pages",
-   "description": "TODO one-line description of when to use policy-pages",
-   "status": "stub",
-   "approval": null
+   "description": "Write store policies (returns, shipping, privacy, terms) that match how the brand actually operates.",
+   "status": "draft",
+   "approval": "required before publishing"
   },
   "pr-pitch": {
    "slug": "pr-pitch",
-   "description": "TODO one-line description of when to use pr-pitch",
-   "status": "stub",
-   "approval": null
+   "description": "Pitch stories to journalists and newsletters with real numbers.",
+   "status": "draft",
+   "approval": "sending pitches needs approval"
   },
   "pricing-ladder": {
    "slug": "pricing-ladder",
-   "description": "TODO one-line description of when to use pricing-ladder",
-   "status": "stub",
-   "approval": null
+   "description": "Design the price ladder across pack sizes, bundles and subscriptions so each step raises AOV without killing margin.",
+   "status": "draft",
+   "approval": "required before changing any published price"
   },
   "product-brief": {
    "slug": "product-brief",
-   "description": "TODO one-line description of when to use product-brief",
-   "status": "stub",
-   "approval": null
+   "description": "Write the product brief: who it's for, the job, must-haves, claims, format, target cost and price.",
+   "status": "draft",
+   "approval": "required before RFQs go out"
   },
   "product-listing": {
    "slug": "product-listing",
-   "description": "TODO one-line description of when to use product-listing",
-   "status": "stub",
-   "approval": null
+   "description": "Write product pages that convert and stay compliant.",
+   "status": "draft",
+   "approval": "required before publishing"
   },
   "product-photo-brief": {
    "slug": "product-photo-brief",
-   "description": "TODO one-line description of when to use product-photo-brief",
-   "status": "stub",
-   "approval": null
+   "description": "Brief product photography for listings and ads.",
+   "status": "draft",
+   "approval": "required before booking a shoot"
   },
   "promo-calendar": {
    "slug": "promo-calendar",
-   "description": "TODO one-line description of when to use promo-calendar",
-   "status": "stub",
-   "approval": null
+   "description": "Plan promotions around sale events with margin floors.",
+   "status": "draft",
+   "approval": "required before any discount goes live"
   },
   "purchase-order": {
    "slug": "purchase-order",
-   "description": "TODO one-line description of when to use purchase-order",
-   "status": "stub",
-   "approval": null
+   "description": "Draft purchase orders with the agreed price, quantity, specs and terms.",
+   "status": "draft",
+   "approval": "required before issuing any PO"
   },
   "quote-comparison": {
    "slug": "quote-comparison",
-   "description": "TODO one-line description of when to use quote-comparison",
-   "status": "stub",
-   "approval": null
+   "description": "Normalise manufacturer quotes into one landed-cost comparison so the cheapest-looking quote doesn't win by hiding costs.",
+   "status": "ready",
+   "approval": "required before selecting a supplier or paying any advance"
   },
   "raw-material-sourcing": {
    "slug": "raw-material-sourcing",
-   "description": "TODO one-line description of when to use raw-material-sourcing",
-   "status": "stub",
-   "approval": null
+   "description": "Source raw materials (for brand-owned formulas) with specs, COAs and price benchmarks.",
+   "status": "draft",
+   "approval": "required before ordering"
   },
   "recall-playbook": {
    "slug": "recall-playbook",
-   "description": "TODO one-line description of when to use recall-playbook",
-   "status": "stub",
-   "approval": null
+   "description": "Run a product recall or quality incident calmly and by the book.",
+   "status": "draft",
+   "approval": "every external step needs board approval"
   },
   "reorder-planning": {
    "slug": "reorder-planning",
-   "description": "TODO one-line description of when to use reorder-planning",
-   "status": "stub",
-   "approval": null
+   "description": "Set reorder points and order quantities for every SKU so you never stock out and never sit on expiring stock.",
+   "status": "ready",
+   "approval": "required before issuing a purchase order"
   },
   "returns-and-exchanges": {
    "slug": "returns-and-exchanges",
-   "description": "TODO one-line description of when to use returns-and-exchanges",
-   "status": "stub",
-   "approval": null
+   "description": "Handle returns and exchanges within policy.",
+   "status": "draft",
+   "approval": "refunds above threshold need approval"
   },
   "returns-logistics": {
    "slug": "returns-logistics",
-   "description": "TODO one-line description of when to use returns-logistics",
-   "status": "stub",
-   "approval": null
+   "description": "Run reverse logistics and restock or write off returned goods.",
+   "status": "draft",
+   "approval": "none"
   },
   "review-replies": {
    "slug": "review-replies",
-   "description": "TODO one-line description of when to use review-replies",
-   "status": "stub",
-   "approval": null
+   "description": "Reply to public reviews helpfully and fast.",
+   "status": "draft",
+   "approval": "replies on sensitive issues need approval"
   },
   "reviews-and-ugc": {
    "slug": "reviews-and-ugc",
-   "description": "TODO one-line description of when to use reviews-and-ugc",
-   "status": "stub",
-   "approval": null
+   "description": "Collect reviews and UGC after delivery and use them in marketing.",
+   "status": "draft",
+   "approval": "none"
   },
   "rfq-contract-manufacturer": {
    "slug": "rfq-contract-manufacturer",
    "description": "Send a structured request for quotation to a shortlist of contract manufacturers (CMs) and collect comparable quotes for a new product or reorder.",
-   "status": "draft",
+   "status": "ready",
    "approval": "required before any RFQ email/WhatsApp is sent"
   },
   "sample-evaluation": {
    "slug": "sample-evaluation",
-   "description": "TODO one-line description of when to use sample-evaluation",
-   "status": "stub",
-   "approval": null
+   "description": "Run a structured, blind evaluation of manufacturer samples against the brief so the CM decision is made on evidence, not on the nicest sales rep.",
+   "status": "ready",
+   "approval": "required before choosing a manufacturer or paying any sample/development fee"
   },
   "seo-aeo": {
    "slug": "seo-aeo",
-   "description": "TODO one-line description of when to use seo-aeo",
-   "status": "stub",
-   "approval": null
+   "description": "Earn search and AI-answer visibility with content that answers buyer questions.",
+   "status": "draft",
+   "approval": "publishing needs approval"
   },
   "shipping-setup": {
    "slug": "shipping-setup",
-   "description": "TODO one-line description of when to use shipping-setup",
-   "status": "stub",
-   "approval": null
+   "description": "Set up shipping aggregator, rate cards, packaging and pickup.",
+   "status": "draft",
+   "approval": "contract changes need approval"
   },
   "shopify-store-setup": {
    "slug": "shopify-store-setup",
-   "description": "TODO one-line description of when to use shopify-store-setup",
-   "status": "stub",
-   "approval": null
+   "description": "Set up the Shopify store through Shopify MCP: theme, products, payments, shipping, policies, analytics.",
+   "status": "draft",
+   "approval": "required before going live or changing prices"
   },
   "sop-writer": {
    "slug": "sop-writer",
-   "description": "TODO one-line description of when to use sop-writer",
-   "status": "stub",
-   "approval": null
+   "description": "Write a standard operating procedure from a recurring task so any agent or person can run it the same way.",
+   "status": "draft",
+   "approval": "none"
   },
   "spec-and-bom": {
    "slug": "spec-and-bom",
-   "description": "TODO one-line description of when to use spec-and-bom",
-   "status": "stub",
-   "approval": null
+   "description": "Draft the product specification and bill of materials for a SKU.",
+   "status": "draft",
+   "approval": "required before sending to manufacturers"
   },
   "stability-and-shelf-life": {
    "slug": "stability-and-shelf-life",
-   "description": "TODO one-line description of when to use stability-and-shelf-life",
-   "status": "stub",
-   "approval": null
+   "description": "Plan and track stability studies to set a defensible shelf life.",
+   "status": "draft",
+   "approval": "required before printing a shelf life longer than data supports"
   },
   "supplier-scorecard": {
    "slug": "supplier-scorecard",
-   "description": "TODO one-line description of when to use supplier-scorecard",
-   "status": "stub",
-   "approval": null
+   "description": "Score active suppliers monthly on quality, delivery, cost and responsiveness.",
+   "status": "draft",
+   "approval": "none"
   },
   "trade-scheme-calc": {
    "slug": "trade-scheme-calc",
-   "description": "TODO one-line description of when to use trade-scheme-calc",
-   "status": "stub",
-   "approval": null
+   "description": "Design and cost trade schemes for retail and distributors.",
+   "status": "draft",
+   "approval": "required before launching a scheme"
   },
   "trademark-knockout": {
    "slug": "trademark-knockout",
-   "description": "TODO one-line description of when to use trademark-knockout",
-   "status": "stub",
-   "approval": null
+   "description": "Run a trademark knockout search on name options before anyone falls in love with one.",
+   "status": "draft",
+   "approval": "required before filing"
   },
   "ugc-brief": {
    "slug": "ugc-brief",
-   "description": "TODO one-line description of when to use ugc-brief",
-   "status": "stub",
-   "approval": null
+   "description": "Brief creators for user-generated content that sounds real and stays compliant.",
+   "status": "draft",
+   "approval": "required before contacting creators"
   },
   "unit-economics": {
    "slug": "unit-economics",
-   "description": "TODO one-line description of when to use unit-economics",
-   "status": "stub",
-   "approval": null
+   "description": "Compute true per-order and per-customer economics from real data every week, so growth spend is decided on contribution margin and payback, not revenue.",
+   "status": "ready",
+   "approval": "none to compute; required before changing budgets or prices based on it"
   },
   "vendor-tracker": {
    "slug": "vendor-tracker",
-   "description": "TODO one-line description of when to use vendor-tracker",
-   "status": "stub",
-   "approval": null
+   "description": "Track every partner and vendor — owner, status, contract, next action — so no touchpoint falls through.",
+   "status": "draft",
+   "approval": "none"
   },
   "video-script": {
    "slug": "video-script",
-   "description": "TODO one-line description of when to use video-script",
-   "status": "stub",
-   "approval": null
+   "description": "Write short-form video scripts (15–45 s) with a hook in the first 2 seconds.",
+   "status": "draft",
+   "approval": "required before publishing"
   },
   "weekly-plan": {
    "slug": "weekly-plan",
-   "description": "TODO one-line description of when to use weekly-plan",
-   "status": "stub",
-   "approval": null
+   "description": "Turn goals, the morning briefs and open approvals into a ranked weekly plan for each department lead.",
+   "status": "draft",
+   "approval": "required for any plan item that spends money or messages third parties"
   },
   "whatsapp-flows": {
    "slug": "whatsapp-flows",
-   "description": "TODO one-line description of when to use whatsapp-flows",
-   "status": "stub",
-   "approval": null
+   "description": "Build WhatsApp utility and marketing flows with a BSP.",
+   "status": "draft",
+   "approval": "publishing needs approval"
   },
   "wismo-replies": {
    "slug": "wismo-replies",
-   "description": "TODO one-line description of when to use wismo-replies",
-   "status": "stub",
-   "approval": null
+   "description": "Answer 'where is my order' tickets with live tracking and proactive updates.",
+   "status": "draft",
+   "approval": "none"
   }
  },
  "counts": {
@@ -1159,9 +1159,8 @@
   "agents": 34,
   "skills": 106,
   "skillStatus": {
-   "stub": 103,
-   "draft": 2,
-   "ready": 1
+   "draft": 91,
+   "ready": 15
   }
  }
 }

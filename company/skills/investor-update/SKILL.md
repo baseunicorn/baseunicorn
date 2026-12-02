@@ -1,10 +1,29 @@
 ---
-name: investor-update
-description: TODO one-line description of when to use investor-update
-status: stub
+name: "investor-update"
+description: "Write the monthly investor update."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "sending needs approval"
 ---
 
-# investor-update
+# Investor update
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: finance-lead
+## Steps
+1. Highlights, KPIs, lowlights, asks.
+
+## Decision rules
+- Same KPIs every month.
+
+## Output
+Update draft.
+
+## Approval
+Required: sending needs approval. Write the request with what, why, cost, expected impact and the alternative, then wait for the board.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: finance-lead_

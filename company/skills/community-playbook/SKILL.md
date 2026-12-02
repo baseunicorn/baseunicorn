@@ -1,10 +1,29 @@
 ---
-name: community-playbook
-description: TODO one-line description of when to use community-playbook
-status: stub
+name: "community-playbook"
+description: "Build a community around the brand where customers help each other."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "none"
 ---
 
-# community-playbook
+# Community playbook
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: seo-pr-manager
+## Steps
+1. Choose platform; seed with 50 best customers; weekly rituals.
+
+## Decision rules
+- Moderation rules published.
+
+## Output
+Playbook.
+
+## Approval
+None needed to prepare the work.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: seo-pr-manager_

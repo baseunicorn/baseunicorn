@@ -1,10 +1,29 @@
 ---
-name: cash-flow-13-week
-description: TODO one-line description of when to use cash-flow-13-week
-status: stub
+name: "cash-flow-13-week"
+description: "Maintain a 13-week cash forecast."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "none"
 ---
 
-# cash-flow-13-week
+# Cash flow 13 week
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: finance-lead
+## Steps
+1. Weekly receipts (payouts by channel cycle) and payments (POs, ads, salaries, taxes).
+
+## Decision rules
+- Cash below 8 weeks of burn → alert the founder.
+
+## Output
+13-week forecast.
+
+## Approval
+None needed to prepare the work.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: finance-lead_

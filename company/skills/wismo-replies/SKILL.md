@@ -1,10 +1,30 @@
 ---
-name: wismo-replies
-description: TODO one-line description of when to use wismo-replies
-status: stub
+name: "wismo-replies"
+description: "Answer 'where is my order' tickets with live tracking and proactive updates."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "none"
 ---
 
-# wismo-replies
+# Wismo replies
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: support-agent
+## Steps
+1. Fetch tracking from the aggregator; reply with status and ETA.
+2. Escalate stuck shipments (> 2 days no scan) to logistics.
+
+## Decision rules
+- Never promise a date the courier hasn't given.
+
+## Output
+Ticket replies.
+
+## Approval
+None needed to prepare the work.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: support-agent_

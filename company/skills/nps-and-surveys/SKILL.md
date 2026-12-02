@@ -1,10 +1,30 @@
 ---
-name: nps-and-surveys
-description: TODO one-line description of when to use nps-and-surveys
-status: stub
+name: "nps-and-surveys"
+description: "Run NPS and post-purchase surveys and route insights."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "none"
 ---
 
-# nps-and-surveys
+# Nps and surveys
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: cx-lead
+## Steps
+1. NPS at day 21; survey 3 questions max.
+2. Tag themes; send to product/growth.
+
+## Decision rules
+- Act on detractors within 48 h.
+
+## Output
+Survey results.
+
+## Approval
+None needed to prepare the work.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: cx-lead_

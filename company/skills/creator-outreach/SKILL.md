@@ -1,10 +1,30 @@
 ---
-name: creator-outreach
-description: TODO one-line description of when to use creator-outreach
-status: stub
+name: "creator-outreach"
+description: "Draft outreach and manage creator deals."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "sending messages and fees need approval"
 ---
 
-# creator-outreach
+# Creator outreach
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: social-and-creator-manager
+## Steps
+1. Personalised outreach; offer: product, fee or affiliate.
+2. Contract via contract-drafter; disclosure rules.
+
+## Decision rules
+- Qualifications required for health advice.
+
+## Output
+Outreach tracker.
+
+## Approval
+Required: sending messages and fees need approval. Write the request with what, why, cost, expected impact and the alternative, then wait for the board.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: social-and-creator-manager_

@@ -1,10 +1,30 @@
 ---
-name: contribution-margin-guardrails
-description: TODO one-line description of when to use contribution-margin-guardrails
-status: stub
+name: "contribution-margin-guardrails"
+description: "Set and enforce margin guardrails on ads, discounts and channels."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "changing guardrails needs approval"
 ---
 
-# contribution-margin-guardrails
+# Contribution margguardrails
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: growth-lead
+## Steps
+1. Define floors: CM2 per channel, max discount, break-even ROAS.
+2. Monitor daily; pause what breaches.
+
+## Decision rules
+- Breach for 3 days → pause and notify.
+
+## Output
+Guardrail config + alerts.
+
+## Approval
+Required: changing guardrails needs approval. Write the request with what, why, cost, expected impact and the alternative, then wait for the board.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: growth-lead_

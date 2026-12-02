@@ -1,10 +1,29 @@
 ---
-name: cohort-ltv
-description: TODO one-line description of when to use cohort-ltv
-status: stub
+name: "cohort-ltv"
+description: "Build monthly cohorts and LTV curves."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "none"
 ---
 
-# cohort-ltv
+# Cohort ltv
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: data-analyst
+## Steps
+1. Repeat rate and CM per cohort at 30/60/90/180 days.
+
+## Decision rules
+- Use CM, not revenue, for LTV.
+
+## Output
+Cohort table.
+
+## Approval
+None needed to prepare the work.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: data-analyst_

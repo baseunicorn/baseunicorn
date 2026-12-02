@@ -1,10 +1,29 @@
 ---
-name: affiliate-program
-description: TODO one-line description of when to use affiliate-program
-status: stub
+name: "affiliate-program"
+description: "Run an affiliate/referral program for creators and partners."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "commission changes need approval"
 ---
 
-# affiliate-program
+# Affiliate program
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: social-and-creator-manager
+## Steps
+1. Set commission within CM; tracking links; payouts monthly.
+
+## Decision rules
+- Commission < CM1 minus a 10-point buffer.
+
+## Output
+Program config.
+
+## Approval
+Required: commission changes need approval. Write the request with what, why, cost, expected impact and the alternative, then wait for the board.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: social-and-creator-manager_

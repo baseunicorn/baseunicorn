@@ -1,10 +1,30 @@
 ---
-name: reviews-and-ugc
-description: TODO one-line description of when to use reviews-and-ugc
-status: stub
+name: "reviews-and-ugc"
+description: "Collect reviews and UGC after delivery and use them in marketing."
+status: "draft"
+packs: [global-packaged-goods]
+source: "original"
+approval: "none"
 ---
 
-# reviews-and-ugc
+# Reviews and ugc
 
-TODO: write this skill using the template in docs/SKILL_TEMPLATE.md.
-Used by: retention-marketer
+## Steps
+1. Request reviews 7–14 days after delivery (by usage time).
+2. Route negative reviews to CX first.
+
+## Decision rules
+- Never incentivise only positive reviews.
+
+## Output
+Review pipeline.
+
+## Approval
+None needed to prepare the work.
+
+## Quality checklist
+- [ ] Every external fact has a source and date
+- [ ] Numbers add up (show the working)
+- [ ] Nothing irreversible done without approval
+
+_Used by: retention-marketer_
