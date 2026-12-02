@@ -32,9 +32,9 @@ Claude Code: work top to bottom. Tick `[x]` when a task's acceptance check passe
 - [ ] **Acceptance:** all 15 are `ready`, each with real thresholds and an approval section
 
 ### 4. Packs (16:00–17:30)
-- [ ] `in-food-supplements`: verify the top 10 rules against primary sources (fssai.gov.in, Legal Metrology rules, CPCB EPR portal). Set `status: verified` with `source` pointing at the primary PDF/page
+- [x] `in-food-supplements`: verify the top 10 rules against primary sources (fssai.gov.in, Legal Metrology rules, CPCB EPR portal). Set `status: verified` with `source` pointing at the primary PDF/page — 11 FSSAI rules verified 3 Dec 2026 with regulation citations; **Varun/consultant sign-off still pending** (see PACK.md). Legal Metrology, EPR, GST rules stay unverified (DoCA site unreachable)
 - [x] Add references/fssai-label-checklist.md (a CC BY-SA summary)
-- [ ] **Acceptance:** at least 10 verified rules, and every rule has a source and as_of
+- [x] **Acceptance:** at least 10 verified rules, and every rule has a source and as_of
 
 ### 5. MCP (17:30–21:00)
 - [x] `mcp/shared`: Zod schemas (LabelJson, Finding, Supplier, Rfq)

@@ -38,12 +38,25 @@ describe("check_label", () => {
   });
 
   it("asks for fixes when only unverified rules fail", () => {
-    const r = checkLabel(PACKS, { ...good, veg_symbol: undefined, fssai_license_number: "12345" }, { category: "supplements" });
+    const r = checkLabel(PACKS, { ...good, customer_care: undefined }, { category: "supplements" });
     expect(r.verdict).toBe("FIX REQUIRED");
+    expect(r.findings.find((f) => f.rule_id === "IN-LM-001")?.status).toBe("fail");
+    expect(r.findings.find((f) => f.rule_id === "IN-LM-2026-001")?.status).toBe("unknown"); // no listing given
+  });
+
+  it("blocks when a verified FSSAI blocker fails", () => {
+    const r = checkLabel(PACKS, { ...good, veg_symbol: undefined, fssai_license_number: "12345" }, { category: "supplements" });
+    expect(r.verdict).toBe("BLOCKED");
     const fssai = r.findings.find((f) => f.rule_id === "IN-FSSAI-LBL-001");
     expect(fssai?.status).toBe("fail");
     expect(fssai?.evidence).toContain("14 digits");
-    expect(r.findings.find((f) => f.rule_id === "IN-LM-2026-001")?.status).toBe("unknown"); // no listing given
+    expect(r.findings.find((f) => f.rule_id === "IN-FSSAI-LBL-002")?.status).toBe("fail");
+  });
+
+  it("does not accept Best before in place of Expiry/Use by (FSS L&D Reg. 5(10))", () => {
+    const r = checkLabel(PACKS, { ...good, expiry_date: undefined, best_before: "Oct 2028" }, { category: "supplements" });
+    expect(r.findings.find((f) => f.rule_id === "IN-FSSAI-LBL-006")?.status).toBe("fail");
+    expect(r.verdict).toBe("BLOCKED");
   });
 
   it("blocks when a baseline blocker fails", () => {

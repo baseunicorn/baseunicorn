@@ -28,7 +28,8 @@ describe("compliance-engine MCP", () => {
     const c = await connect();
     const call = (label_json: Record<string, unknown>) => c.callTool({ name: "check_label", arguments: { country: "IN", category: "supplements", label_json, listing: { country_of_origin: "India" } } }).then(parse);
     expect((await call(base)).verdict).toBe("PASS");
-    expect((await call({ ...base, veg_symbol: undefined })).verdict).toBe("FIX REQUIRED");
+    expect((await call({ ...base, customer_care: undefined })).verdict).toBe("FIX REQUIRED"); // fails only unverified rules
+    expect((await call({ ...base, veg_symbol: undefined })).verdict).toBe("BLOCKED"); // IN-FSSAI-LBL-002 is verified
     const blocked = await call({ ...base, product_name: undefined });
     expect(blocked.verdict).toBe("BLOCKED");
     for (const f of blocked.findings) expect(f).toHaveProperty("as_of");
