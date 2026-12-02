@@ -11,7 +11,8 @@
     "test": "vitest run",
     "db:push": "prisma db push",
     "worker": "tsx worker/kit-worker.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "prebuild": "node scripts/sync-company.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",

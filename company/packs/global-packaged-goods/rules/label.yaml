@@ -22,7 +22,7 @@
 - id: GL-LBL-005
   title: Ingredients / composition list where applicable
   severity: major
-  check: category in [food, supplements, cosmetics, home-care] -> label.ingredients present
+  check: category in [food-beverage, supplements, wellness-ayurveda, beauty, home-care, baby-kids, pet-care] -> label.ingredients present
   status: baseline
 - id: GL-LBL-006
   title: Country of origin declared

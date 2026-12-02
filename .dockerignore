@@ -1,0 +1,8 @@
+**/node_modules
+**/.next
+**/.env
+**/.env.local
+.git
+.vercel
+**/*.db
+mcp/brand-graph/src/generated

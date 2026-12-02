@@ -1,0 +1,32 @@
+{
+  "mcpServers": {
+    "compliance-engine": {
+      "command": "npx",
+      "args": ["-y", "tsx", "mcp/compliance-engine/src/index.ts"],
+      "env": { "MOGULOS_ROOT": "." }
+    },
+    "supplier-graph": {
+      "command": "npx",
+      "args": ["-y", "tsx", "mcp/supplier-graph/src/index.ts"]
+    },
+    "brand-graph": {
+      "command": "npx",
+      "args": ["-y", "tsx", "mcp/brand-graph/src/index.ts"],
+      "env": { "BRAND_GRAPH_DATABASE_URL": "file:./brand-graph.db" }
+    },
+    "razorpay": {
+      "command": "docker",
+      "args": ["run", "--rm", "-i", "-e", "RAZORPAY_KEY_ID", "-e", "RAZORPAY_KEY_SECRET", "mcp/razorpay"],
+      "env": { "RAZORPAY_KEY_ID": "${RAZORPAY_KEY_ID}", "RAZORPAY_KEY_SECRET": "${RAZORPAY_KEY_SECRET}" }
+    },
+    "google-ads": {
+      "command": "pipx",
+      "args": ["run", "--spec", "git+https://github.com/googleads/google-ads-mcp.git", "google-ads-mcp"],
+      "env": { "GOOGLE_PROJECT_ID": "${GOOGLE_PROJECT_ID}" }
+    },
+    "shopify-dev": {
+      "command": "npx",
+      "args": ["-y", "@shopify/dev-mcp@latest"]
+    }
+  }
+}

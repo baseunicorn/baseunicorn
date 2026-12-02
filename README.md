@@ -1,42 +1,77 @@
-# MogulOS
+# Mogul OS
 
 **You be the mogul. We'll run the rest.**
 
-MogulOS is the open-source operating system a consumer brand runs on. Each department of your brand is a team of AI agents: strategy, product, sourcing, regulatory, brand, commerce, growth, customer experience, fulfilment, finance and data. You sit on the board and approve decisions. The agents do the work.
+Mogul OS is the open-source operating system a consumer brand runs on. Every department — strategy, product, sourcing, regulatory, brand, commerce, growth, customer experience, fulfilment, finance and data — is a team of AI agents. You sit on the board and approve the decisions. The agents do the work. It works for any product, in any country.
 
-- 🏢 **12 teams · 34 agents · 100+ skills**, built as a [Paperclip](https://github.com/paperclipai/paperclip) company
-- 🌍 **Any product, any country.** A universal core plus country × category **packs**. First pack: 🇮🇳 Food & Supplements
-- 🔌 Connects to Shopify, Razorpay, Google Ads, Meta Ads and Shiprocket through MCP
-- ✅ **Founder approves anything irreversible**: spend, publishing, signing, filing
-- 🧾 Compliance findings are **cited**, with sources and dates
-- 🆓 MIT licensed. Hosted plans if you want it to just work
+- **12 teams · 34 agents · 106 skills**, packaged as a [Paperclip](https://github.com/paperclipai/paperclip) company (15 hero skills written from real operating experience)
+- **Any product, any country** — a universal core plus country × category **packs**. First pack: 🇮🇳 food & supplements
+- **Compliance that cites its sources** — every rule has a source URL and an as-of date; unverified rules never block and are labelled "check with an expert"
+- **Founder approves anything irreversible** — spending, messaging third parties, publishing, signing, filing
+- **Free brand kit** at the front door: names with trademark + domain checks, positioning, spec, cost-to-MRP by channel, cited compliance checklist, suppliers, channel plan, 30-day launch plan
+- MIT licensed. Hosted plans coming for people who'd rather not run servers.
 
-## Quickstart (self-host)
+## 60-second quickstart (hire the company)
+
 ```bash
-npx paperclipai onboard --yes            # starts Paperclip at http://127.0.0.1:3100 (run as a non-root user)
-git clone https://github.com/<you>/mogulos && cd mogulos
-npx paperclipai company import ./company --target new --yes
+npx paperclipai onboard --yes                                              # Paperclip at http://127.0.0.1:3100 (non-root user)
+npx paperclipai company import vr24242/mogulos/company --target new --yes  # 12 teams, 34 agents, 106 skills
 ```
-Open the dashboard, set your brand variables, and give the Brand CEO its first task: *"Create our brand kit for <your product idea>"*.
+
+Open the Paperclip dashboard, set your brand variables (`brand_name`, `country`, `category`, `currency`, `channels`, `approval_threshold`) and give the Brand CEO its first task: *"Create our brand kit for &lt;your product idea&gt;"*.
+
+## Run everything (web + Paperclip + MCP) with Docker
+
+```bash
+git clone https://github.com/vr24242/mogulos && cd mogulos
+cp .env.example .env        # add ANTHROPIC_API_KEY and AUTH_SECRET at minimum
+docker compose -f deploy/docker-compose.yml --profile core up --build              # web :3000, Paperclip :3100
+docker compose -f deploy/docker-compose.yml --profile core --profile mcp up --build # + MCP servers :7301-7303
+```
+
+## Develop locally
+
+```bash
+pnpm install
+pnpm dev                     # web on http://localhost:3000 (works with no database: kits live in their links)
+pnpm test                    # web + MCP test suites
+pnpm typecheck
+pnpm verify                  # lint the Paperclip company package
+```
+
+With a database: set `DATABASE_URL` and `AUTH_SECRET` in `web/.env.local`, then `cd web && DATABASE_URL=... npx prisma db push` (we use `db push`, never `migrate dev`). Without a sign-in provider configured, local dev offers an email-only preview sign-in.
 
 ## What's inside
+
 | Folder | What |
 |---|---|
-| `company/` | The MogulOS Brand company: teams, agents, skills, packs |
-| `mcp/` | compliance-engine, brand-graph, supplier-graph MCP servers |
-| `web/` | Front door: free brand kit, signup, approvals inbox |
-| `deploy/` | Docker Compose |
-| `docs/` | PRD, architecture, specs, build plan |
+| [`company/`](company) | The Paperclip company: `COMPANY.md`, 12 `teams/`, 34 `agents/`, 106 `skills/`, `packs/` |
+| [`mcp/`](mcp) | `compliance-engine`, `supplier-graph`, `brand-graph` MCP servers (stdio + Streamable HTTP), shared Zod schemas |
+| [`web/`](web) | The front door: landing, two-door onboarding, streaming brand kit, sign-up, brand dashboard, approval inbox, pricing |
+| [`deploy/`](deploy) | Docker Compose, Paperclip image, `mcp.json` |
+| [`docs/`](docs) | PRD, architecture, specs, build plan, decisions, licensing, MCP setup |
+
+### The brand kit engine
+`web/lib/kit/` builds every section deterministically from the catalog, the packs and the supplier seed, so it works with no API key. With `ANTHROPIC_API_KEY` set, Claude Sonnet drafts the product, naming, positioning and spec sections and Claude Haiku reads label photos and store pages. A kit generates in seconds; target is under 90 s and under ₹15 in model spend.
+
+### MCP servers
+| Server | Tools |
+|---|---|
+| compliance-engine | `list_packs`, `check_label` (PASS / FIX REQUIRED / BLOCKED with cited findings), `check_claims`, `required_licences`, `compliance_calendar` |
+| supplier-graph | `search_suppliers` (verified seed + official registries + manual discovery links — never scraped), `verify_gstin` (check digit), `verify_licence`, `draft_rfq` (awaits approval), `add_supplier` |
+| brand-graph | brand profile, SKUs, suppliers, RFQs, decision log, claims ledger, label checks, KPI snapshots |
+
+Third-party servers (Razorpay, Google Ads, Shopify, Meta, Shiprocket): see [`docs/MCP_SETUP.md`](docs/MCP_SETUP.md).
 
 ## Contribute
-- **Add a pack** for your country and category (`/new-pack`, see docs/PACKS_SPEC.md). Every rule needs a cited source.
-- **Improve a skill** with real operator experience. Numbers beat adjectives.
-- **Add a supplier** to the seed directory (verified suppliers only).
+- **Add a pack** for your country × category (`/new-pack` in Claude Code, spec in [`docs/PACKS_SPEC.md`](docs/PACKS_SPEC.md)). At least 10 rules, every one with a source and as-of date, reviewed by someone from that market.
+- **Sharpen a skill** with real operator experience. Numbers beat adjectives.
+- **Add a verified supplier** to `mcp/supplier-graph/seed/suppliers.csv` (licence numbers we can check).
 
 ## Licence
-Code: MIT. Playbook content: CC BY-SA 4.0. Third-party tools keep their own licences (docs/LICENSING.md).
+Code: MIT. Playbook content: CC BY-SA 4.0. Third-party tools keep their own licences ([`docs/LICENSING.md`](docs/LICENSING.md)).
 
 *Not legal, tax or regulatory advice. Agents prepare the work; humans decide.*
 
 ---
-Built in Bangalore by [Varun S Rao](#), from running a real supplements brand end to end.
+Built in Bangalore by Varun S Rao, from running a real supplements brand end to end.

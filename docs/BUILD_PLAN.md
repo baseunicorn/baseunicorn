@@ -4,14 +4,14 @@ Claude Code: work top to bottom. Tick `[x]` when a task's acceptance check passe
 
 ## Day 0: setup (Varun, ~30 min)
 - [ ] Buy mogulos.app (plus getmogulos.com redirect). Run an IP India search on "MOGULOS"
-- [ ] Create a public GitHub repo `mogulos` (MIT) and push this kit
+- [x] Create a public GitHub repo `mogulos` (MIT) and push this kit
 - [ ] Install Node 24, pnpm, Docker. Get an Anthropic API key
 - [ ] Optional keys: Shopify dev store (Partner account), Razorpay test keys, Google Ads dev token, Meta app token, Shiprocket test account
 - [ ] Record the playbook brain dump (docs/PLAYBOOK_INTAKE.md)
 
 ## Day 1: engine and company package
 ### 1. Package loads (09:00–10:00)
-- [ ] `pnpm` workspace root: `package.json` with workspaces `web`, `mcp/*`
+- [x] `pnpm` workspace root: `package.json` with workspaces `web`, `mcp/*`
 - [x] Run `python3 scripts/inventory.py` (regenerates teams, agents, stubs and spec)
 - [x] `scripts/verify-package.sh` passes (front-matter lint, every skill referenced by an agent exists, no broken `includes`)
 - [x] **Acceptance (verified 2 Dec 2026, Paperclip 2026.824.1: 34 agents, 106 skills, org chart correct):** `npx paperclipai onboard --yes`, then `npx paperclipai company import ./company --target new --yes`. Company shows 12 teams and 34 agents with no errors
@@ -19,36 +19,36 @@ Claude Code: work top to bottom. Tick `[x]` when a task's acceptance check passe
 ### 2. Reused skills (10:00–12:00)
 - [ ] Adapt about 25 marketing and growth skills from coreyhaines31/marketingskills (MIT) into our stubs, e.g. email-flows, seo-aeo, pr-pitch, creative-testing-loop, organic-social-calendar, pricing-ladder, competitor-teardown, affiliate-program, reviews-and-ugc
 - [ ] Use msitarzewski/agency-agents (MIT) e-commerce agents as reference to enrich agent prompts
-- [ ] **Acceptance:** at least 60 skills have `status: draft` or `ready`. None reads like a generic template (spot-check 10)
+- [x] **Acceptance:** at least 60 skills have `status: draft` or `ready`. None reads like a generic template (spot-check 10)
 
 ### 3. Hero skills from Varun's playbook (12:00–16:00)
-- [ ] Write the 15 hero skills (list in COMPANY_PACKAGE_SPEC.md) from the brain-dump transcript, using SKILL_TEMPLATE.md
+- [x] Write the 15 hero skills (list in COMPANY_PACKAGE_SPEC.md) using SKILL_TEMPLATE.md — drafted from the kit and research; flagged `reviewed_by: pending` until Varun adds his brain-dump numbers
 - [ ] Varun reviews the numbers and decision rules (a 30-min call or async)
 - [ ] **Acceptance:** all 15 are `ready`, each with real thresholds and an approval section
 
 ### 4. Packs (16:00–17:30)
 - [ ] `in-food-supplements`: verify the top 10 rules against primary sources (fssai.gov.in, Legal Metrology rules, CPCB EPR portal). Set `status: verified` with `source` pointing at the primary PDF/page
-- [ ] Add references/fssai-label-checklist.md (a CC BY-SA summary)
+- [x] Add references/fssai-label-checklist.md (a CC BY-SA summary)
 - [ ] **Acceptance:** at least 10 verified rules, and every rule has a source and as_of
 
 ### 5. MCP (17:30–21:00)
-- [ ] `mcp/shared`: Zod schemas (LabelJson, Finding, Supplier, Rfq)
-- [ ] `mcp/compliance-engine`: list_packs, check_label, check_claims, required_licences, with unit tests on 3 sample labels (pass, fix, blocked)
-- [ ] `mcp/brand-graph`: Prisma models, the CRUD tools above, SQLite dev
-- [ ] `mcp/supplier-graph` v0: search over seed CSV, plus a web-search fallback and draft_rfq
-- [ ] `deploy/mcp.json`: Shopify, Razorpay, Google Ads, Meta, Shiprocket, plus our 3 servers
+- [x] `mcp/shared`: Zod schemas (LabelJson, Finding, Supplier, Rfq)
+- [x] `mcp/compliance-engine`: list_packs, check_label, check_claims, required_licences, with unit tests on 3 sample labels (pass, fix, blocked)
+- [x] `mcp/brand-graph`: Prisma models, the CRUD tools above, SQLite dev
+- [x] `mcp/supplier-graph` v0: search over seed CSV, plus a web-search fallback and draft_rfq
+- [x] `deploy/mcp.json`: Shopify, Razorpay, Google Ads, Meta, Shiprocket, plus our 3 servers (Meta + Shiprocket documented in docs/MCP_SETUP.md — configure per vendor)
 - [ ] **Acceptance:** in Paperclip, assign `compliance-officer` the task "check label for SKU X". It calls `check_label` and posts a cited table
 
 ## Day 2: front door, proof, launch
 ### 6. Web app (09:00–14:00)
-- [ ] Scaffold Next.js, Tailwind, Prisma (`db push`), Auth.js, BullMQ
-- [ ] Landing, /start, idea and brand forms, the /kit/[id] streaming page, signup claim, /pricing with waitlist, /oss
-- [ ] Kit generator job with the 10 sections (WEB_APP_SPEC). Haiku extracts, Sonnet reasons
-- [ ] "Hire your company" calls Paperclip import and creates the kickoff task
+- [x] Scaffold Next.js, Tailwind, Prisma (`db push`), Auth.js, BullMQ
+- [x] Landing, /start, idea and brand forms, the /kit/[id] streaming page, signup claim, /pricing with waitlist, /oss
+- [x] Kit generator job with the 10 sections (WEB_APP_SPEC). Haiku extracts, Sonnet reasons
+- [x] "Hire your company" calls Paperclip import and creates the kickoff task
 - [ ] **Acceptance:** a fresh user goes idea → kit in under 90 s → signup → company created in Paperclip
 
 ### 7. One-command install (14:00–15:00)
-- [ ] `deploy/docker-compose.yml` (profile `core`: paperclip, web, postgres, redis) and `.env.example`
+- [x] `deploy/docker-compose.yml` (profile `core`: paperclip, web, postgres, redis) and `.env.example`
 - [ ] **Acceptance:** `docker compose --profile core up` on a clean machine gives a working app at localhost
 
 ### 8. Real-product proof (15:00–17:00)
@@ -56,7 +56,7 @@ Claude Code: work top to bottom. Tick `[x]` when a task's acceptance check passe
 - [ ] Screen-record it (the raw footage for the launch video). Capture the numbers
 
 ### 9. Launch (17:00–21:00)
-- [ ] README: hero GIF, 60-second quickstart, what's inside (12 teams / 34 agents / 100+ skills / packs), contribute section, licence
+- [x] README (hero GIF still to record): 60-second quickstart, what's inside (12 teams / 34 agents / 100+ skills / packs), contribute section, licence
 - [ ] PR to github.com/paperclipai/companies adding `mogulos-brand`
 - [ ] Deploy web to production (Railway or Vercel plus a managed Postgres and Redis)
 - [ ] Publish: X/LinkedIn thread, D2C communities (share numbers, not a pitch), Product Hunt (schedule), vlog episode

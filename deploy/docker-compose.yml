@@ -1,25 +1,79 @@
-# One-command install. v0.1 profile "core". Claude Code: finish per docs/BUILD_PLAN.md task 7.
-# Paperclip has no official image yet. Build from deploy/paperclip.Dockerfile (node:24, non-root user, `npx paperclipai run`).
+# One-command install:  cp .env.example .env  &&  docker compose -f deploy/docker-compose.yml --profile core up --build
+# Profiles: core (paperclip, web, worker, postgres, redis) · mcp (our three MCP servers over HTTP)
 services:
   paperclip:
     build: { context: ., dockerfile: paperclip.Dockerfile }
     profiles: [core]
-    user: "1000:1000"           # embedded Postgres refuses root
+    user: "1000:1000" # Paperclip's embedded Postgres refuses to run as root
     ports: ["3100:3100"]
     volumes: ["paperclip-data:/home/node/.paperclip", "../company:/app/company:ro"]
     env_file: ../.env
+
   web:
-    build: ../web
+    build: { context: .., dockerfile: web/Dockerfile }
     profiles: [core]
     ports: ["3000:3000"]
     env_file: ../.env
-    depends_on: [postgres, redis, paperclip]
+    environment:
+      DATABASE_URL: postgresql://postgres:mogulos@postgres:5432/mogulos
+      REDIS_URL: redis://redis:6379
+      PAPERCLIP_API_BASE: http://paperclip:3100
+      MOGULOS_COMPANY_PATH: /app/company
+      AUTH_TRUST_HOST: "true"
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+      paperclip: { condition: service_started }
+
+  worker:
+    build: { context: .., dockerfile: web/Dockerfile }
+    profiles: [core]
+    command: ["sh", "-c", "npx tsx worker/kit-worker.ts"]
+    env_file: ../.env
+    environment:
+      DATABASE_URL: postgresql://postgres:mogulos@postgres:5432/mogulos
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_started }
+
   postgres:
     image: postgres:16
     profiles: [core]
     environment: { POSTGRES_PASSWORD: mogulos, POSTGRES_DB: mogulos }
     volumes: ["pg-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      retries: 20
+
   redis:
     image: redis:7
     profiles: [core]
-volumes: { paperclip-data: {}, pg-data: {} }
+
+  compliance-engine:
+    build: { context: .., dockerfile: web/Dockerfile }
+    profiles: [mcp]
+    working_dir: /app/mcp/compliance-engine
+    command: ["npx", "tsx", "src/index.ts", "--http"]
+    environment: { PORT: "7301", MOGULOS_ROOT: /app }
+    ports: ["7301:7301"]
+
+  supplier-graph:
+    build: { context: .., dockerfile: web/Dockerfile }
+    profiles: [mcp]
+    working_dir: /app/mcp/supplier-graph
+    command: ["npx", "tsx", "src/index.ts", "--http"]
+    environment: { PORT: "7302" }
+    ports: ["7302:7302"]
+
+  brand-graph:
+    build: { context: .., dockerfile: web/Dockerfile }
+    profiles: [mcp]
+    working_dir: /app/mcp/brand-graph
+    command: ["sh", "-c", "npx prisma db push --skip-generate && npx tsx src/index.ts --http"]
+    environment: { PORT: "7303", BRAND_GRAPH_DATABASE_URL: "file:/data/brand-graph.db" }
+    volumes: ["brand-graph-data:/data"]
+    ports: ["7303:7303"]
+
+volumes: { paperclip-data: {}, pg-data: {}, brand-graph-data: {} }

@@ -15,7 +15,7 @@ agents:
     inputs:
       env:
         META_ACCESS_TOKEN: { kind: secret, requirement: optional }
-        GOOGLE_ADS_DEVELOPER_TOKEN: { kind: secret, requirement: optional }
+        GOOGLE_PROJECT_ID: { kind: secret, requirement: optional }
   logistics-coordinator:
     inputs:
       env:
