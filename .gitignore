@@ -4,3 +4,9 @@ node_modules
 *.db
 .paperclip
 dist
+.vercel
+*.tsbuildinfo
+.DS_Store
+coverage
+mcp/**/dist
+mcp/brand-graph/prisma/*.db*

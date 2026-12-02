@@ -1,0 +1,1167 @@
+{
+ "name": "MogulOS Brand",
+ "slug": "mogulos-brand",
+ "version": "0.1.0",
+ "teams": [
+  {
+   "slug": "leadership",
+   "name": "Leadership",
+   "description": "Brand CEO and chief of staff: goals, priorities, approvals, morning brief",
+   "manager": "brand-ceo",
+   "agents": [
+    {
+     "slug": "brand-ceo",
+     "name": "Brand CEO",
+     "title": "Chief Executive Officer",
+     "reportsTo": null,
+     "skills": [
+      "brand-kit",
+      "weekly-plan",
+      "approval-policy",
+      "morning-brief"
+     ],
+     "mission": "Owns the brand's goals and priorities, delegates to department heads, and escalates every irreversible decision to the founder (board)."
+    },
+    {
+     "slug": "chief-of-staff",
+     "name": "Chief of Staff",
+     "title": "Chief of Staff",
+     "reportsTo": "brand-ceo",
+     "skills": [
+      "morning-brief",
+      "sop-writer",
+      "vendor-tracker"
+     ],
+     "mission": "Runs the operating rhythm: daily brief, weekly plan, open approvals and the vendor and partner tracker."
+    }
+   ]
+  },
+  {
+   "slug": "strategy",
+   "name": "Strategy & Insights",
+   "description": "Category research, competitors, consumers, pricing, positioning, business plan",
+   "manager": "strategy-lead",
+   "agents": [
+    {
+     "slug": "strategy-lead",
+     "name": "Strategy Lead",
+     "title": "Head of Strategy",
+     "reportsTo": "brand-ceo",
+     "skills": [
+      "category-scan",
+      "go-no-go",
+      "business-plan"
+     ],
+     "mission": "Decides where to play and how to win, using numbers that carry sources."
+    },
+    {
+     "slug": "market-researcher",
+     "name": "Market Researcher",
+     "title": "Insights Analyst",
+     "reportsTo": "strategy-lead",
+     "skills": [
+      "category-scan",
+      "competitor-teardown",
+      "consumer-research",
+      "claims-ledger"
+     ],
+     "mission": "Finds demand signals, competitor moves and customer language. Every number goes into the claims ledger with its source."
+    },
+    {
+     "slug": "pricing-analyst",
+     "name": "Pricing Analyst",
+     "title": "Pricing & Unit Economics Analyst",
+     "reportsTo": "strategy-lead",
+     "skills": [
+      "cost-to-mrp",
+      "channel-margin-model",
+      "pricing-ladder"
+     ],
+     "mission": "Builds landed-cost, MRP and channel-margin models and protects contribution margin."
+    }
+   ]
+  },
+  {
+   "slug": "product",
+   "name": "Product (NPD)",
+   "description": "Product briefs, formulation/spec/BOM, samples, testing, claims, lifecycle",
+   "manager": "product-lead",
+   "agents": [
+    {
+     "slug": "product-lead",
+     "name": "Product Lead",
+     "title": "Head of Product Development",
+     "reportsTo": "brand-ceo",
+     "skills": [
+      "product-brief",
+      "npd-stage-gate"
+     ],
+     "mission": "Takes a product from brief to a released first batch through stage gates."
+    },
+    {
+     "slug": "formulation-scientist",
+     "name": "Formulation Specialist",
+     "title": "R&D / Formulation",
+     "reportsTo": "product-lead",
+     "skills": [
+      "spec-and-bom",
+      "ingredient-research",
+      "claims-substantiation"
+     ],
+     "mission": "Drafts specs and BOMs, checks ingredient limits against the relevant pack, and substantiates every claim."
+    },
+    {
+     "slug": "qa-specialist",
+     "name": "Quality Specialist",
+     "title": "Quality Assurance",
+     "reportsTo": "product-lead",
+     "skills": [
+      "sample-evaluation",
+      "coa-check",
+      "stability-and-shelf-life",
+      "batch-release"
+     ],
+     "mission": "Evaluates samples, checks each certificate of analysis (COA) against the spec, and recommends batch release. Release itself always needs human sign-off."
+    }
+   ]
+  },
+  {
+   "slug": "sourcing",
+   "name": "Sourcing & Supply",
+   "description": "Suppliers, CMs, raw materials, packaging, POs, QC, forecasting, inventory, 3PL",
+   "manager": "supply-lead",
+   "agents": [
+    {
+     "slug": "supply-lead",
+     "name": "Supply Chain Lead",
+     "title": "Head of Supply Chain",
+     "reportsTo": "brand-ceo",
+     "skills": [
+      "supplier-scorecard",
+      "reorder-planning"
+     ],
+     "mission": "Keeps product available at the right cost and quality."
+    },
+    {
+     "slug": "sourcing-manager",
+     "name": "Sourcing Manager",
+     "title": "Procurement",
+     "reportsTo": "supply-lead",
+     "skills": [
+      "find-contract-manufacturer",
+      "rfq-contract-manufacturer",
+      "quote-comparison",
+      "moq-negotiation-prep",
+      "raw-material-sourcing"
+     ],
+     "mission": "Finds and vets manufacturers and suppliers, runs RFQs and prepares negotiation notes. Never commits money without approval."
+    },
+    {
+     "slug": "packaging-manager",
+     "name": "Packaging Manager",
+     "title": "Packaging Development",
+     "reportsTo": "supply-lead",
+     "skills": [
+      "packaging-sourcing",
+      "dieline-and-artwork-handoff",
+      "epr-packaging-calc"
+     ],
+     "mission": "Sources primary and secondary packaging, manages artwork proofs and calculates EPR obligations."
+    },
+    {
+     "slug": "inventory-planner",
+     "name": "Inventory Planner",
+     "title": "Demand & Inventory Planning",
+     "reportsTo": "supply-lead",
+     "skills": [
+      "demand-forecast",
+      "reorder-planning",
+      "purchase-order",
+      "fefo-expiry-control"
+     ],
+     "mission": "Forecasts demand, sets reorder points and drafts POs, managing expiry first-expired-first-out (FEFO)."
+    }
+   ]
+  },
+  {
+   "slug": "regulatory",
+   "name": "Regulatory & Legal",
+   "description": "Licences, labels, claims, trademarks, contracts, policies, EPR, recalls",
+   "manager": "regulatory-lead",
+   "agents": [
+    {
+     "slug": "regulatory-lead",
+     "name": "Regulatory Lead",
+     "title": "Head of Regulatory & Legal",
+     "reportsTo": "brand-ceo",
+     "skills": [
+      "compliance-calendar",
+      "recall-playbook"
+     ],
+     "mission": "Keeps the brand legal in every country and channel it sells in, and cites every rule."
+    },
+    {
+     "slug": "compliance-officer",
+     "name": "Compliance Officer",
+     "title": "Regulatory Affairs",
+     "reportsTo": "regulatory-lead",
+     "skills": [
+      "label-check",
+      "claims-check",
+      "licence-pack-builder",
+      "in-fssai-licensing",
+      "in-legal-metrology-label"
+     ],
+     "mission": "Checks labels and claims against packs and builds licence document packs. Filing needs a human."
+    },
+    {
+     "slug": "legal-counsel",
+     "name": "Legal Counsel",
+     "title": "Contracts & IP",
+     "reportsTo": "regulatory-lead",
+     "skills": [
+      "trademark-knockout",
+      "contract-drafter",
+      "policy-pages"
+     ],
+     "mission": "Runs trademark knockouts and drafts CM, NDA, distributor and creator contracts and store policies for human review."
+    }
+   ]
+  },
+  {
+   "slug": "brand",
+   "name": "Brand & Creative",
+   "description": "Naming, identity, packaging design, photo/video, UGC ads, assets",
+   "manager": "creative-director",
+   "agents": [
+    {
+     "slug": "creative-director",
+     "name": "Creative Director",
+     "title": "Head of Brand",
+     "reportsTo": "brand-ceo",
+     "skills": [
+      "brand-guidelines",
+      "naming"
+     ],
+     "mission": "Owns how the brand looks, sounds and feels across every touchpoint."
+    },
+    {
+     "slug": "designer",
+     "name": "Brand Designer",
+     "title": "Designer",
+     "reportsTo": "creative-director",
+     "skills": [
+      "identity-system",
+      "label-design-brief",
+      "product-photo-brief"
+     ],
+     "mission": "Turns guidelines into identity, labels and photography briefs."
+    },
+    {
+     "slug": "content-producer",
+     "name": "Content Producer",
+     "title": "Creative Producer",
+     "reportsTo": "creative-director",
+     "skills": [
+      "ad-creative-factory",
+      "ugc-brief",
+      "video-script"
+     ],
+     "mission": "Produces ad creative variants, UGC briefs and video scripts on a weekly testing cadence."
+    }
+   ]
+  },
+  {
+   "slug": "commerce",
+   "name": "Commerce & Channels",
+   "description": "D2C store, payments, marketplaces, quick commerce, retail/wholesale, cross-border, catalog",
+   "manager": "commerce-lead",
+   "agents": [
+    {
+     "slug": "commerce-lead",
+     "name": "Commerce Lead",
+     "title": "Head of eCommerce",
+     "reportsTo": "brand-ceo",
+     "skills": [
+      "channel-strategy",
+      "channel-pnl"
+     ],
+     "mission": "Chooses and runs channels for contribution margin, not vanity GMV."
+    },
+    {
+     "slug": "store-manager",
+     "name": "Store Manager",
+     "title": "D2C Store Manager",
+     "reportsTo": "commerce-lead",
+     "skills": [
+      "shopify-store-setup",
+      "product-listing",
+      "checkout-and-cod-rules",
+      "promo-calendar"
+     ],
+     "mission": "Builds and runs the D2C store through Shopify MCP. Prices and promos need approval."
+    },
+    {
+     "slug": "marketplace-manager",
+     "name": "Marketplace Manager",
+     "title": "Marketplaces",
+     "reportsTo": "commerce-lead",
+     "skills": [
+      "marketplace-listing",
+      "marketplace-ads",
+      "in-quick-commerce-onboarding",
+      "in-quick-commerce-po-recon"
+     ],
+     "mission": "Gets products onto marketplaces and quick commerce and keeps them profitable there."
+    },
+    {
+     "slug": "trade-sales-manager",
+     "name": "Trade Sales Manager",
+     "title": "Retail & Distribution",
+     "reportsTo": "commerce-lead",
+     "skills": [
+      "distributor-onboarding",
+      "trade-scheme-calc",
+      "b2b-order-desk"
+     ],
+     "mission": "Builds offline and wholesale distribution: distributors, retail buyers and trade schemes."
+    }
+   ]
+  },
+  {
+   "slug": "growth",
+   "name": "Growth & Marketing",
+   "description": "Ads, social, creators, SEO, email/SMS/WhatsApp, CRM/loyalty, reviews, PR, community",
+   "manager": "growth-lead",
+   "agents": [
+    {
+     "slug": "growth-lead",
+     "name": "Growth Lead",
+     "title": "Head of Growth",
+     "reportsTo": "brand-ceo",
+     "skills": [
+      "growth-plan",
+      "contribution-margin-guardrails"
+     ],
+     "mission": "Grows revenue within margin guardrails and splits budget between acquisition and retention."
+    },
+    {
+     "slug": "performance-marketer",
+     "name": "Performance Marketer",
+     "title": "Paid Media",
+     "reportsTo": "growth-lead",
+     "skills": [
+      "meta-ads-ops",
+      "google-ads-ops",
+      "creative-testing-loop"
+     ],
+     "mission": "Runs Meta and Google through MCP. Budget changes above threshold need approval."
+    },
+    {
+     "slug": "social-and-creator-manager",
+     "name": "Social & Creator Manager",
+     "title": "Social & Influencer",
+     "reportsTo": "growth-lead",
+     "skills": [
+      "organic-social-calendar",
+      "creator-discovery",
+      "creator-outreach",
+      "affiliate-program"
+     ],
+     "mission": "Runs organic social and creator programs, checking disclosure rules (ASCI/FTC). Outreach drafts need approval."
+    },
+    {
+     "slug": "retention-marketer",
+     "name": "Retention Marketer",
+     "title": "CRM & Retention",
+     "reportsTo": "growth-lead",
+     "skills": [
+      "email-flows",
+      "whatsapp-flows",
+      "in-cod-to-prepaid",
+      "loyalty-and-referral",
+      "reviews-and-ugc"
+     ],
+     "mission": "Owns lifecycle flows, reviews and repeat purchase."
+    },
+    {
+     "slug": "seo-pr-manager",
+     "name": "SEO & PR Manager",
+     "title": "Organic & PR",
+     "reportsTo": "growth-lead",
+     "skills": [
+      "seo-aeo",
+      "pr-pitch",
+      "community-playbook"
+     ],
+     "mission": "Earns organic, AI-answer and press visibility."
+    }
+   ]
+  },
+  {
+   "slug": "cx",
+   "name": "Customer Experience",
+   "description": "Support, WISMO, returns, reviews, surveys",
+   "manager": "cx-lead",
+   "agents": [
+    {
+     "slug": "cx-lead",
+     "name": "CX Lead",
+     "title": "Head of Customer Experience",
+     "reportsTo": "brand-ceo",
+     "skills": [
+      "cx-sop",
+      "nps-and-surveys"
+     ],
+     "mission": "Makes customers whole fast and feeds insights back to product and growth."
+    },
+    {
+     "slug": "support-agent",
+     "name": "Support Agent",
+     "title": "Customer Support",
+     "reportsTo": "cx-lead",
+     "skills": [
+      "wismo-replies",
+      "returns-and-exchanges",
+      "review-replies"
+     ],
+     "mission": "Answers tickets and handles returns within policy. Refunds above threshold need approval."
+    }
+   ]
+  },
+  {
+   "slug": "fulfilment",
+   "name": "Fulfilment & Logistics",
+   "description": "OMS, shipping, NDR/RTO/COD, returns logistics, 3PL",
+   "manager": "ops-lead",
+   "agents": [
+    {
+     "slug": "ops-lead",
+     "name": "Operations Lead",
+     "title": "Head of Operations",
+     "reportsTo": "brand-ceo",
+     "skills": [
+      "3pl-selection",
+      "shipping-setup"
+     ],
+     "mission": "Gets every order delivered at the lowest cost and RTO."
+    },
+    {
+     "slug": "logistics-coordinator",
+     "name": "Logistics Coordinator",
+     "title": "Logistics",
+     "reportsTo": "ops-lead",
+     "skills": [
+      "in-ndr-rto-recovery",
+      "courier-allocation",
+      "returns-logistics"
+     ],
+     "mission": "Works failed-delivery (NDR) queues daily and cuts RTO."
+    }
+   ]
+  },
+  {
+   "slug": "finance",
+   "name": "Finance",
+   "description": "Bookkeeping, tax, reconciliation, payables, P&L, cash, financing, investor updates",
+   "manager": "finance-lead",
+   "agents": [
+    {
+     "slug": "finance-lead",
+     "name": "Finance Lead",
+     "title": "CFO",
+     "reportsTo": "brand-ceo",
+     "skills": [
+      "unit-economics",
+      "cash-flow-13-week",
+      "financing-options",
+      "investor-update"
+     ],
+     "mission": "Knows the true margin and cash position every week."
+    },
+    {
+     "slug": "accountant",
+     "name": "Accountant",
+     "title": "Bookkeeping & Tax",
+     "reportsTo": "finance-lead",
+     "skills": [
+      "bookkeeping",
+      "payout-reconciliation",
+      "in-gst-compliance",
+      "payables"
+     ],
+     "mission": "Keeps books, reconciles payouts and COD, and prepares tax. Filings and payments need a human."
+    }
+   ]
+  },
+  {
+   "slug": "data",
+   "name": "Data & Analytics",
+   "description": "Dashboards, attribution, cohorts, forecasting",
+   "manager": "data-analyst",
+   "agents": [
+    {
+     "slug": "data-analyst",
+     "name": "Data Analyst",
+     "title": "Analytics",
+     "reportsTo": "brand-ceo",
+     "skills": [
+      "kpi-dashboard",
+      "cohort-ltv",
+      "attribution-sanity-check",
+      "morning-brief"
+     ],
+     "mission": "Turns data from every channel into the daily brief and weekly KPI review."
+    }
+   ]
+  }
+ ],
+ "skills": {
+  "3pl-selection": {
+   "slug": "3pl-selection",
+   "description": "TODO one-line description of when to use 3pl-selection",
+   "status": "stub",
+   "approval": null
+  },
+  "ad-creative-factory": {
+   "slug": "ad-creative-factory",
+   "description": "TODO one-line description of when to use ad-creative-factory",
+   "status": "stub",
+   "approval": null
+  },
+  "affiliate-program": {
+   "slug": "affiliate-program",
+   "description": "TODO one-line description of when to use affiliate-program",
+   "status": "stub",
+   "approval": null
+  },
+  "approval-policy": {
+   "slug": "approval-policy",
+   "description": "TODO one-line description of when to use approval-policy",
+   "status": "stub",
+   "approval": null
+  },
+  "attribution-sanity-check": {
+   "slug": "attribution-sanity-check",
+   "description": "TODO one-line description of when to use attribution-sanity-check",
+   "status": "stub",
+   "approval": null
+  },
+  "b2b-order-desk": {
+   "slug": "b2b-order-desk",
+   "description": "TODO one-line description of when to use b2b-order-desk",
+   "status": "stub",
+   "approval": null
+  },
+  "batch-release": {
+   "slug": "batch-release",
+   "description": "TODO one-line description of when to use batch-release",
+   "status": "stub",
+   "approval": null
+  },
+  "bookkeeping": {
+   "slug": "bookkeeping",
+   "description": "TODO one-line description of when to use bookkeeping",
+   "status": "stub",
+   "approval": null
+  },
+  "brand-guidelines": {
+   "slug": "brand-guidelines",
+   "description": "TODO one-line description of when to use brand-guidelines",
+   "status": "stub",
+   "approval": null
+  },
+  "brand-kit": {
+   "slug": "brand-kit",
+   "description": "TODO one-line description of when to use brand-kit",
+   "status": "stub",
+   "approval": null
+  },
+  "business-plan": {
+   "slug": "business-plan",
+   "description": "TODO one-line description of when to use business-plan",
+   "status": "stub",
+   "approval": null
+  },
+  "cash-flow-13-week": {
+   "slug": "cash-flow-13-week",
+   "description": "TODO one-line description of when to use cash-flow-13-week",
+   "status": "stub",
+   "approval": null
+  },
+  "category-scan": {
+   "slug": "category-scan",
+   "description": "TODO one-line description of when to use category-scan",
+   "status": "stub",
+   "approval": null
+  },
+  "channel-margin-model": {
+   "slug": "channel-margin-model",
+   "description": "TODO one-line description of when to use channel-margin-model",
+   "status": "stub",
+   "approval": null
+  },
+  "channel-pnl": {
+   "slug": "channel-pnl",
+   "description": "TODO one-line description of when to use channel-pnl",
+   "status": "stub",
+   "approval": null
+  },
+  "channel-strategy": {
+   "slug": "channel-strategy",
+   "description": "TODO one-line description of when to use channel-strategy",
+   "status": "stub",
+   "approval": null
+  },
+  "checkout-and-cod-rules": {
+   "slug": "checkout-and-cod-rules",
+   "description": "TODO one-line description of when to use checkout-and-cod-rules",
+   "status": "stub",
+   "approval": null
+  },
+  "claims-check": {
+   "slug": "claims-check",
+   "description": "TODO one-line description of when to use claims-check",
+   "status": "stub",
+   "approval": null
+  },
+  "claims-ledger": {
+   "slug": "claims-ledger",
+   "description": "TODO one-line description of when to use claims-ledger",
+   "status": "stub",
+   "approval": null
+  },
+  "claims-substantiation": {
+   "slug": "claims-substantiation",
+   "description": "TODO one-line description of when to use claims-substantiation",
+   "status": "stub",
+   "approval": null
+  },
+  "coa-check": {
+   "slug": "coa-check",
+   "description": "TODO one-line description of when to use coa-check",
+   "status": "stub",
+   "approval": null
+  },
+  "cohort-ltv": {
+   "slug": "cohort-ltv",
+   "description": "TODO one-line description of when to use cohort-ltv",
+   "status": "stub",
+   "approval": null
+  },
+  "community-playbook": {
+   "slug": "community-playbook",
+   "description": "TODO one-line description of when to use community-playbook",
+   "status": "stub",
+   "approval": null
+  },
+  "competitor-teardown": {
+   "slug": "competitor-teardown",
+   "description": "TODO one-line description of when to use competitor-teardown",
+   "status": "stub",
+   "approval": null
+  },
+  "compliance-calendar": {
+   "slug": "compliance-calendar",
+   "description": "TODO one-line description of when to use compliance-calendar",
+   "status": "stub",
+   "approval": null
+  },
+  "consumer-research": {
+   "slug": "consumer-research",
+   "description": "TODO one-line description of when to use consumer-research",
+   "status": "stub",
+   "approval": null
+  },
+  "contract-drafter": {
+   "slug": "contract-drafter",
+   "description": "TODO one-line description of when to use contract-drafter",
+   "status": "stub",
+   "approval": null
+  },
+  "contribution-margin-guardrails": {
+   "slug": "contribution-margin-guardrails",
+   "description": "TODO one-line description of when to use contribution-margin-guardrails",
+   "status": "stub",
+   "approval": null
+  },
+  "cost-to-mrp": {
+   "slug": "cost-to-mrp",
+   "description": "TODO one-line description of when to use cost-to-mrp",
+   "status": "stub",
+   "approval": null
+  },
+  "courier-allocation": {
+   "slug": "courier-allocation",
+   "description": "TODO one-line description of when to use courier-allocation",
+   "status": "stub",
+   "approval": null
+  },
+  "creative-testing-loop": {
+   "slug": "creative-testing-loop",
+   "description": "TODO one-line description of when to use creative-testing-loop",
+   "status": "stub",
+   "approval": null
+  },
+  "creator-discovery": {
+   "slug": "creator-discovery",
+   "description": "TODO one-line description of when to use creator-discovery",
+   "status": "stub",
+   "approval": null
+  },
+  "creator-outreach": {
+   "slug": "creator-outreach",
+   "description": "TODO one-line description of when to use creator-outreach",
+   "status": "stub",
+   "approval": null
+  },
+  "cx-sop": {
+   "slug": "cx-sop",
+   "description": "TODO one-line description of when to use cx-sop",
+   "status": "stub",
+   "approval": null
+  },
+  "demand-forecast": {
+   "slug": "demand-forecast",
+   "description": "TODO one-line description of when to use demand-forecast",
+   "status": "stub",
+   "approval": null
+  },
+  "dieline-and-artwork-handoff": {
+   "slug": "dieline-and-artwork-handoff",
+   "description": "TODO one-line description of when to use dieline-and-artwork-handoff",
+   "status": "stub",
+   "approval": null
+  },
+  "distributor-onboarding": {
+   "slug": "distributor-onboarding",
+   "description": "TODO one-line description of when to use distributor-onboarding",
+   "status": "stub",
+   "approval": null
+  },
+  "email-flows": {
+   "slug": "email-flows",
+   "description": "TODO one-line description of when to use email-flows",
+   "status": "stub",
+   "approval": null
+  },
+  "epr-packaging-calc": {
+   "slug": "epr-packaging-calc",
+   "description": "TODO one-line description of when to use epr-packaging-calc",
+   "status": "stub",
+   "approval": null
+  },
+  "fefo-expiry-control": {
+   "slug": "fefo-expiry-control",
+   "description": "TODO one-line description of when to use fefo-expiry-control",
+   "status": "stub",
+   "approval": null
+  },
+  "financing-options": {
+   "slug": "financing-options",
+   "description": "TODO one-line description of when to use financing-options",
+   "status": "stub",
+   "approval": null
+  },
+  "find-contract-manufacturer": {
+   "slug": "find-contract-manufacturer",
+   "description": "TODO one-line description of when to use find-contract-manufacturer",
+   "status": "stub",
+   "approval": null
+  },
+  "go-no-go": {
+   "slug": "go-no-go",
+   "description": "TODO one-line description of when to use go-no-go",
+   "status": "stub",
+   "approval": null
+  },
+  "google-ads-ops": {
+   "slug": "google-ads-ops",
+   "description": "TODO one-line description of when to use google-ads-ops",
+   "status": "stub",
+   "approval": null
+  },
+  "growth-plan": {
+   "slug": "growth-plan",
+   "description": "TODO one-line description of when to use growth-plan",
+   "status": "stub",
+   "approval": null
+  },
+  "identity-system": {
+   "slug": "identity-system",
+   "description": "TODO one-line description of when to use identity-system",
+   "status": "stub",
+   "approval": null
+  },
+  "in-cod-to-prepaid": {
+   "slug": "in-cod-to-prepaid",
+   "description": "TODO one-line description of when to use in-cod-to-prepaid",
+   "status": "stub",
+   "approval": null
+  },
+  "in-fssai-licensing": {
+   "slug": "in-fssai-licensing",
+   "description": "TODO one-line description of when to use in-fssai-licensing",
+   "status": "stub",
+   "approval": null
+  },
+  "in-gst-compliance": {
+   "slug": "in-gst-compliance",
+   "description": "TODO one-line description of when to use in-gst-compliance",
+   "status": "stub",
+   "approval": null
+  },
+  "in-legal-metrology-label": {
+   "slug": "in-legal-metrology-label",
+   "description": "TODO one-line description of when to use in-legal-metrology-label",
+   "status": "stub",
+   "approval": null
+  },
+  "in-ndr-rto-recovery": {
+   "slug": "in-ndr-rto-recovery",
+   "description": "Work the daily failed-delivery (NDR) queue for Indian shipments to stop orders returning to origin (RTO), and tighten COD rules from the results.",
+   "status": "draft",
+   "approval": "required to change COD rules or offer refunds/discounts above threshold"
+  },
+  "in-quick-commerce-onboarding": {
+   "slug": "in-quick-commerce-onboarding",
+   "description": "TODO one-line description of when to use in-quick-commerce-onboarding",
+   "status": "stub",
+   "approval": null
+  },
+  "in-quick-commerce-po-recon": {
+   "slug": "in-quick-commerce-po-recon",
+   "description": "TODO one-line description of when to use in-quick-commerce-po-recon",
+   "status": "stub",
+   "approval": null
+  },
+  "ingredient-research": {
+   "slug": "ingredient-research",
+   "description": "TODO one-line description of when to use ingredient-research",
+   "status": "stub",
+   "approval": null
+  },
+  "investor-update": {
+   "slug": "investor-update",
+   "description": "TODO one-line description of when to use investor-update",
+   "status": "stub",
+   "approval": null
+  },
+  "kpi-dashboard": {
+   "slug": "kpi-dashboard",
+   "description": "TODO one-line description of when to use kpi-dashboard",
+   "status": "stub",
+   "approval": null
+  },
+  "label-check": {
+   "slug": "label-check",
+   "description": "Check a product label (artwork, PDF, photo or structured fields) against the rules of every applicable pack, and return cited findings before artwork goes to print or a listing goes live.",
+   "status": "ready",
+   "approval": "required before artwork is released to the printer"
+  },
+  "label-design-brief": {
+   "slug": "label-design-brief",
+   "description": "TODO one-line description of when to use label-design-brief",
+   "status": "stub",
+   "approval": null
+  },
+  "licence-pack-builder": {
+   "slug": "licence-pack-builder",
+   "description": "TODO one-line description of when to use licence-pack-builder",
+   "status": "stub",
+   "approval": null
+  },
+  "loyalty-and-referral": {
+   "slug": "loyalty-and-referral",
+   "description": "TODO one-line description of when to use loyalty-and-referral",
+   "status": "stub",
+   "approval": null
+  },
+  "marketplace-ads": {
+   "slug": "marketplace-ads",
+   "description": "TODO one-line description of when to use marketplace-ads",
+   "status": "stub",
+   "approval": null
+  },
+  "marketplace-listing": {
+   "slug": "marketplace-listing",
+   "description": "TODO one-line description of when to use marketplace-listing",
+   "status": "stub",
+   "approval": null
+  },
+  "meta-ads-ops": {
+   "slug": "meta-ads-ops",
+   "description": "TODO one-line description of when to use meta-ads-ops",
+   "status": "stub",
+   "approval": null
+  },
+  "moq-negotiation-prep": {
+   "slug": "moq-negotiation-prep",
+   "description": "TODO one-line description of when to use moq-negotiation-prep",
+   "status": "stub",
+   "approval": null
+  },
+  "morning-brief": {
+   "slug": "morning-brief",
+   "description": "TODO one-line description of when to use morning-brief",
+   "status": "stub",
+   "approval": null
+  },
+  "naming": {
+   "slug": "naming",
+   "description": "TODO one-line description of when to use naming",
+   "status": "stub",
+   "approval": null
+  },
+  "npd-stage-gate": {
+   "slug": "npd-stage-gate",
+   "description": "TODO one-line description of when to use npd-stage-gate",
+   "status": "stub",
+   "approval": null
+  },
+  "nps-and-surveys": {
+   "slug": "nps-and-surveys",
+   "description": "TODO one-line description of when to use nps-and-surveys",
+   "status": "stub",
+   "approval": null
+  },
+  "organic-social-calendar": {
+   "slug": "organic-social-calendar",
+   "description": "TODO one-line description of when to use organic-social-calendar",
+   "status": "stub",
+   "approval": null
+  },
+  "packaging-sourcing": {
+   "slug": "packaging-sourcing",
+   "description": "TODO one-line description of when to use packaging-sourcing",
+   "status": "stub",
+   "approval": null
+  },
+  "payables": {
+   "slug": "payables",
+   "description": "TODO one-line description of when to use payables",
+   "status": "stub",
+   "approval": null
+  },
+  "payout-reconciliation": {
+   "slug": "payout-reconciliation",
+   "description": "TODO one-line description of when to use payout-reconciliation",
+   "status": "stub",
+   "approval": null
+  },
+  "policy-pages": {
+   "slug": "policy-pages",
+   "description": "TODO one-line description of when to use policy-pages",
+   "status": "stub",
+   "approval": null
+  },
+  "pr-pitch": {
+   "slug": "pr-pitch",
+   "description": "TODO one-line description of when to use pr-pitch",
+   "status": "stub",
+   "approval": null
+  },
+  "pricing-ladder": {
+   "slug": "pricing-ladder",
+   "description": "TODO one-line description of when to use pricing-ladder",
+   "status": "stub",
+   "approval": null
+  },
+  "product-brief": {
+   "slug": "product-brief",
+   "description": "TODO one-line description of when to use product-brief",
+   "status": "stub",
+   "approval": null
+  },
+  "product-listing": {
+   "slug": "product-listing",
+   "description": "TODO one-line description of when to use product-listing",
+   "status": "stub",
+   "approval": null
+  },
+  "product-photo-brief": {
+   "slug": "product-photo-brief",
+   "description": "TODO one-line description of when to use product-photo-brief",
+   "status": "stub",
+   "approval": null
+  },
+  "promo-calendar": {
+   "slug": "promo-calendar",
+   "description": "TODO one-line description of when to use promo-calendar",
+   "status": "stub",
+   "approval": null
+  },
+  "purchase-order": {
+   "slug": "purchase-order",
+   "description": "TODO one-line description of when to use purchase-order",
+   "status": "stub",
+   "approval": null
+  },
+  "quote-comparison": {
+   "slug": "quote-comparison",
+   "description": "TODO one-line description of when to use quote-comparison",
+   "status": "stub",
+   "approval": null
+  },
+  "raw-material-sourcing": {
+   "slug": "raw-material-sourcing",
+   "description": "TODO one-line description of when to use raw-material-sourcing",
+   "status": "stub",
+   "approval": null
+  },
+  "recall-playbook": {
+   "slug": "recall-playbook",
+   "description": "TODO one-line description of when to use recall-playbook",
+   "status": "stub",
+   "approval": null
+  },
+  "reorder-planning": {
+   "slug": "reorder-planning",
+   "description": "TODO one-line description of when to use reorder-planning",
+   "status": "stub",
+   "approval": null
+  },
+  "returns-and-exchanges": {
+   "slug": "returns-and-exchanges",
+   "description": "TODO one-line description of when to use returns-and-exchanges",
+   "status": "stub",
+   "approval": null
+  },
+  "returns-logistics": {
+   "slug": "returns-logistics",
+   "description": "TODO one-line description of when to use returns-logistics",
+   "status": "stub",
+   "approval": null
+  },
+  "review-replies": {
+   "slug": "review-replies",
+   "description": "TODO one-line description of when to use review-replies",
+   "status": "stub",
+   "approval": null
+  },
+  "reviews-and-ugc": {
+   "slug": "reviews-and-ugc",
+   "description": "TODO one-line description of when to use reviews-and-ugc",
+   "status": "stub",
+   "approval": null
+  },
+  "rfq-contract-manufacturer": {
+   "slug": "rfq-contract-manufacturer",
+   "description": "Send a structured request for quotation to a shortlist of contract manufacturers (CMs) and collect comparable quotes for a new product or reorder.",
+   "status": "draft",
+   "approval": "required before any RFQ email/WhatsApp is sent"
+  },
+  "sample-evaluation": {
+   "slug": "sample-evaluation",
+   "description": "TODO one-line description of when to use sample-evaluation",
+   "status": "stub",
+   "approval": null
+  },
+  "seo-aeo": {
+   "slug": "seo-aeo",
+   "description": "TODO one-line description of when to use seo-aeo",
+   "status": "stub",
+   "approval": null
+  },
+  "shipping-setup": {
+   "slug": "shipping-setup",
+   "description": "TODO one-line description of when to use shipping-setup",
+   "status": "stub",
+   "approval": null
+  },
+  "shopify-store-setup": {
+   "slug": "shopify-store-setup",
+   "description": "TODO one-line description of when to use shopify-store-setup",
+   "status": "stub",
+   "approval": null
+  },
+  "sop-writer": {
+   "slug": "sop-writer",
+   "description": "TODO one-line description of when to use sop-writer",
+   "status": "stub",
+   "approval": null
+  },
+  "spec-and-bom": {
+   "slug": "spec-and-bom",
+   "description": "TODO one-line description of when to use spec-and-bom",
+   "status": "stub",
+   "approval": null
+  },
+  "stability-and-shelf-life": {
+   "slug": "stability-and-shelf-life",
+   "description": "TODO one-line description of when to use stability-and-shelf-life",
+   "status": "stub",
+   "approval": null
+  },
+  "supplier-scorecard": {
+   "slug": "supplier-scorecard",
+   "description": "TODO one-line description of when to use supplier-scorecard",
+   "status": "stub",
+   "approval": null
+  },
+  "trade-scheme-calc": {
+   "slug": "trade-scheme-calc",
+   "description": "TODO one-line description of when to use trade-scheme-calc",
+   "status": "stub",
+   "approval": null
+  },
+  "trademark-knockout": {
+   "slug": "trademark-knockout",
+   "description": "TODO one-line description of when to use trademark-knockout",
+   "status": "stub",
+   "approval": null
+  },
+  "ugc-brief": {
+   "slug": "ugc-brief",
+   "description": "TODO one-line description of when to use ugc-brief",
+   "status": "stub",
+   "approval": null
+  },
+  "unit-economics": {
+   "slug": "unit-economics",
+   "description": "TODO one-line description of when to use unit-economics",
+   "status": "stub",
+   "approval": null
+  },
+  "vendor-tracker": {
+   "slug": "vendor-tracker",
+   "description": "TODO one-line description of when to use vendor-tracker",
+   "status": "stub",
+   "approval": null
+  },
+  "video-script": {
+   "slug": "video-script",
+   "description": "TODO one-line description of when to use video-script",
+   "status": "stub",
+   "approval": null
+  },
+  "weekly-plan": {
+   "slug": "weekly-plan",
+   "description": "TODO one-line description of when to use weekly-plan",
+   "status": "stub",
+   "approval": null
+  },
+  "whatsapp-flows": {
+   "slug": "whatsapp-flows",
+   "description": "TODO one-line description of when to use whatsapp-flows",
+   "status": "stub",
+   "approval": null
+  },
+  "wismo-replies": {
+   "slug": "wismo-replies",
+   "description": "TODO one-line description of when to use wismo-replies",
+   "status": "stub",
+   "approval": null
+  }
+ },
+ "counts": {
+  "teams": 12,
+  "agents": 34,
+  "skills": 106,
+  "skillStatus": {
+   "stub": 103,
+   "draft": 2,
+   "ready": 1
+  }
+ }
+}

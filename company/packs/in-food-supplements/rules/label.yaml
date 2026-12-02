@@ -1,35 +1,107 @@
+# India · food & supplements · label rules.
+# status: unverified until Varun or a consultant checks each rule against the primary text and records it in the PR.
+# The compliance engine never blocks on an unverified rule — it reports "check with an expert".
 - id: IN-FSSAI-LBL-001
-  title: FSSAI logo and licence number on label
+  title: FSSAI logo and 14-digit licence/registration number on the label
+  rule: Every pre-packaged food must show the FSSAI logo and the licence or registration number of the brand owner (and of the manufacturer if different).
   severity: blocker
   check: label.fssai_license_number present (14 digits) with logo
-  source: https://www.fssai.gov.in  # Labelling & Display Regulations 2020 — link exact PDF when verifying
+  source: https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Labelling_Display_04_01_2022.pdf
   as_of: 2026-12-02
   status: unverified
 - id: IN-FSSAI-LBL-002
-  title: Veg / non-veg symbol
+  title: Veg (green) / non-veg (brown) symbol on the principal display panel
   severity: blocker
   check: label.veg_symbol present
-  source: https://www.fssai.gov.in
+  source: https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Labelling_Display_04_01_2022.pdf
   as_of: 2026-12-02
   status: unverified
 - id: IN-FSSAI-LBL-003
   title: Nutrition information panel
+  rule: Energy (kcal), protein, carbohydrate (with total sugars and added sugars), total fat (with saturated and trans fat) and sodium per 100 g/ml and per serve, plus any nutrient a claim is made about.
   severity: blocker
-  check: label.nutrition present (energy, protein, carbohydrate, sugars, fat, etc. per 100g/ml and per serve as applicable)
-  source: https://www.fssai.gov.in
+  check: label.nutrition present
+  source: https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Labelling_Display_04_01_2022.pdf
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-FSSAI-LBL-004
+  title: List of ingredients in descending order of weight, with added additives by class and INS number
+  severity: blocker
+  check: label.ingredients present
+  source: https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Labelling_Display_04_01_2022.pdf
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-FSSAI-LBL-005
+  title: Allergen declaration (cereals with gluten, crustaceans, milk, eggs, fish, peanuts, tree nuts, soy, sulphite ≥10 mg/kg)
+  severity: major
+  check: label.allergens present
+  source: https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Labelling_Display_04_01_2022.pdf
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-FSSAI-LBL-006
+  title: Date marking — "Use by"/"Expiry" (or "Best before") and date of manufacture/packing
+  severity: blocker
+  check: label.mfg_date and (label.expiry_date or label.best_before)
+  source: https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Labelling_Display_04_01_2022.pdf
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-FSSAI-LBL-007
+  title: Lot / batch / code number
+  severity: blocker
+  check: label.batch present
+  source: https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Labelling_Display_04_01_2022.pdf
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-FSSAI-LBL-008
+  title: Instructions for use where needed (reconstitution, serving, storage)
+  severity: minor
+  check: label.usage present
+  source: https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Labelling_Display_04_01_2022.pdf
   as_of: 2026-12-02
   status: unverified
 - id: IN-LM-001
-  title: Legal Metrology mandatory declarations (MRP inclusive of taxes, net quantity, manufacturer/packer/importer, month & year of manufacture, consumer care)
+  title: Legal Metrology declarations — MRP (incl. of all taxes), net quantity, manufacturer/packer/importer name & address, month & year of manufacture, consumer care
   severity: blocker
   check: label.mrp and label.net_quantity and label.mfg_month_year and label.customer_care
-  source: https://consumeraffairs.nic.in  # Legal Metrology (Packaged Commodities) Rules 2011, as amended
+  source: https://clm.goa.gov.in/uploads/8%28iii%29_0.pdf
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-LM-002
+  title: Net quantity uses standard units (g, kg, ml, L or number) and matches the listing
+  severity: major
+  check: label.net_quantity and label.unit present
+  source: https://clm.goa.gov.in/uploads/8%28iii%29_0.pdf
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-LM-003
+  title: Country of origin declared for imported packages
+  severity: major
+  check: label.country_of_origin present
+  source: https://clm.goa.gov.in/uploads/8%28iii%29_0.pdf
   as_of: 2026-12-02
   status: unverified
 - id: IN-LM-2026-001
-  title: Country of origin shown prominently on e-commerce listings (2026 amendments)
+  title: Country of origin shown prominently on e-commerce listings
   severity: major
   check: listing.country_of_origin visible before checkout
   source: https://www.legal500.com/intelligence/india/consumer-protection/legal-metrology-(packaged-commodities)-amendment-rules-2026-enhancing-transparency-and-consumer-protection-in-e-commerce
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-FSSAI-NUTRA-001
+  title: Health supplements — category name, recommended daily usage and mandatory advisories
+  rule: Label must carry the words "HEALTH SUPPLEMENT" (or the specific category), the recommended usage, "NOT FOR MEDICINAL USE", and a statement not to exceed the recommended daily usage. Check the operationalised Nutra Regulations 2022 text for the exact wording.
+  severity: blocker
+  applies_to: [supplements, wellness-ayurveda]
+  check: category in [supplements, wellness-ayurveda] -> label.warnings and label.usage
+  source: https://fssai.gov.in/cms/health-supplements.php
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-FSSAI-NUTRA-002
+  title: No claim to cure, mitigate, treat or prevent a disease
+  rule: Health supplements and nutraceuticals may not make medicinal claims. Structure/function and nutrient-function claims must be substantiated and permitted.
+  severity: blocker
+  applies_to: [supplements, wellness-ayurveda, food-beverage]
+  check: claims-check
+  source: https://www.fssai.gov.in/upload/uploadfiles/files/FAQs_Nutraceutical_Regulations_06_10_2020.pdf
   as_of: 2026-12-02
   status: unverified

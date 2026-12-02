@@ -1,0 +1,333 @@
+[
+ {
+  "slug": "global-packaged-goods",
+  "name": "global-packaged-goods",
+  "description": "Country-neutral baseline for any packaged consumer product. Common label elements, claims hygiene, marketplace basics. Always loaded.",
+  "country": "global",
+  "category": "all",
+  "version": "0.1.0",
+  "as_of": "2026-12-02",
+  "rules": [
+   {
+    "id": "GL-LBL-001",
+    "title": "Product name / common name declared",
+    "severity": "blocker",
+    "check": "label.product_name present",
+    "status": "baseline",
+    "file": "global-packaged-goods/rules/label.yaml"
+   },
+   {
+    "id": "GL-LBL-002",
+    "title": "Net quantity with unit",
+    "severity": "blocker",
+    "check": "label.net_quantity and label.unit present; matches listing",
+    "status": "baseline",
+    "file": "global-packaged-goods/rules/label.yaml"
+   },
+   {
+    "id": "GL-LBL-003",
+    "title": "Name and address of manufacturer / packer / importer / marketer",
+    "severity": "blocker",
+    "check": "label.manufacturer or label.marketer present with address",
+    "status": "baseline",
+    "file": "global-packaged-goods/rules/label.yaml"
+   },
+   {
+    "id": "GL-LBL-004",
+    "title": "Batch / lot identifier and date of manufacture / expiry (or best before)",
+    "severity": "blocker",
+    "check": "label.batch and (label.mfg_date or label.expiry_date)",
+    "status": "baseline",
+    "file": "global-packaged-goods/rules/label.yaml"
+   },
+   {
+    "id": "GL-LBL-005",
+    "title": "Ingredients / composition list where applicable",
+    "severity": "major",
+    "check": "category in [food, supplements, cosmetics, home-care] -> label.ingredients present",
+    "status": "baseline",
+    "file": "global-packaged-goods/rules/label.yaml"
+   },
+   {
+    "id": "GL-LBL-006",
+    "title": "Country of origin declared",
+    "severity": "major",
+    "check": "label.country_of_origin present",
+    "status": "baseline",
+    "file": "global-packaged-goods/rules/label.yaml"
+   },
+   {
+    "id": "GL-LBL-007",
+    "title": "Consumer care contact",
+    "severity": "major",
+    "check": "label.customer_care (phone or email) present",
+    "status": "baseline",
+    "file": "global-packaged-goods/rules/label.yaml"
+   },
+   {
+    "id": "GL-CLM-001",
+    "title": "Claims are substantiated",
+    "severity": "major",
+    "check": "each claim has evidence in brand-graph claims ledger",
+    "status": "baseline",
+    "file": "global-packaged-goods/rules/label.yaml"
+   }
+  ]
+ },
+ {
+  "slug": "in-food-supplements",
+  "name": "in-food-supplements",
+  "description": "India pack for food and health supplements / nutraceuticals. FSSAI licensing and labelling, Legal Metrology, EPR, trademarks, GST basics, COD/RTO, quick commerce.",
+  "country": "IN",
+  "category": [
+   "food",
+   "supplements"
+  ],
+  "version": "0.1.0",
+  "as_of": "2026-12-02",
+  "maintainer": "Varun S Rao",
+  "rules": [
+   {
+    "id": "IN-FSSAI-LBL-001",
+    "title": "FSSAI logo and 14-digit licence/registration number on the label",
+    "rule": "Every pre-packaged food must show the FSSAI logo and the licence or registration number of the brand owner (and of the manufacturer if different).",
+    "severity": "blocker",
+    "check": "label.fssai_license_number present (14 digits) with logo",
+    "source": "https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Labelling_Display_04_01_2022.pdf",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/label.yaml"
+   },
+   {
+    "id": "IN-FSSAI-LBL-002",
+    "title": "Veg (green) / non-veg (brown) symbol on the principal display panel",
+    "severity": "blocker",
+    "check": "label.veg_symbol present",
+    "source": "https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Labelling_Display_04_01_2022.pdf",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/label.yaml"
+   },
+   {
+    "id": "IN-FSSAI-LBL-003",
+    "title": "Nutrition information panel",
+    "rule": "Energy (kcal), protein, carbohydrate (with total sugars and added sugars), total fat (with saturated and trans fat) and sodium per 100 g/ml and per serve, plus any nutrient a claim is made about.",
+    "severity": "blocker",
+    "check": "label.nutrition present",
+    "source": "https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Labelling_Display_04_01_2022.pdf",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/label.yaml"
+   },
+   {
+    "id": "IN-FSSAI-LBL-004",
+    "title": "List of ingredients in descending order of weight, with added additives by class and INS number",
+    "severity": "blocker",
+    "check": "label.ingredients present",
+    "source": "https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Labelling_Display_04_01_2022.pdf",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/label.yaml"
+   },
+   {
+    "id": "IN-FSSAI-LBL-005",
+    "title": "Allergen declaration (cereals with gluten, crustaceans, milk, eggs, fish, peanuts, tree nuts, soy, sulphite ≥10 mg/kg)",
+    "severity": "major",
+    "check": "label.allergens present",
+    "source": "https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Labelling_Display_04_01_2022.pdf",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/label.yaml"
+   },
+   {
+    "id": "IN-FSSAI-LBL-006",
+    "title": "Date marking — \"Use by\"/\"Expiry\" (or \"Best before\") and date of manufacture/packing",
+    "severity": "blocker",
+    "check": "label.mfg_date and (label.expiry_date or label.best_before)",
+    "source": "https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Labelling_Display_04_01_2022.pdf",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/label.yaml"
+   },
+   {
+    "id": "IN-FSSAI-LBL-007",
+    "title": "Lot / batch / code number",
+    "severity": "blocker",
+    "check": "label.batch present",
+    "source": "https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Labelling_Display_04_01_2022.pdf",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/label.yaml"
+   },
+   {
+    "id": "IN-FSSAI-LBL-008",
+    "title": "Instructions for use where needed (reconstitution, serving, storage)",
+    "severity": "minor",
+    "check": "label.usage present",
+    "source": "https://www.fssai.gov.in/upload/uploadfiles/files/Compendium_Labelling_Display_04_01_2022.pdf",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/label.yaml"
+   },
+   {
+    "id": "IN-LM-001",
+    "title": "Legal Metrology declarations — MRP (incl. of all taxes), net quantity, manufacturer/packer/importer name & address, month & year of manufacture, consumer care",
+    "severity": "blocker",
+    "check": "label.mrp and label.net_quantity and label.mfg_month_year and label.customer_care",
+    "source": "https://clm.goa.gov.in/uploads/8%28iii%29_0.pdf",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/label.yaml"
+   },
+   {
+    "id": "IN-LM-002",
+    "title": "Net quantity uses standard units (g, kg, ml, L or number) and matches the listing",
+    "severity": "major",
+    "check": "label.net_quantity and label.unit present",
+    "source": "https://clm.goa.gov.in/uploads/8%28iii%29_0.pdf",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/label.yaml"
+   },
+   {
+    "id": "IN-LM-003",
+    "title": "Country of origin declared for imported packages",
+    "severity": "major",
+    "check": "label.country_of_origin present",
+    "source": "https://clm.goa.gov.in/uploads/8%28iii%29_0.pdf",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/label.yaml"
+   },
+   {
+    "id": "IN-LM-2026-001",
+    "title": "Country of origin shown prominently on e-commerce listings",
+    "severity": "major",
+    "check": "listing.country_of_origin visible before checkout",
+    "source": "https://www.legal500.com/intelligence/india/consumer-protection/legal-metrology-(packaged-commodities)-amendment-rules-2026-enhancing-transparency-and-consumer-protection-in-e-commerce",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/label.yaml"
+   },
+   {
+    "id": "IN-FSSAI-NUTRA-001",
+    "title": "Health supplements — category name, recommended daily usage and mandatory advisories",
+    "rule": "Label must carry the words \"HEALTH SUPPLEMENT\" (or the specific category), the recommended usage, \"NOT FOR MEDICINAL USE\", and a statement not to exceed the recommended daily usage. Check the operationalised Nutra Regulations 2022 text for the exact wording.",
+    "severity": "blocker",
+    "applies_to": [
+     "supplements",
+     "wellness-ayurveda"
+    ],
+    "check": "category in [supplements, wellness-ayurveda] -> label.warnings and label.usage",
+    "source": "https://fssai.gov.in/cms/health-supplements.php",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/label.yaml"
+   },
+   {
+    "id": "IN-FSSAI-NUTRA-002",
+    "title": "No claim to cure, mitigate, treat or prevent a disease",
+    "rule": "Health supplements and nutraceuticals may not make medicinal claims. Structure/function and nutrient-function claims must be substantiated and permitted.",
+    "severity": "blocker",
+    "applies_to": [
+     "supplements",
+     "wellness-ayurveda",
+     "food-beverage"
+    ],
+    "check": "claims-check",
+    "source": "https://www.fssai.gov.in/upload/uploadfiles/files/FAQs_Nutraceutical_Regulations_06_10_2020.pdf",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/label.yaml"
+   },
+   {
+    "id": "IN-FSSAI-LIC-001",
+    "title": "FSSAI registration or licence tier by turnover and scope",
+    "rule": "Basic registration below ₹12 lakh annual turnover; State licence from ₹12 lakh to ₹20 crore; Central licence above ₹20 crore, for importers, for e-commerce FBOs and for operations in more than one state. Apply on FoSCoS. Brand owners who only market (with a CM) still need their own licence.",
+    "severity": "blocker",
+    "check": "licence",
+    "source": "https://foscos.fssai.gov.in",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/licensing.yaml"
+   },
+   {
+    "id": "IN-FSSAI-NOVEL-001",
+    "title": "Non-standardised or novel ingredients need FSSAI product approval",
+    "rule": "Ingredients outside the permitted schedules need product approval before sale. Budget 6–9 months in practice.",
+    "severity": "blocker",
+    "check": "licence",
+    "source": "https://www.mondaq.com/india/food-and-drugs-law/1700482/",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/licensing.yaml"
+   },
+   {
+    "id": "IN-EPR-001",
+    "title": "EPR registration for plastic packaging (brand owners)",
+    "rule": "Brand owners using plastic packaging register on the CPCB EPR portal and meet recycling targets; micro and small brand owners with a Udyam certificate may be exempt. FY25-26 annual returns deferred to 31 Dec 2026.",
+    "severity": "major",
+    "check": "licence",
+    "source": "https://eprplastic.cpcb.gov.in",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/licensing.yaml"
+   },
+   {
+    "id": "IN-GST-REG-001",
+    "title": "GST registration for e-commerce sellers",
+    "rule": "Sellers supplying goods through an e-commerce operator must register for GST regardless of turnover (the Section 24 mandatory-registration rule), unless a notified exemption applies.",
+    "severity": "blocker",
+    "check": "licence",
+    "source": "https://www.gst.gov.in",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/licensing.yaml"
+   },
+   {
+    "id": "IN-LM-REG-001",
+    "title": "Legal Metrology packer/importer registration (Rule 27)",
+    "rule": "Manufacturers, packers and importers of pre-packaged commodities register with the Director/Controller of Legal Metrology. If your CM packs under its own registration, keep a copy.",
+    "severity": "major",
+    "check": "licence",
+    "source": "https://clm.goa.gov.in/uploads/8%28iii%29_0.pdf",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/licensing.yaml"
+   },
+   {
+    "id": "IN-TM-001",
+    "title": "Trademark filing fee and timeline",
+    "rule": "₹4,500 per class for individuals, startups and MSMEs (e-filing), ₹9,000 for others; registration can take up to ~18 months. File in Class 5 (supplements) and/or 29/30/32 (foods/beverages) before printing packaging.",
+    "severity": "minor",
+    "check": "licence",
+    "source": "https://www.ipindia.gov.in/pages/trade-marks/learn/forms-and-official-fees",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/other.yaml"
+   },
+   {
+    "id": "IN-ASCI-001",
+    "title": "Health and nutrition influencers must hold and disclose qualifications",
+    "rule": "Influencers giving technical health/nutrition advice must hold and disclose relevant qualifications; every paid post needs a clear disclosure label (ASCI, Apr 2025).",
+    "severity": "major",
+    "check": "marketing",
+    "source": "https://www.ascionline.in/wp-content/uploads/2025/04/Press-Release_Influencer-Guidelines-Update.pdf",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/other.yaml"
+   },
+   {
+    "id": "IN-GST-001",
+    "title": "E-invoicing threshold",
+    "rule": "E-invoicing applies above ₹5 crore aggregate turnover; taxpayers at or above ₹10 crore must report invoices to the IRP within 30 days (from 1 Apr 2025).",
+    "severity": "major",
+    "check": "finance",
+    "source": "https://tallysolutions.com/business-guides/what-changed-in-e-invoicing-compliance-in-2026/",
+    "as_of": "2026-12-02",
+    "status": "unverified",
+    "file": "in-food-supplements/rules/other.yaml"
+   }
+  ]
+ }
+]

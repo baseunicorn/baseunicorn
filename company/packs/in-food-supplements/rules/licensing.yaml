@@ -1,21 +1,40 @@
 - id: IN-FSSAI-LIC-001
-  title: FSSAI licence tier by turnover/scope
-  rule: Basic registration below ₹12 lakh turnover; State licence ₹12 lakh–₹20 crore; Central licence above ₹20 crore or for multi-state/import operations. Applied via the FoSCoS portal.
+  title: FSSAI registration or licence tier by turnover and scope
+  rule: Basic registration below ₹12 lakh annual turnover; State licence from ₹12 lakh to ₹20 crore; Central licence above ₹20 crore, for importers, for e-commerce FBOs and for operations in more than one state. Apply on FoSCoS. Brand owners who only market (with a CM) still need their own licence.
   severity: blocker
+  check: licence
   source: https://foscos.fssai.gov.in
   as_of: 2026-12-02
   status: unverified
-- id: IN-FSSAI-NUTRA-001
-  title: Health supplements / nutraceuticals — extra label requirements
-  rule: Health supplements must carry the category name, recommended daily usage, and mandated advisory/warning statements (e.g. not for medicinal use; not to exceed recommended daily usage) under the Food Safety and Standards (Health Supplements, Nutraceuticals, …) Regulations 2022.
+- id: IN-FSSAI-NOVEL-001
+  title: Non-standardised or novel ingredients need FSSAI product approval
+  rule: Ingredients outside the permitted schedules need product approval before sale. Budget 6–9 months in practice.
   severity: blocker
-  source: https://www.fssai.gov.in  # Regulations 2022 gazette — link exact PDF when verifying
+  check: licence
+  source: https://www.mondaq.com/india/food-and-drugs-law/1700482/
   as_of: 2026-12-02
   status: unverified
-- id: IN-FSSAI-NOVEL-001
-  title: Non-standard / novel ingredients need product approval
-  rule: Ingredients not in the permitted lists require FSSAI product approval; budget 6–9 months in practice.
+- id: IN-EPR-001
+  title: EPR registration for plastic packaging (brand owners)
+  rule: Brand owners using plastic packaging register on the CPCB EPR portal and meet recycling targets; micro and small brand owners with a Udyam certificate may be exempt. FY25-26 annual returns deferred to 31 Dec 2026.
+  severity: major
+  check: licence
+  source: https://eprplastic.cpcb.gov.in
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-GST-REG-001
+  title: GST registration for e-commerce sellers
+  rule: Sellers supplying goods through an e-commerce operator must register for GST regardless of turnover (the Section 24 mandatory-registration rule), unless a notified exemption applies.
   severity: blocker
-  source: https://www.mondaq.com/india/food-and-drugs-law/1700482/
+  check: licence
+  source: https://www.gst.gov.in
+  as_of: 2026-12-02
+  status: unverified
+- id: IN-LM-REG-001
+  title: Legal Metrology packer/importer registration (Rule 27)
+  rule: Manufacturers, packers and importers of pre-packaged commodities register with the Director/Controller of Legal Metrology. If your CM packs under its own registration, keep a copy.
+  severity: major
+  check: licence
+  source: https://clm.goa.gov.in/uploads/8%28iii%29_0.pdf
   as_of: 2026-12-02
   status: unverified

@@ -1,0 +1,180 @@
+[
+ {
+  "id": "sup_001",
+  "name": "FSSAI FoSCoS — licensed FBO search (check a CM's licence)",
+  "type": "directory",
+  "categories": [
+   "food-beverage",
+   "supplements",
+   "wellness-ayurveda",
+   "baby-kids"
+  ],
+  "country": "IN",
+  "moq_note": "Use to verify any manufacturer's FSSAI licence before samples",
+  "contact_url": "https://foscos.fssai.gov.in",
+  "verified": "official-directory",
+  "source": "https://foscos.fssai.gov.in"
+ },
+ {
+  "id": "sup_002",
+  "name": "NABL — accredited testing laboratories directory",
+  "type": "lab",
+  "categories": [
+   "food-beverage",
+   "supplements",
+   "beauty",
+   "wellness-ayurveda",
+   "pet-care",
+   "baby-kids",
+   "home-care"
+  ],
+  "country": "IN",
+  "moq_note": "Filter by field (chemical / biological) and city",
+  "contact_url": "https://nabl-india.org",
+  "verified": "official-directory",
+  "source": "https://nabl-india.org"
+ },
+ {
+  "id": "sup_003",
+  "name": "FSSAI — notified food testing laboratories",
+  "type": "lab",
+  "categories": [
+   "food-beverage",
+   "supplements",
+   "wellness-ayurveda"
+  ],
+  "country": "IN",
+  "moq_note": "See Labs section of fssai.gov.in for the notified list; use one for reports you will rely on with regulators",
+  "contact_url": "https://www.fssai.gov.in",
+  "verified": "official-directory",
+  "source": "https://fssai.gov.in"
+ },
+ {
+  "id": "sup_004",
+  "name": "CPCB EPR portal — registered plastic waste processors",
+  "type": "packaging",
+  "categories": [
+   "all"
+  ],
+  "country": "IN",
+  "moq_note": "For EPR certificates once you are registered as a brand owner",
+  "contact_url": "https://eprplastic.cpcb.gov.in",
+  "verified": "official-directory",
+  "source": "https://eprplastic.cpcb.gov.in"
+ },
+ {
+  "id": "sup_005",
+  "name": "GST portal — search taxpayer by GSTIN",
+  "type": "directory",
+  "categories": [
+   "all"
+  ],
+  "country": "IN",
+  "moq_note": "Verify a supplier's legal name and GST status",
+  "contact_url": "https://services.gst.gov.in/services/searchtp",
+  "verified": "official-directory",
+  "source": "https://services.gst.gov.in"
+ },
+ {
+  "id": "sup_006",
+  "name": "Indian Institute of Packaging — packaging testing and directory",
+  "type": "packaging",
+  "categories": [
+   "all"
+  ],
+  "city": "Mumbai",
+  "state": "Maharashtra",
+  "country": "IN",
+  "moq_note": "Packaging testing and training; ask for converter references",
+  "contact_url": "https://www.iip-in.com",
+  "verified": "official-directory",
+  "source": "https://www.iip-in.com"
+ },
+ {
+  "id": "sup_007",
+  "name": "BIS — licensed manufacturers search (BIS-certified products)",
+  "type": "directory",
+  "categories": [
+   "electronics",
+   "home-kitchen",
+   "footwear-accessories",
+   "baby-kids",
+   "jewellery"
+  ],
+  "country": "IN",
+  "moq_note": "Check that a manufacturer holds the BIS licence your product needs",
+  "contact_url": "https://www.manakonline.in",
+  "verified": "official-directory",
+  "source": "https://www.bis.gov.in"
+ },
+ {
+  "id": "sup_008",
+  "name": "CDSCO — SUGAM portal (cosmetics manufacturing licences)",
+  "type": "directory",
+  "categories": [
+   "beauty",
+   "baby-kids"
+  ],
+  "country": "IN",
+  "moq_note": "Verify a cosmetics manufacturer's licence",
+  "contact_url": "https://cdscoonline.gov.in",
+  "verified": "official-directory",
+  "source": "https://cdsco.gov.in"
+ },
+ {
+  "id": "sup_009",
+  "name": "IndiaMART — manufacturer discovery (deep link only; never scraped)",
+  "type": "directory",
+  "categories": [
+   "all"
+  ],
+  "country": "IN",
+  "moq_note": "Search manually; verify every result via FoSCoS/GST before contacting",
+  "contact_url": "https://dir.indiamart.com/",
+  "verified": "unverified",
+  "source": "https://www.indiamart.com"
+ },
+ {
+  "id": "sup_010",
+  "name": "TradeIndia — manufacturer discovery (deep link only; never scraped)",
+  "type": "directory",
+  "categories": [
+   "all"
+  ],
+  "country": "IN",
+  "moq_note": "Search manually; verify via official registries",
+  "contact_url": "https://www.tradeindia.com/",
+  "verified": "unverified",
+  "source": "https://www.tradeindia.com"
+ },
+ {
+  "id": "sup_011",
+  "name": "FDA — Data Dashboard (inspections and compliance by firm)",
+  "type": "directory",
+  "categories": [
+   "food-beverage",
+   "supplements",
+   "beauty",
+   "pet-care",
+   "baby-kids"
+  ],
+  "country": "US",
+  "moq_note": "Check a US manufacturer's FDA inspection history",
+  "contact_url": "https://datadashboard.fda.gov/",
+  "verified": "official-directory",
+  "source": "https://www.fda.gov"
+ },
+ {
+  "id": "sup_012",
+  "name": "ThomasNet — North American supplier discovery",
+  "type": "directory",
+  "categories": [
+   "all"
+  ],
+  "country": "US",
+  "moq_note": "Discovery only; verify certifications yourself",
+  "contact_url": "https://www.thomasnet.com/",
+  "verified": "unverified",
+  "source": "https://www.thomasnet.com"
+ }
+]
