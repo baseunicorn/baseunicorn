@@ -27,34 +27,34 @@ export function ApprovalsInbox({ brandId, live }: { brandId: string; live: boole
     } else setStamp((s) => ({ ...s, [id]: "" }));
   };
 
-  if (!items) return <div className="h-40 rounded-2xl bg-paper-2 animate-pulse" />;
+  if (!items) return <div className="h-40 animate-pulse bg-paper-3" />;
   const pending = items.filter((i) => i.status === "pending");
   const decided = items.filter((i) => i.status !== "pending");
   return (
     <div className="space-y-3">
-      {pending.length === 0 && <p className="ledger p-5 text-muted">Inbox zero. Your departments are working.</p>}
+      {pending.length === 0 && <p className="border border-dashed border-line p-5 text-sm text-ink/60">Inbox zero. Your departments are working.</p>}
       {pending.map((a) => (
-        <article key={a.id} className="ledger p-5 relative overflow-hidden">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[0.68rem] text-muted">
-            <span className="chip">{a.team}</span>
-            {a.detail?.week && <span>week {a.detail.week} · {a.detail.theme}</span>}
+        <article key={a.id} className="relative overflow-hidden border border-line bg-white p-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="chip !bg-ink !text-white">{a.team}</span>
+            {a.detail?.week && <span className="label text-xs text-ink/50">week {a.detail.week} · {a.detail.theme}</span>}
           </div>
-          <p className="mt-2 font-medium text-pretty pr-24">{a.title}</p>
-          <div className="mt-3 flex gap-2">
-            <button onClick={() => decide(a.id, "approved")} disabled={!!stamp[a.id]} className="btn btn-ink !py-2 !px-4 text-sm">Approve</button>
-            <button onClick={() => decide(a.id, "rejected")} disabled={!!stamp[a.id]} className="btn btn-ghost !py-2 !px-4 text-sm">Decline</button>
+          <p className="mt-3 pr-24 display text-[17px] leading-[1.35] text-ink text-pretty">{a.title}</p>
+          <div className="mt-4 flex gap-2">
+            <button onClick={() => decide(a.id, "approved")} disabled={!!stamp[a.id]} className="btn btn-ink btn-sm">Approve</button>
+            <button onClick={() => decide(a.id, "rejected")} disabled={!!stamp[a.id]} className="btn btn-sm border border-line hover:border-ink">Decline</button>
           </div>
-          {stamp[a.id] && <span className={`stamp animate-stamp absolute right-5 top-1/2 -translate-y-1/2 text-lg ${stamp[a.id] === "approved" ? "text-mint" : "text-rose"}`}>{stamp[a.id]}</span>}
+          {stamp[a.id] && <span className={`stamp animate-stamp absolute right-5 top-1/2 -translate-y-1/2 bg-white ${stamp[a.id] === "approved" ? "text-mint" : "text-rose"}`}>{stamp[a.id]}</span>}
         </article>
       ))}
       {decided.length > 0 && (
-        <details className="pt-2">
-          <summary className="cursor-pointer font-mono text-xs text-muted">{decided.length} decided</summary>
-          <ul className="mt-2 divide-y divide-dashed divide-line">
+        <details className="border border-line bg-paper-2">
+          <summary className="cursor-pointer px-5 py-3 label text-sm text-ink/60">{decided.length} decided</summary>
+          <ul>
             {decided.map((a) => (
-              <li key={a.id} className="py-2.5 flex justify-between gap-3 text-sm">
-                <span className="text-muted">{a.title}</span>
-                <span className={`font-mono text-xs ${a.status === "approved" ? "text-mint" : "text-rose"}`}>{a.status}</span>
+              <li key={a.id} className="flex justify-between gap-3 border-t border-line bg-white px-5 py-3 text-sm">
+                <span className="text-ink/60">{a.title}</span>
+                <span className={`label text-xs ${a.status === "approved" ? "text-mint" : "text-rose"}`}>{a.status}</span>
               </li>
             ))}
           </ul>

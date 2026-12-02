@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ApprovalsInbox } from "@/components/approvals-inbox";
-import { Header } from "@/components/header";
+import { Shell } from "@/components/page-shell";
+import { PixelField } from "@/components/pixels";
 import { HirePanel } from "@/components/hire-panel";
 import { currentUserId } from "@/lib/auth";
 import { categoryBySlug, countryByCode, formatMoney } from "@/lib/catalog";
@@ -34,41 +35,46 @@ export default async function BrandHome({ params }: { params: Promise<{ id: stri
   ];
 
   return (
-    <>
-      <Header />
-      <main className="flex-1 container-x py-12 sm:py-16">
-        <Link href="/app" className="font-mono text-xs text-muted hover:text-ink">← my brands</Link>
-        <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <div className="eyebrow text-muted">{country.flag} {country.name} · {categoryBySlug(brand.category).name} · {brand.currency}</div>
-            <h1 className="display text-6xl sm:text-7xl mt-3">{brand.name}</h1>
+    <Shell>
+      <section className="relative isolate overflow-hidden">
+        <PixelField tone="light" seed={6} className="[mask-image:linear-gradient(to_bottom,#000_30%,transparent)]" />
+        <div className="wrap pb-10 pt-12">
+          <Link href="/app" className="label text-sm text-ink/50 hover:text-ink">← my brands</Link>
+          <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="label text-sm text-ink/50">{country.flag} {country.name} · {categoryBySlug(brand.category).name} · {brand.currency}</p>
+              <h1 className="display mt-3 text-[40px] sm:text-[56px] leading-none text-ink">{brand.name}</h1>
+            </div>
+            {brand.kit && <Link href={`/kit/${brand.kit.shareSlug}`} className="btn border border-line bg-white hover:border-ink">Open brand kit</Link>}
           </div>
-          {brand.kit && <Link href={`/kit/${brand.kit.shareSlug}`} className="btn btn-ghost">Open brand kit</Link>}
         </div>
-
-        <section className="mt-10">
-          <div className="eyebrow text-muted mb-3">Morning brief</div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      </section>
+      <div className="wrap pb-24">
+        <section>
+          <h2 className="display text-[28px] text-ink">Morning brief</h2>
+          <div className="mt-5 grid grid-cols-2 border-l border-t border-line lg:grid-cols-4">
             {brief.map(([k, v]) => (
-              <div key={k} className="ledger p-5"><div className="font-mono text-[0.65rem] uppercase tracking-wider text-muted">{k}</div><div className="display text-3xl mt-2">{v}</div></div>
+              <div key={k} className="border-b border-r border-line bg-white p-5">
+                <div className="label text-xs uppercase text-ink/45">{k}</div>
+                <div className="display mt-3 text-[26px] sm:text-[32px] leading-none text-ink">{v}</div>
+              </div>
             ))}
           </div>
-          <p className="mt-2 text-xs text-muted">Live revenue, RTO, cash and stock cover appear here once Shopify, Razorpay and your shipping aggregator are connected in Paperclip.</p>
+          <p className="mt-3 text-xs text-ink/60">Live revenue, RTO, cash and stock cover appear here once Shopify, Razorpay and your shipping aggregator are connected in Paperclip.</p>
         </section>
-
-        <div className="mt-12 grid lg:grid-cols-[1.5fr_1fr] gap-8 items-start">
+        <div className="mt-14 grid items-start gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           <section>
-            <div className="flex items-baseline justify-between">
-              <h2 className="display text-4xl">Approval inbox</h2>
-              <span className="font-mono text-xs text-muted">{brand.paperclipCompanyId ? "mirrors Paperclip · 30 s" : "from your launch plan"}</span>
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 className="display text-[28px] text-ink">Approval inbox</h2>
+              <span className="label text-xs text-ink/50">{brand.paperclipCompanyId ? "mirrors Paperclip · 30 s" : "from your launch plan"}</span>
             </div>
             <div className="mt-5"><ApprovalsInbox brandId={brand.id} live={Boolean(brand.paperclipCompanyId)} /></div>
           </section>
-          <aside className="lg:sticky lg:top-24">
+          <aside className="min-w-0 lg:sticky lg:top-6">
             <HirePanel brandId={brand.id} brandName={brand.name} status={brand.status} companyId={brand.paperclipCompanyId} log={brand.status === "failed" ? brand.paperclipLog : null} paperclip={paperclipEnabled()} />
           </aside>
         </div>
-      </main>
-    </>
+      </div>
+    </Shell>
   );
 }

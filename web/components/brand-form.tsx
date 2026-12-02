@@ -81,58 +81,58 @@ export function BrandForm() {
         router.push(`/kit/${r.id}`);
       }}
     >
-      <fieldset className="ledger p-5 space-y-3">
+      <fieldset className="border border-line bg-paper-2 p-5 space-y-3">
         <legend className="eyebrow text-muted px-1">Fast lane (optional)</legend>
-        <label className="label" htmlFor="url">Your product page URL</label>
+        <label className="label-text" htmlFor="url">Your product page URL</label>
         <div className="flex flex-col sm:flex-row gap-2">
           <input id="url" className="field" type="url" placeholder="https://yourbrand.com/products/hero-product" value={f.storeUrl} onChange={(e) => set("storeUrl")(e.target.value)} />
-          <button type="button" onClick={readStore} className="btn btn-ink" disabled={!f.storeUrl || fetching !== ""}>{fetching === "url" ? "Reading…" : "Read my page"}</button>
+          <button type="button" onClick={readStore} className="btn btn-ink shrink-0" disabled={!f.storeUrl || fetching !== ""}>{fetching === "url" ? "Reading…" : "Read my page"}</button>
         </div>
         <p className="hint">Works best with Shopify product pages. We don&apos;t read Amazon or other marketplace pages — their terms don&apos;t allow it.</p>
         <div className="pt-2">
-          <label className="label" htmlFor="photo">…or upload a label photo</label>
-          <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" className="block w-full text-sm file:btn file:btn-ink file:!py-2 file:mr-3" onChange={(e) => e.target.files?.[0] && readPhoto(e.target.files[0])} disabled={fetching !== ""} />
+          <label className="label-text" htmlFor="photo">…or upload a label photo</label>
+          <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" className="block w-full text-sm file:mr-3 file:h-10 file:border-0 file:bg-ink file:px-4 file:text-white file:font-semibold file:cursor-pointer" onChange={(e) => e.target.files?.[0] && readPhoto(e.target.files[0])} disabled={fetching !== ""} />
           {fetching === "photo" && <p className="hint">Reading your label…</p>}
         </div>
-        {note && <p className="text-sm bg-amber-soft rounded-lg px-3 py-2">{note}</p>}
+        {note && <p className="text-sm bg-amber-soft px-3 py-2">{note}</p>}
       </fieldset>
 
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label className="label" htmlFor="pn">Product name</label>
+          <label className="label-text" htmlFor="pn">Product name</label>
           <input id="pn" className="field" required minLength={2} value={f.productName} onChange={(e) => set("productName")(e.target.value)} placeholder="e.g. Ashwagandha sleep gummies" />
         </div>
         <div>
-          <label className="label" htmlFor="bn">Brand name</label>
+          <label className="label-text" htmlFor="bn">Brand name</label>
           <input id="bn" className="field" value={f.brandName} onChange={(e) => set("brandName")(e.target.value)} placeholder="e.g. Calmora" />
         </div>
       </div>
       <div>
-        <label className="label" htmlFor="desc">Product description</label>
-        <textarea id="desc" className="field min-h-24" value={f.description} onChange={(e) => set("description")(e.target.value)} placeholder="Paste your listing description" />
+        <label className="label-text" htmlFor="desc">Product description</label>
+        <textarea id="desc" className="field min-h-24 !h-auto" value={f.description} onChange={(e) => set("description")(e.target.value)} placeholder="Paste your listing description" />
       </div>
       <CountryCategory country={f.country} category={f.category} onCountry={set("country")} onCategory={set("category")} />
       <div className="grid sm:grid-cols-3 gap-4">
         <div>
-          <label className="label" htmlFor="mrp">MRP / shelf price</label>
+          <label className="label-text" htmlFor="mrp">MRP / shelf price</label>
           <div className="relative"><span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted">{sym}</span><input id="mrp" inputMode="decimal" className="field !pl-12" value={f.mrp} onChange={num("mrp")} /></div>
         </div>
         <div>
-          <label className="label" htmlFor="nq">Net quantity</label>
+          <label className="label-text" htmlFor="nq">Net quantity</label>
           <input id="nq" className="field" value={f.netQuantity} onChange={(e) => set("netQuantity")(e.target.value)} placeholder="e.g. 60 gummies" />
         </div>
         <div>
-          <label className="label" htmlFor="claims">Claims on pack</label>
+          <label className="label-text" htmlFor="claims">Claims on pack</label>
           <input id="claims" className="field" value={f.claims} onChange={(e) => set("claims")(e.target.value)} placeholder="comma separated" />
         </div>
       </div>
       <div>
-        <span className="label">Where you sell today</span>
+        <span className="label-text">Where you sell today</span>
         <div className="flex flex-wrap gap-2">
           {CHANNELS.map((c) => {
             const on = channels.includes(c);
             return (
-              <button type="button" key={c} onClick={() => setChannels((x) => (on ? x.filter((y) => y !== c) : [...x, c]))} className={`chip !text-xs !py-1.5 !px-3 ${on ? "bg-ink text-paper border-ink" : "hover:border-ink"}`} aria-pressed={on}>
+              <button type="button" key={c} onClick={() => setChannels((x) => (on ? x.filter((y) => y !== c) : [...x, c]))} className="tab" aria-pressed={on}>
                 {on ? "✓ " : ""}{c}
               </button>
             );
@@ -140,7 +140,7 @@ export function BrandForm() {
         </div>
       </div>
       <fieldset>
-        <legend className="label">Your numbers <span className="font-normal text-muted">(rough is fine — sharper numbers, sharper audit)</span></legend>
+        <legend className="label-text">Your numbers <span className="font-normal text-muted">(rough is fine — sharper numbers, sharper audit)</span></legend>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           {([
             ["monthlyOrders", "Orders / month", ""],
@@ -160,7 +160,7 @@ export function BrandForm() {
         </div>
       </fieldset>
 
-      <div className="ledger">
+      <div className="border border-line">
         <button type="button" onClick={() => setShowLabel((x) => !x)} className="w-full flex items-center justify-between px-5 py-4 text-left">
           <span><span className="font-semibold">Label fields</span> <span className="text-sm text-muted">— fill these to run a cited label check</span></span>
           <span className="font-mono text-sm">{showLabel ? "−" : "+"}</span>
@@ -201,7 +201,7 @@ export function BrandForm() {
 
       <FormError error={error} />
       <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-        <button className="btn btn-saffron text-base !py-4 !px-7" disabled={busy}>{busy ? "Calling the auditors…" : "Audit my brand →"}</button>
+        <button className="btn btn-ink btn-lg" disabled={busy}>{busy ? "Calling the auditors…" : "Audit my brand →"}</button>
         <span className="text-xs text-muted">Free. Your data stays in this kit.</span>
       </div>
     </form>

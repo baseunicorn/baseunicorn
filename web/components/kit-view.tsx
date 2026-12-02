@@ -7,6 +7,7 @@ import type { KitInput, KitSection } from "@/lib/schemas";
 import { track } from "./analytics";
 import { CopyCommand } from "./copy-command";
 import { SectionBody } from "./kit-sections";
+import { PixelBand, PixelField, Rails } from "./pixels";
 
 type Meta = { key: KitSection["key"]; title: string; team: string };
 
@@ -22,6 +23,7 @@ export function KitView(props: {
   signedIn: boolean;
   ownedByOther: boolean;
   aiEnabled: boolean;
+  header?: React.ReactNode;
 }) {
   const router = useRouter();
   const [sections, setSections] = useState<KitSection[]>(props.initial);
@@ -78,19 +80,22 @@ export function KitView(props: {
   }
 
   return (
-    <div className="pb-24">
+    <div className="pb-24 bg-white">
       {/* Title block */}
-      <section className="bg-ink text-paper relative overflow-hidden">
-        <div aria-hidden className="absolute inset-0 halftone text-paper/[0.06]" />
-        <div className="container-x relative pt-10 pb-8">
-          <div className="flex flex-wrap items-center gap-2 eyebrow text-muted-dark">
-            <span className="text-saffron">{props.input.path === "idea" ? "Brand kit" : "Brand audit + kit"}</span>
-            <span>· {category.emoji} {category.name}</span>
-            <span>· {country.flag} {country.name}</span>
+      <section className="relative isolate overflow-hidden bg-blue text-white">
+        <PixelField seed={3} />
+        <Rails />
+        {props.header}
+        <div className="wrap relative pt-6 pb-10">
+          <div className="flex flex-wrap items-center gap-2 label text-sm text-white/60">
+            <span className="bg-white px-1.5 py-0.5 text-xs text-ink">{props.input.path === "idea" ? "BRAND KIT" : "AUDIT + KIT"}</span>
+            <span>{category.emoji} {category.name}</span>
+            <span>·</span>
+            <span>{country.flag} {country.name}</span>
           </div>
-          <h1 className="display mt-4 text-4xl sm:text-6xl text-balance max-w-4xl">{props.title}</h1>
-          <div className="mt-6 flex flex-wrap gap-2 no-print">
-            <button onClick={hire} disabled={status !== "complete" || hireBusy || props.ownedByOther} className="btn btn-saffron">
+          <h1 className="display mt-5 text-[32px] sm:text-[52px] leading-[1.02] text-white text-balance max-w-4xl">{props.title}</h1>
+          <div className="mt-8 flex flex-wrap gap-2 no-print">
+            <button onClick={hire} disabled={status !== "complete" || hireBusy || props.ownedByOther} className="btn btn-white">
               {hireBusy ? "Setting up…" : "Hire your company →"}
             </button>
             <button
@@ -101,59 +106,59 @@ export function KitView(props: {
                   setTimeout(() => setCopied(false), 1500);
                 } catch {}
               }}
-              className="btn btn-ghost"
+              className="btn btn-glass"
             >
               {copied ? "Link copied ✓" : "Share link"}
             </button>
-            <a href={`/api/kits/${props.id}/markdown`} className="btn btn-ghost">Download .md</a>
-            <button onClick={() => window.print()} className="btn btn-ghost">Save PDF</button>
+            <a href={`/api/kits/${props.id}/markdown`} className="btn btn-glass">Download .md</a>
+            <button onClick={() => window.print()} className="btn btn-glass">Save PDF</button>
             {props.authEnabled && !props.signedIn && !props.stateless && (
-              <Link href={`/signup?kit=${encodeURIComponent(props.id)}`} className="btn btn-ghost">Save to my account</Link>
+              <Link href={`/signup?kit=${encodeURIComponent(props.id)}`} className="btn btn-glass">Save to my account</Link>
             )}
           </div>
-          {/* progress rail */}
-          <div className="mt-8">
-            <div className="flex items-center justify-between font-mono text-xs text-muted-dark">
-              <span>{status === "complete" ? `${props.order.length} departments reported` : `${done}/${props.order.length} departments reported`}</span>
+          <div className="mt-10 border border-white/20 bg-white/10 p-3 backdrop-blur-[6px]">
+            <div className="flex items-center justify-between label text-sm text-white/70">
+              <span>Departments reporting <span className="text-white">{status === "complete" ? props.order.length : done}</span>/{props.order.length}</span>
               <span>{status === "complete" ? "complete" : status === "error" ? "interrupted" : `${pct}%`}</span>
             </div>
-            <div className="mt-2 h-1.5 rounded-full bg-ink-3 overflow-hidden">
-              <div className="h-full bg-saffron transition-all duration-500" style={{ width: `${status === "complete" ? 100 : pct}%` }} />
+            <div className="mt-3 h-1.5 bg-white/15">
+              <div className="h-full bg-white transition-all duration-500" style={{ width: `${status === "complete" ? 100 : pct}%` }} />
             </div>
-            <div className="mt-4 flex gap-1.5 overflow-x-auto no-scrollbar no-print">
+            <div className="mt-3 flex gap-1.5 overflow-x-auto no-scrollbar no-print">
               {props.order.map((m, i) => (
-                <a key={m.key} href={`#${m.key}`} className={`chip shrink-0 ${byKey[m.key] ? "border-saffron text-paper" : "border-line-dark text-muted-dark"}`}>
-                  <span className="font-mono">{String(i + 1).padStart(2, "0")}</span> {m.title}
-                  {byKey[m.key] ? <span className="text-saffron">✓</span> : <span className="animate-blink">▍</span>}
+                <a key={m.key} href={`#${m.key}`} className={`flex h-8 shrink-0 items-center gap-1.5 border px-2.5 label text-xs ${byKey[m.key] ? "border-white bg-white text-ink" : "border-white/20 text-white/60"}`}>
+                  <span className="opacity-50">{String(i + 1).padStart(2, "0")}</span> {m.title}
+                  {!byKey[m.key] && <span className="animate-blink">▍</span>}
                 </a>
               ))}
             </div>
           </div>
         </div>
+        <PixelBand top="#1230f2" bottom="#ffffff" seed={12} />
       </section>
 
       {props.stateless && (
-        <div className="container-x mt-6">
-          <p className="rounded-xl bg-amber-soft px-4 py-3 text-sm">
+        <div className="wrap mt-6">
+          <p className="border border-amber/30 bg-amber-soft px-4 py-3 text-sm">
             <b>Preview mode.</b> This deployment has no database yet, so the kit lives in its link and is generated by the Mogul OS engine{props.aiEnabled ? "" : " (no AI)"}. Bookmark or share the link to keep it.
           </p>
         </div>
       )}
-      {error && <div className="container-x mt-6"><p className="rounded-xl bg-rose-soft text-rose px-4 py-3 text-sm" role="alert">{error}</p></div>}
+      {error && <div className="wrap mt-6"><p className="bg-rose-soft text-rose px-4 py-3 text-sm" role="alert">{error}</p></div>}
 
-      <div className="container-x mt-8 space-y-5">
+      <div className="wrap mt-2 space-y-4">
         {props.order.map((m, i) => {
           const s = byKey[m.key];
           return (
-            <section key={m.key} id={m.key} className="ledger scroll-mt-20 overflow-hidden">
-              <header className="flex flex-wrap items-center justify-between gap-2 px-5 sm:px-7 py-4 border-b border-line">
-                <div className="flex items-baseline gap-3">
-                  <span className="font-mono text-xs text-saffron">{String(i + 1).padStart(2, "0")}</span>
-                  <h2 className="text-lg font-semibold">{m.title}</h2>
+            <section key={m.key} id={m.key} className="scroll-mt-6 border border-line bg-white">
+              <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-paper-2 px-5 sm:px-7 h-[60px]">
+                <div className="flex items-center gap-3">
+                  <span className="label text-sm text-ink/40">{String(i + 1).padStart(2, "0")}</span>
+                  <h2 className="display text-xl text-ink">{m.title}</h2>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  {s && <span className="chip !text-[0.6rem]">{s.source === "ai" ? "drafted by Claude" : "Mogul OS engine"}</span>}
-                  <span className="chip !text-[0.6rem] bg-paper-2">{m.team}</span>
+                  {s && <span className="chip">{s.source === "ai" ? "drafted by Claude" : "Mogul OS engine"}</span>}
+                  <span className="chip !bg-ink !text-white">{m.team}</span>
                 </div>
               </header>
               <div className="px-5 sm:px-7 py-6">
@@ -161,10 +166,10 @@ export function KitView(props: {
                   <div className="animate-rise"><SectionBody s={s} input={props.input} /></div>
                 ) : (
                   <div className="space-y-3" aria-busy="true">
-                    <div className="font-mono text-xs text-muted">{m.team} is working on it<span className="animate-blink">▍</span></div>
-                    <div className="h-4 rounded bg-paper-2 w-3/4 animate-pulse" />
-                    <div className="h-4 rounded bg-paper-2 w-1/2 animate-pulse" />
-                    <div className="h-4 rounded bg-paper-2 w-2/3 animate-pulse" />
+                    <div className="label text-sm text-ink/50">{m.team} is working on it<span className="animate-blink">▍</span></div>
+                    <div className="h-4 bg-paper-3 w-3/4 animate-pulse" />
+                    <div className="h-4 bg-paper-3 w-1/2 animate-pulse" />
+                    <div className="h-4 bg-paper-3 w-2/3 animate-pulse" />
                   </div>
                 )}
               </div>
@@ -174,32 +179,34 @@ export function KitView(props: {
       </div>
 
       {status === "complete" && (
-        <div className="container-x mt-10 no-print">
-          <div className="rounded-[1.6rem] bg-ink text-paper p-7 sm:p-10 grid md:grid-cols-[1.4fr_1fr] gap-8 items-center relative overflow-hidden">
-            <div aria-hidden className="absolute inset-0 halftone text-saffron/15 [mask-image:linear-gradient(90deg,transparent_40%,#000)]" />
-            <div className="relative">
-              <div className="eyebrow text-saffron">Next</div>
-              <h2 className="display text-4xl sm:text-5xl mt-2">Hire the company that runs <em className="text-saffron">{brandName}</em>.</h2>
-              <p className="mt-3 text-paper/70 text-pretty">One click creates a Paperclip company with all {12} departments, pre-filled with this kit. The Brand CEO gets its first task: execute the 30-day plan. You approve every irreversible step.</p>
-            </div>
-            <div className="relative flex md:justify-end">
-              <button onClick={hire} disabled={hireBusy || props.ownedByOther} className="btn btn-saffron text-base !py-4 !px-7">Hire your company →</button>
+        <div className="wrap mt-10 no-print">
+          <div className="relative isolate overflow-hidden bg-blue text-white">
+            <PixelField seed={15} crown={false} />
+            <div className="relative grid gap-6 px-6 py-10 sm:px-10 md:grid-cols-[1.4fr_1fr] md:items-center">
+              <div>
+                <p className="label text-sm text-white/50">NEXT</p>
+                <h2 className="display mt-2 text-[30px] sm:text-[40px] leading-[1.05]">Hire the company that runs {brandName}</h2>
+                <p className="mt-3 text-sm text-white/70 max-w-lg">One import creates a Paperclip company with 12 teams and 34 agents, pre-filled with this kit. The Brand CEO gets its first task: execute the 30-day plan. You approve every irreversible step.</p>
+              </div>
+              <div className="flex md:justify-end">
+                <button onClick={hire} disabled={hireBusy || props.ownedByOther} className="btn btn-white btn-lg">Hire your company →</button>
+              </div>
             </div>
           </div>
         </div>
       )}
 
       {hireOpen && (
-        <div className="fixed inset-0 z-50 bg-ink/70 backdrop-blur-sm grid place-items-center p-4" onClick={() => setHireOpen(false)} role="dialog" aria-modal="true" aria-label="Hire your company">
-          <div className="w-full max-w-xl rounded-[1.4rem] bg-paper p-6 sm:p-8" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] grid place-items-center p-4" onClick={() => setHireOpen(false)} role="dialog" aria-modal="true" aria-label="Hire your company">
+          <div className="w-full max-w-xl border border-ink bg-white p-6 sm:p-8 shadow-[8px_8px_0_0_#010101]" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-4">
-              <h3 className="display text-4xl">Run it on your machine</h3>
-              <button onClick={() => setHireOpen(false)} className="font-mono text-sm text-muted" aria-label="Close">✕</button>
+              <h3 className="display text-[28px] text-ink">Run it on your machine</h3>
+              <button onClick={() => setHireOpen(false)} className="label text-sm text-ink/50 hover:text-ink" aria-label="Close">✕</button>
             </div>
             <p className="mt-3 text-muted text-sm">Hosted hiring opens with the Starter plan. Until then, it takes two commands with Paperclip (Node 20+):</p>
             <div className="mt-5 space-y-3">
-              <CopyCommand dark={false} label="1 · start Paperclip" command="npx paperclipai onboard --yes" />
-              <CopyCommand dark={false} label="2 · hire your company" command={`npx paperclipai company import vr24242/mogulos/company --target new --new-company-name "${brandName.replace(/"/g, "")}" --yes`} />
+              <CopyCommand tone="light" agents={false} label="1 · Start Paperclip" command="npx paperclipai onboard --yes" />
+              <CopyCommand tone="light" agents={false} label="2 · Hire your company" command={`npx paperclipai company import vr24242/mogulos/company --target new --new-company-name "${brandName.replace(/"/g, "")}" --yes`} />
             </div>
             <p className="mt-4 text-sm">Then give the Brand CEO this kit (<a href={`/api/kits/${props.id}/markdown`} className="underline">download .md</a>) with the task <i>&ldquo;Execute the 30-day launch plan in the brand kit&rdquo;</i>.</p>
             <div className="mt-6 flex gap-2">

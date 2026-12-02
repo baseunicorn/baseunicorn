@@ -7,15 +7,10 @@ export function WaitlistForm({ plan, currency, onDone }: { plan: "starter" | "gr
   const [state, setState] = useState<"idle" | "busy" | "ok" | "err">("idle");
   const [msg, setMsg] = useState("");
   if (state === "ok")
-    return (
-      <div className="flex items-center gap-3">
-        <span className="stamp animate-stamp text-mint">on the list</span>
-        <span className="text-sm">We&apos;ll email you when billing opens.</span>
-      </div>
-    );
+    return <div className="flex h-11 items-center justify-center gap-2 border border-ink bg-paper-2 text-sm font-semibold"><span className="stamp animate-stamp text-mint !text-[10px]">on the list</span>We&apos;ll email you</div>;
   return (
     <form
-      className="flex flex-col sm:flex-row gap-2"
+      className="flex flex-col gap-2"
       onSubmit={async (e) => {
         e.preventDefault();
         setState("busy");
@@ -31,9 +26,11 @@ export function WaitlistForm({ plan, currency, onDone }: { plan: "starter" | "gr
         }
       }}
     >
-      <input type="email" required placeholder="you@brand.com" value={email} onChange={(e) => setEmail(e.target.value)} className="field !py-2.5 text-sm text-ink" aria-label="Email" />
-      <button className="btn btn-saffron !py-2.5 text-sm" disabled={state === "busy"}>{state === "busy" ? "Joining…" : "Join waitlist"}</button>
-      {state === "err" && <p className="text-xs text-rose sm:basis-full" role="alert">{msg}</p>}
+      <div className="flex">
+        <input type="email" required autoFocus placeholder="you@brand.com" value={email} onChange={(e) => setEmail(e.target.value)} className="field min-w-0 flex-1" aria-label="Email" />
+        <button className="btn btn-ink shrink-0 !px-4" disabled={state === "busy"}>{state === "busy" ? "…" : "Join"}</button>
+      </div>
+      {state === "err" && <p className="text-xs text-rose" role="alert">{msg}</p>}
     </form>
   );
 }

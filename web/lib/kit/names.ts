@@ -54,7 +54,7 @@ export function engineNames(idea: string, category: Category): { name: string; r
   const coined = cap(stem + SUFFIXES[seed % SUFFIXES.length]);
   const root = roots[seed % roots.length];
   const compound = `${root}${cap(k2.length > 6 ? k2.slice(0, 5) : k2)}`;
-  const twoWord = `${roots[(seed >> 3) % roots.length]} ${SECOND[(seed >> 5) % SECOND.length]}`;
+  const twoWord = `${roots[(seed >>> 3) % roots.length]} ${SECOND[(seed >>> 5) % SECOND.length]}`;
   const out = [
     { name: coined, rationale: `A coined word built from "${k1}" — short, ownable and easier to trademark than a descriptive name.` },
     { name: compound, rationale: `Blends a ${category.name.toLowerCase()} cue ("${root}") with what the product is about ("${k2}"). Descriptive enough to explain itself on a shelf.` },

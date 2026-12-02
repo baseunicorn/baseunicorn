@@ -5,13 +5,13 @@ export function CountryCategory({ country, category, onCountry, onCategory }: { 
   return (
     <div className="grid sm:grid-cols-2 gap-4">
       <div>
-        <label className="label" htmlFor="country">Country you&apos;ll sell in</label>
+        <label className="label-text" htmlFor="country">Country you&apos;ll sell in</label>
         <select id="country" className="field" value={country} onChange={(e) => onCountry(e.target.value)}>
           {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.flag} {c.name}</option>)}
         </select>
       </div>
       <div>
-        <label className="label" htmlFor="category">Category</label>
+        <label className="label-text" htmlFor="category">Category</label>
         <select id="category" className="field" value={category} onChange={(e) => onCategory(e.target.value)}>
           {CATEGORIES.map((c) => <option key={c.slug} value={c.slug}>{c.emoji} {c.name}</option>)}
         </select>
@@ -22,7 +22,7 @@ export function CountryCategory({ country, category, onCountry, onCategory }: { 
 
 export function FormError({ error }: { error: string | null }) {
   if (!error) return null;
-  return <p role="alert" className="rounded-xl bg-rose-soft text-rose px-4 py-3 text-sm">{error}</p>;
+  return <p role="alert" className="bg-rose-soft text-rose px-4 py-3 text-sm">{error}</p>;
 }
 
 export async function submitKit(body: unknown): Promise<{ id?: string; error?: string }> {

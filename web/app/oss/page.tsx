@@ -2,65 +2,89 @@ import type { Metadata } from "next";
 import { CopyCommand } from "@/components/copy-command";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { Hl, Nubs } from "@/components/highlight";
+import { PixelBand, PixelField, Rails } from "@/components/pixels";
 import { COUNTS, SITE } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Open source", description: "Self-host Mogul OS in minutes. MIT licensed." };
 
-const TREE = [
-  ["company/", "The Paperclip company: 12 teams, 34 agents, 106 skills, packs"],
-  ["mcp/", "compliance-engine, supplier-graph, brand-graph MCP servers"],
-  ["web/", "This site: brand kit, signup, approvals inbox"],
+const TREE: [string, string][] = [
+  ["company/", "The Paperclip company: 12 teams, 34 agents, 106 skills, country × category packs"],
+  ["mcp/", "compliance-engine, supplier-graph and brand-graph MCP servers (TypeScript)"],
+  ["web/", "This site: brand kit, sign-up, approvals inbox (Next.js, Prisma, BullMQ)"],
   ["deploy/", "docker compose — Paperclip, web, worker, Postgres, Redis"],
   ["docs/", "PRD, architecture, specs, build plan, licensing"],
+];
+
+const CONTRIB: [string, string, string][] = [
+  ["01", "Add a pack", "Your country × category: licences, label rules, tax, channels. At least 10 rules, each with a source URL and as-of date, reviewed by someone from that market."],
+  ["02", "Sharpen a skill", "Replace adjectives with numbers. Real thresholds, decision rules and approval text from running a brand."],
+  ["03", "Add a verified supplier", "Manufacturers, labs and packaging vendors you have worked with — with licence numbers anyone can verify."],
 ];
 
 export default function OssPage() {
   return (
     <>
-      <Header dark />
       <main className="flex-1">
-        <section className="bg-ink text-paper">
-          <div className="container-x py-16 sm:py-24 grid lg:grid-cols-2 gap-12">
-            <div>
-              <div className="eyebrow text-saffron">MIT · self-host</div>
-              <h1 className="display text-6xl sm:text-7xl mt-4">Own the whole <em className="text-saffron">company.</em></h1>
-              <p className="mt-5 text-paper/70 text-lg max-w-lg">Everything is open: the agents, the skills, the compliance packs, the MCP servers and this web app. Run it on your laptop or your own cloud.</p>
-              <a href={SITE.repoUrl} target="_blank" rel="noreferrer" className="btn btn-saffron mt-8">Star on GitHub ↗</a>
+        <section className="relative isolate overflow-hidden bg-blue text-white">
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(60%_80%_at_12%_8%,#0816c9_0%,#0816c9_40%,transparent_100%)]" />
+          <PixelField seed={19} />
+          <Rails />
+          <Header tone="blue" />
+          <div className="wrap grid gap-12 pb-20 pt-12 lg:grid-cols-[1fr_1fr] lg:pt-20">
+            <div className="flex flex-col gap-6">
+              <p className="label text-sm text-white/60">MIT · SELF-HOST</p>
+              <h1 className="display text-[34px] sm:text-[52px] leading-[1.05] text-white/60">Own the whole<br /><Hl><span className="text-white">company</span></Hl></h1>
+              <p className="max-w-md text-base leading-[1.6]">The agents, skills, compliance packs, MCP servers and this web app are all open. Run it on your laptop or your own cloud.</p>
+              <a href={SITE.repoUrl} target="_blank" rel="noreferrer" className="btn btn-white self-start">Star on GitHub ↗</a>
             </div>
-            <div className="space-y-5">
-              <CopyCommand label="1 · Start Paperclip (Node 20+, non-root user)" command="npx paperclipai onboard --yes" />
-              <CopyCommand label="2 · Import Mogul OS" command={SITE.importCommand} />
-              <CopyCommand label="…or run everything with Docker" command={`git clone ${SITE.repoUrl} && cd mogulos && cp .env.example .env && docker compose -f deploy/docker-compose.yml --profile core up`} />
-              <p className="text-sm text-paper/60">Then open Paperclip, set your brand variables and give the Brand CEO its first task: <i>&ldquo;Create our brand kit for &lt;your product idea&gt;&rdquo;</i>.</p>
+            <div className="flex flex-col gap-8 border border-white/20 bg-white/10 p-5 backdrop-blur-[10px]">
+              <CopyCommand agents={false} label="1 · Start Paperclip (Node 20+, non-root user)" command="npx paperclipai onboard --yes" />
+              <CopyCommand agents={false} label="2 · Import Mogul OS" command={SITE.importCommand} />
+              <CopyCommand label="…or run everything with Docker" command="docker compose -f deploy/docker-compose.yml --profile core up" />
             </div>
           </div>
+          <PixelBand top="#1230f2" bottom="#ffffff" seed={23} />
         </section>
-        <section className="container-x py-16 sm:py-20 grid lg:grid-cols-2 gap-12">
+
+        <section className="wrap grid gap-12 py-20 lg:grid-cols-[1fr_1fr] lg:py-28">
           <div>
-            <h2 className="display text-5xl">What&apos;s inside</h2>
-            <ul className="mt-6 divide-y divide-dashed divide-line border-y border-line">
+            <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">What&apos;s Inside</h2>
+            <div className="mt-10 border border-line">
               {TREE.map(([p, d]) => (
-                <li key={p} className="py-3.5 flex gap-4"><code className="font-mono text-sm w-24 shrink-0 text-saffron">{p}</code><span className="text-sm text-muted">{d}</span></li>
+                <div key={p} className="grid grid-cols-[110px_1fr] border-b border-line last:border-b-0">
+                  <div className="flex items-center border-r border-line bg-paper-2 px-4 py-4 label text-sm text-blue">{p}</div>
+                  <div className="px-4 py-4 text-sm text-ink/70">{d}</div>
+                </div>
+              ))}
+            </div>
+            <dl className="mt-10 flex gap-10">
+              {([["Teams", COUNTS.teams], ["Agents", COUNTS.agents], ["Skills", COUNTS.skills]] as const).map(([l, n]) => (
+                <div key={l}><dd className="display text-[48px] leading-none text-ink">{n}</dd><dt className="mt-4 text-base text-muted">{l}</dt></div>
+              ))}
+            </dl>
+          </div>
+          <div id="contribute" className="scroll-mt-6">
+            <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">Contribute</h2>
+            <ul className="mt-10 grid gap-4">
+              {CONTRIB.map(([n, t, d]) => (
+                <li key={t} className="hatch-card">
+                  <div className="hatch-face flex gap-4 border border-line bg-white p-5">
+                    <span className="relative flex size-[52px] shrink-0 items-center justify-center border border-ink/60 bg-white label text-sm text-blue"><Nubs />{n}</span>
+                    <div>
+                      <p className="display text-xl text-ink">{t}</p>
+                      <p className="mt-2 text-sm text-ink/60">{d}</p>
+                    </div>
+                  </div>
+                </li>
               ))}
             </ul>
-            <div className="mt-6 grid grid-cols-3 gap-3">
-              {[["teams", COUNTS.teams], ["agents", COUNTS.agents], ["skills", COUNTS.skills]].map(([k, v]) => (
-                <div key={k} className="ledger p-4 text-center"><div className="display text-5xl">{v}</div><div className="font-mono text-xs text-muted">{k}</div></div>
-              ))}
+            <div id="disclaimer" className="mt-10 scroll-mt-6 border-l-2 border-blue pl-4 text-sm text-ink/70">
+              <b className="text-ink">Disclaimer.</b> Mogul OS is not legal, tax or regulatory advice. Agents prepare the work; humans decide. Every compliance finding shows its source and date, and unverified rules are labelled.
             </div>
-          </div>
-          <div id="contribute" className="scroll-mt-20">
-            <h2 className="display text-5xl">Contribute</h2>
-            <div className="mt-6 space-y-3">
-              {[
-                ["Add a pack", "Your country × category: licences, label rules, tax, channels. At least 10 rules, each with a source URL and as-of date, reviewed by someone from that market. Run /new-pack in Claude Code."],
-                ["Sharpen a skill", "Replace adjectives with numbers. Real thresholds, decision rules and approval text from running a brand."],
-                ["Add a verified supplier", "Manufacturers, labs and packaging vendors you have actually worked with — with licence numbers we can verify."],
-              ].map(([t, d]) => (
-                <div key={t} className="ledger p-5"><div className="font-semibold">{t}</div><p className="text-sm text-muted mt-1">{d}</p></div>
-              ))}
+            <div id="privacy" className="mt-6 scroll-mt-6 border-l-2 border-line pl-4 text-sm text-ink/70">
+              <b className="text-ink">Privacy.</b> Self-hosted, your brand data never leaves your instance. On this site, kits are stored only to show them back to you; we use privacy-friendly analytics when enabled and never sell data.
             </div>
-            <p id="disclaimer" className="mt-8 text-sm text-muted scroll-mt-20"><b className="text-ink">Disclaimer.</b> Mogul OS is not legal, tax or regulatory advice. Agents prepare the work; humans decide. Every compliance finding shows its source and date, and unverified rules are labelled.</p>
           </div>
         </section>
       </main>

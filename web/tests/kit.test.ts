@@ -38,3 +38,17 @@ describe("generateKit (engine only)", () => {
     expect(sections.find((s) => s.key === "channels")!.markdown).not.toContain("Quick commerce");
   });
 });
+
+describe("engineNames", () => {
+  it("never returns undefined parts for any idea", async () => {
+    const { engineNames } = await import("../lib/kit/names");
+    const { CATEGORIES } = await import("../lib/catalog");
+    const ideas = ["Protein coffee for gym-goers", "Ashwagandha sleep gummies", "Millet cookies", "x y z", "Fragrance-free sunscreen for oily skin", "Linen co-ords"];
+    for (const c of CATEGORIES)
+      for (const idea of ideas)
+        for (const n of engineNames(idea, c)) {
+          expect(n.name).not.toMatch(/undefined|NaN/);
+          expect(n.name.length).toBeGreaterThan(2);
+        }
+  });
+});

@@ -221,7 +221,7 @@ export const KitStatus = z.enum(["queued", "generating", "complete", "failed"]);
 
 export const WaitlistInput = z.object({
   email: z.string().trim().toLowerCase().email("Enter a valid email"),
-  plan: z.enum(["starter", "growth", "scale"]),
+  plan: z.enum(["starter", "growth", "scale", "updates"]),
   currency: z.enum(["INR", "USD"]),
 });
 

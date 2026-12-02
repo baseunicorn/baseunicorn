@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { KitView } from "@/components/kit-view";
 import { authEnabled, currentUserId } from "@/lib/auth";
@@ -24,9 +25,9 @@ export default async function KitPage({ params }: { params: Promise<{ id: string
   const order = sectionOrder(kit.input).map((key) => ({ key, ...SECTION_META[key] }));
   return (
     <>
-      <Header dark />
       <main className="flex-1">
         <KitView
+          header={<Header tone="blue" />}
           id={kit.stateless ? kit.id : kit.shareSlug}
           title={kit.title}
           input={kit.input}
@@ -40,6 +41,7 @@ export default async function KitPage({ params }: { params: Promise<{ id: string
           aiEnabled={hasAI()}
         />
       </main>
+      <Footer />
     </>
   );
 }
