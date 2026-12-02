@@ -8,7 +8,11 @@
 import packsData from "./generated/packs.json";
 import type { Finding, LabelCheckResult, LabelJson, ListingJson, Pack, PackRule } from "./schemas";
 
-export const PACKS = packsData as unknown as Pack[];
+/** Packs compiled at build time. MCP servers can swap in packs read live from YAML with setPacks(). */
+export let PACKS = packsData as unknown as Pack[];
+export function setPacks(packs: Pack[]) {
+  PACKS = packs;
+}
 export const DISCLAIMER =
   "Automated check, not legal advice. Rules marked unverified must be confirmed with a regulatory consultant before you print or list.";
 

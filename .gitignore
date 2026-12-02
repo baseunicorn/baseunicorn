@@ -10,3 +10,4 @@ dist
 coverage
 mcp/**/dist
 mcp/brand-graph/prisma/*.db*
+mcp/brand-graph/src/generated
