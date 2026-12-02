@@ -1,6 +1,6 @@
 import { currentUserId } from "@/lib/auth";
 import { fail, json, zodFail } from "@/lib/http";
-import { enqueueKit, useQueue } from "@/lib/queue";
+import { enqueueKit, queueEnabled } from "@/lib/queue";
 import { KitInput } from "@/lib/schemas";
 import { createKit } from "@/lib/store";
 
@@ -16,6 +16,6 @@ export async function POST(req: Request) {
   const parsed = KitInput.safeParse(body);
   if (!parsed.success) return zodFail(parsed.error);
   const kit = await createKit(parsed.data, await currentUserId());
-  if (!kit.stateless && useQueue()) await enqueueKit(kit.id);
+  if (!kit.stateless && queueEnabled()) await enqueueKit(kit.id);
   return json({ id: kit.stateless ? kit.id : kit.shareSlug, stateless: kit.stateless }, 201);
 }

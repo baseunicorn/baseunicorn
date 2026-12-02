@@ -48,6 +48,9 @@ export function buildCostModel(opts: {
   codShare?: number; // %
   rtoRate?: number; // %
   adShare?: number; // %
+  /** Per-unit overrides from real quotes (local currency). */
+  productCost?: number;
+  packagingCost?: number;
 }): CostModel {
   const { country, category } = opts;
   const mrpSuggested = !opts.mrp;
@@ -55,8 +58,8 @@ export function buildCostModel(opts: {
   const t = taxRateFor(country, category) / 100;
   const net = (price: number) => (country.taxInclusive ? price / (1 + t) : price);
 
-  const product = mrp * category.cogsShare;
-  const packaging = mrp * category.packShare;
+  const product = opts.productCost !== undefined && opts.productCost >= 0 ? opts.productCost : mrp * category.cogsShare;
+  const packaging = opts.packagingCost !== undefined && opts.packagingCost >= 0 ? opts.packagingCost : mrp * category.packShare;
   const inbound = (product + packaging) * 0.03;
   const landed = product + packaging + inbound;
   const unitsPerOrder = 1.3;
@@ -143,8 +146,12 @@ export function buildCostModel(opts: {
       note: `40% of a ${formatMoney(budget, country)} launch budget goes to the first batch. The rest covers testing, licences, design, the store and the first 60 days of marketing.`,
     },
     assumptions: [
-      { label: "Product cost", value: `${Math.round(category.cogsShare * 100)}% of MRP`, note: `Typical target for ${category.name.toLowerCase()}. Replace with your CM quote.` },
-      { label: "Packaging + labelling", value: `${Math.round(category.packShare * 100)}% of MRP`, note: "Replace with packaging RFQ quotes." },
+      opts.productCost !== undefined
+        ? { label: "Product cost", value: formatMoney(product, country), note: "Your figure." }
+        : { label: "Product cost", value: `${Math.round(category.cogsShare * 100)}% of MRP`, note: `Typical target for ${category.name.toLowerCase()}. Replace with your CM quote.` },
+      opts.packagingCost !== undefined
+        ? { label: "Packaging + labelling", value: formatMoney(packaging, country), note: "Your figure." }
+        : { label: "Packaging + labelling", value: `${Math.round(category.packShare * 100)}% of MRP`, note: "Replace with packaging RFQ quotes." },
       { label: "Inbound freight", value: "3% of product + packaging", note: "CM to warehouse." },
       { label: `${country.taxName}`, value: `${Math.round(t * 1000) / 10}% ${country.taxInclusive ? "(inside the shelf price)" : "(added at checkout)"}`, note: country.code === "IN" ? "Assumed rate — confirm the HSN code and rate with your CA." : "Confirm with your accountant." },
       { label: "Ad spend (D2C)", value: `${Math.round(adShare * 100)}% of revenue`, note: "Early-stage blended figure. Your real CAC replaces this after 30 days." },

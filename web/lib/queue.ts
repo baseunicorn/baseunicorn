@@ -7,7 +7,7 @@ import IORedis from "ioredis";
 import { hasDb } from "./db";
 
 export const KIT_QUEUE = "kit-generation";
-export const useQueue = () => Boolean(process.env.REDIS_URL) && hasDb() && process.env.KIT_QUEUE !== "inline";
+export const queueEnabled = () => Boolean(process.env.REDIS_URL) && hasDb() && process.env.KIT_QUEUE !== "inline";
 
 let queue: Queue | null = null;
 export function redis() {

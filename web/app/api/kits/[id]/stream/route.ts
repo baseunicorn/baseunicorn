@@ -1,5 +1,5 @@
 import { generateKit } from "@/lib/kit/generate";
-import { enqueueKit, useQueue } from "@/lib/queue";
+import { enqueueKit, queueEnabled } from "@/lib/queue";
 import { runKit } from "@/lib/run-kit";
 import type { KitSection } from "@/lib/schemas";
 import { claimForGeneration, getKit } from "@/lib/store";
@@ -31,12 +31,12 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
         } else if (kit.status === "complete" || kit.status === "failed") {
           kit.sections.forEach(sendSection);
           send("done", { status: kit.status });
-        } else if (!useQueue() && (await claimForGeneration(kit.id))) {
+        } else if (!queueEnabled() && (await claimForGeneration(kit.id))) {
           kit.sections.forEach(sendSection);
           await runKit(kit, sendSection);
           send("done", { status: "complete" });
         } else {
-          if (useQueue() && kit.status === "queued") await enqueueKit(kit.id);
+          if (queueEnabled() && kit.status === "queued") await enqueueKit(kit.id);
           // Someone else (worker or another request) is generating: poll the database.
           const deadline = Date.now() + 85_000;
           while (Date.now() < deadline) {

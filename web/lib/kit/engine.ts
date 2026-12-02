@@ -5,7 +5,7 @@
 import suppliersData from "../generated/suppliers.json";
 import { type Category, type Country, formatMoney } from "../catalog";
 import { checkLabel, DISCLAIMER, PACKS, requiredLicences, resolvePacks, isLabelRule } from "../compliance";
-import type { BrandInput, IdeaInput, KitInput, LabelCheckResult, Supplier } from "../schemas";
+import type { BrandInput, KitInput, LabelCheckResult, Supplier } from "../schemas";
 import type { AiKitDraft } from "./ai";
 import { type CostModel } from "./costing";
 import { keywords } from "./names";
@@ -33,6 +33,37 @@ export type Spec = AiKitDraft["spec"] & { makerType: string; shelfLife: string; 
 
 const productNoun = (input: KitInput) => (input.path === "idea" ? input.idea : input.productName);
 
+const FORMAT_HINTS: [RegExp, RegExp][] = [
+  [/\b(coffee|shake|whey|protein|powder|mix|latte|creatine|collagen|electrolyte)/i, /powder|mix/i],
+  [/\bgumm/i, /gumm/i],
+  [/\b(drink|shot|juice|beverage|soda|tonic|kombucha|water)/i, /beverage|liquid|rtd|shot/i],
+  [/\b(cookie|bar|snack|chips|crisps|bites|granola|namkeen|makhana)/i, /snack/i],
+  [/\b(spread|butter|sauce|jam|pickle|chutney|dip)/i, /spread|sauce/i],
+  [/\b(oil)/i, /oil/i],
+  [/\b(serum)/i, /serum/i],
+  [/\b(cream|lotion|moisturi[sz]er|balm)/i, /cream|lotion/i],
+  [/\b(sunscreen|spf)/i, /sunscreen/i],
+  [/\b(shampoo|conditioner|hair)/i, /hair|shampoo/i],
+  [/\b(tea|infusion|kadha)/i, /tea/i],
+  [/\b(capsule|tablet|pill|softgel)/i, /capsule|tablet/i],
+  [/\b(tee|t-shirt|shirt|hoodie)/i, /tee/i],
+  [/\b(earbud|headphone|speaker|audio)/i, /audio/i],
+  [/\b(charger|power ?bank|cable)/i, /charger|power/i],
+  [/\b(treat|chew)/i, /treat/i],
+];
+
+/** Pick the category format that best matches the idea text (falls back to the category default). */
+export function pickFormat(text: string, category: Category): string {
+  for (const [idea, fmt] of FORMAT_HINTS) {
+    if (idea.test(text)) {
+      const hit = category.formats.find((f) => fmt.test(f));
+      if (hit) return hit;
+    }
+  }
+  const words = keywords(text);
+  return category.formats.find((f) => words.some((w) => f.toLowerCase().includes(w))) ?? category.formats[0];
+}
+
 export function engineSummary(input: KitInput, country: Country, category: Category): Summary {
   const kw = keywords(productNoun(input));
   const thing = productNoun(input).replace(/\.$/, "");
@@ -47,7 +78,7 @@ export function engineSummary(input: KitInput, country: Country, category: Categ
   } as Record<string, string>;
   return {
     headline: `${thing} for ${country.name === "Somewhere else" ? "your market" : country.name}, positioned in ${category.name.toLowerCase()}.`,
-    product: `${thing}${input.path === "idea" && input.details ? ` — ${input.details.slice(0, 220)}` : ""}. First SKU in a ${category.formats[0].toLowerCase()} format, built to be repeat-purchased.`,
+    product: `${thing}${input.path === "idea" && input.details ? ` — ${input.details.slice(0, 220)}` : ""}. First SKU in a ${pickFormat(productNoun(input), category).toLowerCase()} format, built to be repeat-purchased.`,
     customer: customer[category.slug] ?? `Online-first 22–40-year-old shoppers in ${country.name === "Somewhere else" ? "your market" : country.name} who already buy ${category.name.toLowerCase()} and want a better option`,
     pains: [
       `Current ${kw[0] ?? "options"} are either generic or overpriced for what is inside`,
@@ -86,13 +117,13 @@ export function engineSpec(input: KitInput, category: Category, model: CostModel
       { label: "Channels", value: input.channels.join(", ") || "not provided" },
     ];
     return {
-      format: category.formats[0], packSize: input.netQuantity || "—", components: [], tests: category.tests,
+      format: pickFormat(`${input.productName} ${input.description}`, category), packSize: input.netQuantity || "—", components: [], tests: category.tests,
       openQuestions: ["Is the current COA less than 6 months old?", "Who owns the formula — you or the manufacturer?", "What is the reorder lead time and MOQ?"],
       makerType: category.makerType, shelfLife: category.shelfLifeMonths ? `${category.shelfLifeMonths} months (typical)` : "n/a", facts,
     };
   }
   return {
-    format: category.formats[0],
+    format: pickFormat(productNoun(input), category),
     packSize: category.slug === "supplements" ? "30 servings (one month)" : category.slug === "food-beverage" ? "Single-serve + 6-pack" : "Standard retail size",
     components: [
       { item: "Core product", spec: `${productNoun(input)}`, note: `Target cost ${f(model.unit.product)} per unit` },
