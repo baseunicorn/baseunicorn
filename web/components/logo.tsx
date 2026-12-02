@@ -1,10 +1,16 @@
 const CROWN = ["#...#...#", "##.###.##", "#########", "#########", "#########", ".........", "#########"];
 
 /** Pixel crown mark — the board's seal. */
-export function LogoMark({ className = "h-6 w-6" }: { className?: string }) {
+export function LogoMark({ className = "h-6 w-6", plain = false }: { className?: string; plain?: boolean }) {
   return (
     <svg viewBox="-0.5 -1.5 10 10" className={className} aria-hidden="true" shapeRendering="crispEdges">
-      {CROWN.flatMap((row, y) => [...row].map((c, x) => (c === "#" ? <rect key={`${x}-${y}`} x={x} y={y} width="1.02" height="1.02" fill="currentColor" /> : null)))}
+      <defs>
+        <linearGradient id="mogul-signal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#a79bff" />
+          <stop offset="1" stopColor="#3ee6ff" />
+        </linearGradient>
+      </defs>
+      {CROWN.flatMap((row, y) => [...row].map((c, x) => (c === "#" ? <rect key={`${x}-${y}`} x={x} y={y} width="1.02" height="1.02" fill={plain ? "currentColor" : "url(#mogul-signal)"} /> : null)))}
     </svg>
   );
 }

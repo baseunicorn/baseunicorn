@@ -135,7 +135,7 @@ export function KitView(props: {
             </div>
           </div>
         </div>
-        <PixelBand top="#1230f2" bottom="#ffffff" seed={12} />
+        <PixelBand top="#07080f" bottom="#ffffff" seed={12} />
       </section>
 
       {props.stateless && (
