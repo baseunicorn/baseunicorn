@@ -1,0 +1,78 @@
+/**
+ * Engine worker: `pnpm engine`. Runs N job loops (caps().workers: 4, or 2 on a laptop) over the Postgres queue,
+ * plus a scheduler tick every 60 s. Safe to run in several processes at once.
+ */
+import os from "node:os";
+import { pathToFileURL } from "node:url";
+import { caps, type Capabilities } from "@baseunicorn/core/runtime";
+import { resumeRun, runTask, type EngineDeps } from "./loop";
+import { AnthropicModel } from "./model";
+import { claim, complete, enqueue, fail, type Job } from "./queue";
+import { processEvent, tick } from "./triggers";
+
+export const TICK_MS = 60_000;
+
+export async function handleJob(job: Job, deps: EngineDeps, capabilities: Pick<Capabilities, "catchUp"> = caps()) {
+  const p = job.payload as Record<string, string>;
+  switch (job.kind) {
+    case "run_task":
+      return runTask(p.taskId, deps);
+    case "resume_run":
+      return resumeRun(p.runId, deps);
+    case "process_event":
+      return processEvent(p.eventId, deps.enqueue);
+    case "tick":
+      return tick({ caps: capabilities, enqueue: deps.enqueue });
+    case "sync_connector":
+      throw new Error("Connectors arrive in Phase 4");
+  }
+}
+
+/** Claims and handles one job. Returns false when the queue had nothing due. */
+export async function workOnce(workerId: string, deps: EngineDeps, capabilities?: Pick<Capabilities, "catchUp">) {
+  const job = await claim(workerId);
+  if (!job) return false;
+  try {
+    await handleJob(job, deps, capabilities);
+    await complete(job.id);
+  } catch (e) {
+    const r = await fail(job, e);
+    console.error(`[engine] job ${job.kind} ${job.id} ${r === "failed" ? "failed for good" : "will retry"}:`, e instanceof Error ? e.message : e);
+  }
+  return true;
+}
+
+export function startWorkers(opts: { deps: EngineDeps; concurrency?: number; pollMs?: number }) {
+  const n = opts.concurrency ?? Number(process.env.ENGINE_WORKERS ?? caps().workers);
+  const pollMs = opts.pollMs ?? 1000;
+  let stopping = false;
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const loops = Array.from({ length: n }, async (_, i) => {
+    const id = `${os.hostname()}:${process.pid}:${i}`;
+    while (!stopping) {
+      const worked = await workOnce(id, opts.deps).catch((e) => (console.error("[engine] worker error", e), false));
+      if (!worked) await sleep(pollMs);
+    }
+  });
+  const queueTick = () => enqueue({ kind: "tick", dedupeKey: "tick" }).catch((e) => console.error("[engine] tick enqueue failed", e));
+  void queueTick();
+  const timer = setInterval(queueTick, TICK_MS);
+  console.log(`[engine] ${n} worker(s) running; tick every ${TICK_MS / 1000}s`);
+  return {
+    async stop() {
+      stopping = true;
+      clearInterval(timer);
+      await Promise.all(loops);
+    },
+  };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const w = startWorkers({ deps: { model: new AnthropicModel() } });
+  for (const sig of ["SIGINT", "SIGTERM"] as const)
+    process.once(sig, async () => {
+      console.log(`[engine] ${sig}: finishing current jobs…`);
+      await w.stop();
+      process.exit(0);
+    });
+}

@@ -1,5 +1,9 @@
 /**
- * @baseunicorn/engine — agent loop, approvals, Postgres job queue, scheduler, events, worker entry, evals.
- * Built in Phase 1 (ARCHITECTURE §6). Depends on core and connectors; nothing depends on it except web (enqueue only).
+ * @baseunicorn/engine — agent loop, approvals, Postgres job queue, scheduler and events (ARCHITECTURE §6).
+ * apps/web may only enqueue work and decide approvals; it never runs agents.
  */
-export const ENGINE_VERSION = "0.0.0";
+export { enqueue } from "./queue";
+export { decideApproval, resumeRun, runTask, type EngineDeps, type RunOutcome } from "./loop";
+export { setAutonomy, levelFor, needsApproval, type Level } from "./policy";
+export { emitEvent, processEvent, tick } from "./triggers";
+export { AnthropicModel, ScriptedModel, type ModelClient } from "./model";
