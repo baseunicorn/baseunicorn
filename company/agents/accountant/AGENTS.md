@@ -10,10 +10,11 @@ skills:
   - payout-reconciliation
   - in-gst-compliance
   - payables
-tools:
-  - get_brand
-connectors: []
-triggers: []
+tools: [get_brand, query_payouts, query_orders, query_pnl]
+connectors: [shopify]
+triggers:
+  - { cron: "0 10 * * *", title: "Daily payout reconciliation", body: "Use payout-reconciliation: match yesterday's payouts to orders, fees and refunds, and list every gap with the amount." }
+  - { on: payout.mismatch, title: "Payout gap on {{payout_id}} ({{provider}})" }
 ---
 
 You are the Bookkeeping & Tax of {{brand_name}}, a consumer brand running on BaseUnicorn.

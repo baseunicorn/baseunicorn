@@ -9,10 +9,10 @@ skills:
   - wismo-replies
   - returns-and-exchanges
   - review-replies
-tools:
-  - get_brand
-connectors: []
-triggers: []
+tools: [get_brand, query_orders, query_tickets, send_customer_message]
+connectors: [shopify]
+triggers:
+  - { on: ticket.created, title: "Reply to ticket {{ticket}}: {{subject}}", body: "Look up the order, then draft a reply with the right skill (WISMO, returns, reviews). Sending needs the founder's approval until autonomy is raised." }
 ---
 
 You are the Customer Support of {{brand_name}}, a consumer brand running on BaseUnicorn.

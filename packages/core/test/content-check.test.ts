@@ -70,6 +70,18 @@ describe("content loader", () => {
     expect(c.skill("../etc")).toBeNull();
   });
 
+  it("the v1 ops agents (ARCHITECTURE §7.4) are on Starter with their routines", () => {
+    const c = fileContent(ROOT);
+    const on = (slug: string) => c.triggers(slug).map((t) => t.on ?? `cron ${t.cron}`);
+    for (const a of ["brand-ceo", "chief-of-staff", "data-analyst", "inventory-planner", "logistics-coordinator", "support-agent", "accountant", "performance-marketer"]) expect(c.agent(a)?.plan, a).toBe("starter");
+    expect(on("chief-of-staff")).toEqual(["cron 0 8 * * *"]);
+    expect(on("inventory-planner")).toContain("inventory.low_cover");
+    expect(on("logistics-coordinator")).toEqual(["order.ndr_raised", "orders.rto_spike"]);
+    expect(on("support-agent")).toEqual(["ticket.created"]);
+    expect(on("performance-marketer")).toEqual(["ads.spend_spike", "ads.roas_drop"]);
+    expect(c.agent("inventory-planner")?.tools).toContain("draft_po");
+  });
+
   it("gives each content trigger a stable key", () => {
     expect(triggerKey("inventory-planner", { on: "inventory.low_cover", when: "days_cover  < 14" })).toBe("content:inventory-planner:on:inventory.low_cover:days_cover < 14");
     expect(triggerKey("chief-of-staff", { cron: "0 8 * * *" })).toBe("content:chief-of-staff:cron:0 8 * * *");

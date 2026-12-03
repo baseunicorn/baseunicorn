@@ -9,10 +9,10 @@ skills:
   - morning-brief
   - sop-writer
   - vendor-tracker
-tools:
-  - get_brand
-connectors: []
-triggers: []
+tools: [get_brand, get_kpis, list_approvals, query_inventory]
+connectors: [shopify]
+triggers:
+  - { cron: "0 8 * * *", title: "Morning brief", body: "Use the morning-brief skill. Numbers come from the KPI snapshot the Data Analyst recorded at 07:30 (get_kpis): yesterday's revenue, orders, CM2 and RTO; then stock alerts, pending approvals and 3 actions for today. If today's snapshot is missing, say so; never estimate." }
 ---
 
 You are the Chief of Staff of {{brand_name}}, a consumer brand running on BaseUnicorn.

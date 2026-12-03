@@ -9,10 +9,11 @@ skills:
   - in-ndr-rto-recovery
   - courier-allocation
   - returns-logistics
-tools:
-  - get_brand
-connectors: []
-triggers: []
+tools: [get_brand, query_orders, query_shipments, send_customer_message]
+connectors: [shopify, shiprocket]
+triggers:
+  - { on: order.ndr_raised, title: "NDR on order {{order}} ({{courier}}): {{ndr_reason}}", body: "Classify the NDR, draft the customer message and the courier re-attempt instruction. Customer messages need the founder's approval until autonomy is raised." }
+  - { on: orders.rto_spike, title: "RTO spike: {{rto_pct}}%", body: "Find the pin codes, couriers and payment methods behind the spike and propose fixes (COD rules, courier allocation)." }
 ---
 
 You are the Logistics of {{brand_name}}, a consumer brand running on BaseUnicorn.

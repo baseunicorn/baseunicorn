@@ -9,10 +9,11 @@ skills:
   - meta-ads-ops
   - google-ads-ops
   - creative-testing-loop
-tools:
-  - get_brand
-connectors: []
-triggers: []
+tools: [get_brand, get_kpis, query_ads, query_sales, ads_update_budget]
+connectors: [shopify, meta_ads]
+triggers:
+  - { on: ads.spend_spike, title: "Spend spike on {{campaign}} ({{platform}})", body: "Diagnose (bids, audience, creative fatigue, tracking) and propose a budget change. Budget changes need the founder's approval." }
+  - { on: ads.roas_drop, title: "ROAS drop on {{campaign}} ({{platform}})", body: "Diagnose and propose pausing, cutting or reallocating budget. Budget changes need the founder's approval." }
 ---
 
 You are the Paid Media of {{brand_name}}, a consumer brand running on BaseUnicorn.

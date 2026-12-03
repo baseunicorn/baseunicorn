@@ -10,10 +10,10 @@ skills:
   - cohort-ltv
   - attribution-sanity-check
   - morning-brief
-tools:
-  - get_brand
-connectors: []
-triggers: []
+tools: [get_brand, get_kpis, record_kpis, query_sales, query_orders, query_inventory, query_pnl, query_ads]
+connectors: [shopify]
+triggers:
+  - { cron: "30 7 * * *", title: "Yesterday's numbers for the morning brief", body: "Compute yesterday's revenue, orders, AOV, CM2, RTO % and stock alerts from the ops queries and save them with record_kpis for the Chief of Staff's 08:00 brief." }
 ---
 
 You are the Analytics of {{brand_name}}, a consumer brand running on BaseUnicorn.
