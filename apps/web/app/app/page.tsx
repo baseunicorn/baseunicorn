@@ -28,7 +28,7 @@ export default async function AppHome() {
       <div className="wrap pb-24">
         <h2 className="display text-[28px] text-ink">Companies</h2>
         <ul className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {brands.length === 0 && <li className="border border-dashed border-line p-6 text-sm text-ink/60 sm:col-span-2">No brands yet. Open a kit and press <b className="text-ink">Hire your company</b> to save it as a brand.</li>}
+          {brands.length === 0 && <li className="border border-dashed border-line p-6 text-sm text-ink/60 sm:col-span-2">No brands yet. Open a kit and press <b className="text-ink">Save as my brand</b> to save it as a brand.</li>}
           {brands.map((b) => (
             <li key={b.id} className="hatch-card">
               <Link href={`/app/brand/${b.id}`} className="hatch-face flex h-[92px] items-center gap-4 border border-line bg-white px-5">

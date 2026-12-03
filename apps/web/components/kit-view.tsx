@@ -109,7 +109,7 @@ export function KitView(props: {
           <h1 className="display mt-5 text-[32px] sm:text-[52px] leading-[1.02] text-white text-balance max-w-4xl">{props.title}</h1>
           <div className="mt-8 flex flex-wrap gap-2 no-print">
             <button onClick={hire} disabled={status !== "complete" || hireBusy || props.ownedByOther} className="btn btn-white">
-              {hireBusy ? "Setting up…" : "Hire your company →"}
+              {hireBusy ? "Saving…" : "Save as my brand →"}
             </button>
             <button
               onClick={async () => {
@@ -202,11 +202,11 @@ export function KitView(props: {
             <div className="relative grid gap-6 px-6 py-10 sm:px-10 md:grid-cols-[1.4fr_1fr] md:items-center">
               <div>
                 <p className="label text-sm text-white/50">NEXT</p>
-                <h2 className="display mt-2 text-[30px] sm:text-[40px] leading-[1.05]">Hire the company that runs {brandName}</h2>
-                <p className="mt-3 text-sm text-white/70 max-w-lg">Save this kit as your brand. Your AI team (12 departments, 34 agents) is coming soon: the Brand CEO will turn the 30-day plan into work, and you approve every irreversible step.</p>
+                <h2 className="display mt-2 text-[30px] sm:text-[40px] leading-[1.05]">Save {brandName} as your brand</h2>
+                <p className="mt-3 text-sm text-white/70 max-w-lg">Keep this kit in a free account. Your AI team is in early access: when it is switched on for your brand, it turns the 30-day plan into work, and you approve every step that spends money or speaks for you.</p>
               </div>
               <div className="flex md:justify-end">
-                <button onClick={hire} disabled={hireBusy || props.ownedByOther} className="btn btn-white btn-lg">Hire your company →</button>
+                <button onClick={hire} disabled={hireBusy || props.ownedByOther} className="btn btn-white btn-lg">Save as my brand →</button>
               </div>
             </div>
           </div>
@@ -214,7 +214,7 @@ export function KitView(props: {
       )}
 
       {hireOpen && (
-        <div className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] grid place-items-center p-4" onClick={() => setHireOpen(false)} role="dialog" aria-modal="true" aria-label="Hire your company">
+        <div className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] grid place-items-center p-4" onClick={() => setHireOpen(false)} role="dialog" aria-modal="true" aria-label="Save as my brand">
           <div className="w-full max-w-xl border border-ink bg-white p-6 sm:p-8 shadow-[8px_8px_0_0_#010101]" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-4">
               <h3 className="display text-[28px] text-ink">Coming soon</h3>
