@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import * as yaml from "js-yaml";
 import { Pack, PackRule } from "../../../web/lib/schemas";
 
-export const repoRoot = () => process.env.MOGULOS_ROOT ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+export const repoRoot = () => process.env.BASEUNICORN_ROOT ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 
 const iso = (v: unknown) => (v instanceof Date ? v.toISOString().slice(0, 10) : v === undefined || v === null ? undefined : String(v));
 

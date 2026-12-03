@@ -5,6 +5,7 @@ import type { AuditData, ChannelPlan, ComplianceData, LaunchPlan, Positioning, S
 import { buildCostModel, type CostModel } from "@/lib/kit/costing";
 import type { NameOption } from "@/lib/kit/names";
 import type { KitInput, KitSection } from "@/lib/schemas";
+import { MoneyBar } from "./money-bar";
 
 const Bullets = ({ items }: { items: string[] }) => (
   <ul className="space-y-1.5">
@@ -124,6 +125,9 @@ export function CostingView({ d, input }: { d: CostModel; input: KitInput }) {
     });
   }, [d, edited, mrp, product, pack, ads, country, category, input]);
   const f = (x: number) => formatMoney(x, country);
+  const [pick, setPick] = useState<string | null>(null);
+  const best = [...m.channels].sort((a, b) => b.cm2 - a.cm2)[0];
+  const sel = m.channels.find((c) => c.key === pick) ?? best;
   const verdict = { healthy: "bg-mint-soft text-mint", thin: "bg-amber-soft text-amber", loss: "bg-rose-soft text-rose" } as const;
   const inp = (v: string, set: (s: string) => void, label: string, prefix?: string, suffix?: string) => (
     <label className="block">
@@ -149,9 +153,24 @@ export function CostingView({ d, input }: { d: CostModel; input: KitInput }) {
         {d.mrpSuggested && !edited && <span className="text-amber">MRP suggested — you didn&apos;t set one</span>}
         {edited && <button onClick={() => { setMrp(String(d.mrp)); setProduct(String(d.unit.product)); setPack(String(d.unit.packaging)); setAds("25"); }} className="text-blue underline no-print">reset</button>}
       </div>
+      <div className="border border-line p-4 sm:p-5">
+        <p className="label text-xs uppercase text-ink/50">Where your {f(m.mrp)} goes, by sales channel</p>
+        <div role="radiogroup" aria-label="Sales channel" className="mt-3 flex flex-wrap gap-2 no-print">
+          {m.channels.map((c) => (
+            <button key={c.key} type="button" role="radio" aria-checked={c.key === sel.key} onClick={() => setPick(c.key)} className={`flex items-center gap-2 border px-3 py-2 text-sm transition-colors ${c.key === sel.key ? "border-ink bg-ink text-white" : "border-line hover:border-ink"}`}>
+              {c.channel}
+              <span className={`label text-xs ${c.key === sel.key ? "text-white/70" : c.cm2 < 0 ? "text-rose" : "text-blue"}`}>{c.cm2 < 0 ? `−${f(-c.cm2)}` : f(c.cm2)}</span>
+            </button>
+          ))}
+        </div>
+        <p className="mt-4 text-[15px] text-pretty">
+          Sell one on <b>{sel.channel}</b> and you {sel.cm2 < 0 ? <>lose <b className="text-rose">{f(-sel.cm2)}</b></> : <>keep <b className="text-blue">{f(sel.cm2)}</b></>} after the shop, the taxman, delivery, the factory and your ads are paid.
+        </p>
+        <div className="mt-4"><MoneyBar mrp={m.mrp} row={sel} fmt={f} taxName={m.taxName} /></div>
+      </div>
       <div className="overflow-x-auto -mx-1">
         <table className="table-x min-w-[46rem]">
-          <thead><tr><th>Channel</th><th>Sells at</th><th>Net revenue</th><th>Fees</th><th>Fulfilment</th><th>Landed</th><th>CM1</th><th>Marketing</th><th>CM2</th><th></th></tr></thead>
+          <thead><tr><th>Channel</th><th>Sells at</th><th title="Selling price minus tax">After tax</th><th title="Payment gateway, marketplace, app or distributor cut">Fees</th><th title="Shipping, returns, damage">Delivery</th><th title="Landed cost: product, pack, inbound freight">Making</th><th title="CM1: contribution margin before ads">After costs</th><th>Ads</th><th title="CM2: contribution margin after ads">You keep</th><th></th></tr></thead>
           <tbody>
             {m.channels.map((c) => (
               <tr key={c.key}>
@@ -170,6 +189,14 @@ export function CostingView({ d, input }: { d: CostModel; input: KitInput }) {
           </tbody>
         </table>
       </div>
+      <dl className="grid gap-x-6 gap-y-2 border-t border-dashed border-line pt-4 text-xs text-ink/60 sm:grid-cols-2">
+        {[
+          ["MRP", "the price printed on the pack; shoppers never pay more"],
+          ["Landed cost (Making)", "what one unit costs you, delivered to your warehouse"],
+          ["After costs (CM1)", "what's left after fees, delivery and making"],
+          ["You keep (CM2)", "what's left after ads too; it pays rent, salaries and profit"],
+        ].map(([k, v]) => <div key={k}><dt className="inline font-semibold text-ink">{k}:</dt> <dd className="inline">{v}</dd></div>)}
+      </dl>
       <details className="text-sm">
         <summary className="cursor-pointer text-muted">How each channel is modelled</summary>
         <ul className="mt-2 space-y-1.5">{m.channels.map((c) => <li key={c.key}><b>{c.channel}:</b> <span className="text-muted">{c.notes}</span></li>)}</ul>
@@ -198,10 +225,10 @@ export function ComplianceView({ d }: { d: ComplianceData }) {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap gap-1.5">
-        {d.packs.map((p) => <span key={p.slug} className="chip bg-paper-2">{p.slug} · v{p.version} · as of {p.as_of}</span>)}
+        {d.packs.map((p) => <span key={p.slug} className="chip bg-paper-2 !whitespace-normal">{p.slug} · v{p.version} · as of {p.as_of}</span>)}
       </div>
       {d.warnings.map((w) => <p key={w} className=" bg-amber-soft px-4 py-3 text-sm">{w}</p>)}
-      <div><H>Regulators</H><div className="flex flex-wrap gap-1.5">{d.regulators.map((r) => <span key={r} className="chip">{r}</span>)}</div></div>
+      <div><H>Regulators</H><div className="flex flex-wrap gap-1.5">{d.regulators.map((r) => <span key={r} className="chip !whitespace-normal">{r}</span>)}</div></div>
 
       {d.labelCheck && (
         <div className=" border border-line overflow-hidden">

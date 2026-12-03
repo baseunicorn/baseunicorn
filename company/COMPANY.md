@@ -1,7 +1,7 @@
 ---
-name: MogulOS Brand
+name: BaseUnicorn Brand
 description: A complete consumer-brand company — strategy, product, sourcing, regulatory, brand, commerce, growth, CX, fulfilment, finance and data teams — that builds and runs a physical-product brand with the founder as the board
-slug: mogulos-brand
+slug: baseunicorn-brand
 schema: agentcompanies/v1
 version: 0.1.0
 license: MIT
@@ -13,7 +13,7 @@ goals:
   - Grow contribution margin, not vanity GMV
 ---
 
-MogulOS Brand is the company a consumer brand runs on. The founder is the board. The Brand CEO turns the founder's goals into work for 12 department teams.
+BaseUnicorn Brand is the company a consumer brand runs on. The founder is the board. The Brand CEO turns the founder's goals into work for 12 department teams.
 
 ## How work flows
 1. **Shape:** Strategy plus the Brand CEO produce the brand kit (positioning, cost-to-MRP, channel plan, launch plan).

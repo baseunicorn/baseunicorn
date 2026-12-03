@@ -2,7 +2,7 @@
 /** brand-graph MCP — single source of truth for brand facts: profile, SKUs, suppliers, RFQs, decisions, claims, label checks, KPIs. */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { json, serve } from "@mogulos/shared";
+import { json, serve } from "@baseunicorn/shared";
 import { PrismaClient } from "./generated/client";
 
 process.env.BRAND_GRAPH_DATABASE_URL ??= "file:./brand-graph.db";
@@ -24,7 +24,7 @@ const enc = (v: unknown) => (v === undefined ? undefined : JSON.stringify(v));
 const notFound = (what: string, id: string) => json({ error: `${what} ${id} not found` });
 
 export function makeServer() {
-  const server = new McpServer({ name: "mogulos-brand-graph", version: "0.1.0" });
+  const server = new McpServer({ name: "baseunicorn-brand-graph", version: "0.1.0" });
 
   server.registerTool("create_brand", {
     title: "Create brand", description: "Create the brand profile (usually once, from the brand kit).",

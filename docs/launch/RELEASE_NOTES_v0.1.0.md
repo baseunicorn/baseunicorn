@@ -1,8 +1,8 @@
-# MogulOS v0.1.0: the first public release
+# BaseUnicorn v0.1.0: the first public release
 
 *Draft. Publish on launch day, after the repo is public (task 24).*
 
-MogulOS is the open-source operating system a consumer brand runs on. Every department is a team of AI agents running on [Paperclip](https://github.com/paperclipai/paperclip). You sit on the board and approve anything irreversible.
+BaseUnicorn is the open-source operating system a consumer brand runs on. Every department is a team of AI agents running on [Paperclip](https://github.com/paperclipai/paperclip). You sit on the board and approve anything irreversible.
 
 ## What's in it
 - **The company package** (`company/`): 12 teams, 34 agents and 106 skills. 15 hero skills are written from a real supplements brand's operations and marked `ready`; 91 are drafts we'd love help sharpening.
@@ -15,8 +15,8 @@ MogulOS is the open-source operating system a consumer brand runs on. Every depa
 ## Get started
 ```bash
 npx paperclipai onboard --yes
-git clone https://github.com/<ORG>/mogulos
-npx paperclipai company import ./mogulos/company --target new --yes
+git clone https://github.com/<ORG>/baseunicorn
+npx paperclipai company import ./baseunicorn/company --target new --yes
 ```
 
 ## Known limits

@@ -4,7 +4,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-cert
  && corepack enable
 WORKDIR /app
 COPY . .
-RUN pnpm install --frozen-lockfile && pnpm --filter @mogulos/web build
+RUN pnpm install --frozen-lockfile && pnpm --filter @baseunicorn/web build
 ENV NODE_ENV=production PORT=3000
 EXPOSE 3000
 WORKDIR /app/web

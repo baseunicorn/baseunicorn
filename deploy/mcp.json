@@ -3,7 +3,7 @@
     "compliance-engine": {
       "command": "npx",
       "args": ["-y", "tsx", "mcp/compliance-engine/src/index.ts"],
-      "env": { "MOGULOS_ROOT": "." }
+      "env": { "BASEUNICORN_ROOT": "." }
     },
     "supplier-graph": {
       "command": "npx",

@@ -1,9 +1,9 @@
-# CLAUDE.md — rules for building MogulOS
+# CLAUDE.md — rules for building BaseUnicorn
 
 Read this file first in every session. Then read `docs/PRD.md` and `docs/BUILD_PLAN.md`, and work on the first unchecked task.
 
 ## What we are building
-MogulOS is the open-source operating system a consumer brand runs on. Each brand is a **company** inside Paperclip (MIT, github.com/paperclipai/paperclip). Each department of the brand is a **team of AI agents**. The founder sits on the **board** and approves decisions. It is global, works for any product category, and handles country- and category-specific rules through **packs**.
+BaseUnicorn is the open-source operating system a consumer brand runs on. Each brand is a **company** inside Paperclip (MIT, github.com/paperclipai/paperclip). Each department of the brand is a **team of AI agents**. The founder sits on the **board** and approves decisions. It is global, works for any product category, and handles country- and category-specific rules through **packs**.
 
 Owner: Varun (Bangalore). He is an ops-heavy operator, not a developer. Explain decisions in plain language and keep him unblocked.
 
@@ -13,7 +13,7 @@ company/   Paperclip company package (agentcompanies/v1 markdown). THE PRODUCT C
   COMPANY.md, .paperclip.yaml, teams/*/TEAM.md, agents/*/AGENTS.md, skills/*/SKILL.md, packs/<country>-<category>/
 mcp/       Our MCP servers: supplier-graph, compliance-engine, brand-graph (TypeScript)
 web/       Front door: Next.js (App Router) + Prisma + Zod + Tailwind
-deploy/    docker-compose (Paperclip + MogulOS), env templates
+deploy/    docker-compose (Paperclip + BaseUnicorn), env templates
 docs/      PRD, specs, build plan, licensing, launch
 ```
 
