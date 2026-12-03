@@ -121,8 +121,8 @@ export default function Home() {
         <section id="kits" className="bg-white scroll-mt-4">
           <div className="mx-auto max-w-[1336px] border-x border-t border-line px-4 py-20 sm:px-8 lg:px-[56px] lg:py-[120px]">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-              <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">See A Kit<br />Before You Start</h2>
-              <p className="max-w-[440px] text-base leading-[1.6] text-ink/70">Try a sample kit. Pick a product, then a place to sell it, and see exactly who takes what from every pack and what you keep, before you spend a rupee.</p>
+              <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">Four Brands,<br />Start To Finish</h2>
+              <p className="max-w-[440px] text-base leading-[1.6] text-ink/70">Launch it: the real kit numbers. Run it: what its teams do on a normal day, and what waits for you.</p>
             </div>
             <div className="mt-12 lg:mt-[68px]"><SampleKits /></div>
           </div>
