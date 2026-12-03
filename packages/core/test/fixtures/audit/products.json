@@ -1,0 +1,122 @@
+{
+ "products": [
+  {
+   "id": 1,
+   "title": "Cold Brew Protein Coffee, 1 kg",
+   "handle": "protein-coffee",
+   "body_html": "<p>Protein coffee for gym-goers. 20 g whey protein per serving with Arabica cold brew. Boosts immunity and helps cure fatigue.</p><p>Ingredients: whey protein concentrate, coffee, cocoa, sucralose. Net quantity 1 kg. Manufactured by: Acme Nutrition Pvt Ltd, Plot 4, Peenya, Bengaluru 560058. FSSAI Lic. No. 11223344556677. Country of origin: India.</p>",
+   "published_at": "2026-01-01",
+   "created_at": "2026-01-01",
+   "updated_at": "2026-01-01",
+   "vendor": "Brewfuel",
+   "product_type": "Protein",
+   "tags": [
+    "protein",
+    "coffee"
+   ],
+   "variants": [
+    {
+     "id": 11,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "sku": "BF-PC-1KG",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "1499.00",
+     "grams": 500,
+     "compare_at_price": "2999.00",
+     "position": 1,
+     "product_id": 1
+    }
+   ],
+   "images": [
+    {
+     "id": 1
+    },
+    {
+     "id": 2
+    },
+    {
+     "id": 3
+    },
+    {
+     "id": 4
+    }
+   ],
+   "options": []
+  },
+  {
+   "id": 2,
+   "title": "Mocha",
+   "handle": "mocha",
+   "body_html": "<p>Tasty mocha flavour.</p>",
+   "vendor": "Brewfuel",
+   "product_type": "",
+   "tags": [],
+   "variants": [
+    {
+     "id": 21,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "sku": "",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "999.00",
+     "grams": 500,
+     "compare_at_price": "1999.00",
+     "position": 1,
+     "product_id": 1
+    },
+    {
+     "id": 22,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "sku": "",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": true,
+     "price": "1799.00",
+     "grams": 500,
+     "compare_at_price": "3499.00",
+     "position": 1,
+     "product_id": 1
+    }
+   ],
+   "images": [
+    {
+     "id": 5
+    }
+   ],
+   "options": []
+  },
+  {
+   "id": 3,
+   "title": "Hazelnut",
+   "handle": "hazelnut",
+   "body_html": "",
+   "vendor": "Brewfuel",
+   "product_type": "",
+   "tags": [],
+   "variants": [
+    {
+     "id": 31,
+     "title": "Default Title",
+     "option1": "Default Title",
+     "sku": "",
+     "requires_shipping": true,
+     "taxable": true,
+     "available": false,
+     "price": "999.00",
+     "grams": 500,
+     "compare_at_price": "1999.00",
+     "position": 1,
+     "product_id": 1
+    }
+   ],
+   "images": [],
+   "options": []
+  }
+ ]
+}

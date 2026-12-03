@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /products.json
+Disallow: /*.json$
+
+User-agent: BaseUnicorn-StoreAudit
+Disallow: /collections
