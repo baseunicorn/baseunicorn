@@ -28,7 +28,7 @@ function providers(): Provider[] {
   const list: Provider[] = [];
   if (authProviders.google) list.push(Google);
   if (authProviders.email)
-    list.push(Resend({ apiKey: process.env.AUTH_RESEND_KEY, from: process.env.AUTH_EMAIL_FROM ?? "BaseUnicorn <login@baseunicorn.app>" }));
+    list.push(Resend({ apiKey: process.env.AUTH_RESEND_KEY, from: process.env.AUTH_EMAIL_FROM ?? "BaseUnicorn <login@baseunicorn.com>" }));
   if (authProviders.preview)
     list.push(
       Credentials({

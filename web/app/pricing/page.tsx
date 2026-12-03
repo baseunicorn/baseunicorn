@@ -22,7 +22,7 @@ export default function PricingPage() {
       <div className="wrap pb-6">
         <PricingTable />
         <div className="mt-10">
-          <Banner title="Running 5+ brands?" sub="Agencies and operators: multi-brand, partner network and custom packs." action={<Link href="mailto:hello@baseunicorn.app" className="btn btn-ink shrink-0 self-start sm:self-auto">Let&apos;s Talk</Link>} />
+          <Banner title="Running 5+ brands?" sub="Agencies and operators: multi-brand, partner network and custom packs." action={<Link href="mailto:hello@baseunicorn.com" className="btn btn-ink shrink-0 self-start sm:self-auto">Let&apos;s Talk</Link>} />
         </div>
         <p className="mt-4 text-xs text-ink/60">Prices in rupees for India and US dollars elsewhere. Billing opens with hosted v1; join the waitlist to lock launch pricing.</p>
       </div>

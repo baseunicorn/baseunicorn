@@ -3,7 +3,8 @@
 Claude Code: work top to bottom. Tick `[x]` when a task's acceptance check passes, then commit. Run `/next-task` to pick up the next one.
 
 ## Day 0: setup (Varun, ~30 min)
-- [ ] Buy baseunicorn.app (plus getbaseunicorn.com redirect). Run an IP India search on "BASEUNICORN"
+- [x] Buy baseunicorn.com (bought 3 Dec 2026)
+- [ ] Run an IP India public search for "BASEUNICORN" (classes 9, 35, 42)
 - [x] Create a public GitHub repo `baseunicorn` (MIT) and push this kit
 - [ ] Install Node 24, pnpm, Docker. Get an Anthropic API key
 - [ ] Optional keys: Shopify dev store (Partner account), Razorpay test keys, Google Ads dev token, Meta app token, Shiprocket test account
@@ -11,7 +12,7 @@ Claude Code: work top to bottom. Tick `[x]` when a task's acceptance check passe
 - [ ] Turn on email sign-up on https://mogulos.vercel.app (database is already connected; only the email sender is missing):
   1. Create a Resend account at https://resend.com → API Keys → create a key with Sending access (starts with `re_`)
   2. Verify a sending domain in Resend → Domains (add its DNS records at your registrar). Without a verified domain, the test sender `onboarding@resend.dev` only delivers to your own Resend email
-  3. From `web/`, run `vercel env add AUTH_RESEND_KEY production` and `vercel env add AUTH_EMAIL_FROM production` (e.g. `BaseUnicorn <login@yourdomain.com>`), or add both in Vercel → baseunicorn → Settings → Environment Variables
+  3. From `web/`, run `vercel env add AUTH_RESEND_KEY production` and `vercel env add AUTH_EMAIL_FROM production` (`BaseUnicorn <login@baseunicorn.com>`; verify baseunicorn.com in step 2), or add both in Vercel → mogulos (the project keeps its old name until renamed) → Settings → Environment Variables
   4. Ask Claude to redeploy and test a real sign-in
 
 ## Day 1: engine and company package
