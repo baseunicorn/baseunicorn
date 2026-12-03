@@ -67,7 +67,7 @@ export function CompanyGrid() {
     <div className="grid gap-12 lg:grid-cols-[278px_minmax(0,1fr)] lg:gap-x-0 lg:gap-y-[60px]">
       <div className="lg:col-start-1 lg:row-start-1">
         <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink whitespace-nowrap">Meet Your<br />AI Team</h2>
-        <p className="mt-6 max-w-[260px] text-sm leading-[1.6] text-muted">Twelve departments covering everything a consumer brand needs, from recipe to repeat orders. Tap one to meet who works in it.</p>
+        <p className="mt-6 max-w-[260px] text-sm leading-[1.6] text-muted">Twelve departments covering everything a consumer brand needs, from recipe to repeat orders. Each is a team of agents written in plain files you can read. Tap one to meet who works in it.</p>
       </div>
       <div className="lg:col-start-1 lg:row-start-2">
         <div className="flex h-full flex-col justify-between gap-10">

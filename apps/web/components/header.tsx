@@ -5,8 +5,8 @@ import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 
 const NAV = [
-  { href: "/#company", label: "Your team" },
   { href: "/#steps", label: "How it works" },
+  { href: "/#company", label: "Departments" },
   { href: "/#kits", label: "Examples" },
   { href: "/pricing", label: "Pricing" },
   { href: "/oss", label: "Open source" },

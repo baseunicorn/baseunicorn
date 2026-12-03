@@ -43,7 +43,7 @@ function KitIllustration({ on }: { on: boolean }) {
   );
 }
 
-function HireIllustration({ on }: { on: boolean }) {
+function TeamIllustration({ on }: { on: boolean }) {
   const cells = 15;
   return (
     <div className="relative">
@@ -80,20 +80,20 @@ function ApproveIllustration({ on }: { on: boolean }) {
 }
 
 const STEPS = [
-  { n: 1, t: "Shape the brand", d: "A free brand kit in minutes: names, numbers, compliance and a 30-day plan.", ill: KitIllustration },
-  { n: 2, t: "Hire your company", d: "One import gives you 12 teams and 34 agents, pre-filled with your kit.", ill: HireIllustration },
-  { n: 3, t: "Approve and run", d: "Agents do the work. Anything irreversible waits for your approval.", ill: ApproveIllustration },
+  { n: 1, tag: "LIVE TODAY", t: "Start free", d: "A free brand kit for your idea in about two minutes. A store audit for brands already selling comes next.", ill: KitIllustration },
+  { n: 2, tag: "EARLY ACCESS", t: "Turn on your teams", d: "Connect your store and switch on the departments you need. Agents work from a synced copy of your orders, stock and payouts.", ill: TeamIllustration },
+  { n: 3, tag: "EARLY ACCESS", t: "Approve and run", d: "Spending, price changes and messages to customers wait for your yes. As trust builds, you let routine work run on its own.", ill: ApproveIllustration },
 ];
 
 export function Steps() {
   const [ref, on] = useInView<HTMLOListElement>();
   return (
     <ol ref={ref} className="mt-14 grid gap-4 md:grid-cols-3 lg:mt-[114px]">
-      {STEPS.map(({ n, t, d, ill: Ill }) => (
+      {STEPS.map(({ n, tag, t, d, ill: Ill }) => (
         <li key={n} className="flex flex-col gap-3 border border-white/20 bg-white/10 p-3 transition-colors duration-200 hover:bg-white/5">
           <Box><Ill on={on} /></Box>
           <div className="flex flex-col gap-4 p-3">
-            <p className="label text-sm font-medium leading-6 text-white/40">STEP {n}</p>
+            <p className="label text-sm font-medium leading-6 text-white/40">STEP {n} · {tag}</p>
             <div className="flex flex-col gap-2">
               <h3 className="display text-[32px] leading-[1.15] tracking-[-0.03em] text-white">{t}</h3>
               <p className="text-sm leading-[1.5] tracking-[-0.015em] text-white/60">{d}</p>

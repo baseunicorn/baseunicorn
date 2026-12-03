@@ -91,7 +91,7 @@ export function HeroDemo() {
           <span className="flex h-8 items-center bg-black/[0.06] p-1">
             <span className="flex h-6 items-center gap-1.5 bg-white pl-1.5 pr-1">
               <span aria-hidden className="grid h-3.5 w-3.5 place-items-center bg-blue text-[8px] text-white">▦</span>
-              <span className="label text-xs">{path === "idea" ? "Brand kit" : "Brand audit"}</span>
+              <span className="label text-xs">{path === "idea" ? "Brand kit" : "Store audit"}</span>
             </span>
           </span>
           <span className="label text-xs text-black/70 opacity-60">for</span>

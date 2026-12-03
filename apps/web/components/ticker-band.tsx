@@ -4,7 +4,7 @@ import { PixelBand, PixelField, Rails } from "./pixels";
 
 
 /** Blue ticker strip framed by pixel bands — used between white sections on inner pages. */
-export function TickerBand({ label = "Plugs into the stack you already run" }: { label?: string }) {
+export function TickerBand({ label = "Connectors we\u2019re building, Shopify first" }: { label?: string }) {
   return (
     <section className="relative isolate overflow-hidden">
       <PixelBand top="#ffffff" bottom="#00774b" seed={31} />
