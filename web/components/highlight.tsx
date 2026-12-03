@@ -13,13 +13,27 @@ export function Nubs(props: { tone?: "dark" | "light"; size?: number }) {
   return null;
 }
 
-/** Headline text: characters settle in one by one. Screen readers get the plain string. */
+/**
+ * Headline text: characters settle in one by one. Screen readers get the plain string.
+ * Each word is kept in a no-wrap group so lines only break at spaces, never mid-word or before punctuation.
+ */
 export function Type({ text, start = 0, className }: { text: string; start?: number; className?: string }) {
+  let i = start;
   return (
     <span className={className} aria-hidden="true">
-      {[...text].map((ch, i) => (
-        <span key={i} className="tw-c" style={{ ["--i" as string]: start + i }}>{ch}</span>
-      ))}
+      {text.split(/(\s+)/).map((part, w) => {
+        if (/^\s+$/.test(part)) {
+          i += part.length;
+          return part;
+        }
+        return (
+          <span key={w} className="inline-block whitespace-nowrap">
+            {[...part].map((ch) => (
+              <span key={i} className="tw-c" style={{ ["--i" as string]: i++ }}>{ch}</span>
+            ))}
+          </span>
+        );
+      })}
     </span>
   );
 }

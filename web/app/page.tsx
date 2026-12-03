@@ -200,7 +200,8 @@ export default function Home() {
           <div className="mx-auto max-w-[1224px] px-4 py-24 sm:px-8 xl:px-0 lg:py-32">
             <SectionHead n="04" label="Compare" />
             <h2 className="mt-10 display text-[44px] sm:text-[60px] leading-[0.98]">What it replaces.</h2>
-            <div className="mt-12 overflow-x-auto overflow-y-hidden no-scrollbar lg:mt-14">
+            <p className="mt-10 label text-[11px] uppercase tracking-[0.1em] text-muted sm:hidden">Swipe to compare →</p>
+            <div className="mt-4 overflow-x-auto overflow-y-hidden no-scrollbar sm:mt-12 lg:mt-14">
               <table className="w-full min-w-[860px] border-collapse text-left">
                 <thead>
                   <tr className="border-b border-ink">
