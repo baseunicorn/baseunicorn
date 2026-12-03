@@ -35,18 +35,18 @@ Reply with a one-paragraph summary of the plan and wait for the phase prompt.
 ## Phase 0 — Clean base (½ day) · branch `v1/base`
 Goal: same product as today on the new structure, with the legacy runtime and extra infrastructure gone.
 
-- [ ] Monorepo layout from ARCHITECTURE §4: `apps/web`, `packages/{core,connectors,engine,mcp}`; pnpm workspace + TS project references; shared tsconfig, eslint, vitest
-- [ ] Move kit engine, costing, names, compliance, schemas into `packages/core`; merge the duplicated Zod schemas
-- [ ] One Prisma schema in `packages/core` with the **identity, front-door and brand-graph** models from §8 (engine, connector and ops models come in later phases); `db push` to a fresh database
-- [ ] Delete the legacy external-runtime integration: its CLI wrapper in `web/lib`, its env vars, its Dockerfile and compose service, the runtime config yaml in `company/`, and the web hire/approval code that depends on it (the hire button shows "coming soon" until Phase 3)
-- [ ] Delete BullMQ, ioredis, the kit worker and Redis from compose; kit generation stays inline streaming
-- [ ] Move python generators to `scripts/archive/`
-- [ ] Remove the legacy runtime's name from README, docs, UI copy and the CLAUDE.md rules; rewrite CLAUDE.md to point to ARCHITECTURE.md
-- [ ] `core/runtime.ts` (mode → capabilities, ARCHITECTURE §10.2), `core/storage.ts` (local | s3), `core/notify.ts` (email | os | none). `BASEUNICORN_MODE` env, default `selfhost`. Add a lint rule or test that only `runtime.ts` reads the mode
-- [ ] Next.js `output: "standalone"` build working (the desktop app bundles it later)
-- [ ] compose = postgres + web; CI = install → typecheck → lint → test → build
+- [x] Monorepo layout from ARCHITECTURE §4: `apps/web`, `packages/{core,connectors,engine,mcp}`; pnpm workspace + TS project references; shared tsconfig, eslint, vitest (done with source-level workspace packages instead of project references, see DECISIONS)
+- [x] Move kit engine, costing, names, compliance, schemas into `packages/core`; merge the duplicated Zod schemas
+- [x] One Prisma schema in `packages/core` with the **identity, front-door and brand-graph** models from §8 (engine, connector and ops models come in later phases); `db push` to a fresh database
+- [x] Delete the legacy external-runtime integration: its CLI wrapper in `web/lib`, its env vars, its Dockerfile and compose service, the runtime config yaml in `company/`, and the web hire/approval code that depends on it (the hire button shows "coming soon" until Phase 3)
+- [x] Delete BullMQ, ioredis, the kit worker and Redis from compose; kit generation stays inline streaming
+- [x] Move python generators to `scripts/archive/`
+- [x] Remove the legacy runtime's name from README, docs, UI copy and the CLAUDE.md rules; rewrite CLAUDE.md to point to ARCHITECTURE.md
+- [x] `core/runtime.ts` (mode → capabilities, ARCHITECTURE §10.2), `core/storage.ts` (local | s3), `core/notify.ts` (email | os | none). `BASEUNICORN_MODE` env, default `selfhost`. Add a lint rule or test that only `runtime.ts` reads the mode
+- [x] Next.js `output: "standalone"` build working (the desktop app bundles it later)
+- [x] compose = postgres + web; CI = install → typecheck → lint → test → build
 
-Acceptance: landing, idea → kit flow, sign-in and pricing work as before; all existing kit and compliance tests pass; `grep -ri` for the legacy runtime's name returns nothing outside `.git`.
+Acceptance (verified 3 Dec 2026 on the standalone build against a fresh local Postgres; Docker image build not yet verified): landing, idea → kit flow, sign-in and pricing work as before; all existing kit and compliance tests pass; `grep -ri` for the legacy runtime's name returns nothing outside `.git`.
 
 **Prompt**
 ```
