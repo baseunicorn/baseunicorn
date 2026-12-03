@@ -7,11 +7,21 @@
   "packageManager": "pnpm@10.12.1",
   "engines": { "node": ">=20" },
   "scripts": {
-    "dev": "pnpm --filter web dev",
-    "build": "pnpm --filter web build",
+    "dev": "pnpm --filter @baseunicorn/web dev",
+    "build": "pnpm --filter @baseunicorn/web build",
     "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
     "test": "pnpm -r test",
-    "verify": "bash scripts/verify-package.sh",
-    "packs:build": "node scripts/build-packs.mjs"
+    "db:push": "pnpm --filter @baseunicorn/core db:push",
+    "content:sync": "node scripts/sync-content.mjs",
+    "verify": "bash scripts/verify-package.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "eslint": "^9",
+    "js-yaml": "^5.5.0",
+    "typescript": "^5",
+    "typescript-eslint": "^8",
+    "vitest": "^5.1.2"
   }
 }

@@ -1,18 +1,18 @@
 {
   "mcpServers": {
-    "compliance-engine": {
+    "baseunicorn-compliance": {
       "command": "npx",
-      "args": ["-y", "tsx", "mcp/compliance-engine/src/index.ts"],
+      "args": ["-y", "tsx", "packages/mcp/src/index.ts", "compliance"],
       "env": { "BASEUNICORN_ROOT": "." }
     },
-    "supplier-graph": {
+    "baseunicorn-suppliers": {
       "command": "npx",
-      "args": ["-y", "tsx", "mcp/supplier-graph/src/index.ts"]
+      "args": ["-y", "tsx", "packages/mcp/src/index.ts", "suppliers"]
     },
-    "brand-graph": {
+    "baseunicorn-brand-graph": {
       "command": "npx",
-      "args": ["-y", "tsx", "mcp/brand-graph/src/index.ts"],
-      "env": { "BRAND_GRAPH_DATABASE_URL": "file:./brand-graph.db" }
+      "args": ["-y", "tsx", "packages/mcp/src/index.ts", "brand-graph"],
+      "env": { "DATABASE_URL": "${DATABASE_URL}" }
     },
     "razorpay": {
       "command": "docker",

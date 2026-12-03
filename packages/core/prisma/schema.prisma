@@ -1,0 +1,383 @@
+// BaseUnicorn — the only Prisma schema (ARCHITECTURE §8). Postgres everywhere (embedded Postgres on desktop).
+// Apply with `pnpm db:push` (prisma db push). Never `prisma migrate`. Desktop changes must stay additive.
+// Conventions: cuid ids · money in integer minor units (currency on Brand) · native Json · brand-owned rows carry an indexed brandId.
+// Phase 0 holds the identity, front-door and brand-graph models. Engine, connector and ops models arrive in later phases.
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "darwin", "darwin-arm64", "windows", "debian-openssl-3.0.x", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ───────────────────────── Identity and billing
+
+model User {
+  id            String       @id @default(cuid())
+  email         String       @unique
+  name          String?
+  image         String?
+  emailVerified DateTime?
+  createdAt     DateTime     @default(now())
+  accounts      Account[]
+  sessions      Session[]
+  memberships   Membership[]
+  kits          Kit[]
+  toolResults   ToolResult[]
+}
+
+// Auth.js (next-auth) tables
+model Account {
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+enum Plan {
+  free
+  starter
+  growth
+  scale
+}
+
+enum MemberRole {
+  owner
+  admin
+  member
+}
+
+model Workspace {
+  id            String         @id @default(cuid())
+  name          String
+  plan          Plan           @default(free)
+  trialEndsAt   DateTime?
+  createdAt     DateTime       @default(now())
+  memberships   Membership[]
+  subscriptions Subscription[]
+  usage         UsageLedger[]
+  brands        Brand[]
+  kits          Kit[]
+}
+
+model Membership {
+  workspaceId String
+  userId      String
+  role        MemberRole @default(member)
+  createdAt   DateTime   @default(now())
+  workspace   Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([workspaceId, userId])
+  @@index([userId])
+}
+
+enum BillingProvider {
+  stripe
+  razorpay
+  manual
+}
+
+model Subscription {
+  id               String          @id @default(cuid())
+  workspaceId      String
+  provider         BillingProvider
+  status           String
+  plan             Plan
+  currentPeriodEnd DateTime?
+  externalId       String?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  workspace        Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, externalId])
+  @@index([workspaceId])
+}
+
+enum UsageKind {
+  ai
+  sync
+  tool
+}
+
+model UsageLedger {
+  id           String    @id @default(cuid())
+  workspaceId  String
+  brandId      String?
+  kind         UsageKind
+  units        Int
+  costMicroUsd BigInt    @default(0)
+  at           DateTime  @default(now())
+  workspace    Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, at])
+  @@index([brandId, at])
+}
+
+model Waitlist {
+  id        String   @id @default(cuid())
+  email     String
+  plan      String
+  currency  String
+  createdAt DateTime @default(now())
+
+  @@unique([email, plan])
+}
+
+// ───────────────────────── Front door
+
+model Kit {
+  id          String     @id @default(cuid())
+  userId      String?
+  user        User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+  workspaceId String?
+  workspace   Workspace? @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+  path        String // idea | brand
+  country     String
+  category    String
+  title       String     @default("")
+  input       Json
+  sections    Json       @default("[]")
+  status      String     @default("queued") // queued | generating | complete | failed
+  error       String?
+  shareSlug   String     @unique
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  brand       Brand?
+
+  @@index([userId])
+  @@index([workspaceId])
+}
+
+enum ToolKind {
+  names
+  domain
+  trademark
+  identity
+  audit
+}
+
+/// Shareable free-tool results at /r/<slug>.
+model ToolResult {
+  id        String   @id @default(cuid())
+  kind      ToolKind
+  input     Json
+  output    Json
+  slug      String   @unique
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+  leads     Lead[]
+
+  @@index([kind, createdAt])
+}
+
+model Lead {
+  id           String      @id @default(cuid())
+  email        String
+  source       String
+  toolResultId String?
+  toolResult   ToolResult? @relation(fields: [toolResultId], references: [id], onDelete: SetNull)
+  utm          Json?
+  createdAt    DateTime    @default(now())
+
+  @@index([email])
+}
+
+// ───────────────────────── Brand (the operating unit)
+
+enum BrandStatus {
+  shaping
+  active
+  paused
+}
+
+model Brand {
+  id                     String        @id @default(cuid())
+  workspaceId            String
+  workspace              Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  kitId                  String?       @unique
+  kit                    Kit?          @relation(fields: [kitId], references: [id], onDelete: SetNull)
+  name                   String
+  country                String
+  category               String
+  currency               String
+  timezone               String        @default("UTC")
+  channels               String[]      @default([])
+  profile                Json          @default("{}")
+  approvalThresholdMinor Int           @default(0)
+  monthlyAiBudgetMinor   Int           @default(0)
+  autonomy               Json          @default("{}")
+  status                 BrandStatus   @default(shaping)
+  createdAt              DateTime      @default(now())
+  updatedAt              DateTime      @updatedAt
+  skus                   Sku[]
+  suppliers              Supplier[]
+  rfqs                   Rfq[]
+  decisions              Decision[]
+  claims                 Claim[]
+  labelChecks            LabelCheck[]
+  kpis                   KpiSnapshot[]
+  assets                 Asset[]
+
+  @@index([workspaceId])
+}
+
+// ───────────────────────── Brand graph (build journey)
+
+model Sku {
+  id           String       @id @default(cuid())
+  brandId      String
+  brand        Brand        @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  code         String
+  name         String
+  spec         Json         @default("{}")
+  bom          Json         @default("[]")
+  mrpMinor     Int?
+  unitCostMinor Int?
+  packSize     String       @default("")
+  labelVersion String       @default("")
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  labelChecks  LabelCheck[]
+
+  @@unique([brandId, code])
+  @@index([brandId])
+}
+
+enum SupplierStatus {
+  prospect
+  sampling
+  approved
+  rejected
+}
+
+model Supplier {
+  id        String         @id @default(cuid())
+  brandId   String
+  brand     Brand          @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  name      String
+  type      String
+  licences  Json           @default("[]")
+  moq       String         @default("")
+  leadTime  String         @default("")
+  rating    Float?
+  status    SupplierStatus @default(prospect)
+  notes     String         @default("")
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@index([brandId, status])
+}
+
+model Rfq {
+  id          String   @id @default(cuid())
+  brandId     String
+  brand       Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  skuId       String?
+  supplierIds String[] @default([])
+  status      String   @default("draft") // draft | awaiting_approval | sent | quoted | closed
+  fields      Json     @default("{}")
+  quotes      Json     @default("[]")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([brandId])
+}
+
+model Decision {
+  id         String   @id @default(cuid())
+  brandId    String
+  brand      Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  title      String
+  decision   String
+  rationale  String
+  approvedBy String
+  createdAt  DateTime @default(now())
+
+  @@index([brandId, createdAt])
+}
+
+model Claim {
+  id        String   @id @default(cuid())
+  brandId   String
+  brand     Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  claim     String
+  value     String   @default("")
+  sourceUrl String
+  asOf      String
+  createdAt DateTime @default(now())
+
+  @@index([brandId])
+}
+
+model LabelCheck {
+  id        String   @id @default(cuid())
+  brandId   String
+  brand     Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  skuId     String
+  sku       Sku      @relation(fields: [skuId], references: [id], onDelete: Cascade)
+  findings  Json
+  verdict   String
+  createdAt DateTime @default(now())
+
+  @@index([brandId])
+  @@index([skuId])
+}
+
+model KpiSnapshot {
+  id        String   @id @default(cuid())
+  brandId   String
+  brand     Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  period    String // e.g. 2026-12 or 2026-W49 or 2026-12-03
+  data      Json // revenue, orders, aov, cac, roas, rto_pct, cm1, cm2, cash — money in minor units
+  createdAt DateTime @default(now())
+
+  @@unique([brandId, period])
+}
+
+model Asset {
+  id          String   @id @default(cuid())
+  brandId     String
+  brand       Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  kind        String // logo | label | photo | document | other
+  name        String
+  storageKey  String // key in core/storage (local disk or S3)
+  contentType String   @default("application/octet-stream")
+  sizeBytes   Int      @default(0)
+  meta        Json     @default("{}")
+  createdAt   DateTime @default(now())
+
+  @@index([brandId, kind])
+}

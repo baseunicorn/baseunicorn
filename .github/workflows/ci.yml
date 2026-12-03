@@ -15,12 +15,18 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    services:
+      # Throwaway Postgres for DB-backed tests (never a real database). Schema applied with `prisma db push`.
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: ci, POSTGRES_PASSWORD: ci, POSTGRES_DB: ci }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ci" --health-interval 3s --health-retries 20
     env:
-      # Build and test without any real services or keys. No migrations run in CI.
       DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
       AUTH_SECRET: ci-only-not-a-secret
-      BRAND_GRAPH_DATABASE_URL: file:./ci.db
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@v4
@@ -36,24 +42,29 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
-      - name: Lint
-        run: pnpm --filter web lint
-
       - name: Typecheck
         run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Schema (validate + db push to the CI database)
+        run: |
+          pnpm --filter @baseunicorn/core exec prisma validate
+          pnpm db:push
 
       - name: Test
         run: pnpm test
 
-      - name: Prisma validate
+      - name: Generated content is up to date
         run: |
-          pnpm --filter web exec prisma validate
-          pnpm --filter ./mcp/brand-graph exec prisma validate
+          pnpm content:sync
+          git diff --exit-code -- packages/core/generated
 
-      - name: Lint company package
+      - name: Lint company content
         run: |
           pip install pyyaml
           pnpm verify
 
-      - name: Build
+      - name: Build (Next.js standalone)
         run: pnpm build
