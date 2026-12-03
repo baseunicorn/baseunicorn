@@ -3,15 +3,15 @@
 Claude Code: work top to bottom. Tick `[x]` when a task's acceptance check passes, then commit. Run `/next-task` to pick up the next one.
 
 ## Day 0: setup (Varun, ~30 min)
-- [ ] Buy mogulos.app (plus getmogulos.com redirect). Run an IP India search on "MOGULOS"
-- [x] Create a public GitHub repo `mogulos` (MIT) and push this kit
+- [ ] Buy baseunicorn.app (plus getbaseunicorn.com redirect). Run an IP India search on "BASEUNICORN"
+- [x] Create a public GitHub repo `baseunicorn` (MIT) and push this kit
 - [ ] Install Node 24, pnpm, Docker. Get an Anthropic API key
 - [ ] Optional keys: Shopify dev store (Partner account), Razorpay test keys, Google Ads dev token, Meta app token, Shiprocket test account
 - [ ] Record the playbook brain dump (docs/PLAYBOOK_INTAKE.md)
 - [ ] Turn on email sign-up on https://mogulos.vercel.app (database is already connected; only the email sender is missing):
   1. Create a Resend account at https://resend.com → API Keys → create a key with Sending access (starts with `re_`)
   2. Verify a sending domain in Resend → Domains (add its DNS records at your registrar). Without a verified domain, the test sender `onboarding@resend.dev` only delivers to your own Resend email
-  3. From `web/`, run `vercel env add AUTH_RESEND_KEY production` and `vercel env add AUTH_EMAIL_FROM production` (e.g. `Mogul OS <login@yourdomain.com>`), or add both in Vercel → mogulos → Settings → Environment Variables
+  3. From `web/`, run `vercel env add AUTH_RESEND_KEY production` and `vercel env add AUTH_EMAIL_FROM production` (e.g. `BaseUnicorn <login@yourdomain.com>`), or add both in Vercel → baseunicorn → Settings → Environment Variables
   4. Ask Claude to redeploy and test a real sign-in
 
 ## Day 1: engine and company package
@@ -62,7 +62,7 @@ Claude Code: work top to bottom. Tick `[x]` when a task's acceptance check passe
 
 ### 9. Launch (17:00–21:00)
 - [x] README (hero GIF still to record): 60-second quickstart, what's inside (12 teams / 34 agents / 100+ skills / packs), contribute section, licence
-- [ ] PR to github.com/paperclipai/companies adding `mogulos-brand`
+- [ ] PR to github.com/paperclipai/companies adding `baseunicorn-brand`
 - [ ] Deploy web to production (Railway or Vercel plus a managed Postgres and Redis)
 - [ ] Publish: X/LinkedIn thread, D2C communities (share numbers, not a pitch), Product Hunt (schedule), vlog episode
 - [ ] **Acceptance:** live URL, public repo, catalog PR open

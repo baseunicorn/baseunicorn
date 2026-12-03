@@ -1,6 +1,6 @@
 @import "tailwindcss" source("../");
 
-/* Mogul OS design tokens — Mughal emerald, ink, white. Square corners everywhere. */
+/* BaseUnicorn design tokens — Mughal emerald, ink, white. Square corners everywhere. */
 @theme {
   --color-blue: #00774b;
   --color-blue-deep: #005c3a;

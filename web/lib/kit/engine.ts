@@ -186,7 +186,7 @@ export function engineSuppliers(country: Country, category: Category): SupplierD
     ],
     note: relevant.some((s) => s.verified === "verified")
       ? "Verified partners are listed first."
-      : "The MogulOS verified partner network is still being seeded, so this shortlist starts with the official registries you use to find and verify suppliers. Your Sourcing team drafts RFQs only after you approve.",
+      : "The BaseUnicorn verified partner network is still being seeded, so this shortlist starts with the official registries you use to find and verify suppliers. Your Sourcing team drafts RFQs only after you approve.",
   };
 }
 

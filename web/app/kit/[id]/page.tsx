@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const kit = await getKit(id).catch(() => null);
   if (!kit) return { title: "Brand kit" };
-  return { title: `${kit.title} — brand kit`, description: `A Mogul OS brand kit: names, positioning, cost-to-MRP, compliance, suppliers, channels and a 30-day launch plan for “${kit.title}”.` };
+  return { title: `${kit.title} — brand kit`, description: `A BaseUnicorn brand kit: names, positioning, cost-to-MRP, compliance, suppliers, channels and a 30-day launch plan for “${kit.title}”.` };
 }
 
 export default async function KitPage({ params }: { params: Promise<{ id: string }> }) {

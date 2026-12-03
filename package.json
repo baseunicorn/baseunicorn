@@ -1,8 +1,8 @@
 {
-  "name": "mogulos",
+  "name": "baseunicorn",
   "private": true,
   "version": "0.1.0",
-  "description": "Mogul OS — the open-source operating system a consumer brand runs on",
+  "description": "BaseUnicorn — the open-source operating system a consumer brand runs on",
   "license": "MIT",
   "packageManager": "pnpm@10.12.1",
   "engines": { "node": ">=20" },

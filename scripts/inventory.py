@@ -85,7 +85,7 @@ for tslug,tname,tdesc,mgr,agents in TEAMS:
         for s in skills: all_skills.setdefault(s, set()).add(slug)
         sk = "\n".join(f"  - {s}" for s in skills)
         repv = "null" if rep is None else rep
-        body = f"""You are the {title} of {{{{brand_name}}}}, a consumer brand running on MogulOS.
+        body = f"""You are the {title} of {{{{brand_name}}}}, a consumer brand running on BaseUnicorn.
 
 ## Mission
 {mission}

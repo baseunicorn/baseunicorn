@@ -41,7 +41,7 @@ export function ToolMark({ tool, className = "", iconClass = "h-5 w-5" }: { tool
   );
 }
 
-/** Commerce stack MogulOS plugs into (ticker strips). Brands Simple Icons lacks get a neutral glyph. */
+/** Commerce stack BaseUnicorn plugs into (ticker strips). Brands Simple Icons lacks get a neutral glyph. */
 export const STACK: Tool[] = [
   { name: "Shopify", slug: "shopify" },
   { name: "Razorpay", slug: "razorpay" },
@@ -58,7 +58,7 @@ export const STACK: Tool[] = [
   { name: "FoSCoS", generic: "shield" },
 ];
 
-/** Open infrastructure MogulOS runs on. */
+/** Open infrastructure BaseUnicorn runs on. */
 export const INFRA: Tool[] = [
   { name: "Paperclip", generic: "clip" },
   { name: "Docker", slug: "docker" },

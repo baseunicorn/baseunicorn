@@ -25,7 +25,7 @@ Stack: Next.js (App Router) · TypeScript · Tailwind · Prisma (**`db push` onl
 6. Compliance checklist: `compliance-engine.required_licences` plus `check_label` if a label exists. Cited.
 7. Supplier shortlist: `supplier-graph.search_suppliers` for CM, lab and packaging
 8. Channel plan: D2C, marketplaces, quick commerce, retail, with a recommendation and rationale
-9. 30-day launch plan: tasks mapped to MogulOS teams
+9. 30-day launch plan: tasks mapped to BaseUnicorn teams
 10. Audit (brand path only): listing quality, label issues, pricing and margin, RTO risk, growth gaps
 
 Target: under 90 s end to end, under ₹15 in model cost per kit.

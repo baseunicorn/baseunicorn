@@ -8,7 +8,7 @@ import { TickerBand } from "@/components/ticker-band";
 export const metadata: Metadata = { title: "Pricing", description: "Free to self-host. Hosted plans from ₹999/month." };
 
 const FAQ: [string, string][] = [
-  ["Is Mogul OS really free?", "Yes. The company package, all 106 skills, the packs, the MCP servers and this web app are MIT licensed. Self-host on your laptop or your own cloud and pay only for the AI model you use."],
+  ["Is BaseUnicorn really free?", "Yes. The company package, all 106 skills, the packs, the MCP servers and this web app are MIT licensed. Self-host on your laptop or your own cloud and pay only for the AI model you use."],
   ["What do the hosted plans add?", "We run Paperclip, the database, the integrations and the autopilot routines for you, with backups and support. Billing opens soon; the waitlist locks in launch pricing."],
   ["What counts as AI credit?", "Model usage by your agents — Claude Haiku for bulk work, Sonnet for reasoning. Starter includes a monthly cap; Scale bills usage at cost plus a small margin."],
   ["Can I move from hosted to self-host?", "Yes. Your company, brand graph and decision log export as files. Nothing is locked in."],
@@ -22,7 +22,7 @@ export default function PricingPage() {
       <div className="wrap pb-6">
         <PricingTable />
         <div className="mt-10">
-          <Banner title="Running 5+ brands?" sub="Agencies and operators: multi-brand, partner network and custom packs." action={<Link href="mailto:hello@mogulos.app" className="btn btn-ink shrink-0 self-start sm:self-auto">Let&apos;s Talk</Link>} />
+          <Banner title="Running 5+ brands?" sub="Agencies and operators: multi-brand, partner network and custom packs." action={<Link href="mailto:hello@baseunicorn.app" className="btn btn-ink shrink-0 self-start sm:self-auto">Let&apos;s Talk</Link>} />
         </div>
         <p className="mt-4 text-xs text-ink/60">Prices in rupees for India and US dollars elsewhere. Billing opens with hosted v1; join the waitlist to lock launch pricing.</p>
       </div>

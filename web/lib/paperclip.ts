@@ -13,7 +13,7 @@ import { promisify } from "node:util";
 const run = promisify(execFile);
 
 export const paperclipEnabled = () => Boolean(process.env.PAPERCLIP_API_BASE) && process.env.VERCEL !== "1";
-export const companyPath = () => process.env.MOGULOS_COMPANY_PATH ?? path.resolve(process.cwd(), "..", "company");
+export const companyPath = () => process.env.BASEUNICORN_COMPANY_PATH ?? path.resolve(process.cwd(), "..", "company");
 
 function baseArgs() {
   const args = ["--api-base", process.env.PAPERCLIP_API_BASE!, "--json"];

@@ -25,7 +25,7 @@ export async function POST(req: Request) {
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), 8000);
     try {
-      return await fetch(u, { signal: ctrl.signal, headers: { "user-agent": `MogulOS-BrandAudit/0.1 (+${REPO_URL})` }, redirect: "follow" });
+      return await fetch(u, { signal: ctrl.signal, headers: { "user-agent": `BaseUnicorn-BrandAudit/0.1 (+${REPO_URL})` }, redirect: "follow" });
     } finally {
       clearTimeout(t);
     }

@@ -1,6 +1,6 @@
 # Good first issues for launch day (task 18)
 
-Draft issues to open on `<ORG>/mogulos` once the repo is under the org. Each gets the label `good first issue` plus the area label shown.
+Draft issues to open on `<ORG>/baseunicorn` once the repo is under the org. Each gets the label `good first issue` plus the area label shown.
 Create them with the GitHub CLI after the transfer (Claude Code can do this on request).
 
 | # | Title | Labels | Scope |

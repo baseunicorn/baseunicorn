@@ -2,7 +2,7 @@ import { REPO, REPO_URL, CLONE_COMMAND, IMPORT_COMMAND, QUICKSTART_COMMAND, hire
 import company from "./generated/company.json";
 
 export const SITE = {
-  name: "Mogul OS",
+  name: "BaseUnicorn",
   tagline: "You be the mogul. We'll run the rest.",
   description:
     "The open-source operating system a consumer brand runs on. Every department is an AI agent team — you approve, they execute. Any product, any country.",

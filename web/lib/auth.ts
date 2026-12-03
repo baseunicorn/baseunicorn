@@ -28,7 +28,7 @@ function providers(): Provider[] {
   const list: Provider[] = [];
   if (authProviders.google) list.push(Google);
   if (authProviders.email)
-    list.push(Resend({ apiKey: process.env.AUTH_RESEND_KEY, from: process.env.AUTH_EMAIL_FROM ?? "Mogul OS <login@mogulos.app>" }));
+    list.push(Resend({ apiKey: process.env.AUTH_RESEND_KEY, from: process.env.AUTH_EMAIL_FROM ?? "BaseUnicorn <login@baseunicorn.app>" }));
   if (authProviders.preview)
     list.push(
       Credentials({
@@ -53,7 +53,7 @@ const config: NextAuthConfig = {
   providers: providers(),
   pages: { signIn: "/login", verifyRequest: "/login?check=1" },
   trustHost: true,
-  secret: process.env.AUTH_SECRET ?? (process.env.NODE_ENV !== "production" ? "dev-only-mogulos-secret" : undefined),
+  secret: process.env.AUTH_SECRET ?? (process.env.NODE_ENV !== "production" ? "dev-only-baseunicorn-secret" : undefined),
   callbacks: {
     jwt({ token, user }) {
       if (user?.id) token.uid = user.id;

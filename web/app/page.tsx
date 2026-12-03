@@ -135,7 +135,7 @@ export default function Home() {
         {/* COMPARE */}
         <section id="compare" className="bg-white scroll-mt-4">
           <div className="mx-auto max-w-[1224px] px-4 py-20 sm:px-8 xl:px-0 lg:py-[120px]">
-            <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">How Mogul OS Compares</h2>
+            <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">How BaseUnicorn Compares</h2>
             <p className="mt-10 label text-xs text-ink/50 sm:hidden">Swipe to compare →</p>
             <div className="mt-4 overflow-x-auto overflow-y-hidden pb-3 pt-2 sm:mt-12 lg:mt-[68px]">
               <div className="grid grid-cols-[132px_210px_repeat(3,minmax(190px,1fr))] border border-line sm:grid-cols-[188px_259px_repeat(3,minmax(220px,1fr))]">
@@ -152,7 +152,7 @@ export default function Home() {
                   <div aria-hidden className="absolute inset-0 bg-[repeating-linear-gradient(-45deg,#010101_0_1px,transparent_1px_4px)]" />
                   <div className="relative z-10 flex -translate-x-1.5 -translate-y-1.5 flex-col border border-ink bg-white">
                     <div className="flex h-[60px] items-center gap-2 bg-ink px-5 text-white">
-                      <LogoMark className="h-5 w-5" /> <span className="display text-lg">mogul<span className="opacity-60">os</span></span>
+                      <LogoMark className="h-5 w-5" /> <span className="display text-lg">base<span className="opacity-60">unicorn</span></span>
                     </div>
                     {ROWS.map((r) => (
                       <div key={r[0]} className="flex h-[60px] items-center border-b border-line px-5 display text-[17px] leading-[1.2] text-ink last:border-b-0">{r[1]}</div>

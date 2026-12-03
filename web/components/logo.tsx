@@ -13,7 +13,7 @@ export function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2 ${className}`}>
       <LogoMark />
-      <span className="display text-[1.2rem] tracking-[-0.03em] leading-none">mogul<span className="opacity-60">os</span></span>
+      <span className="display text-[1.2rem] tracking-[-0.03em] leading-none">base<span className="opacity-60">unicorn</span></span>
     </span>
   );
 }
@@ -23,7 +23,7 @@ export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-4 sm:gap-7 ${className}`}>
       <LogoMark className="h-14 w-14 sm:h-[104px] sm:w-[104px]" />
-      <span className="display text-[3.5rem] sm:text-[6.5rem] tracking-[-0.04em] leading-none">mogulos</span>
+      <span className="display text-[3.5rem] sm:text-[6.5rem] tracking-[-0.04em] leading-none">baseunicorn</span>
     </span>
   );
 }

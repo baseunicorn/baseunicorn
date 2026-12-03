@@ -1,4 +1,4 @@
-// MogulOS web schema. Apply with `pnpm db:push` (prisma db push). Never `prisma migrate dev`.
+// BaseUnicorn web schema. Apply with `pnpm db:push` (prisma db push). Never `prisma migrate dev`.
 generator client {
   provider = "prisma-client-js"
 }

@@ -1,8 +1,8 @@
-# Mogul OS
+# BaseUnicorn
 
 **You be the mogul. We'll run the rest.**
 
-Mogul OS is the open-source operating system a consumer brand runs on. Every department — strategy, product, sourcing, regulatory, brand, commerce, growth, customer experience, fulfilment, finance and data — is a team of AI agents. You sit on the board and approve the decisions. The agents do the work. It works for any product, in any country.
+BaseUnicorn is the open-source operating system a consumer brand runs on. Every department — strategy, product, sourcing, regulatory, brand, commerce, growth, customer experience, fulfilment, finance and data — is a team of AI agents. You sit on the board and approve the decisions. The agents do the work. It works for any product, in any country.
 
 - **12 teams · 34 agents · 106 skills**, packaged as a [Paperclip](https://github.com/paperclipai/paperclip) company (15 hero skills written from real operating experience)
 - **Any product, any country** — a universal core plus country × category **packs**. First pack: 🇮🇳 food & supplements
@@ -47,8 +47,8 @@ The core never hard-codes a country. Everything specific to a market (tax, label
 
 ```bash
 npx paperclipai onboard --yes                                        # Paperclip at http://127.0.0.1:3100 (non-root user)
-git clone https://github.com/vr24242/mogulos
-npx paperclipai company import ./mogulos/company --target new --yes  # 12 teams, 34 agents, 106 skills
+git clone https://github.com/vr24242/mogulos baseunicorn
+npx paperclipai company import ./baseunicorn/company --target new --yes  # 12 teams, 34 agents, 106 skills
 ```
 
 Import from the local folder: with Paperclip 2026.824.1, importing straight from a GitHub URL brings only the company record, not its agents or skills (the same happens with the official catalog). Then open the Paperclip dashboard, set your brand variables (`brand_name`, `country`, `category`, `currency`, `channels`, `approval_threshold`) and give the Brand CEO its first task: *"Create our brand kit for &lt;your product idea&gt;"*.
@@ -56,7 +56,7 @@ Import from the local folder: with Paperclip 2026.824.1, importing straight from
 ## Run everything (web + Paperclip + MCP) with Docker
 
 ```bash
-git clone https://github.com/vr24242/mogulos && cd mogulos
+git clone https://github.com/vr24242/mogulos baseunicorn && cd baseunicorn
 cp .env.example .env        # add ANTHROPIC_API_KEY and AUTH_SECRET at minimum
 docker compose -f deploy/docker-compose.yml --profile core up --build              # web :3000, Paperclip :3100
 docker compose -f deploy/docker-compose.yml --profile core --profile mcp up --build # + MCP servers :7301-7303
@@ -110,7 +110,7 @@ Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first. Issues labelled [`good first is
 | Third-party tools | Their own licences ([`docs/LICENSING.md`](docs/LICENSING.md)) |
 
 ## Compliance disclaimer
-MogulOS is **not legal, tax or regulatory advice**. Every rule in a pack cites a source URL and an as-of date; rules marked `unverified` are labelled "check with an expert" and never block. Regulations change: check the primary source and a qualified professional before you print a label, make a claim or file anything. Agents prepare the work; humans decide.
+BaseUnicorn is **not legal, tax or regulatory advice**. Every rule in a pack cites a source URL and an as-of date; rules marked `unverified` are labelled "check with an expert" and never block. Regulations change: check the primary source and a qualified professional before you print a label, make a claim or file anything. Agents prepare the work; humans decide.
 
 ---
 Built in Bangalore by Varun S Rao, from running a real supplements brand end to end.

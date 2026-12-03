@@ -1,6 +1,6 @@
-# Contributing to MogulOS
+# Contributing to BaseUnicorn
 
-Thanks for helping. MogulOS gets better when operators write down what actually works. Numbers beat adjectives.
+Thanks for helping. BaseUnicorn gets better when operators write down what actually works. Numbers beat adjectives.
 
 ## Ways to contribute
 | You want to… | Start here |

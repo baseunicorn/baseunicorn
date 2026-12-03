@@ -1,7 +1,7 @@
 import { Nubs } from "./highlight";
 
 /**
- * Four sample brand kits. Every number below is the Mogul OS engine's own output for that idea
+ * Four sample brand kits. Every number below is the BaseUnicorn engine's own output for that idea
  * (generateKit with useAI:false, skipNetwork:true, country IN), not marketing copy. Re-run the engine
  * and update these if the costing model changes. Each card links to the live kit page for the same input.
  */
