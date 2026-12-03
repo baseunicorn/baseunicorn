@@ -2,7 +2,7 @@
 name: BaseUnicorn Brand
 description: A complete consumer-brand company — strategy, product, sourcing, regulatory, brand, commerce, growth, CX, fulfilment, finance and data teams — that builds and runs a physical-product brand with the founder as the board
 slug: baseunicorn-brand
-schema: agentcompanies/v1
+schema: baseunicorn/v1
 version: 0.1.0
 license: MIT
 authors:

@@ -1,10 +1,13 @@
 ---
-name: "business-plan"
-description: "Write a lean 12-month business plan: unit economics, launch plan, funding need and milestones."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Business plan
+slug: business-plan
+description: 'Write a lean 12-month business plan: unit economics, launch plan, funding need and milestones.'
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Business plan

@@ -1,10 +1,13 @@
 ---
-name: "pr-pitch"
-description: "Pitch stories to journalists and newsletters with real numbers."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "sending pitches needs approval"
+name: Pr pitch
+slug: pr-pitch
+description: Pitch stories to journalists and newsletters with real numbers.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: sending pitches needs approval
+source: original
 ---
 
 # Pr pitch

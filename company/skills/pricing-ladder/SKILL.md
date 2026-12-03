@@ -1,10 +1,13 @@
 ---
-name: "pricing-ladder"
-description: "Design the price ladder across pack sizes, bundles and subscriptions so each step raises AOV without killing margin."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before changing any published price"
+name: Pricing ladder
+slug: pricing-ladder
+description: Design the price ladder across pack sizes, bundles and subscriptions so each step raises AOV without killing margin.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before changing any published price
+source: original
 ---
 
 # Pricing ladder

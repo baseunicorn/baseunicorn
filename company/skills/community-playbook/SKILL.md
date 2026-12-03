@@ -1,10 +1,13 @@
 ---
-name: "community-playbook"
-description: "Build a community around the brand where customers help each other."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Community playbook
+slug: community-playbook
+description: Build a community around the brand where customers help each other.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Community playbook

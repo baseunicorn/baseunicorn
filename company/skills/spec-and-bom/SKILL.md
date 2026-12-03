@@ -1,10 +1,13 @@
 ---
-name: "spec-and-bom"
-description: "Draft the product specification and bill of materials for a SKU."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before sending to manufacturers"
+name: Spec and bom
+slug: spec-and-bom
+description: Draft the product specification and bill of materials for a SKU.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before sending to manufacturers
+source: original
 ---
 
 # Spec and bom

@@ -1,11 +1,11 @@
 ---
-name: "Brand & Creative"
-description: "Naming, identity, packaging design, photo/video, UGC ads, assets"
+name: Brand & Creative
 slug: brand
-manager: ../../agents/creative-director/AGENTS.md
-includes:
-  - ../../agents/designer/AGENTS.md
-  - ../../agents/content-producer/AGENTS.md
+description: Naming, identity, packaging design, photo/video, UGC ads, assets
+manager: creative-director
+members:
+  - designer
+  - content-producer
 tags:
   - brand
 ---

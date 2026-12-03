@@ -1,11 +1,15 @@
 ---
-name: "moq-negotiation-prep"
-description: "Prepare the negotiation brief to bring a supplier's MOQ, price or advance down to what a launch budget can carry."
-status: "ready"
-reviewed_by: "pending — Varun to confirm thresholds"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before making any offer or commitment"
+name: Moq negotiation prep
+slug: moq-negotiation-prep
+description: Prepare the negotiation brief to bring a supplier's MOQ, price or advance down to what a launch budget can carry.
+status: ready
+packs:
+  - global-packaged-goods
+tools:
+  - record_decision
+approval: required before making any offer or commitment
+source: original
+reviewed_by: pending — Varun to confirm thresholds
 ---
 
 # Moq negotiation prep

@@ -1,10 +1,13 @@
 ---
-name: "investor-update"
-description: "Write the monthly investor update."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "sending needs approval"
+name: Investor update
+slug: investor-update
+description: Write the monthly investor update.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: sending needs approval
+source: original
 ---
 
 # Investor update

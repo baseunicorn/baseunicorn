@@ -1,11 +1,16 @@
 ---
-name: "cost-to-mrp"
-description: "Build the landed-cost and MRP model for a SKU and show contribution margin per channel before anyone commits to a price, a CM or a pack size."
-status: "ready"
-reviewed_by: "pending — Varun to confirm thresholds"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before an MRP is printed on artwork or published on any channel"
+name: Cost to mrp
+slug: cost-to-mrp
+description: Build the landed-cost and MRP model for a SKU and show contribution margin per channel before anyone commits to a price, a CM or a pack size.
+status: ready
+packs:
+  - global-packaged-goods
+tools:
+  - record_decision
+  - upsert_sku
+approval: required before an MRP is printed on artwork or published on any channel
+source: original
+reviewed_by: pending — Varun to confirm thresholds
 ---
 
 # Cost to mrp

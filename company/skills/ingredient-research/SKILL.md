@@ -1,10 +1,13 @@
 ---
-name: "ingredient-research"
-description: "Check that each ingredient is permitted, at a safe and effective dose, with evidence for the claim."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Ingredient research
+slug: ingredient-research
+description: Check that each ingredient is permitted, at a safe and effective dose, with evidence for the claim.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Ingredient research

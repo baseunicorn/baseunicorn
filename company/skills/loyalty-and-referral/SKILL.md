@@ -1,10 +1,13 @@
 ---
-name: "loyalty-and-referral"
-description: "Design loyalty and referral programs that pay back."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "launch needs approval"
+name: Loyalty and referral
+slug: loyalty-and-referral
+description: Design loyalty and referral programs that pay back.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: launch needs approval
+source: original
 ---
 
 # Loyalty and referral

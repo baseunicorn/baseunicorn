@@ -1,10 +1,13 @@
 ---
-name: "fefo-expiry-control"
-description: "Run first-expired-first-out and catch near-expiry stock early enough to sell it."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before discounting or destroying stock"
+name: Fefo expiry control
+slug: fefo-expiry-control
+description: Run first-expired-first-out and catch near-expiry stock early enough to sell it.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before discounting or destroying stock
+source: original
 ---
 
 # Fefo expiry control

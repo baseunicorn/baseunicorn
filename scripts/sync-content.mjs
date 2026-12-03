@@ -55,14 +55,13 @@ const agents = {};
 for (const a of dirs(path.join(C, "agents"))) {
   const { data, body } = frontMatter(path.join(C, "agents", a, "AGENTS.md"));
   const mission = (body.match(/## Mission\n([^\n]+)/) || [])[1] ?? "";
-  agents[a] = { slug: a, name: data.name, title: data.title, reportsTo: data.reportsTo ?? null, skills: data.skills ?? [], mission };
+  agents[a] = { slug: a, name: data.name, title: data.title, reportsTo: data.manager ?? null, skills: data.skills ?? [], mission };
 }
 const teams = [];
 for (const t of dirs(path.join(C, "teams"))) {
   const { data } = frontMatter(path.join(C, "teams", t, "TEAM.md"));
-  const slugOf = (ref) => path.basename(path.dirname(ref));
-  const manager = slugOf(data.manager);
-  const members = [manager, ...(data.includes ?? []).map(slugOf)];
+  const manager = data.manager;
+  const members = [manager, ...(data.members ?? [])];
   teams.push({ slug: data.slug ?? t, name: data.name, description: data.description, manager, agents: members.map((m) => agents[m]).filter(Boolean) });
 }
 const ORDER = ["leadership", "strategy", "product", "sourcing", "regulatory", "brand", "commerce", "growth", "cx", "fulfilment", "finance", "data"];

@@ -17,22 +17,22 @@ for k in ["name","description","slug","schema","version","license"]:
 agents={}
 for a in os.listdir(f"{C}/agents"):
     p=f"{C}/agents/{a}/AGENTS.md"; d=fm(p); agents[a]=d
-    for k in ["name","title","reportsTo","skills"]:
+    for k in ["name","title","manager","skills"]:
         if k not in d: err.append(f"{p}: missing {k}")
 skills=set(os.listdir(f"{C}/skills"))
 for a,d in agents.items():
-    r=d.get("reportsTo")
-    if r and r not in agents: err.append(f"agent {a}: reportsTo {r} not found")
+    r=d.get("manager")
+    if r and r not in agents: err.append(f"agent {a}: manager {r} not found")
     for s in d.get("skills") or []:
         if s not in skills: err.append(f"agent {a}: skill {s} not found")
 for s in skills:
     d=fm(f"{C}/skills/{s}/SKILL.md")
-    if d.get("name")!=s: err.append(f"skill {s}: name mismatch")
+    if d.get("slug")!=s: err.append(f"skill {s}: slug mismatch")
     if not d.get("description"): err.append(f"skill {s}: no description")
 for t in os.listdir(f"{C}/teams"):
     p=f"{C}/teams/{t}/TEAM.md"; d=fm(p)
-    for ref in [d.get("manager")]+(d.get("includes") or []):
-        if ref and not os.path.exists(os.path.normpath(os.path.join(os.path.dirname(p),ref))): err.append(f"{p}: broken ref {ref}")
+    for ref in [d.get("manager")]+(d.get("members") or []):
+        if ref and ref not in agents: err.append(f"{p}: unknown agent {ref}")
 for root,_,files in os.walk(f"{C}/packs"):
     for f in files:
         if f.endswith(".yaml"):

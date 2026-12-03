@@ -1,11 +1,14 @@
 ---
-name: rfq-contract-manufacturer
+name: RFQ to contract manufacturers
+slug: rfq-contract-manufacturer
 description: Send a structured request for quotation to a shortlist of contract manufacturers (CMs) and collect comparable quotes for a new product or reorder.
 status: ready
-reviewed_by: pending — Varun to confirm thresholds
-packs: [global-packaged-goods]
-source: original
+packs:
+  - global-packaged-goods
+tools: []
 approval: required before any RFQ email/WhatsApp is sent
+source: original
+reviewed_by: pending — Varun to confirm thresholds
 ---
 
 # RFQ to contract manufacturers

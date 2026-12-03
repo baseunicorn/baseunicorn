@@ -1,10 +1,14 @@
 ---
-name: "in-quick-commerce-po-recon"
-description: "Reconcile quick-commerce POs, GRNs, invoices and payouts to recover short payments."
-status: "draft"
-packs: [in-food-supplements, global-packaged-goods]
-source: "original"
-approval: "required before raising disputes with financial impact"
+name: Quick commerce po recon (India)
+slug: in-quick-commerce-po-recon
+description: Reconcile quick-commerce POs, GRNs, invoices and payouts to recover short payments.
+status: draft
+packs:
+  - in-food-supplements
+  - global-packaged-goods
+tools: []
+approval: required before raising disputes with financial impact
+source: original
 ---
 
 # Quick commerce po recon (India)

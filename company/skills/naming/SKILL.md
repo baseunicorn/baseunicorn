@@ -1,10 +1,13 @@
 ---
-name: "naming"
-description: "Generate and shortlist brand or product names that are memorable, ownable and available."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before filing or buying domains"
+name: Naming
+slug: naming
+description: Generate and shortlist brand or product names that are memorable, ownable and available.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before filing or buying domains
+source: original
 ---
 
 # Naming

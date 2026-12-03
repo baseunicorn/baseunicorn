@@ -1,11 +1,15 @@
 ---
-name: "in-fssai-licensing"
-description: "Work out which FSSAI registration or licence a food or supplement brand needs in India and assemble the FoSCoS application pack for a human to file."
-status: "ready"
-reviewed_by: "pending — Varun to confirm thresholds"
-packs: [in-food-supplements]
-source: "original"
-approval: "filing is always done by a human; agent prepares documents only"
+name: Fssai licensing (India)
+slug: in-fssai-licensing
+description: Work out which FSSAI registration or licence a food or supplement brand needs in India and assemble the FoSCoS application pack for a human to file.
+status: ready
+packs:
+  - in-food-supplements
+tools:
+  - record_decision
+approval: filing is always done by a human; agent prepares documents only
+source: original
+reviewed_by: pending — Varun to confirm thresholds
 ---
 
 # Fssai licensing (India)

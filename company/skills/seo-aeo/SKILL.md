@@ -1,10 +1,13 @@
 ---
-name: "seo-aeo"
-description: "Earn search and AI-answer visibility with content that answers buyer questions."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "publishing needs approval"
+name: Seo aeo
+slug: seo-aeo
+description: Earn search and AI-answer visibility with content that answers buyer questions.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: publishing needs approval
+source: original
 ---
 
 # Seo aeo

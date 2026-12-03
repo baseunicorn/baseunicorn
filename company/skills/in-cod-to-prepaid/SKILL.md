@@ -1,11 +1,15 @@
 ---
-name: "in-cod-to-prepaid"
-description: "Shift Indian D2C orders from cash-on-delivery to prepaid with nudges that cost less than the RTO they prevent."
-status: "ready"
-reviewed_by: "pending — Varun to confirm thresholds"
-packs: [in-food-supplements]
-source: "original"
-approval: "required to change checkout payment options, incentives or COD fees"
+name: Cod to prepaid (India)
+slug: in-cod-to-prepaid
+description: Shift Indian D2C orders from cash-on-delivery to prepaid with nudges that cost less than the RTO they prevent.
+status: ready
+packs:
+  - in-food-supplements
+tools:
+  - record_decision
+approval: required to change checkout payment options, incentives or COD fees
+source: original
+reviewed_by: pending — Varun to confirm thresholds
 ---
 
 # Cod to prepaid (India)

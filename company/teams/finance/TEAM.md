@@ -1,10 +1,10 @@
 ---
-name: "Finance"
-description: "Bookkeeping, tax, reconciliation, payables, P&L, cash, financing, investor updates"
+name: Finance
 slug: finance
-manager: ../../agents/finance-lead/AGENTS.md
-includes:
-  - ../../agents/accountant/AGENTS.md
+description: Bookkeeping, tax, reconciliation, payables, P&L, cash, financing, investor updates
+manager: finance-lead
+members:
+  - accountant
 tags:
   - finance
 ---

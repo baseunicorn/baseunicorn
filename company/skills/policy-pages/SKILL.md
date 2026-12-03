@@ -1,10 +1,13 @@
 ---
-name: "policy-pages"
-description: "Write store policies (returns, shipping, privacy, terms) that match how the brand actually operates."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before publishing"
+name: Policy pages
+slug: policy-pages
+description: Write store policies (returns, shipping, privacy, terms) that match how the brand actually operates.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before publishing
+source: original
 ---
 
 # Policy pages

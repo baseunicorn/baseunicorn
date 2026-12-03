@@ -1,11 +1,19 @@
 ---
-name: "find-contract-manufacturer"
-description: "Build a vetted shortlist of 3–6 contract manufacturers for a product, with licences verified before anyone asks for samples."
-status: "ready"
-reviewed_by: "pending — Varun to confirm thresholds"
-packs: [global-packaged-goods, in-food-supplements]
-source: "original"
-approval: "required before contacting manufacturers (outreach is a third-party message)"
+name: Find contract manufacturer
+slug: find-contract-manufacturer
+description: Build a vetted shortlist of 3–6 contract manufacturers for a product, with licences verified before anyone asks for samples.
+status: ready
+packs:
+  - global-packaged-goods
+  - in-food-supplements
+tools:
+  - record_decision
+  - search_suppliers
+  - verify_gstin
+  - verify_licence
+approval: required before contacting manufacturers (outreach is a third-party message)
+source: original
+reviewed_by: pending — Varun to confirm thresholds
 ---
 
 # Find contract manufacturer

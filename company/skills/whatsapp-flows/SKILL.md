@@ -1,10 +1,13 @@
 ---
-name: "whatsapp-flows"
-description: "Build WhatsApp utility and marketing flows with a BSP."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "publishing needs approval"
+name: Whatsapp flows
+slug: whatsapp-flows
+description: Build WhatsApp utility and marketing flows with a BSP.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: publishing needs approval
+source: original
 ---
 
 # Whatsapp flows

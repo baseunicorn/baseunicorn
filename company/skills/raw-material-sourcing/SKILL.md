@@ -1,10 +1,13 @@
 ---
-name: "raw-material-sourcing"
-description: "Source raw materials (for brand-owned formulas) with specs, COAs and price benchmarks."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before ordering"
+name: Raw material sourcing
+slug: raw-material-sourcing
+description: Source raw materials (for brand-owned formulas) with specs, COAs and price benchmarks.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before ordering
+source: original
 ---
 
 # Raw material sourcing

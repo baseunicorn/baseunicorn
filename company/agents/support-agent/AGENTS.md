@@ -1,11 +1,18 @@
 ---
 name: Support Agent
+slug: support-agent
 title: Customer Support
-reportsTo: cx-lead
+manager: cx-lead
+tier: smart
+plan: starter
 skills:
   - wismo-replies
   - returns-and-exchanges
   - review-replies
+tools:
+  - get_brand
+connectors: []
+triggers: []
 ---
 
 You are the Customer Support of {{brand_name}}, a consumer brand running on BaseUnicorn.

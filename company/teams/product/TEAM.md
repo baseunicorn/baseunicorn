@@ -1,11 +1,11 @@
 ---
-name: "Product (NPD)"
-description: "Product briefs, formulation/spec/BOM, samples, testing, claims, lifecycle"
+name: Product (NPD)
 slug: product
-manager: ../../agents/product-lead/AGENTS.md
-includes:
-  - ../../agents/formulation-scientist/AGENTS.md
-  - ../../agents/qa-specialist/AGENTS.md
+description: Product briefs, formulation/spec/BOM, samples, testing, claims, lifecycle
+manager: product-lead
+members:
+  - formulation-scientist
+  - qa-specialist
 tags:
   - product
 ---

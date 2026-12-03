@@ -1,10 +1,13 @@
 ---
-name: "3pl-selection"
-description: "Choose a 3PL/warehouse partner based on cost, SLA and channel integrations."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "signing needs approval"
+name: 3pl selection
+slug: 3pl-selection
+description: Choose a 3PL/warehouse partner based on cost, SLA and channel integrations.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: signing needs approval
+source: original
 ---
 
 # 3pl selection

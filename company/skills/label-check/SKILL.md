@@ -1,11 +1,15 @@
 ---
-name: label-check
+name: Label check
+slug: label-check
 description: Check a product label (artwork, PDF, photo or structured fields) against the rules of every applicable pack, and return cited findings before artwork goes to print or a listing goes live.
 status: ready
-reviewed_by: pending — Varun to confirm thresholds
-packs: [global-packaged-goods, in-food-supplements]
-source: original
+packs:
+  - global-packaged-goods
+  - in-food-supplements
+tools: []
 approval: required before artwork is released to the printer
+source: original
+reviewed_by: pending — Varun to confirm thresholds
 ---
 
 # Label check

@@ -1,10 +1,13 @@
 ---
-name: "approval-policy"
-description: "Decide whether an action needs board approval and write the approval request with the numbers, risk and alternatives."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "this skill defines approvals; it never self-approves"
+name: Approval policy
+slug: approval-policy
+description: Decide whether an action needs board approval and write the approval request with the numbers, risk and alternatives.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: this skill defines approvals; it never self-approves
+source: original
 ---
 
 # Approval policy

@@ -1,10 +1,13 @@
 ---
-name: "claims-check"
-description: "Screen marketing and label claims against the pack and claims ledger before they go live."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before publishing claims"
+name: Claims check
+slug: claims-check
+description: Screen marketing and label claims against the pack and claims ledger before they go live.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before publishing claims
+source: original
 ---
 
 # Claims check

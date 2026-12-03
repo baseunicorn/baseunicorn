@@ -1,10 +1,13 @@
 ---
-name: "channel-margin-model"
-description: "Model contribution margin per channel for every SKU so channel decisions follow the money."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Channel margmodel
+slug: channel-margin-model
+description: Model contribution margin per channel for every SKU so channel decisions follow the money.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Channel margmodel

@@ -1,10 +1,13 @@
 ---
-name: "promo-calendar"
-description: "Plan promotions around sale events with margin floors."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before any discount goes live"
+name: Promo calendar
+slug: promo-calendar
+description: Plan promotions around sale events with margin floors.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before any discount goes live
+source: original
 ---
 
 # Promo calendar

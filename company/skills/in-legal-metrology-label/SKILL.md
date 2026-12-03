@@ -1,10 +1,14 @@
 ---
-name: "in-legal-metrology-label"
-description: "Check Indian Legal Metrology declarations on every package and e-commerce listing."
-status: "draft"
-packs: [in-food-supplements, global-packaged-goods]
-source: "original"
-approval: "required before print or listing"
+name: Legal metrology label (India)
+slug: in-legal-metrology-label
+description: Check Indian Legal Metrology declarations on every package and e-commerce listing.
+status: draft
+packs:
+  - in-food-supplements
+  - global-packaged-goods
+tools: []
+approval: required before print or listing
+source: original
 ---
 
 # Legal metrology label (India)

@@ -1,11 +1,15 @@
 ---
-name: "quote-comparison"
-description: "Normalise manufacturer quotes into one landed-cost comparison so the cheapest-looking quote doesn't win by hiding costs."
-status: "ready"
-reviewed_by: "pending — Varun to confirm thresholds"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before selecting a supplier or paying any advance"
+name: Quote comparison
+slug: quote-comparison
+description: Normalise manufacturer quotes into one landed-cost comparison so the cheapest-looking quote doesn't win by hiding costs.
+status: ready
+packs:
+  - global-packaged-goods
+tools:
+  - record_decision
+approval: required before selecting a supplier or paying any advance
+source: original
+reviewed_by: pending — Varun to confirm thresholds
 ---
 
 # Quote comparison

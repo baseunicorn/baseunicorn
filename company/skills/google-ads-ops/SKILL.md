@@ -1,10 +1,13 @@
 ---
-name: "google-ads-ops"
-description: "Run Google Search/Shopping/PMax through MCP within guardrails."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "budget increases above threshold need approval"
+name: Google ads ops
+slug: google-ads-ops
+description: Run Google Search/Shopping/PMax through MCP within guardrails.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: budget increases above threshold need approval
+source: original
 ---
 
 # Google ads ops

@@ -1,10 +1,13 @@
 ---
-name: "bookkeeping"
-description: "Keep books current: categorise transactions, reconcile bank and gateways."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Bookkeeping
+slug: bookkeeping
+description: 'Keep books current: categorise transactions, reconcile bank and gateways.'
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Bookkeeping

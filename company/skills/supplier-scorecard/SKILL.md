@@ -1,10 +1,13 @@
 ---
-name: "supplier-scorecard"
-description: "Score active suppliers monthly on quality, delivery, cost and responsiveness."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Supplier scorecard
+slug: supplier-scorecard
+description: Score active suppliers monthly on quality, delivery, cost and responsiveness.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Supplier scorecard
