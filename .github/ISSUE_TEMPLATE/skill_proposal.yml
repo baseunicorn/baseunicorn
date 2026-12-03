@@ -1,0 +1,28 @@
+name: Skill proposal
+description: Propose a new skill or a sharper version of an existing one
+labels: [skill]
+body:
+  - type: input
+    id: name
+    attributes: { label: Skill name (kebab-case), placeholder: "e.g. marketplace-returns-audit" }
+    validations: { required: true }
+  - type: input
+    id: team
+    attributes: { label: Team, placeholder: "strategy, product, sourcing, regulatory, brand, commerce, growth, cx, fulfilment, finance, data" }
+  - type: textarea
+    id: job
+    attributes:
+      label: The job it does
+      description: The decision or output it produces, with the numbers and rules an operator would use.
+    validations: { required: true }
+  - type: dropdown
+    id: irreversible
+    attributes:
+      label: Does it spend money, message third parties, publish, sign, file or change prices?
+      options: ["No", "Yes: it must stop for a board approval"]
+    validations: { required: true }
+  - type: textarea
+    id: experience
+    attributes:
+      label: Where does this come from?
+      description: Your operating experience or sources. Real numbers beat adjectives.

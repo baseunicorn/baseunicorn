@@ -1,15 +1,49 @@
+# Dependencies
 node_modules
-.env
+.pnp
+.pnp.*
+
+# Build output
 .next
-*.db
-.paperclip
+out
 dist
-.vercel
-*.tsbuildinfo
-.DS_Store
-coverage
+build
 mcp/**/dist
-mcp/brand-graph/prisma/*.db*
-mcp/brand-graph/src/generated
+*.tsbuildinfo
+coverage
+
+# Env and secrets: never commit. Only the templates are tracked.
+.env
 .env*
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+service-account*.json
+credentials*.json
+
+# Local databases (Prisma dev DBs, SQLite)
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+mcp/brand-graph/prisma/*.db*
+mcp/brand-graph/src/generated
+
+# Local seed data with real supplier or customer PII.
+# The committed seed (mcp/supplier-graph/seed/suppliers.csv) holds public directories only.
+**/seed/local/
+**/seed/*.local.csv
+**/seed/*.private.*
+
+# Tooling
+.paperclip
+.vercel
+.DS_Store
+*.log
+.idea
+.vscode/*
+!.vscode/extensions.json
