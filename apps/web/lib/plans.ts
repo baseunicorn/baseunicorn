@@ -29,7 +29,7 @@ export const PLANS: Plan[] = [
 export const PLAN_ROWS: { label: string; values: [string, string, string, string, string]; note?: string }[] = [
   { label: "Free tools, brand kit, store audit", values: ["✓", "✓", "✓", "✓", "✓"], note: "Brand kit is live today; the other free tools and the store audit are coming." },
   { label: "Brands", values: ["1 (kits only)", "1", "1", "5+", "Unlimited"] },
-  { label: "Connectors", values: ["—", "Shopify + 1", "All", "All", "All (your own app keys)"] },
+  { label: "Connectors", values: ["—", "Shopify + 2", "All", "All", "All (your own app keys)"] },
   { label: "Agent teams running", values: ["—", "Core ops: support, shipping, finance, data", "All 12", "All 12", "All"] },
   { label: "Routines (scheduled work)", values: ["—", "Daily", "Hourly", "Hourly", "Any"] },
   { label: "AI credits / month", values: ["Kit only", "Capped", "Higher cap", "Highest + usage", "Your own key"] },
