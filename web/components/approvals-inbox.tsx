@@ -36,15 +36,20 @@ export function ApprovalsInbox({ brandId, live }: { brandId: string; live: boole
       {pending.map((a) => (
         <article key={a.id} className="relative overflow-hidden border border-line bg-white p-5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="chip !bg-ink !text-white">{a.team}</span>
+            <span className="label text-xs font-medium text-ink">{a.team}</span>
             {a.detail?.week && <span className="label text-xs text-ink/50">week {a.detail.week} · {a.detail.theme}</span>}
           </div>
-          <p className="mt-3 pr-24 display text-[17px] leading-[1.35] text-ink text-pretty">{a.title}</p>
-          <div className="mt-4 flex gap-2">
-            <button onClick={() => decide(a.id, "approved")} disabled={!!stamp[a.id]} className="btn btn-ink btn-sm">Approve</button>
-            <button onClick={() => decide(a.id, "rejected")} disabled={!!stamp[a.id]} className="btn btn-sm border border-line hover:border-ink">Decline</button>
+          <p className="mt-3 display text-[17px] leading-[1.35] text-ink text-pretty">{a.title}</p>
+          <div className="mt-4 flex items-center gap-2">
+            {stamp[a.id] ? (
+              <p className={`label animate-stamp text-sm ${stamp[a.id] === "approved" ? "text-mint" : "text-rose"}`}>{stamp[a.id] === "approved" ? "✓ Approved · logged" : "✕ Declined · logged"}</p>
+            ) : (
+              <>
+                <button onClick={() => decide(a.id, "approved")} className="btn btn-ink btn-sm">Approve</button>
+                <button onClick={() => decide(a.id, "rejected")} className="btn btn-sm border border-line hover:border-ink">Decline</button>
+              </>
+            )}
           </div>
-          {stamp[a.id] && <span className={`stamp animate-stamp absolute right-5 top-1/2 -translate-y-1/2 bg-white ${stamp[a.id] === "approved" ? "text-mint" : "text-rose"}`}>{stamp[a.id]}</span>}
         </article>
       ))}
       {decided.length > 0 && (

@@ -42,8 +42,8 @@
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes stamp {
-    0% { opacity: 0; transform: scale(2) rotate(-12deg); }
-    100% { opacity: 1; transform: scale(1) rotate(-6deg); }
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
   }
   @keyframes blink {
     to { visibility: hidden; }
@@ -133,11 +133,12 @@ body {
   .tab:hover { color: var(--color-ink); }
   .tab[aria-pressed="true"], .tab[aria-selected="true"] { border-color: #000; color: var(--color-ink); }
 
+  /* Status text: a small check and a word. No borders, no rotation. */
   .stamp {
-    display: inline-block; border: 2px solid currentColor; padding: 0.15rem 0.5rem;
-    font-family: var(--font-mono-display), ui-monospace, monospace; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.72rem;
-    transform: rotate(-6deg);
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: var(--font-mono-display), ui-monospace, monospace; font-weight: 500; letter-spacing: -0.02em; font-size: 0.8rem;
   }
+  .stamp::before { content: "✓"; font-weight: 700; }
 
   .field {
     width: 100%; height: 2.75rem; border: 1px solid var(--color-line); background: #fff; padding: 0 0.875rem;
@@ -158,7 +159,6 @@ body {
   .table-x td { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--color-line); vertical-align: top; }
   .table-x tr:last-child td { border-bottom: none; }
 
-  /* Side rails with horizontal stripes (blue sections) */
   /* Side rails: a chain of small jaali diamonds, like the carved border of a Mughal screen */
   .rail {
     position: absolute; top: 0; bottom: 0; width: 52px;

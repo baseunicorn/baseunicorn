@@ -35,7 +35,7 @@ function KitIllustration({ on }: { on: boolean }) {
         {items.map((x, i) => (
           <li key={x} className="flex items-center justify-between label text-xs transition-opacity duration-300" style={{ opacity: on ? 1 : 0.15, transitionDelay: `${300 + i * 260}ms` }}>
             <span>{x}</span>
-            <span className="bg-blue px-1 text-[10px] text-white">ready</span>
+            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-blue" fill="none" stroke="currentColor" strokeWidth="2" aria-label="ready"><path d="M3.5 8.5l3 3 6-7" /></svg>
           </li>
         ))}
       </ul>
@@ -67,11 +67,14 @@ function ApproveIllustration({ on }: { on: boolean }) {
         <p className="label text-[11px] text-ink/50">performance-marketer · ₹ spend</p>
         <p className="mt-1 text-sm leading-snug">Raise Meta budget ₹6k → ₹9k/day on 3 ads above 2.4× ROAS</p>
         <div className="mt-3 flex gap-2">
-          <span className="flex h-8 items-center bg-ink px-3 text-xs font-semibold text-white">Approve</span>
-          <span className="flex h-8 items-center border border-ink px-3 text-xs font-semibold">Decline</span>
+          <span className={`flex h-8 items-center gap-1.5 px-3 text-xs font-semibold text-white transition-colors duration-300 [transition-delay:900ms] ${on ? "bg-blue" : "bg-ink"}`}>
+            {on && <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M3.5 8.5l3 3 6-7" /></svg>}
+            {on ? "Approved" : "Approve"}
+          </span>
+          <span className={`flex h-8 items-center border border-ink px-3 text-xs font-semibold transition-opacity duration-300 [transition-delay:900ms] ${on ? "opacity-30" : ""}`}>Decline</span>
         </div>
+        {on && <p className="mt-2 label text-[11px] text-ink/50 animate-stamp [animation-delay:1100ms]">Logged · Meta budget updated</p>}
       </div>
-      {on && <span className="stamp animate-stamp absolute right-3 top-9 bg-white/80 text-mint [animation-delay:900ms]">approved</span>}
     </div>
   );
 }
@@ -79,7 +82,7 @@ function ApproveIllustration({ on }: { on: boolean }) {
 const STEPS = [
   { n: 1, t: "Shape the brand", d: "A free brand kit in minutes: names, numbers, compliance and a 30-day plan.", ill: KitIllustration },
   { n: 2, t: "Hire your company", d: "One import gives you 12 teams and 34 agents, pre-filled with your kit.", ill: HireIllustration },
-  { n: 3, t: "Approve and run", d: "Agents do the work. Anything irreversible waits for your stamp.", ill: ApproveIllustration },
+  { n: 3, t: "Approve and run", d: "Agents do the work. Anything irreversible waits for your approval.", ill: ApproveIllustration },
 ];
 
 export function Steps() {

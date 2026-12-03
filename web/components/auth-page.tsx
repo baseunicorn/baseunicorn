@@ -16,7 +16,7 @@ export function AuthPage({ mode, kit, check }: { mode: "login" | "signup"; kit?:
         <div className="border border-line bg-white p-6 sm:p-8 shadow-[6px_6px_0_0_#010101]">
           {check ? (
             <div className="space-y-4 text-center">
-              <span className="stamp text-mint">sent</span>
+              <p className="label text-sm text-mint">✓ Link sent</p>
               <p className="text-sm">Check your inbox for a sign-in link.</p>
             </div>
           ) : authEnabled() ? (
