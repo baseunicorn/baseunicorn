@@ -34,7 +34,7 @@ export function AuthForm({ providers, callbackUrl, mode }: { providers: { google
       )}
       {(providers.email || providers.preview) && (
         <form onSubmit={onEmail} className="space-y-3">
-          {providers.google && <div className="text-center label text-xs text-muted">or</div>}
+          {providers.google && <div className="text-center label text-xs text-ink/40">or</div>}
           <input type="email" required className="field" placeholder="you@brand.com" value={email} onChange={(e) => setEmail(e.target.value)} aria-label="Email" />
           <button className="btn btn-ink w-full" disabled={busy}>{busy ? "…" : providers.email ? "Email me a sign-in link" : "Continue"}</button>
           {providers.preview && <p className="hint text-center label !text-[11px]">Preview sign-in (no email verification) — for local and test deployments only.</p>}

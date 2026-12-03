@@ -1,28 +1,28 @@
-import { ToolMark, type Tool } from "./brand-logo";
+import { STACK, ToolMark } from "./brand-logo";
+import { PixelBand, PixelField, Rails } from "./pixels";
 
-const TOOLS: Tool[] = [
-  { name: "Shopify", slug: "shopify" }, { name: "Razorpay", slug: "razorpay" }, { name: "Meta Ads", slug: "meta" }, { name: "Google Ads", slug: "googleads" },
-  { name: "Shiprocket", generic: "box" }, { name: "Amazon", generic: "bag" }, { name: "Flipkart", generic: "bag" }, { name: "Blinkit", generic: "bolt" },
-  { name: "Zepto", generic: "bolt" }, { name: "WhatsApp", slug: "whatsapp" }, { name: "PostHog", slug: "posthog" }, { name: "Paperclip", generic: "clip" },
-  { name: "ONDC", generic: "grid" }, { name: "FoSCoS", generic: "shield" },
-];
 
-/** Logo ticker on a warm band — used between sections on inner pages. */
+
+/** Blue ticker strip framed by pixel bands — used between white sections on inner pages. */
 export function TickerBand({ label = "Plugs into the stack you already run" }: { label?: string }) {
   return (
-    <section className="band">
-      <div className="py-10 text-ink">
-        <p className="text-center eyebrow text-muted">{label}</p>
+    <section className="relative isolate overflow-hidden">
+      <PixelBand top="#ffffff" bottom="#00774b" seed={31} />
+      <div className="relative isolate overflow-hidden bg-blue py-10 text-white">
+        <PixelField seed={8} crown={false} />
+        <Rails />
+        <p className="text-center display text-lg">{label}</p>
         <div className="group/strip mt-8 overflow-hidden mask-fade-x">
           <div className="flex w-max animate-ticker [animation-direction:reverse] group-hover/strip:[animation-play-state:paused]">
             {[0, 1].map((k) => (
               <ul key={k} className="flex shrink-0" aria-hidden={k === 1}>
-                {TOOLS.map((t) => <li key={t.name} className="flex h-12 shrink-0 items-center px-8 sm:px-11"><ToolMark tool={t} iconClass="h-[18px] w-[18px]" className="text-[15px] font-semibold tracking-[-0.01em] text-ink/45 transition-colors duration-300 hover:text-ink" /></li>)}
+                {STACK.map((t) => <li key={t.name} className="flex h-12 shrink-0 items-center justify-center px-9 sm:px-12"><ToolMark tool={t} iconClass="h-6 w-6" className="display text-[22px] tracking-[-0.03em]" /></li>)}
               </ul>
             ))}
           </div>
         </div>
       </div>
+      <PixelBand top="#00774b" bottom="#ffffff" seed={32} />
     </section>
   );
 }

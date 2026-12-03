@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 const INTERACTIVE = "a, button, [role='button'], input, textarea, select, label, summary";
 
 /**
- * Quiet cursor companion for mouse users: a thin ink ring that eases after the pointer,
+ * Quiet cursor companion for mouse users: a thin ring (inverted against the page, so it reads on emerald and white) that eases after the pointer,
  * widens softly over anything clickable, and leaves a short, faint trail.
  * No glow, no sparks. The native cursor stays. Off on touch devices and under reduced motion.
  */
@@ -42,7 +42,7 @@ export function CursorFX() {
         for (let i = 1; i < trail.length; i++) {
           const k = 1 - (now - trail[i].t) / TRAIL_MS;
           if (k <= 0) continue;
-          ctx.strokeStyle = `rgba(20,19,15,${0.14 * k})`;
+          ctx.strokeStyle = `rgba(255,255,255,${0.22 * k})`;
           ctx.lineWidth = 0.6 + 1.6 * k;
           ctx.beginPath();
           ctx.moveTo(trail[i - 1].x, trail[i - 1].y);
@@ -100,12 +100,12 @@ export function CursorFX() {
   }, []);
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-[100] hidden [@media(pointer:fine)]:block motion-reduce:!hidden">
+    <div aria-hidden className="pointer-events-none fixed inset-0 z-[100] hidden mix-blend-difference [@media(pointer:fine)]:block motion-reduce:!hidden">
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
       <div
         ref={ringRef}
         data-hot="0"
-        className="absolute left-0 top-0 h-7 w-7 rounded-full border border-ink/35 opacity-0 transition-[opacity,background-color,border-color] duration-300 data-[hot=1]:border-accent/70 data-[hot=1]:bg-accent/[0.06]"
+        className="absolute left-0 top-0 h-7 w-7 rounded-full border border-white/60 opacity-0 transition-[opacity,background-color,border-color] duration-300 data-[hot=1]:border-white/90 data-[hot=1]:bg-white/10"
       />
     </div>
   );
