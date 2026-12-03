@@ -4,9 +4,7 @@
 
 | Server | What it gives agents | How it runs | Status |
 |---|---|---|---|
-| compliance-engine (ours) | `list_packs`, `check_label`, `check_claims`, `required_licences`, `compliance_calendar` | `npx tsx mcp/compliance-engine/src/index.ts` (stdio) or `--http` on :7301 | tested |
-| supplier-graph (ours) | `search_suppliers`, `verify_gstin`, `verify_licence`, `draft_rfq`, `add_supplier` | stdio or `--http` on :7302 | tested |
-| brand-graph (ours) | brand profile, SKUs, suppliers, RFQs, decisions, claims ledger, label checks, KPIs | stdio or `--http` on :7303; SQLite in dev | tested |
+| baseunicorn (ours) | Reference tools: `list_packs`, `check_label`, `check_claims`, `required_licences`, `compliance_calendar`, `search_suppliers`, `verify_gstin`, `verify_licence`, `read_skill`, `read_pack_rules`. With a brand (`--brand <id>` or `BASEUNICORN_BRAND_ID`): SKUs, suppliers, RFQ drafts, decisions, claims, label checks, KPIs | `pnpm mcp` (stdio) or `pnpm mcp -- --http` on :7300 | tested |
 | Razorpay (official, MIT) | payments, orders, settlements | `docker run --rm -i -e RAZORPAY_KEY_ID -e RAZORPAY_KEY_SECRET mcp/razorpay` — see https://razorpay.com/docs/mcp-server/local/ | confirmed from vendor docs |
 | Google Ads (Apache-2.0) | reporting and campaign reads | `pipx run --spec git+https://github.com/googleads/google-ads-mcp.git google-ads-mcp` — see https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server (developer tokens were sunset 9 Sep 2026; access follows the Google Cloud project) | confirmed from vendor docs |
 | Shopify Dev MCP | Admin GraphQL schema + docs so agents write correct store calls | `npx -y @shopify/dev-mcp@latest` | docs/schema only |
@@ -15,4 +13,4 @@
 | Shiprocket | shipments, NDR, RTO | Shiprocket's own MCP/API per their docs | configure per vendor |
 
 ## Approval gates
-Every agent's AGENTS.md and the relevant skills require a board approval before money moves, messages go out, content or prices are published, or anything is signed or filed. Budget-changing tools (Meta/Google) and payment tools (Razorpay) must be called only after the approval is recorded with `brand-graph.record_decision`.
+Every agent's AGENTS.md and the relevant skills require a founder approval before money moves, messages go out, content or prices are published, or anything is signed or filed. Inside BaseUnicorn the engine enforces this in code (irreversible tools need an approved Approval row). The MCP server never exports irreversible tools. Budget-changing (Meta/Google) and payment (Razorpay) servers connected directly to an outside agent are outside that gate: approve those actions yourself.

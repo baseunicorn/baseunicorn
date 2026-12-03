@@ -7,8 +7,7 @@
 ## Third-party
 | Project | Licence | How we may use it |
 |---|---|---|
-| paperclipai/paperclip | MIT | Runtime dependency. May be forked or embedded |
-| paperclipai/companies, msitarzewski/agency-agents, coreyhaines31/marketingskills | MIT | Adapt content. Keep attribution in the `source:` front-matter |
+| msitarzewski/agency-agents, coreyhaines31/marketingskills | MIT | Adapt content. Keep attribution in the `source:` front-matter |
 | medusajs/medusa, calcom/cal.com, inventree/InvenTree, razorpay/razorpay-mcp-server, anthropics/claude-agent-sdk-python | MIT | Embed or fork |
 | saleor/saleor | BSD-3 | Embed or fork |
 | googleads/google-ads-mcp | Apache-2.0 | Embed or fork. Keep NOTICE |
@@ -21,4 +20,4 @@
 When in doubt, integrate over an API and don't copy code.
 
 ## Fonts
-- Geist Mono (Vercel) and Manrope (The Manrope Project Authors) are bundled in `web/app/fonts/` under the SIL Open Font License 1.1; licence texts sit next to the font files.
+- Geist Mono (Vercel) and Manrope (The Manrope Project Authors) are bundled in `apps/web/app/fonts/` under the SIL Open Font License 1.1; licence texts sit next to the font files.

@@ -1,6 +1,5 @@
 ---
-description: Lint the company package and test-import it into a local Paperclip
+description: Lint the company content package
 ---
-1. Run `bash scripts/verify-package.sh` and fix every error.
-2. If Paperclip is running (`curl -s localhost:3100/api/health`), run `npx paperclipai company import ./company --target new --yes --dry-run`, then for real. Report the counts of teams, agents and skills.
-Note: Paperclip's embedded Postgres refuses to run as root, so use a normal user.
+1. Run `bash scripts/verify-package.sh` and fix every error. (Phase 2 replaces this with `pnpm content:check`.)
+2. Report the counts of teams, agents, skills and stub skills.

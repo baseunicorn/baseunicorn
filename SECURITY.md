@@ -13,13 +13,13 @@ Please include:
 We aim to acknowledge reports within **3 working days** and to agree a fix and disclosure date with you within **14 days**. We'll credit you in the release notes unless you'd rather we didn't.
 
 ## In scope
-- Authentication and authorisation in `web/`
+- Authentication and authorisation in `apps/web/`
 - Any way for an agent to spend money, message third parties, publish, sign, file or change prices **without a board approval**
 - Secret leakage (keys in logs, responses or the repo)
 - Injection through brand inputs, label images, store URLs or supplier data
 
 ## Out of scope
-- Vulnerabilities in Paperclip or third-party MCP servers: report those upstream
+- Vulnerabilities in third-party libraries or MCP servers: report those upstream
 - Findings that need a compromised machine or stolen credentials
 - Missing hardening headers with no demonstrated impact
 

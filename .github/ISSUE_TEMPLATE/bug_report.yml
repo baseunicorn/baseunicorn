@@ -29,4 +29,4 @@ body:
     id: env
     attributes:
       label: Environment
-      description: OS, Node version, Docker or pnpm dev, Paperclip version. Remove any keys or personal data from logs.
+      description: OS, Node version, Docker, desktop app or pnpm dev, BaseUnicorn version. Remove any keys or personal data from logs.

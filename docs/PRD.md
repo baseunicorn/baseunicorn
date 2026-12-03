@@ -1,5 +1,7 @@
 # BaseUnicorn — Product Requirements Document (v0.1)
 
+> **Superseded in part (3 Dec 2026).** `docs/ARCHITECTURE.md` is the source of truth. Where this PRD disagrees with it, ARCHITECTURE wins. In particular: the agent runtime (we now run our own engine, §6), the architecture and deployment (§4, §10), the background-job design (Postgres queue, not BullMQ/Redis), the v0.1 scope and journey (§8, §9 here → ARCHITECTURE §1.3, §5, §7), and plans/pricing entitlements (→ ARCHITECTURE §1.4). Personas, problem, goals and pack/compliance principles still stand.
+
 Owner: Varun · Status: approved for build · Date: 2 Dec 2026 · Target: v0.1 public launch in 2 days
 
 ## 1. One-liner
@@ -40,7 +42,7 @@ Tagline: *You be the mogul. We'll run the rest.*
 3. **Core + packs.** About 70% of the work is universal. Country × category specifics live in packs.
 4. **Open by default.** Package, skills and MCP servers are MIT. The playbook is CC BY-SA.
 5. **Cited, not confident.** Compliance outputs show their sources and dates.
-6. **Model-agnostic runtime.** Paperclip adapters support Claude, Codex and Gemini.
+6. **Own engine.** Agents run on our own loop (ARCHITECTURE §6) with a decided model stack (Sonnet for reasoning, Haiku for bulk).
 
 ## 6. Scope: verticals
 Fifteen verticals are supported through the core, with packs added over time:
@@ -66,7 +68,7 @@ Fifteen verticals are supported through the core, with packs added over time:
 Any vertical without a pack still gets the core plus the general packaged-goods rules, flagged "pack coming soon".
 
 ## 7. Scope: departments and touchpoints
-Each department is a Paperclip team. The full inventory of agents and skills is in `COMPANY_PACKAGE_SPEC.md`.
+Each department is a team of agents. The full inventory of agents and skills is in `COMPANY_PACKAGE_SPEC.md`.
 
 | # | Team | Touchpoints |
 |---|---|---|
@@ -94,7 +96,7 @@ Each department is a Paperclip team. The full inventory of agents and skills is 
    - Channel plan
    - 30-day launch plan
    - Delivered as a shareable page plus PDF/Markdown. Signup is required to save it.
-3. **Hire your company.** One click creates a Paperclip company from the package with the brand data pre-filled. The founder becomes the board.
+3. **Hire your company.** One click creates the brand's agent team from the content package with the brand data pre-filled. The founder approves.
 4. Make. RFQs, quote comparison, sample tracking, licence and label packs, with approval gates.
 5. Launch. Shopify store, payments, shipping and ads wired up. Approval inbox.
 6. Run. Morning brief, then autopilot routines: tickets, NDR, reconciliation, reorders, creatives, reports.
@@ -108,7 +110,7 @@ The "I have a brand" path:
 ## 9. Functional requirements (v0.1)
 | ID | Requirement | Priority |
 |---|---|---|
-| F1 | Paperclip package `company/` imports cleanly with 12 teams, ~30 agents, ≥60 skills | P0 |
+| F1 | Content package `company/` loads cleanly with 12 teams, ~30 agents, ≥60 skills | P0 |
 | F2 | 15 hero ops skills written from Varun's playbook (list in COMPANY_PACKAGE_SPEC) | P0 |
 | F3 | Packs: `global-packaged-goods`, `in-food-supplements` with cited rules | P0 |
 | F4 | MCP wiring documented and configured: Shopify, Razorpay, Google Ads, Meta Ads | P0 |
@@ -116,17 +118,16 @@ The "I have a brand" path:
 | F6 | `supplier-graph` MCP v0: `search_suppliers`, `verify_gstin`, `draft_rfq` over seed CSV + web search | P1 |
 | F7 | `brand-graph` MCP v0: read/write brand profile, SKUs, suppliers, decisions (SQLite/Postgres) | P1 |
 | F8 | Web: landing, two-door onboarding, brand-kit generation, signup, save kit, pricing page | P0 |
-| F9 | Web: "Hire your company" → calls Paperclip API/CLI to import the package with brand variables | P1 |
-| F10 | `deploy/docker-compose.yml` runs Paperclip + web with one command | P0 |
+| F9 | Web: "Hire your company" → creates the brand's agents from content (superseded: ARCHITECTURE §6, Phase 2/5) | P1 |
+| F10 | `deploy/docker-compose.yml` runs Postgres + web (+ engine) with one command | P0 |
 | F11 | README with 60-second quickstart and demo GIF | P0 |
-| F12 | PR to paperclipai/companies adding BaseUnicorn | P1 |
 | F13 | Approval rules written into the relevant agents and skills | P0 |
 
 ## 10. Non-functional requirements
 - Brand kit generates in under 90 seconds and costs under ₹15 in model spend (Haiku for extraction, Sonnet for reasoning).
 - Every compliance finding carries a citation, an as-of date and a disclaimer.
 - Privacy: brand data stays in the user's instance. The hosted tier keeps each tenant's data separate.
-- Uses Paperclip's own audit log for agent actions.
+- Every run, tool call and approval is stored by the engine (audit trail).
 
 ## 11. Pricing (hosted, use as-is)
 | Plan | India | Global | Includes |
@@ -143,7 +144,7 @@ v0.1 ships the pricing page and a waitlist checkout only. Billing comes in week 
 |---|---|
 | Looks like "thin AI scaffold" | Hero skills from real ops, plus a public real-product run with numbers |
 | Wrong compliance advice | Citations, as-of dates, unverified flags, human approval, disclaimer |
-| Paperclip dependency | Package is portable markdown and skills also work standalone in Claude Code |
+| Dependency on a third-party agent runtime | Removed: own engine (ARCHITECTURE §6); content stays portable markdown |
 | Scope explosion | Strict v0.1 list (section 9). Everything else goes to the backlog |
 | Trademark clash on name | IP India search before launch. Backups: Brandmonster, Brandkoala |
 

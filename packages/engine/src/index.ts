@@ -1,0 +1,9 @@
+/**
+ * @baseunicorn/engine — agent loop, approvals, Postgres job queue, scheduler and events (ARCHITECTURE §6).
+ * apps/web may only enqueue work and decide approvals; it never runs agents.
+ */
+export { enqueue } from "./queue";
+export { decideApproval, resumeRun, runTask, type EngineDeps, type RunOutcome } from "./loop";
+export { setAutonomy, levelFor, needsApproval, type Level } from "./policy";
+export { emitEvent, processEvent, tick } from "./triggers";
+export { AnthropicModel, ScriptedModel, type ModelClient } from "./model";

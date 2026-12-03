@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lints the Paperclip company package. Exit 1 on errors.
+# Lints the company/ content package (replaced by `pnpm content:check` in Phase 2). Exit 1 on errors.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 - <<'PY'

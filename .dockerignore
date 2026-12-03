@@ -4,5 +4,5 @@
 **/.env.local
 .git
 .vercel
+.data
 **/*.db
-mcp/brand-graph/src/generated
