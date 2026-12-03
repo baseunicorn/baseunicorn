@@ -11,7 +11,7 @@ BaseUnicorn is the open-source operating system a consumer brand runs on. Every 
 - **Free brand kit** at the front door: names with trademark + domain checks, positioning, spec, cost-to-MRP by channel, cited compliance checklist, suppliers, channel plan, 30-day launch plan
 - MIT licensed. Hosted plans coming for people who'd rather not run servers.
 
-**Try the free brand kit, or join the hosted waitlist:** https://mogulos.vercel.app
+**Try the free brand kit, or join the hosted waitlist:** https://baseunicorn.com
 
 <!-- DEMO GIF: replace with docs/assets/demo.gif once the D8 dogfood run is recorded -->
 > 🎬 *Demo GIF coming with v0.1.0: idea → brand kit → hire the company → first approval.*
@@ -47,7 +47,7 @@ The core never hard-codes a country. Everything specific to a market (tax, label
 
 ```bash
 npx paperclipai onboard --yes                                        # Paperclip at http://127.0.0.1:3100 (non-root user)
-git clone https://github.com/vr24242/mogulos baseunicorn
+git clone https://github.com/baseunicorn/baseunicorn baseunicorn
 npx paperclipai company import ./baseunicorn/company --target new --yes  # 12 teams, 34 agents, 106 skills
 ```
 
@@ -56,7 +56,7 @@ Import from the local folder: with Paperclip 2026.824.1, importing straight from
 ## Run everything (web + Paperclip + MCP) with Docker
 
 ```bash
-git clone https://github.com/vr24242/mogulos baseunicorn && cd baseunicorn
+git clone https://github.com/baseunicorn/baseunicorn baseunicorn && cd baseunicorn
 cp .env.example .env        # add ANTHROPIC_API_KEY and AUTH_SECRET at minimum
 docker compose -f deploy/docker-compose.yml --profile core up --build              # web :3000, Paperclip :3100
 docker compose -f deploy/docker-compose.yml --profile core --profile mcp up --build # + MCP servers :7301-7303

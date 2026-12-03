@@ -1,6 +1,6 @@
 /** Install commands shown in copy boxes (client-safe: no data imports). */
 /** GitHub owner/repo. Change here only when the repo moves. */
-export const REPO = "vr24242/mogulos";
+export const REPO = "baseunicorn/baseunicorn";
 export const REPO_URL = `https://github.com/${REPO}`;
 export const CLONE_COMMAND = `git clone ${REPO_URL} baseunicorn`;
 export const IMPORT_COMMAND = "npx paperclipai company import ./baseunicorn/company --target new --yes";

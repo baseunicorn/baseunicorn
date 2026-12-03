@@ -1,5 +1,27 @@
 # Decision log
 
+## v1 decisions (3 Dec 2026, from ARCHITECTURE.md §14)
+`docs/ARCHITECTURE.md` is the source of truth. Where an older row below disagrees with these, these win.
+
+1. Own agent engine; no external agent runtime.
+2. Open core: everything MIT; revenue from Cloud operations. `ee/` only if ever needed.
+3. Effort split: free tools cheap and deterministic; the moat is connectors + operating data + ops agents.
+4. One Postgres schema everywhere (embedded Postgres on desktop).
+5. Postgres job queue instead of BullMQ + Redis for this product. BullMQ is a good library, but it needs Redis, and Redis can't be bundled cleanly in a Mac/Windows app (no official Windows build). One queue for every mode beats two implementations. **Approved by Varun, 3 Dec 2026.**
+6. Agents work on normalised synced data; connectors perform actions.
+7. Approval enforced in code via risk level, threshold and the autonomy ladder.
+8. Money in integer minor units.
+9. Models: smart tier (Sonnet) for agent loops and reasoning; fast tier (Haiku) for extraction and bulk. IDs from env.
+10. Shopify is the first connector; Stripe/Razorpay, Shiprocket/ShipStation, Meta and Google Ads follow.
+11. Two ways to use it: web (Cloud) and a desktop app (Mac + Windows). The desktop app has two modes: Local (free, data on the laptop, own AI key) and Cloud (sign in; the window loads the Cloud app). One codebase; differences only through `core/runtime.ts` capabilities.
+12. Desktop schema changes must be additive: `prisma db push` at app start without `--accept-data-loss`, after a backup of the data folder.
+
+## v1 build log
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-03 | Repo moved to `github.com/baseunicorn/baseunicorn`; hosted site is `baseunicorn.com`. CODEOWNERS stays `@vr24242` | Org transfer done; old URLs redirect |
+
+## Earlier log (pre-v1; superseded where it conflicts with the v1 decisions above)
 | Date | Decision | Why |
 |---|---|---|
 | 2026-12-02 | Name: MogulOS (mogulos.app). Backups: Brandmonster, Brandkoala | .com/.ai taken. No product conflict found. Combined mark is safer than "Mogul" alone |

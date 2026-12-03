@@ -1,5 +1,7 @@
 # BaseUnicorn — Product Requirements Document (v0.1)
 
+> **Superseded in part (3 Dec 2026).** `docs/ARCHITECTURE.md` is the source of truth. Where this PRD disagrees with it, ARCHITECTURE wins. In particular: the agent runtime (we now run our own engine, §6), the architecture and deployment (§4, §10), the background-job design (Postgres queue, not BullMQ/Redis), the v0.1 scope and journey (§8, §9 here → ARCHITECTURE §1.3, §5, §7), and plans/pricing entitlements (→ ARCHITECTURE §1.4). Personas, problem, goals and pack/compliance principles still stand.
+
 Owner: Varun · Status: approved for build · Date: 2 Dec 2026 · Target: v0.1 public launch in 2 days
 
 ## 1. One-liner
