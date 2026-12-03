@@ -16,7 +16,7 @@ Create them with the GitHub CLI after the transfer (Claude Code can do this on r
 | 9 | Sharpen draft skill: `promo-calendar` | skill | Country-neutral calendar logic + margin guardrail per promo; India dates belong in the pack |
 | 10 | Sharpen draft skill: `email-flows` | skill | Welcome / abandoned cart / post-purchase flow specs with timings and benchmark rates. Sending must stop for approval |
 | 11 | Add 5 verified suppliers to the seed CSV | supplier-graph | Each row needs a checkable licence number and a public source. No personal phone numbers or emails |
-| 12 | `compliance-engine`: test for an `unverified` rule never returning BLOCKED | mcp, tests | Add a vitest case in `mcp/compliance-engine/test/` |
+| 12 | `compliance-engine`: test for an `unverified` rule never returning BLOCKED | mcp, tests | Add a vitest case in `packages/mcp/test/compliance.test.ts` |
 | 13 | `supplier-graph`: tests for `verify_gstin` with valid and invalid check digits | mcp, tests | Use documented sample GSTINs, not real businesses |
 | 14 | Record the README demo GIF | docs | Idea → brand kit → hire → first approval, under 20 s, saved to `docs/assets/demo.gif` |
 | 15 | Translate the brand-kit compliance disclaimer into Hindi | web, i18n | One string, reviewed by a native speaker |

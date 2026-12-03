@@ -12,7 +12,7 @@ Copyright (c) 2026 Varun S Rao and BaseUnicorn contributors.
 - Any other file that carries a `Licence: CC BY-SA 4.0` line
 
 ## What it does not cover
-Everything else (code, the Paperclip company package, agents, skills, MCP servers, the web app) is **MIT**. See [`LICENSE`](LICENSE).
+Everything else (code, the company content (agents, skills, teams), MCP servers, the web app) is **MIT**. See [`LICENSE`](LICENSE).
 Third-party tools keep their own licences. See [`docs/LICENSING.md`](docs/LICENSING.md).
 
 ## Reusing playbook content

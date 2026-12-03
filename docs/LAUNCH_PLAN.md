@@ -9,15 +9,14 @@
 ## Channels
 | Channel | Asset | Owner | When |
 |---|---|---|---|
-| GitHub | README, demo GIF, Paperclip catalog PR | Claude/Varun | Day 2 |
+| GitHub | README, demo GIF, release notes | Claude/Varun | Day 2 |
 | X + LinkedIn | Build-in-public thread: "I'm open-sourcing everything I learned building a supplements brand" | Varun | Day 2, then daily |
 | Vlog (10L MRR challenge) | Episode: building BaseUnicorn in 48 hours | Varun | Day 2 |
 | Instagram/Reels | "Brand kit in 10 min" screen recordings, one per category | Varun | Daily from day 3 |
 | Product Hunt | Launch | Varun | Day 7 (Tuesday) |
-| Hacker News | Show HN: open-source agent company for consumer brands (on Paperclip) | Varun | Day 7 |
+| Hacker News | Show HN: open-source agent company for consumer brands (own engine, MIT) | Varun | Day 7 |
 | Reddit | r/ecommerce, r/shopify, r/Entrepreneur, r/developersIndia, r/selfhosted | Varun | Week 2 |
 | Indian D2C communities | Share numbers and lessons, not a pitch (communities ban promotion) | Varun | Week 1–2 |
-| Paperclip Discord | Announce the first commerce company | Varun | Day 2 |
 
 ## Content engine
 - One brand kit per day for a famous-style product idea, e.g. "If I launched a protein coffee in India, here's the kit". Keep it original and never use real brands' IP.

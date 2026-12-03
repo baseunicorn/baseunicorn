@@ -7,21 +7,24 @@ Thanks for helping. BaseUnicorn gets better when operators write down what actua
 |---|---|
 | Add a country × category pack | [Add a pack](#add-a-pack) |
 | Sharpen or write a skill | [Add or improve a skill](#add-or-improve-a-skill) |
-| Add a verified supplier | Append a row to `mcp/supplier-graph/seed/suppliers.csv` with a licence number we can check |
-| Fix a bug in the web app or MCP servers | [Code changes](#code-changes) |
+| Add a verified supplier | Append a row to `packages/core/data/suppliers.csv` (then run `pnpm content:sync`) with a licence number we can check |
+| Fix a bug in the web app, engine or MCP server | [Code changes](#code-changes) |
 | Not sure yet | Pick an issue labelled `good first issue`, or open a Discussion |
 
 ## Folder conventions
 ```
-company/                       Paperclip company package (agentcompanies/v1 markdown)
-  COMPANY.md, .paperclip.yaml
+company/                       Content: agents, teams, skills, packs (markdown)
+  COMPANY.md
   teams/<team>/TEAM.md          front-matter: name, description, slug, manager, includes, tags
   agents/<agent>/AGENTS.md      front-matter: name, title, reportsTo (agent slug or null), skills (list)
   skills/<skill>/SKILL.md       front-matter: name (= folder name), description
   packs/<country>-<category>/   PACK.md, rules/*.yaml, references/*.md
-mcp/<server>/                  TypeScript MCP servers; shared Zod schemas in mcp/shared
-web/                           Next.js App Router + Prisma + Zod + Tailwind
-docs/                          PRD, specs, build plan, decisions
+apps/web/                      Next.js App Router + Tailwind (marketing, free tools, cockpit, API routes)
+packages/core/                 Domain logic + data: Zod schemas, kit, compliance, runtime capabilities, the Prisma schema
+packages/engine/               Agent loop, approvals, Postgres job queue, scheduler (Phase 1)
+packages/connectors/           One folder per integration (Shopify first, Phase 4)
+packages/mcp/                  MCP server exporting core tools
+docs/                          ARCHITECTURE (source of truth), build plan, decisions, specs
 ```
 
 Naming: folders are `kebab-case`. India-specific skills start with `in-` and India packs with `in-`. The core stays country-neutral, so put market-specific rules in a pack, not in a core skill.
@@ -36,19 +39,19 @@ Naming: folders are `kebab-case`. India-specific skills start with `in-` and Ind
 ## Add or improve a skill
 1. Start from [`docs/SKILL_TEMPLATE.md`](docs/SKILL_TEMPLATE.md) (or `/new-skill`).
 2. Write it the way an experienced operator would brief a new hire: concrete steps, real numbers, decision rules and a checklist. No generic marketing talk.
-3. **Anything irreversible goes through an approval.** If the skill spends money, messages a third party, publishes, signs, files or changes a price, the step must say "request board approval" and stop until it's granted.
+3. **Anything irreversible goes through an approval.** If the skill spends money, messages a third party, publishes, signs, files or changes a price, the step must say "request founder approval" and stop until it's granted.
 4. If you adapted content from another MIT project, credit it in a `source:` front-matter field.
 
 ## Code changes
 ```bash
 pnpm install
-pnpm --filter web lint
+pnpm lint
 pnpm typecheck
 pnpm test
 pnpm verify          # lints the company package
 ```
 - Shared types live in **Zod**. Infer TypeScript types from the schemas.
-- Background jobs in `web/` use **BullMQ**.
+- Background jobs use the Postgres job queue in `packages/engine` (no Redis). Mode differences (cloud / desktop / self-host) go through `packages/core/src/runtime.ts` capabilities only.
 - Database: `prisma db push` only. **Never** `prisma migrate dev`, and don't commit migration folders.
 - Model stack is fixed: Claude Haiku for extraction, classification and bulk work, and Claude Sonnet for tool use and reasoning. Please don't send PRs that swap providers.
 - Don't scrape sites against their terms. Use official APIs, MCP servers, deep links or user-assisted browsing.
