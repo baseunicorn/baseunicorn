@@ -1,0 +1,23 @@
+name: Pack request
+description: Ask for (or offer to build) a country × category pack
+labels: [pack]
+body:
+  - type: input
+    id: country
+    attributes: { label: Country, placeholder: "e.g. UAE, Indonesia, UK" }
+    validations: { required: true }
+  - type: input
+    id: category
+    attributes: { label: Category, placeholder: "e.g. cosmetics, pet food, baby care" }
+    validations: { required: true }
+  - type: textarea
+    id: rules
+    attributes:
+      label: Rules you know apply
+      description: Regulators, licences, labelling or claims rules. Link the primary source for each if you can.
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you help build or review it?
+      options: [I can build it, I can review it (I operate in this market), I can't help right now]
+    validations: { required: true }

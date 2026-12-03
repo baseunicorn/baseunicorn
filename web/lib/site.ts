@@ -1,4 +1,4 @@
-import { CLONE_COMMAND, IMPORT_COMMAND, QUICKSTART_COMMAND, hireCommand } from "./commands";
+import { REPO, REPO_URL, CLONE_COMMAND, IMPORT_COMMAND, QUICKSTART_COMMAND, hireCommand } from "./commands";
 import company from "./generated/company.json";
 
 export const SITE = {
@@ -6,8 +6,8 @@ export const SITE = {
   tagline: "You be the mogul. We'll run the rest.",
   description:
     "The open-source operating system a consumer brand runs on. Every department is an AI agent team — you approve, they execute. Any product, any country.",
-  repo: "vr24242/mogulos",
-  repoUrl: "https://github.com/vr24242/mogulos",
+  repo: REPO,
+  repoUrl: REPO_URL,
   url: process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
   cloneCommand: CLONE_COMMAND,
   importCommand: IMPORT_COMMAND,
