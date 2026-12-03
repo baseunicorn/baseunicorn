@@ -6,7 +6,7 @@
  * calls in `pending`; resumeRun picks up from the parked call once the Approval is decided.
  */
 import { Prisma } from "@prisma/client";
-import { fileContent, type ContentSource } from "@baseunicorn/core/content";
+import { content as compiledContent, type ContentSource } from "@baseunicorn/core/content";
 import { db } from "@baseunicorn/core/db";
 import { limitsFor, OPEN_TASK } from "@baseunicorn/core/limits";
 import { notify as coreNotify, type Notice } from "@baseunicorn/core/notify";
@@ -44,7 +44,7 @@ function resolve(deps: EngineDeps) {
   return {
     model: deps.model,
     reg: deps.tools ?? defaultRegistry,
-    content: deps.content ?? (defaultContent ??= fileContent()),
+    content: deps.content ?? (defaultContent ??= compiledContent()),
     now: deps.now ?? (() => new Date()),
     enqueue: deps.enqueue ?? queueEnqueue,
     notify: deps.notify ?? coreNotify,

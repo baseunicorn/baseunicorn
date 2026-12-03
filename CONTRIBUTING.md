@@ -7,7 +7,7 @@ Thanks for helping. BaseUnicorn gets better when operators write down what actua
 |---|---|
 | Add a country × category pack | [Add a pack](#add-a-pack) |
 | Sharpen or write a skill | [Add or improve a skill](#add-or-improve-a-skill) |
-| Add a verified supplier | Append a row to `packages/core/data/suppliers.csv` (then run `pnpm content:sync`) with a licence number we can check |
+| Add a verified supplier | Append a row to `packages/core/data/suppliers.csv` (then run `pnpm content:build`) with a licence number we can check |
 | Fix a bug in the web app, engine or MCP server | [Code changes](#code-changes) |
 | Not sure yet | Pick an issue labelled `good first issue`, or open a Discussion |
 
@@ -48,7 +48,7 @@ pnpm install
 pnpm lint
 pnpm typecheck
 pnpm test
-pnpm verify          # lints the company package
+pnpm content:check   # validates company/ (pnpm content:build recompiles it)
 ```
 - Shared types live in **Zod**. Infer TypeScript types from the schemas.
 - Background jobs use the Postgres job queue in `packages/engine` (no Redis). Mode differences (cloud / desktop / self-host) go through `packages/core/src/runtime.ts` capabilities only.
@@ -59,7 +59,7 @@ pnpm verify          # lints the company package
 
 ## PR checklist
 - [ ] One focused change per PR, with a clear title (`feat(pack): …`, `fix(web): …`, `docs: …`)
-- [ ] `pnpm typecheck`, `pnpm test` and `pnpm verify` pass locally
+- [ ] `pnpm typecheck`, `pnpm test` and `pnpm content:check` pass locally
 - [ ] Every new compliance rule has `source:` + `as_of:`, or `status: unverified`
 - [ ] Irreversible actions route through an approval
 - [ ] No secrets, `.env` files, real customer data or supplier PII

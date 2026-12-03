@@ -16,10 +16,10 @@
     "lint": "pnpm -r lint",
     "test": "pnpm -r test",
     "db:push": "pnpm --filter @baseunicorn/core db:push",
-    "content:sync": "node scripts/sync-content.mjs",
-    "verify": "bash scripts/verify-package.sh",
     "engine": "pnpm --filter @baseunicorn/engine engine",
-    "mcp": "pnpm --filter @baseunicorn/mcp start"
+    "mcp": "pnpm --filter @baseunicorn/mcp start",
+    "content:check": "tsx scripts/content.ts check",
+    "content:build": "tsx scripts/content.ts build"
   },
   "devDependencies": {
     "@eslint/js": "^9",

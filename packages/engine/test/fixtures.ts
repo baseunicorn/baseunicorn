@@ -73,6 +73,10 @@ export const testContent: ContentSource = {
   agentBody: (slug) => `You are the ${slug} of {{brand_name}}.`,
   skill: (slug) => ({ slug, description: `How to ${slug}`, status: "draft", body: `Steps for ${slug}` }),
   packs: () => [],
+  agents: () => [],
+  agent: () => null,
+  teams: () => [],
+  triggers: () => [],
 };
 
 const ORG: [string, string | null][] = [
