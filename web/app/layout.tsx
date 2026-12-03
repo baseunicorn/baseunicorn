@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@/components/analytics";
+import { CursorFX } from "@/components/cursor-fx";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -16,13 +17,14 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: `${SITE.name} — ${SITE.tagline}`, description: SITE.description },
 };
 
-export const viewport: Viewport = { themeColor: "#1230f2", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#07080f", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${mono.variable} ${body.variable}`}>
       <body className="min-h-dvh flex flex-col">
         <Analytics />
+        <CursorFX />
         {children}
       </body>
     </html>

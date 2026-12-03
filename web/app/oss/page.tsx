@@ -27,7 +27,6 @@ export default function OssPage() {
     <>
       <main className="flex-1">
         <section className="relative isolate overflow-hidden bg-blue text-white">
-          <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(60%_80%_at_12%_8%,#0816c9_0%,#0816c9_40%,transparent_100%)]" />
           <PixelField seed={19} />
           <Rails />
           <Header tone="blue" />
@@ -45,7 +44,7 @@ export default function OssPage() {
               <CopyCommand label="…or run everything with Docker" command="docker compose -f deploy/docker-compose.yml --profile core up" />
             </div>
           </div>
-          <PixelBand top="#1230f2" bottom="#ffffff" seed={23} />
+          <PixelBand top="#07080f" bottom="#ffffff" seed={23} />
         </section>
 
         <section className="wrap grid gap-12 py-20 lg:grid-cols-[1fr_1fr] lg:py-28">
