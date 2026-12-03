@@ -5,7 +5,7 @@ import { Hl, Nubs } from "@/components/highlight";
 import { HeroFrame } from "@/components/page-shell";
 import { COUNTS, SITE } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Open source", description: "Self-host Mogul OS in minutes. MIT licensed." };
+export const metadata: Metadata = { title: "Open source", description: "Self-host BaseUnicorn in minutes. MIT licensed." };
 
 const TREE: [string, string][] = [
   ["company/", "The Paperclip company: 12 teams, 34 agents, 106 skills, country × category packs"],
@@ -36,7 +36,7 @@ export default function OssPage() {
             <div className="flex flex-col gap-8 border border-white/20 bg-white/10 p-5 backdrop-blur-[10px]">
               <CopyCommand agents={false} label="1 · Start Paperclip (Node 20+, non-root user)" command="npx paperclipai onboard --yes" />
               <CopyCommand agents={false} label="2 · Get the package" command={SITE.cloneCommand} />
-              <CopyCommand agents={false} label="3 · Import Mogul OS" command={SITE.importCommand} />
+              <CopyCommand agents={false} label="3 · Import BaseUnicorn" command={SITE.importCommand} />
               <CopyCommand label="…or run everything with Docker" command="docker compose -f deploy/docker-compose.yml --profile core up" />
             </div>
           </div>
@@ -75,7 +75,7 @@ export default function OssPage() {
               ))}
             </ul>
             <div id="disclaimer" className="mt-10 scroll-mt-6 border-l-2 border-blue pl-4 text-sm text-ink/70">
-              <b className="text-ink">Disclaimer.</b> Mogul OS is not legal, tax or regulatory advice. Agents prepare the work; humans decide. Every compliance finding shows its source and date, and unverified rules are labelled.
+              <b className="text-ink">Disclaimer.</b> BaseUnicorn is not legal, tax or regulatory advice. Agents prepare the work; humans decide. Every compliance finding shows its source and date, and unverified rules are labelled.
             </div>
             <div id="privacy" className="mt-6 scroll-mt-6 border-l-2 border-line pl-4 text-sm text-ink/70">
               <b className="text-ink">Privacy.</b> Self-hosted, your brand data never leaves your instance. On this site, kits are stored only to show them back to you; we use privacy-friendly analytics when enabled and never sell data.

@@ -1,9 +1,9 @@
-# MogulOS — Product Requirements Document (v0.1)
+# BaseUnicorn — Product Requirements Document (v0.1)
 
 Owner: Varun · Status: approved for build · Date: 2 Dec 2026 · Target: v0.1 public launch in 2 days
 
 ## 1. One-liner
-**MogulOS is the open-source operating system a consumer brand runs on. Every department of the brand is an AI agent team, the founder approves and decides, and the rest runs itself. It works for any product, in any country.**
+**BaseUnicorn is the open-source operating system a consumer brand runs on. Every department of the brand is an AI agent team, the founder approves and decides, and the rest runs itself. It works for any product, in any country.**
 
 Tagline: *You be the mogul. We'll run the rest.*
 
@@ -24,14 +24,14 @@ Tagline: *You be the mogul. We'll run the rest.*
 | P4 Contributor | Operator or developer who wants to add packs and skills | "Share my playbook and get credit." |
 
 ## 4. Goals and success metrics
-- **North star:** brands actively running on MogulOS (weekly active brand companies).
+- **North star:** brands actively running on BaseUnicorn (weekly active brand companies).
 - v0.1 launch (first 30 days):
   - 10,000 signups (email-verified, brand kit generated)
   - 2,000 GitHub stars
   - 300 weekly active brand companies
   - 50 paid
   - First external pack or skill PR merged
-- Proof: one real product taken from idea to live store on MogulOS, publicly documented.
+- Proof: one real product taken from idea to live store on BaseUnicorn, publicly documented.
 - Non-goals for v0.1: hosted multi-tenant cloud at scale, a native mobile app, our own payments and logistics.
 
 ## 5. Product principles
@@ -102,7 +102,7 @@ Each department is a Paperclip team. The full inventory of agents and skills is 
 
 The "I have a brand" path:
 - Paste a Shopify/Amazon URL or upload a label photo.
-- MogulOS extracts the product data and runs an audit: label compliance, pricing/margin, listing quality, RTO risk, growth gaps.
+- BaseUnicorn extracts the product data and runs an audit: label compliance, pricing/margin, listing quality, RTO risk, growth gaps.
 - The founder then hires the company in the same way.
 
 ## 9. Functional requirements (v0.1)
@@ -119,7 +119,7 @@ The "I have a brand" path:
 | F9 | Web: "Hire your company" → calls Paperclip API/CLI to import the package with brand variables | P1 |
 | F10 | `deploy/docker-compose.yml` runs Paperclip + web with one command | P0 |
 | F11 | README with 60-second quickstart and demo GIF | P0 |
-| F12 | PR to paperclipai/companies adding MogulOS | P1 |
+| F12 | PR to paperclipai/companies adding BaseUnicorn | P1 |
 | F13 | Approval rules written into the relevant agents and skills | P0 |
 
 ## 10. Non-functional requirements

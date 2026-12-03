@@ -8,7 +8,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import {
   checkClaims, checkLabel, DISCLAIMER, json, LabelJson, ListingJson, listPacks, loadPacksFromDisk, requiredLicences, resolvePacks, serve, setPacks,
-} from "@mogulos/shared";
+} from "@baseunicorn/shared";
 
 // Read packs live from YAML so edits apply on restart without rebuilding the web app.
 try {
@@ -22,7 +22,7 @@ const PACK_FOR: Record<string, Record<string, string>> = {
 };
 
 export function makeServer() {
-  const server = new McpServer({ name: "mogulos-compliance-engine", version: "0.1.0" });
+  const server = new McpServer({ name: "baseunicorn-compliance-engine", version: "0.1.0" });
 
   server.registerTool(
     "list_packs",

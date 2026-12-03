@@ -1,6 +1,6 @@
-# MogulOS: product blueprint (v0.1, 2 Dec 2026)
+# BaseUnicorn: product blueprint (v0.1, 2 Dec 2026)
 
-**MogulOS is the open-source operating system a consumer brand runs on. Every department of a brand is an AI agent team, the founder approves and decides, and the rest runs itself. It works for any product, in any country.**
+**BaseUnicorn is the open-source operating system a consumer brand runs on. Every department of a brand is an AI agent team, the founder approves and decides, and the rest runs itself. It works for any product, in any country.**
 
 Built on Paperclip (MIT). Hosted plans are for people who want to use it as-is. Varun's job is to create the content and market it.
 
@@ -32,7 +32,7 @@ Built on Paperclip (MIT). Hosted plans are for people who want to use it as-is. 
 
 ## 2. Every touchpoint, by department
 
-Each department becomes one team in MogulOS. ✅ means an open-source tool or MCP server exists that we can wrap. 🔨 means we build it.
+Each department becomes one team in BaseUnicorn. ✅ means an open-source tool or MCP server exists that we can wrap. 🔨 means we build it.
 
 ### A. Strategy & insights
 - Category and demand research, competitor tracking, consumer research, pricing and positioning, business plan and financial model, go/no-go decision. 🔨 skills + web research
@@ -90,7 +90,7 @@ Each department becomes one team in MogulOS. ✅ means an open-source tool or MC
   - The published npm package ran.
   - A custom brand company package (agentcompanies/v1 markdown) imported and created a company with its agents and a skill.
   - Agents run on Claude Code (claude-local adapter); other adapters exist: Codex, Gemini, Cursor, OpenClaw and others.
-- **MogulOS package** (MIT, markdown):
+- **BaseUnicorn package** (MIT, markdown):
   - 12 teams, about 30 agents, about 100 skills, a country × category pack folder, and a .paperclip.yaml listing required secrets.
 - **MCP layer:**
   - Existing servers we connect: Shopify, Razorpay, Google Ads, Meta Ads, Shiprocket, Activepieces.
@@ -112,7 +112,7 @@ Each department becomes one team in MogulOS. ✅ means an open-source tool or MC
 ## 5. Two-day ship plan (v0.1, launchable)
 
 **Day 1 — the engine and the package**
-1. Create the repo `mogulos` (MIT) and a package skeleton with 12 teams and about 30 agents.
+1. Create the repo `baseunicorn` (MIT) and a package skeleton with 12 teams and about 30 agents.
 2. Port and adapt the skill base from marketingskills and agency-agents' ecommerce agents.
 3. Write 15 hero skills from Varun's ops playbook: RFQ, cost-to-MRP, label check, NDR/RTO, quick-commerce onboarding, reorder planning, P&L.
 4. Write one pack: *Food & Supplements × India*. Add a general pack covering labelling, tax and EPR basics.
@@ -121,8 +121,8 @@ Each department becomes one team in MogulOS. ✅ means an open-source tool or MC
 
 **Day 2 — the front door and the launch**
 1. Build the Next.js landing page and signup, with the two entry paths, the brand-kit flow (calling Claude, then creating the Paperclip company through its API) and a pricing page.
-2. Write a one-command install: Docker Compose with Paperclip and MogulOS.
-3. Submit a PR to paperclipai/companies adding "MogulOS — Consumer Brand Company". It's the first commerce company in their catalog, which gives free distribution.
+2. Write a one-command install: Docker Compose with Paperclip and BaseUnicorn.
+3. Submit a PR to paperclipai/companies adding "BaseUnicorn — Consumer Brand Company". It's the first commerce company in their catalog, which gives free distribution.
 4. Launch content: demo video, README, X/LinkedIn thread, Product Hunt draft.
 
 **Weeks 2–4:** Supplier Graph v1, more packs (Beauty × India; Supplements × US), a systems-of-record bundle, the hosted cloud tier.

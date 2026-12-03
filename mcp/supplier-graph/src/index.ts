@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { json, serve, Supplier, SupplierNeed, type Rfq } from "@mogulos/shared";
+import { json, serve, Supplier, SupplierNeed, type Rfq } from "@baseunicorn/shared";
 
 const SEED = process.env.SUPPLIER_SEED ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../seed/suppliers.csv");
 const COLS = ["name", "type", "categories", "city", "state", "country", "gstin", "licence_type", "licence_no", "moq_note", "contact_url", "verified", "source"] as const;
@@ -73,7 +73,7 @@ const discovery = (q: string, country: string) =>
       ];
 
 export function makeServer() {
-  const server = new McpServer({ name: "mogulos-supplier-graph", version: "0.1.0" });
+  const server = new McpServer({ name: "baseunicorn-supplier-graph", version: "0.1.0" });
 
   server.registerTool(
     "search_suppliers",

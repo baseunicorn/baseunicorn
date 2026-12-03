@@ -45,7 +45,7 @@ export const AiKitDraft = z.object({
 });
 export type AiKitDraft = z.infer<typeof AiKitDraft>;
 
-const SYSTEM = `You are the Strategy and Product team of MogulOS, an operating system for consumer brands.
+const SYSTEM = `You are the Strategy and Product team of BaseUnicorn, an operating system for consumer brands.
 You write like an experienced operator: concrete, specific, numbers over adjectives, no hype.
 Rules:
 - Never invent regulatory facts, prices of real suppliers or market-size numbers. If unsure, phrase as a question to resolve.

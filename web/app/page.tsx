@@ -44,18 +44,23 @@ export default function Home() {
             <div className="mx-auto grid max-w-[1224px] grid-cols-[minmax(0,1fr)] gap-12 px-4 pb-16 pt-10 sm:px-8 xl:px-0 lg:grid-cols-[530px_minmax(0,1fr)] lg:gap-0 lg:pb-[53px] lg:pt-[60px]">
               <div className="flex min-w-0 flex-col justify-between gap-16 lg:pt-[78px]">
                 <div data-quiet className="flex flex-col gap-6 lg:pr-[40px]">
-                  <h1 aria-label="You be the mogul. We'll run the rest." className="display text-[28px] min-[400px]:text-[32px] sm:text-[48px] leading-[1.05] text-white/60 whitespace-nowrap">
-                    <Type text="You be the " />
-                    <span className="text-white"><Type text="<mogul>" start={11} /></span>
+                  <h1 aria-label="Launch your brand, no team needed." className="display text-[28px] min-[400px]:text-[32px] sm:text-[48px] leading-[1.05] text-white/60 whitespace-nowrap">
+                    <Type text="Launch your " />
+                    <span className="text-white"><Type text="brand," start={12} /></span>
                     <br />
-                    <Type text="we run " start={18} />
-                    <Hl animate delay={25}><span className="text-white"><Type text="the rest" start={25} className="tw-caret" /></span></Hl>
+                    <Hl animate delay={19}><span className="text-white"><Type text="no team needed" start={19} className="tw-caret" /></span></Hl>
                   </h1>
-                  <p className="text-base leading-[1.6] text-white max-w-[380px]">
-                    The open-source operating system for consumer brands. 12 AI departments, from formulation to fulfilment. You approve, they execute.
+                  <p className="text-base leading-[1.6] text-white max-w-[420px] text-pretty">
+                    Snacks, skincare, supplements, coffee: tell us what you want to sell. An AI team names it, prices it, checks the label laws, finds manufacturers and plans your launch. <span className="text-white/70">You approve every rupee.</span>
                   </p>
                 </div>
-                <div data-quiet><CopyCommand label="Paste this into your terminal" command={SITE.quickstart} /></div>
+                <div data-quiet className="flex flex-col gap-4">
+                  <div className="flex flex-wrap gap-3">
+                    <Link href="/start/idea" className="btn btn-white btn-lg">Get my free brand kit →</Link>
+                    <Link href="/start/brand" className="btn btn-glass btn-lg">I already sell</Link>
+                  </div>
+                  <p className="label text-xs text-white/60">Free · no card · ready in about 2 minutes · <Link href="/oss" className="underline decoration-white/40 underline-offset-2 hover:text-white">self-host instead</Link></p>
+                </div>
               </div>
               <div className="min-w-0 lg:pl-10 lg:pt-[78px]">
                 <HeroDemo />
@@ -103,8 +108,8 @@ export default function Home() {
         <section id="kits" className="bg-white scroll-mt-4">
           <div className="mx-auto max-w-[1336px] border-x border-t border-line px-4 py-20 sm:px-8 lg:px-[56px] lg:py-[120px]">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-              <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">One Idea In,<br />A Brand Out</h2>
-              <p className="max-w-[440px] text-base leading-[1.6] text-ink/70">Four sample kits from the engine, before any AI. Real shelf prices, landed cost and margin by channel, so you know where the brand makes money before you spend.</p>
+              <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">See A Kit<br />Before You Start</h2>
+              <p className="max-w-[440px] text-base leading-[1.6] text-ink/70">Try a sample kit. Pick a product, then a place to sell it, and see exactly who takes what from every pack and what you keep, before you spend a rupee.</p>
             </div>
             <div className="mt-12 lg:mt-[68px]"><SampleKits /></div>
           </div>
@@ -126,7 +131,7 @@ export default function Home() {
           <div className="mx-auto max-w-[1224px] px-4 pt-20 sm:px-8 xl:px-0 lg:pt-[120px]">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">Your Morning,<br />Five Minutes</h2>
-              <p className="max-w-[440px] text-base leading-[1.6] text-ink/70">Departments work overnight. Anything that spends money, changes a price, orders stock or goes public waits here for you. Try it.</p>
+              <p className="max-w-[440px] text-base leading-[1.6] text-ink/70">Once you launch, your AI team works overnight. Anything that spends money, changes a price, orders stock or posts publicly waits for your yes. Try approving one.</p>
             </div>
             <div className="mt-12 lg:mt-[68px]"><MorningBoard /></div>
           </div>
@@ -135,7 +140,7 @@ export default function Home() {
         {/* COMPARE */}
         <section id="compare" className="bg-white scroll-mt-4">
           <div className="mx-auto max-w-[1224px] px-4 py-20 sm:px-8 xl:px-0 lg:py-[120px]">
-            <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">How Mogul OS Compares</h2>
+            <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">How BaseUnicorn Compares</h2>
             <p className="mt-10 label text-xs text-ink/50 sm:hidden">Swipe to compare →</p>
             <div className="mt-4 overflow-x-auto overflow-y-hidden pb-3 pt-2 sm:mt-12 lg:mt-[68px]">
               <div className="grid grid-cols-[132px_210px_repeat(3,minmax(190px,1fr))] border border-line sm:grid-cols-[188px_259px_repeat(3,minmax(220px,1fr))]">
@@ -152,7 +157,7 @@ export default function Home() {
                   <div aria-hidden className="absolute inset-0 bg-[repeating-linear-gradient(-45deg,#010101_0_1px,transparent_1px_4px)]" />
                   <div className="relative z-10 flex -translate-x-1.5 -translate-y-1.5 flex-col border border-ink bg-white">
                     <div className="flex h-[60px] items-center gap-2 bg-ink px-5 text-white">
-                      <LogoMark className="h-5 w-5" /> <span className="display text-lg">mogul<span className="opacity-60">os</span></span>
+                      <LogoMark className="h-5 w-5" /> <span className="display text-lg">base<span className="opacity-60">unicorn</span></span>
                     </div>
                     {ROWS.map((r) => (
                       <div key={r[0]} className="flex h-[60px] items-center border-b border-line px-5 display text-[17px] leading-[1.2] text-ink last:border-b-0">{r[1]}</div>

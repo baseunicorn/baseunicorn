@@ -7,8 +7,8 @@ import { PixelField } from "@/components/pixels";
 export const metadata: Metadata = { title: "Start", description: "Get a free brand kit for your idea, or audit the brand you already run." };
 
 const DOORS = [
-  { href: "/start/idea", tag: "DOOR A · ASPIRING FOUNDERS", title: "I have an idea", desc: "Names with trademark and domain checks, positioning, spec, cost-to-MRP, cited compliance, suppliers, channels and a 30-day launch plan.", cta: "Build my brand kit", lines: ["$ idea: protein coffee", "→ 9 departments briefed", "→ kit ready in ~2 min"] },
-  { href: "/start/brand", tag: "DOOR B · RUNNING BRANDS", title: "I have a brand", desc: "Paste your store URL or upload a label. Get an audit: label compliance, margin, RTO risk, listing quality and growth gaps.", cta: "Audit my brand", lines: ["$ audit: calmora.in", "→ label check: FIX REQUIRED", "→ RTO 28% · CM2 29%"] },
+  { href: "/start/idea", tag: "DOOR A · ASPIRING FOUNDERS", title: "I have an idea", desc: "Not selling yet? Get names, a price that leaves you a margin, the licences and label rules you need, factories to call and a 30-day plan.", cta: "Build my brand kit", lines: ["Idea: protein coffee", "→ 9 departments get to work", "→ your kit is ready in ~2 min"] },
+  { href: "/start/brand", tag: "DOOR B · RUNNING BRANDS", title: "I have a brand", desc: "Already selling? Paste your store link or a label photo. We check your label, your margins, failed deliveries and your listings, and tell you what to fix first.", cta: "Audit my brand", lines: ["Store: calmora.in", "→ label check: 3 fixes needed", "→ returns 28% · you keep 29%"] },
 ];
 
 export default function StartPage() {

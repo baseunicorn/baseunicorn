@@ -39,7 +39,7 @@ export function Footer() {
         </div>
         <div className="mt-24"><Wordmark /></div>
         <div className="mt-16 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="display text-lg leading-[1.5] text-white/80">© {new Date().getFullYear()} Mogul OS contributors · MIT</p>
+          <p className="display text-lg leading-[1.5] text-white/80">© {new Date().getFullYear()} BaseUnicorn contributors · MIT</p>
           <div className="flex flex-wrap items-center gap-9">
             <span className="display text-lg leading-[1.5] text-white/80">Built in Bangalore</span>
             <span className="display text-lg leading-[1.5] text-white/80">Agents do · You decide</span>

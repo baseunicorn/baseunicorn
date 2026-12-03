@@ -33,6 +33,22 @@ function Glyph({ slug }: { slug: string }) {
   );
 }
 
+/** What each department does for you, in plain words. */
+const PLAIN: Record<string, string> = {
+  leadership: "Sets goals, keeps everyone on track and sends you a 5-minute morning brief",
+  strategy: "Studies your market, rivals and customers, and sets the price",
+  product: "Turns your idea into a recipe or formula a factory can make",
+  sourcing: "Finds factories, packaging and raw materials, and keeps stock topped up",
+  regulatory: "Licences, label rules, trademarks and contracts, each with a source",
+  brand: "Name, logo, packaging design, photos and ads",
+  commerce: "Your website, marketplaces, quick-commerce apps and shop shelves",
+  growth: "Ads, Instagram, creators, WhatsApp, email and reviews",
+  cx: "Answers customers, handles returns and \u201cwhere is my order?\u201d",
+  fulfilment: "Ships orders and cuts failed cash-on-delivery returns",
+  finance: "Books, tax, cash flow and investor updates",
+  data: "One dashboard that shows what's working",
+};
+
 const short = (n: string) => (n === "Customer Experience" ? "Customer Exp." : n.split(" & ")[0].replace(" (NPD)", ""));
 
 const Arrow = () => (
@@ -43,14 +59,15 @@ export function CompanyGrid() {
   const [filter, setFilter] = useState<string>("all");
   const cards =
     filter === "all"
-      ? TEAMS.map((t) => ({ team: t, agent: t.agents.find((a) => a.slug === t.manager) ?? t.agents[0], sub: `${t.agents.length} agent${t.agents.length > 1 ? "s" : ""}`, title: short(t.name) }))
-      : TEAMS.filter((t) => t.slug === filter).flatMap((t) => t.agents.map((a) => ({ team: t, agent: a, sub: `${a.skills.length} skills`, title: a.name })));
+      ? TEAMS.map((t) => ({ team: t, agent: t.agents.find((a) => a.slug === t.manager) ?? t.agents[0], sub: `${t.agents.length} agent${t.agents.length > 1 ? "s" : ""}`, title: short(t.name), line: PLAIN[t.slug] ?? t.description }))
+      : TEAMS.filter((t) => t.slug === filter).flatMap((t) => t.agents.map((a) => ({ team: t, agent: a, sub: `${a.skills.length} skills`, title: a.name, line: a.mission })));
   const team = TEAMS.find((t) => t.slug === filter);
 
   return (
     <div className="grid gap-12 lg:grid-cols-[278px_minmax(0,1fr)] lg:gap-x-0 lg:gap-y-[60px]">
       <div className="lg:col-start-1 lg:row-start-1">
-        <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink whitespace-nowrap">Your Company,<br />Twelve Teams</h2>
+        <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink whitespace-nowrap">Meet Your<br />AI Team</h2>
+        <p className="mt-6 max-w-[260px] text-sm leading-[1.6] text-muted">Twelve departments covering everything a consumer brand needs, from recipe to repeat orders. Tap one to meet who works in it.</p>
       </div>
       <div className="lg:col-start-1 lg:row-start-2">
         <div className="flex h-full flex-col justify-between gap-10">
@@ -65,7 +82,7 @@ export function CompanyGrid() {
               ))}
             </dl>
             {team && (
-              <p className="text-sm text-muted text-pretty max-w-[240px]">{team.description}</p>
+              <p className="text-sm text-muted text-pretty max-w-[240px]">{PLAIN[team.slug] ?? team.description}</p>
             )}
           </div>
           <a href={`${SITE.repoUrl}/tree/main/company`} target="_blank" rel="noreferrer" className="btn btn-ink hidden w-fit lg:flex">
@@ -88,25 +105,34 @@ export function CompanyGrid() {
         </div>
       </div>
       <ul className="grid min-w-0 gap-4 sm:grid-cols-2 lg:col-start-2 lg:row-start-2 lg:self-start xl:grid-cols-3">
-        {cards.map(({ team: t, agent: a, sub, title }) => (
-          <li key={`${t.slug}-${a.slug}`} className="hatch-card">
-            <a href={`${SITE.repoUrl}/blob/main/company/agents/${a.slug}/AGENTS.md`} target="_blank" rel="noreferrer" className="hatch-face flex h-[92px] items-center gap-4 border border-line bg-white px-5" title={a.mission}>
+        {cards.map(({ team: t, agent: a, sub, title, line }) => {
+          const inner = (
+            <>
               <span className="relative flex size-[52px] shrink-0 items-center justify-center border border-ink/60 bg-white">
                 <Nubs />
                 <Glyph slug={t.slug} />
               </span>
-              <span className="flex min-w-0 flex-1 flex-col gap-2">
+              <span className="flex min-w-0 flex-1 flex-col gap-1.5">
                 <span className="flex items-center gap-3">
-                  <span className="min-w-0 flex-1 truncate display text-xl leading-[1.2] text-ink">{title}</span>
+                  <span className="min-w-0 flex-1 display text-lg leading-[1.2] text-ink text-balance">{title}</span>
                   <Arrow />
                 </span>
-                <span className="flex gap-1.5">
-                  <span className="chip">{sub}</span>
-                </span>
+                <span className="line-clamp-2 text-xs leading-[1.45] text-ink/60">{line}</span>
+                <span className="flex gap-1.5"><span className="chip">{sub}</span></span>
               </span>
-            </a>
-          </li>
-        ))}
+            </>
+          );
+          const cls = "hatch-face flex h-full min-h-[120px] w-full items-start gap-4 border border-line bg-white px-5 py-4 text-left";
+          return (
+            <li key={`${t.slug}-${a.slug}`} className="hatch-card">
+              {filter === "all" ? (
+                <button type="button" onClick={() => setFilter(t.slug)} className={cls} aria-label={`Meet the ${t.name} team`}>{inner}</button>
+              ) : (
+                <a href={`${SITE.repoUrl}/blob/main/company/agents/${a.slug}/AGENTS.md`} target="_blank" rel="noreferrer" className={cls} title="Read this agent's full job description">{inner}</a>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
