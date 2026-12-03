@@ -31,6 +31,12 @@ export const TOOL_MIN_PLAN: Readonly<Record<string, PlanName>> = {
   add_claim: "growth",
   save_label_check: "growth",
 };
+/**
+ * Connectors a workspace may have connected on each plan, Shopify included (`null` = no limit).
+ * Starter = Shopify + 2 (Varun, 4 Dec 2026), so the Starter ops team's Shopify, Shiprocket and Meta Ads all fit.
+ */
+export const CONNECTOR_LIMIT: Readonly<Record<PlanName, number | null>> = { free: 0, starter: 3, growth: null, scale: null };
+
 export const toolMinPlan = (tool: string): PlanName => TOOL_MIN_PLAN[tool] ?? "starter";
 
 export const planAtLeast = (have: PlanName, need: PlanName) => planRank(have) >= planRank(need);

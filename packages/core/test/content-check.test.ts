@@ -41,6 +41,14 @@ describe("content:check", () => {
     for (const re of expected) expect(messages.some((m) => re.test(m)), `expected a message matching ${re}\n${messages.join("\n")}`).toBe(true);
   });
 
+  it("fails when a plan's agents need more connectors than the plan allows (Starter = Shopify + 2)", () => {
+    const { content } = readCompany(ROOT);
+    const ceo = content.agents.find((a) => a.slug === "brand-ceo")!;
+    ceo.connectors = ["shopify", "shiprocket", "meta_ads", "google_ads"];
+    const { errors } = checkContent(content, opts);
+    expect(errors.map((e) => e.message)).toContain("the starter plan allows 3 connectors but its agents need 4 (google_ads, meta_ads, shiprocket, shopify); move an agent up a plan or drop a connector");
+  });
+
   it("the CLI exits 1 on the broken fixture and 0 on company/", () => {
     const tsx = path.join(ROOT, "node_modules", ".bin", "tsx");
     const bad = spawnSync(tsx, ["scripts/content.ts", "check", "--root", BROKEN], { cwd: ROOT, encoding: "utf8" });

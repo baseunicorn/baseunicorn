@@ -10,7 +10,7 @@ import { Cron } from "croner";
 import type { z } from "zod";
 import { parseCondition } from "../condition";
 import { CORE_EVENT_TYPES } from "../events";
-import { planAtLeast, toolMinPlan } from "../plans";
+import { CONNECTOR_LIMIT, PLAN_ORDER, planAtLeast, toolMinPlan } from "../plans";
 import { PackRule } from "../schemas";
 import { frontMatter } from "./frontmatter";
 import {
@@ -191,6 +191,14 @@ export function checkContent(c: CompiledContent, o: CheckOptions): CheckReport {
       if (keys.has(key)) err(f, `${where}: duplicate trigger (same ${t.on ? "event and condition" : "schedule"} as an earlier one)`);
       keys.add(key);
     });
+  }
+
+  // each plan's agents together must fit the plan's connector limit
+  for (const plan of PLAN_ORDER) {
+    const limit = CONNECTOR_LIMIT[plan];
+    if (limit === null) continue;
+    const used = [...new Set(c.agents.filter((a) => planAtLeast(plan, a.plan)).flatMap((a) => a.connectors))].sort();
+    if (used.length > limit) err("company/agents", `the ${plan} plan allows ${limit} connectors but its agents need ${used.length} (${used.join(", ")}); move an agent up a plan or drop a connector`);
   }
 
   // manager cycles
