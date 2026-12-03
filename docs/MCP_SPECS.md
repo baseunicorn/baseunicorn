@@ -1,5 +1,7 @@
 # MCP servers
 
+> **Superseded (4 Dec 2026).** The three servers below are now core tools in `packages/core/src/tools` (brand from the run context, not arguments), exported by one server in `packages/mcp`. `create_brand`, `create_rfq` and `add_supplier` were dropped: brands are created by the app, `draft_rfq` logs the RFQ, and community suppliers come in by pull request. Tool behaviour otherwise matches this spec.
+
 Every server is TypeScript and uses `@modelcontextprotocol/sdk`, with stdio and Streamable HTTP transports and Zod input schemas. Shared Zod types live in `packages/core/src/schemas.ts`; the servers live in `packages/mcp`.
 
 ## 1. brand-graph (P1, but the web app needs the schema on day 2)

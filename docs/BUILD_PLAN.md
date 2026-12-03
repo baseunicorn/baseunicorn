@@ -58,16 +58,16 @@ Phase 0 from docs/BUILD_PLAN.md on branch v1/base. Restructure to the layout in 
 ## Phase 1 — Engine core (1 day) · branch `v1/engine`
 Goal: a working, tested agent loop with approvals, using a scripted model.
 
-- [ ] Add engine models from §8: Workspace, Membership, Agent, Trigger, Task, TaskComment, Run, Approval, Event, Job, UsageLedger
-- [ ] `packages/engine/src/queue.ts`: claim with `FOR UPDATE SKIP LOCKED`, backoff, stale-lock release, dedupeKey
-- [ ] `model.ts`: `ModelClient` interface, Anthropic implementation (prompt caching on system + tools), `ScriptedModel` for tests
-- [ ] `core/tools`: `defineTool` + registry; work tools (`create_task`, `comment`, `complete_task`, `ask_founder`, `read_skill`, `read_pack_rules`); port the 3 old MCP servers' logic as core tools (compliance, suppliers, brand graph)
-- [ ] `loop.ts`, `approvals.ts` (park, decide, resume), budgets, limits, autonomy ladder (§6.2, §6.6), delegation rules (§6.3)
-- [ ] `packages/mcp`: one MCP server (stdio + HTTP) exporting the core tools; delete the 3 old MCP packages
-- [ ] `worker.ts`: `pnpm engine` runs N workers (configurable; desktop uses 2) + a tick every 60 s
-- [ ] Scheduler catch-up when `capabilities.catchUp`: after a gap (sleep), run each missed cron trigger once, not once per missed slot
+- [x] Add engine models from §8 (Workspace, Membership and UsageLedger already landed in Phase 0): Agent, Trigger, Task, TaskComment, Run, Approval, Event, Job, UsageLedger
+- [x] `packages/engine/src/queue.ts`: claim with `FOR UPDATE SKIP LOCKED`, backoff, stale-lock release, dedupeKey
+- [x] `model.ts`: `ModelClient` interface, Anthropic implementation (prompt caching on system + tools), `ScriptedModel` for tests
+- [x] `core/tools`: `defineTool` + registry; work tools (`create_task`, `comment`, `complete_task`, `ask_founder`, `read_skill`, `read_pack_rules`); port the 3 old MCP servers' logic as core tools (compliance, suppliers, brand graph)
+- [x] `loop.ts`, `approvals.ts` (park, decide, resume), budgets, limits, autonomy ladder (§6.2, §6.6), delegation rules (§6.3)
+- [x] `packages/mcp`: one MCP server (stdio + HTTP) exporting the core tools; delete the 3 old MCP packages
+- [x] `worker.ts`: `pnpm engine` runs N workers (configurable; desktop uses 2) + a tick every 60 s
+- [x] Scheduler catch-up when `capabilities.catchUp`: after a gap (sleep), run each missed cron trigger once, not once per missed slot
 
-Acceptance: every loop test listed in ARCHITECTURE §12 passes with `ScriptedModel`; the MCP server lists and runs the compliance tool in a test.
+Acceptance (verified 4 Dec 2026: 26 engine tests + 4 MCP tests against a local test Postgres): every loop test listed in ARCHITECTURE §12 passes with `ScriptedModel`; the MCP server lists and runs the compliance tool in a test.
 
 **Prompt**
 ```
