@@ -21,13 +21,13 @@ export function Subscribe() {
       }}
     >
       <label htmlFor="footer-subscribe" className="sr-only">Email address</label>
-      <div className="flex h-[50px]">
-        <input id="footer-subscribe" type="email" required placeholder={state === "ok" ? "You're on the list ✓" : "Email Address"} autoComplete="email" value={state === "ok" ? "" : email} onChange={(e) => setEmail(e.target.value)} disabled={state === "ok"} className="min-w-0 flex-1 border border-white/20 bg-white/10 px-4 label text-sm text-white outline-none placeholder:text-white/40 focus:border-white/60" />
-        <button type="submit" aria-label="Subscribe" disabled={state === "busy" || state === "ok"} className="flex w-[50px] shrink-0 items-center justify-center bg-white text-ink hover:bg-white/90 disabled:opacity-60">
-          <svg viewBox="0 0 20 20" className="h-5 w-5" fill="currentColor" aria-hidden><path d="M2.5 9.2 17 3l-4.7 14.4-3.1-5.6-6.7-2.6Zm6.8 2.4 1.9 3.4 3-9.3-4.9 5.9Zm-.9-1L13.6 5 5.6 8.4l2.8 1.2Z" /></svg>
+      <div className="flex h-11">
+        <input id="footer-subscribe" type="email" required placeholder={state === "ok" ? "You're on the list ✓" : "you@brand.com"} autoComplete="email" value={state === "ok" ? "" : email} onChange={(e) => setEmail(e.target.value)} disabled={state === "ok"} className="field !h-full min-w-0 flex-1 !rounded-r-none" />
+        <button type="submit" aria-label="Subscribe" disabled={state === "busy" || state === "ok"} className="flex w-11 shrink-0 items-center justify-center rounded-r-[10px] bg-ink text-white transition-colors hover:bg-ink-3 disabled:opacity-60">
+          <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><path d="M3 8h10M9 4l4 4-4 4" /></svg>
         </button>
       </div>
-      {state === "err" && <p className="mt-2 text-xs text-white/70" role="alert">{msg}</p>}
+      {state === "err" && <p className="mt-2 text-xs text-rose" role="alert">{msg}</p>}
     </form>
   );
 }

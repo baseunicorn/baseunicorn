@@ -11,14 +11,14 @@ export default function IdeaPage() {
     <Shell>
       <PageHero lead="Tell Us The" hl="Idea" sub="One line is enough. Nine departments turn it into a brand kit you can share." />
       <div className="wrap grid gap-8 pb-24 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="border border-line bg-white p-5 sm:p-8"><IdeaForm /></div>
-        <aside className="lg:sticky lg:top-6 self-start border border-line bg-paper-2">
-          <div className="border-b border-line bg-ink px-5 py-3 label text-sm text-white">What you&apos;ll get</div>
+        <div className="panel p-5 sm:p-8"><IdeaForm /></div>
+        <aside className="panel lg:sticky lg:top-24 self-start overflow-hidden">
+          <div className="border-b border-line px-5 py-4 eyebrow text-muted">What you&apos;ll get</div>
           <ol>
             {GETS.map((x, i) => (
               <li key={x} className="flex h-12 items-center gap-3 border-b border-line px-5 text-sm last:border-b-0">
-                <span className="label text-xs text-ink/40 w-5">{String(i + 1).padStart(2, "0")}</span>
-                <span className="display text-[15px] text-ink">{x}</span>
+                <span className="label num text-xs text-accent-ink w-5">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-[14px] font-medium text-ink">{x}</span>
               </li>
             ))}
           </ol>
