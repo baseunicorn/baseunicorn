@@ -9,11 +9,11 @@ import type { KitInput, KitSection } from "@/lib/schemas";
 const Bullets = ({ items }: { items: string[] }) => (
   <ul className="space-y-1.5">
     {items.map((x) => (
-      <li key={x} className="flex gap-2 text-[0.95rem]"><span aria-hidden className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" /><span className="text-pretty">{x}</span></li>
+      <li key={x} className="flex gap-2 text-[0.95rem]"><span className="text-blue mt-[0.05rem]">■</span><span className="text-pretty">{x}</span></li>
     ))}
   </ul>
 );
-const H = ({ children }: { children: React.ReactNode }) => <div className="eyebrow mb-2 text-muted">{children}</div>;
+const H = ({ children }: { children: React.ReactNode }) => <div className="label text-xs uppercase text-ink/45 mb-2">{children}</div>;
 const ext = (url: string | null | undefined) => (url ? { href: url, target: "_blank", rel: "noreferrer" } : {});
 const host = (u: string) => {
   try {
@@ -32,7 +32,7 @@ export function SummaryView({ d }: { d: Summary }) {
         <div><H>Customer</H><p className="text-[0.95rem]">{d.customer}</p><div className="mt-4"><H>Where they shop</H><div className="flex flex-wrap gap-1.5">{d.whereTheyShop.map((w) => <span key={w} className="chip">{w}</span>)}</div></div></div>
         <div><H>Pains</H><Bullets items={d.pains} /></div>
       </div>
-      <div className="rounded-xl border border-amber/25 bg-amber-soft p-4"><H>Honest risks</H><Bullets items={d.risks} /></div>
+      <div className=" bg-amber-soft p-4"><H>Honest risks</H><Bullets items={d.risks} /></div>
     </div>
   );
 }
@@ -42,9 +42,9 @@ export function NamesView({ d }: { d: { options: NameOption[] } }) {
   return (
     <div className="grid md:grid-cols-3 gap-3">
       {d.options.map((n, i) => (
-        <div key={n.name} className={`rounded-2xl border p-5 ${i === 0 ? "border-ink bg-white" : "border-line bg-white"}`}>
+        <div key={n.name} className={` border p-5 ${i === 0 ? "border-ink" : "border-line"}`}>
           <div className="flex items-start justify-between gap-2">
-            <div className="display text-[34px] leading-none break-words text-ink">{n.name}</div>
+            <div className="display text-[28px] leading-none break-words text-ink">{n.name}</div>
             <span className="font-mono text-xs text-muted">0{i + 1}</span>
           </div>
           <p className="mt-2 text-sm text-muted text-pretty">{n.rationale}</p>
@@ -55,11 +55,11 @@ export function NamesView({ d }: { d: { options: NameOption[] } }) {
             </div>
             <div className="flex items-center justify-between gap-2">
               <dt className="text-muted">Trademark</dt>
-              <dd><a {...ext(n.trademark.url)} className="chip transition-colors hover:border-line-strong hover:text-ink">knockout ↗</a></dd>
+              <dd><a {...ext(n.trademark.url)} className="chip hover:border-ink">knockout ↗</a></dd>
             </div>
             <div className="text-xs text-muted">Search {n.trademark.registry}, classes {n.trademark.classes}</div>
             <div className="flex flex-wrap gap-1.5 pt-1">
-              {n.handles.map((h) => <a key={h.platform} {...ext(h.url)} className="chip transition-colors hover:border-line-strong hover:text-ink">{h.platform} {h.handle}</a>)}
+              {n.handles.map((h) => <a key={h.platform} {...ext(h.url)} className="chip hover:border-ink">{h.platform} {h.handle}</a>)}
             </div>
           </dl>
         </div>
@@ -71,8 +71,8 @@ export function NamesView({ d }: { d: { options: NameOption[] } }) {
 export function PositioningView({ d }: { d: Positioning }) {
   return (
     <div className="space-y-5">
-      <blockquote className="display text-[22px] sm:text-[26px] leading-[1.2] border-l-2 border-accent pl-4 text-ink text-balance">{d.statement}</blockquote>
-      <div className="rounded-2xl bg-ink px-6 py-5 text-white"><span className="eyebrow text-white/50">Pitch</span><p className="display mt-2 text-[30px] leading-[1.1]">{d.pitch}</p></div>
+      <blockquote className="display text-[22px] sm:text-[26px] leading-[1.2] border-l-4 border-blue pl-4 text-ink text-balance">{d.statement}</blockquote>
+      <div className=" bg-ink text-white px-5 py-4"><span className="label text-sm text-white/60">PITCH</span><p className="mt-1 text-xl font-semibold">{d.pitch}</p></div>
       <div className="grid sm:grid-cols-3 gap-5">
         <div><H>Pillars</H><Bullets items={d.pillars} /></div>
         <div><H>Proof points to earn</H><Bullets items={d.proofPoints} /></div>
@@ -87,7 +87,7 @@ export function SpecView({ d }: { d: Spec }) {
     <div className="space-y-5">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
         {[["Format", d.format], ["Pack size", d.packSize], ["Shelf life", d.shelfLife], ["Maker", d.makerType]].map(([k, v]) => (
-          <div key={k} className="rounded-xl border border-line bg-paper-2 p-3"><div className="eyebrow text-muted !text-[0.6rem]">{k}</div><div className="mt-1 font-medium text-pretty">{v}</div></div>
+          <div key={k} className=" bg-paper-2 p-3"><div className="eyebrow text-muted !text-[0.6rem]">{k}</div><div className="mt-1 font-medium text-pretty">{v}</div></div>
         ))}
       </div>
       {d.facts && (
@@ -147,7 +147,7 @@ export function CostingView({ d, input }: { d: CostModel; input: KitInput }) {
         <span>Landed cost <b>{f(m.unit.landed)}</b> <span className="text-muted">({m.landedToMrp}% of MRP)</span></span>
         <span>{m.taxName} <b>{m.taxRate}%</b> <span className="text-muted">{m.taxInclusive ? "inside MRP" : "added at checkout"}</span></span>
         {d.mrpSuggested && !edited && <span className="text-amber">MRP suggested — you didn&apos;t set one</span>}
-        {edited && <button onClick={() => { setMrp(String(d.mrp)); setProduct(String(d.unit.product)); setPack(String(d.unit.packaging)); setAds("25"); }} className="text-accent-ink underline no-print">reset</button>}
+        {edited && <button onClick={() => { setMrp(String(d.mrp)); setProduct(String(d.unit.product)); setPack(String(d.unit.packaging)); setAds("25"); }} className="text-blue underline no-print">reset</button>}
       </div>
       <div className="overflow-x-auto -mx-1">
         <table className="table-x min-w-[46rem]">
@@ -175,13 +175,13 @@ export function CostingView({ d, input }: { d: CostModel; input: KitInput }) {
         <ul className="mt-2 space-y-1.5">{m.channels.map((c) => <li key={c.key}><b>{c.channel}:</b> <span className="text-muted">{c.notes}</span></li>)}</ul>
       </details>
       <div className="grid sm:grid-cols-[1fr_1.4fr] gap-4">
-        <div className="rounded-2xl border border-line bg-paper-2 text-ink p-4">
-          <div className="eyebrow text-ink-2">First batch</div>
+        <div className=" bg-blue text-white p-4">
+          <div className="eyebrow text-white/60">First batch</div>
           <div className="display text-[34px] mt-1">~{m.firstBatch.units.toLocaleString()} units</div>
-          <div className="text-sm text-ink-2 mt-1">for {f(m.firstBatch.batchSpend)}</div>
-          <p className="text-xs text-ink-2 mt-2">{m.firstBatch.note}</p>
+          <div className="text-sm text-white/70 mt-1">for {f(m.firstBatch.batchSpend)}</div>
+          <p className="text-xs text-white/60 mt-2">{m.firstBatch.note}</p>
         </div>
-        <div className="rounded-xl border border-line bg-paper-2 p-4">
+        <div className=" bg-paper-2 p-4">
           <div className="eyebrow text-muted mb-2">Assumptions — replace with real quotes</div>
           <ul className="space-y-1 text-sm">{m.assumptions.map((a) => <li key={a.label}><b>{a.label}</b> {a.value} <span className="text-muted">— {a.note}</span></li>)}</ul>
         </div>
@@ -200,11 +200,11 @@ export function ComplianceView({ d }: { d: ComplianceData }) {
       <div className="flex flex-wrap gap-1.5">
         {d.packs.map((p) => <span key={p.slug} className="chip bg-paper-2">{p.slug} · v{p.version} · as of {p.as_of}</span>)}
       </div>
-      {d.warnings.map((w) => <p key={w} className="rounded-xl border border-amber/25 bg-amber-soft px-4 py-3 text-sm">{w}</p>)}
+      {d.warnings.map((w) => <p key={w} className=" bg-amber-soft px-4 py-3 text-sm">{w}</p>)}
       <div><H>Regulators</H><div className="flex flex-wrap gap-1.5">{d.regulators.map((r) => <span key={r} className="chip">{r}</span>)}</div></div>
 
       {d.labelCheck && (
-        <div className="rounded-2xl border border-line overflow-hidden">
+        <div className=" border border-line overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-paper-2">
             <div className="font-semibold">Your label check</div>
             <span className={`stamp ${d.labelCheck.verdict === "PASS" ? "text-mint" : d.labelCheck.verdict === "BLOCKED" ? "text-rose" : "text-amber"}`}>{d.labelCheck.verdict}</span>
@@ -244,7 +244,7 @@ export function ComplianceView({ d }: { d: ComplianceData }) {
         <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
           {d.checklist.map((c) => (
             <li key={c.rule_id} className="flex gap-2 text-sm">
-              <span className="mt-0.5 h-4 w-4 shrink-0 rounded border border-line" aria-hidden />
+              <span className="mt-0.5 h-4 w-4 shrink-0 border border-ink/40" aria-hidden />
               <span>
                 {c.title} <span className="font-mono text-[0.65rem] text-muted">{c.rule_id}</span>
                 {c.source && <> · <a {...ext(c.source)} className="text-xs underline text-muted">source</a></>}
@@ -265,7 +265,7 @@ export function SuppliersView({ d }: { d: SupplierData }) {
       <p className="text-sm text-muted text-pretty">{d.note}</p>
       <div className="grid sm:grid-cols-3 gap-3">
         {d.briefs.map((b) => (
-          <div key={b.need} className="rounded-xl border border-line bg-paper-2 p-4"><div className="font-semibold">{b.need}</div><p className="text-sm text-muted mt-1 text-pretty">{b.ask}</p></div>
+          <div key={b.need} className=" bg-paper-2 p-4"><div className="font-semibold">{b.need}</div><p className="text-sm text-muted mt-1 text-pretty">{b.ask}</p></div>
         ))}
       </div>
       <ul className="divide-y divide-dashed divide-line">
@@ -289,8 +289,8 @@ export function ChannelsView({ d }: { d: ChannelPlan }) {
       <div className="space-y-3">
         <H>Start with</H>
         {d.recommended.map((c, i) => (
-          <div key={c.channel} className="rounded-xl border border-line bg-paper-2 p-4 flex gap-4">
-            <div className="display num text-[38px] leading-none text-accent w-8 shrink-0">{i + 1}</div>
+          <div key={c.channel} className=" border border-line p-4 flex gap-4">
+            <div className="display text-[34px] text-blue w-8 shrink-0">{i + 1}</div>
             <div>
               <div className="flex flex-wrap items-center gap-2"><span className="font-semibold">{c.channel}</span><span className="chip">{c.start}</span></div>
               <div className="text-sm mt-0.5">{c.role}</div>
@@ -301,7 +301,7 @@ export function ChannelsView({ d }: { d: ChannelPlan }) {
       </div>
       <div>
         <H>Later</H>
-        <ul className="space-y-3">{d.later.map((c) => <li key={c.channel} className="rounded-xl border border-line bg-paper-2 p-4"><div className="font-medium">{c.channel}</div><p className="text-sm text-muted mt-1 text-pretty">{c.why}</p></li>)}</ul>
+        <ul className="space-y-3">{d.later.map((c) => <li key={c.channel} className=" bg-paper-2 p-4"><div className="font-medium">{c.channel}</div><p className="text-sm text-muted mt-1 text-pretty">{c.why}</p></li>)}</ul>
       </div>
     </div>
   );
@@ -311,8 +311,8 @@ export function LaunchView({ d }: { d: LaunchPlan }) {
   return (
     <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-3">
       {d.weeks.map((w) => (
-        <div key={w.week} className="rounded-xl border border-line bg-paper-2 p-4">
-          <div className="label num text-xs text-accent-ink">Week {w.week}</div>
+        <div key={w.week} className=" border border-line p-4">
+          <div className="font-mono text-xs text-blue">WEEK {w.week}</div>
           <div className="display text-[22px] mt-1 text-ink">{w.theme}</div>
           <ul className="mt-3 space-y-3">
             {w.tasks.map((t) => (
@@ -336,8 +336,8 @@ export function AuditView({ d }: { d: AuditData }) {
   const label = { good: "good", warn: "watch", bad: "fix now" } as const;
   return (
     <div className="grid lg:grid-cols-[14rem_1fr] gap-6">
-      <div className="rounded-2xl border border-line bg-paper-2 text-ink p-6 text-center self-start">
-        <div className="eyebrow text-ink-2">Brand health</div>
+      <div className=" bg-blue text-white p-6 text-center self-start">
+        <div className="eyebrow text-white/60">Brand health</div>
         <div className="display text-[88px] leading-none mt-3">{d.score}</div>
         <div className="font-mono text-xs text-muted-dark">/ 100</div>
         <div className="mt-4 flex justify-center gap-3 font-mono text-xs">
@@ -348,7 +348,7 @@ export function AuditView({ d }: { d: AuditData }) {
       </div>
       <ul className="space-y-2.5">
         {d.items.map((i) => (
-          <li key={i.area} className="rounded-xl border border-line bg-paper-2 p-4">
+          <li key={i.area} className=" border border-line p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-semibold">{i.area}</span>
               <span className={`chip border-transparent ${tone[i.status]}`}>{label[i.status]}</span>

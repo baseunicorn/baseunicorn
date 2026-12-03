@@ -91,7 +91,7 @@ export function BrandForm() {
         <p className="hint">Works best with Shopify product pages. We don&apos;t read Amazon or other marketplace pages — their terms don&apos;t allow it.</p>
         <div className="pt-2">
           <label className="label-text" htmlFor="photo">…or upload a label photo</label>
-          <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" className="block w-full text-sm file:mr-3 file:h-10 file:border-0 file:rounded-lg file:bg-ink file:px-4 file:text-white file:font-semibold file:cursor-pointer" onChange={(e) => e.target.files?.[0] && readPhoto(e.target.files[0])} disabled={fetching !== ""} />
+          <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" className="block w-full text-sm file:mr-3 file:h-10 file:border-0 file:bg-ink file:px-4 file:text-white file:font-semibold file:cursor-pointer" onChange={(e) => e.target.files?.[0] && readPhoto(e.target.files[0])} disabled={fetching !== ""} />
           {fetching === "photo" && <p className="hint">Reading your label…</p>}
         </div>
         {note && <p className="text-sm bg-amber-soft px-3 py-2">{note}</p>}
