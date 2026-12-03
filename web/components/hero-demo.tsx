@@ -132,7 +132,7 @@ export function HeroDemo() {
           <div className="flex items-center justify-between gap-3 px-3">
             <div role="group" aria-label="Path" className="flex items-center rounded-lg border border-white/10 bg-white/[0.03] p-0.5">
               {(["idea", "brand"] as const).map((p) => (
-                <button key={p} type="button" aria-pressed={path === p} onClick={() => setPath(p)} className={`h-8 rounded-md px-3 text-xs font-semibold transition-all ${path === p ? "bg-white text-ink shadow-[0_0_20px_-4px_rgba(139,123,255,0.8)]" : "text-white/55 hover:text-white"}`}>
+                <button key={p} type="button" aria-pressed={path === p} onClick={() => setPath(p)} className={`h-8 rounded-md px-3 text-xs font-semibold transition-all ${path === p ? "bg-white text-void shadow-[0_0_20px_-4px_rgba(139,123,255,0.8)]" : "text-white/55 hover:text-white"}`}>
                   {p === "idea" ? "I have an idea" : "I have a brand"}
                 </button>
               ))}

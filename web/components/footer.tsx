@@ -12,7 +12,7 @@ const link = "display text-lg leading-[1.5] text-white/80 transition-colors hove
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-white">
+    <footer className="border-t border-white/[0.06] bg-void text-white">
       <div className="mx-auto max-w-[1224px] px-4 pb-12 pt-16 sm:px-8 xl:px-0 lg:pb-[52px] lg:pt-[60px]">
         <div className="grid gap-12 lg:grid-cols-[1fr_auto]">
           <div>

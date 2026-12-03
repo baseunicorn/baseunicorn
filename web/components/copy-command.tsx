@@ -32,7 +32,7 @@ export function CopyCommand({ command, tone = "blue", label, agents = true, dark
               setTimeout(() => setCopied(false), 1500);
             } catch {}
           }}
-          className={`m-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors ${blue ? "bg-white/10 text-white hover:bg-white/20" : "bg-ink text-white hover:bg-ink-3"} ${copied ? "!bg-accent-2 !text-ink" : ""}`}
+          className={`m-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors ${blue ? "bg-white/10 text-white hover:bg-white/20" : "bg-white/10 text-white hover:bg-white/20"} ${copied ? "!bg-accent-2 !text-ink" : ""}`}
         >
           <CopyIcon done={copied} />
         </button>

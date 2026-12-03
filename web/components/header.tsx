@@ -18,7 +18,7 @@ export async function Header({ tone = "blue" }: { tone?: "blue" | "light"; dark?
   const blue = tone === "blue";
   const cta = session?.user ? { href: "/app", label: "My brands" } : { href: "/start", label: "Get Started" };
   return (
-    <header className={`relative z-20 ${blue ? "text-white" : "bg-white text-ink border-b border-line"}`}>
+    <header className={`relative z-20 ${blue ? "text-white" : "sticky top-0 border-b border-line bg-void/70 text-ink backdrop-blur-xl"}`}>
       <div className="mx-auto flex h-[76px] max-w-[1224px] items-center justify-between px-4 sm:px-8 xl:px-0">
         <div className="flex flex-1 items-center">
           <Link href="/" title="Home" className="flex items-center"><Logo /></Link>

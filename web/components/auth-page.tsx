@@ -13,7 +13,7 @@ export function AuthPage({ mode, kit, check }: { mode: "login" | "signup"; kit?:
         sub={kit ? "Sign in to save this brand kit and hire your company." : "Your kits, your brands and every approval waiting for you."}
       />
       <div className="wrap max-w-[440px] pb-24">
-        <div className="border border-line bg-white p-6 sm:p-8 shadow-[6px_6px_0_0_#010101]">
+        <div className="panel p-6 sm:p-8 shadow-[0_30px_80px_-30px_rgba(139,123,255,0.55)] backdrop-blur-xl">
           {check ? (
             <div className="space-y-4 text-center">
               <span className="stamp text-mint">sent</span>

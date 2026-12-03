@@ -37,7 +37,7 @@ export default async function BrandHome({ params }: { params: Promise<{ id: stri
   return (
     <Shell>
       <section className="relative isolate overflow-hidden">
-        <PixelField tone="light" seed={6} className="[mask-image:linear-gradient(to_bottom,#000_30%,transparent)]" />
+        <PixelField className="[mask-image:linear-gradient(to_bottom,#000_40%,transparent)]" />
         <div className="wrap pb-10 pt-12">
           <Link href="/app" className="label text-sm text-ink/50 hover:text-ink">← my brands</Link>
           <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
@@ -45,16 +45,16 @@ export default async function BrandHome({ params }: { params: Promise<{ id: stri
               <p className="label text-sm text-ink/50">{country.flag} {country.name} · {categoryBySlug(brand.category).name} · {brand.currency}</p>
               <h1 className="display mt-3 text-[40px] sm:text-[56px] leading-none text-ink">{brand.name}</h1>
             </div>
-            {brand.kit && <Link href={`/kit/${brand.kit.shareSlug}`} className="btn border border-line bg-white hover:border-ink">Open brand kit</Link>}
+            {brand.kit && <Link href={`/kit/${brand.kit.shareSlug}`} className="btn btn-line">Open brand kit</Link>}
           </div>
         </div>
       </section>
       <div className="wrap pb-24">
         <section>
           <h2 className="display text-[28px] text-ink">Morning brief</h2>
-          <div className="mt-5 grid grid-cols-2 border-l border-t border-line lg:grid-cols-4">
+          <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {brief.map(([k, v]) => (
-              <div key={k} className="border-b border-r border-line bg-white p-5">
+              <div key={k} className="glow-card p-5">
                 <div className="label text-xs uppercase text-ink/45">{k}</div>
                 <div className="display mt-3 text-[26px] sm:text-[32px] leading-none text-ink">{v}</div>
               </div>
@@ -70,7 +70,7 @@ export default async function BrandHome({ params }: { params: Promise<{ id: stri
             </div>
             <div className="mt-5"><ApprovalsInbox brandId={brand.id} live={Boolean(brand.paperclipCompanyId)} /></div>
           </section>
-          <aside className="min-w-0 lg:sticky lg:top-6">
+          <aside className="min-w-0 lg:sticky lg:top-24">
             <HirePanel brandId={brand.id} brandName={brand.name} status={brand.status} companyId={brand.paperclipCompanyId} log={brand.status === "failed" ? brand.paperclipLog : null} paperclip={paperclipEnabled()} />
           </aside>
         </div>

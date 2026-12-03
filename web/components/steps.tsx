@@ -64,7 +64,7 @@ function ApproveIllustration({ on }: { on: boolean }) {
       <p className="label text-[11px] text-white/40">performance-marketer · spend</p>
       <p className="mt-1.5 text-[13px] leading-snug text-white/85">Raise Meta budget ₹6k → ₹9k/day on 3 ads above 2.4× ROAS</p>
       <div className="mt-3 flex gap-2">
-        <span className={`flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-all duration-500 [transition-delay:900ms] ${on ? "bg-gradient-to-r from-accent to-accent-2 text-white shadow-[0_0_24px_-4px_rgba(62,230,255,0.8)]" : "bg-white text-ink"}`}>
+        <span className={`flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold transition-all duration-500 [transition-delay:900ms] ${on ? "bg-gradient-to-r from-accent to-accent-2 text-white shadow-[0_0_24px_-4px_rgba(62,230,255,0.8)]" : "bg-white text-void"}`}>
           {on && <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M3.5 8.5l3 3 6-7" /></svg>}
           {on ? "Approved" : "Approve"}
         </span>
