@@ -23,6 +23,8 @@ export const capabilities = (mode: Mode) => ({
   multiTenant: mode === "cloud",
   /** run missed cron slots once on wake */
   catchUp: mode === "desktop",
+  /** concurrent agent runs per engine process (a laptop runs at most 2) */
+  workers: mode === "desktop" ? 2 : 4,
 });
 export type Capabilities = ReturnType<typeof capabilities>;
 

@@ -2,10 +2,13 @@
   "name": "baseunicorn",
   "private": true,
   "version": "0.1.0",
-  "description": "BaseUnicorn — the open-source operating system a consumer brand runs on",
+  "type": "module",
+  "description": "BaseUnicorn \u2014 the open-source operating system a consumer brand runs on",
   "license": "MIT",
   "packageManager": "pnpm@10.12.1",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "pnpm --filter @baseunicorn/web dev",
     "build": "pnpm --filter @baseunicorn/web build",
@@ -14,7 +17,9 @@
     "test": "pnpm -r test",
     "db:push": "pnpm --filter @baseunicorn/core db:push",
     "content:sync": "node scripts/sync-content.mjs",
-    "verify": "bash scripts/verify-package.sh"
+    "verify": "bash scripts/verify-package.sh",
+    "engine": "pnpm --filter @baseunicorn/engine engine",
+    "mcp": "pnpm --filter @baseunicorn/mcp start"
   },
   "devDependencies": {
     "@eslint/js": "^9",

@@ -24,8 +24,8 @@ describe("runtime capabilities", () => {
   });
 
   it("matches ARCHITECTURE §10.2", () => {
-    expect(capabilities("cloud")).toMatchObject({ auth: "email", billing: true, aiKey: "platform", webhooks: true, pollEvery: null, storage: "s3", notify: "email", multiTenant: true, catchUp: false });
-    expect(capabilities("desktop")).toMatchObject({ auth: "local-owner", billing: false, aiKey: "user", webhooks: false, pollEvery: 600_000, storage: "local", notify: "os", multiTenant: false, catchUp: true });
+    expect(capabilities("cloud")).toMatchObject({ auth: "email", billing: true, aiKey: "platform", webhooks: true, pollEvery: null, storage: "s3", notify: "email", multiTenant: true, catchUp: false, workers: 4 });
+    expect(capabilities("desktop")).toMatchObject({ auth: "local-owner", billing: false, aiKey: "user", webhooks: false, pollEvery: 600_000, storage: "local", notify: "os", multiTenant: false, catchUp: true, workers: 2 });
     expect(capabilities("selfhost")).toMatchObject({ auth: "email", billing: false, aiKey: "user", webhooks: true, storage: "local", notify: "email", multiTenant: false, catchUp: false });
   });
 

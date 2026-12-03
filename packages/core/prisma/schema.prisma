@@ -1,7 +1,7 @@
 // BaseUnicorn — the only Prisma schema (ARCHITECTURE §8). Postgres everywhere (embedded Postgres on desktop).
 // Apply with `pnpm db:push` (prisma db push). Never `prisma migrate`. Desktop changes must stay additive.
 // Conventions: cuid ids · money in integer minor units (currency on Brand) · native Json · brand-owned rows carry an indexed brandId.
-// Phase 0 holds the identity, front-door and brand-graph models. Engine, connector and ops models arrive in later phases.
+// Phase 0: identity, front door, brand graph. Phase 1: engine (agents, tasks, runs, approvals, events, jobs). Connector and ops models arrive in Phase 4.
 
 generator client {
   provider      = "prisma-client-js"
@@ -250,6 +250,11 @@ model Brand {
   labelChecks            LabelCheck[]
   kpis                   KpiSnapshot[]
   assets                 Asset[]
+  agents                 Agent[]
+  triggers               Trigger[]
+  tasks                  Task[]
+  approvals              Approval[]
+  events                 Event[]
 
   @@index([workspaceId])
 }
@@ -257,20 +262,20 @@ model Brand {
 // ───────────────────────── Brand graph (build journey)
 
 model Sku {
-  id           String       @id @default(cuid())
-  brandId      String
-  brand        Brand        @relation(fields: [brandId], references: [id], onDelete: Cascade)
-  code         String
-  name         String
-  spec         Json         @default("{}")
-  bom          Json         @default("[]")
-  mrpMinor     Int?
+  id            String       @id @default(cuid())
+  brandId       String
+  brand         Brand        @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  code          String
+  name          String
+  spec          Json         @default("{}")
+  bom           Json         @default("[]")
+  mrpMinor      Int?
   unitCostMinor Int?
-  packSize     String       @default("")
-  labelVersion String       @default("")
-  createdAt    DateTime     @default(now())
-  updatedAt    DateTime     @updatedAt
-  labelChecks  LabelCheck[]
+  packSize      String       @default("")
+  labelVersion  String       @default("")
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  labelChecks   LabelCheck[]
 
   @@unique([brandId, code])
   @@index([brandId])
@@ -380,4 +385,233 @@ model Asset {
   createdAt   DateTime @default(now())
 
   @@index([brandId, kind])
+}
+
+// ───────────────────────── Engine (ARCHITECTURE §6)
+
+enum ModelTier {
+  smart
+  fast
+}
+
+/// A role from company/agents/<slug>/AGENTS.md, instantiated for one brand.
+model Agent {
+  id             String    @id @default(cuid())
+  brandId        String
+  brand          Brand     @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  slug           String
+  name           String
+  title          String
+  managerSlug    String?
+  tier           ModelTier @default(smart)
+  skills         String[]  @default([])
+  tools          String[]  @default([])
+  enabled        Boolean   @default(true)
+  contentVersion String    @default("")
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  tasks          Task[]
+  runs           Run[]
+
+  @@unique([brandId, slug])
+}
+
+enum TriggerKind {
+  cron
+  event
+}
+
+model Trigger {
+  id        String      @id @default(cuid())
+  brandId   String
+  brand     Brand       @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  agentSlug String
+  kind      TriggerKind
+  cron      String?
+  eventType String?
+  /// {"expr": "days_cover < 14"} — comparisons joined by "and"; evaluated against the event payload
+  condition Json?
+  title     String
+  body      String      @default("")
+  enabled   Boolean     @default(true)
+  nextRunAt DateTime?
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  @@index([brandId, kind])
+  @@index([kind, enabled, nextRunAt])
+  @@index([brandId, eventType])
+}
+
+enum TaskStatus {
+  todo
+  running
+  waiting_approval
+  blocked
+  done
+  failed
+  cancelled
+}
+
+enum TaskOrigin {
+  founder
+  agent
+  trigger
+  system
+}
+
+model Task {
+  id        String        @id @default(cuid())
+  brandId   String
+  brand     Brand         @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  agentId   String?
+  agent     Agent?        @relation(fields: [agentId], references: [id], onDelete: SetNull)
+  parentId  String?
+  parent    Task?         @relation("Subtasks", fields: [parentId], references: [id], onDelete: Cascade)
+  children  Task[]        @relation("Subtasks")
+  title     String
+  body      String        @default("")
+  status    TaskStatus    @default(todo)
+  priority  Int           @default(0)
+  origin    TaskOrigin
+  createdBy String
+  result    String?
+  dueAt     DateTime?
+  eventId   String?
+  /// Makes creation idempotent, e.g. "trigger:<id>:<event id>" or "trigger:<id>:<cron slot>".
+  dedupeKey String?       @unique
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  comments  TaskComment[]
+  runs      Run[]
+  approvals Approval[]
+
+  @@index([brandId, status])
+  @@index([parentId])
+}
+
+model TaskComment {
+  id        String   @id @default(cuid())
+  taskId    String
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  author    String // "founder" | "agent:<slug>" | "system"
+  body      String
+  createdAt DateTime @default(now())
+
+  @@index([taskId, createdAt])
+}
+
+enum RunStatus {
+  running
+  waiting_approval
+  done
+  blocked
+  failed
+}
+
+/// One loop execution for a task: the full transcript and its cost — the audit trail.
+model Run {
+  id              String     @id @default(cuid())
+  taskId          String
+  task            Task       @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  agentId         String
+  agent           Agent      @relation(fields: [agentId], references: [id], onDelete: Cascade)
+  status          RunStatus  @default(running)
+  /// Anthropic-format messages (role + content blocks), stored exactly as sent/received.
+  messages        Json       @default("[]")
+  /// Tool calls of the last assistant turn still being processed (set while parked for approval).
+  pending         Json?
+  steps           Int        @default(0)
+  inputTokens     Int        @default(0)
+  outputTokens    Int        @default(0)
+  cacheReadTokens Int        @default(0)
+  costMicroUsd    BigInt     @default(0)
+  error           String?
+  /// Held by the worker driving this run; another worker may take over only after it lapses (crash recovery).
+  leaseUntil      DateTime?
+  startedAt       DateTime   @default(now())
+  endedAt         DateTime?
+  approvals       Approval[]
+
+  @@index([taskId, startedAt])
+}
+
+enum ApprovalStatus {
+  pending
+  approved
+  rejected
+  expired
+}
+
+/// A parked tool call waiting for the founder (also used for ask_founder questions: the answer is the note).
+model Approval {
+  id          String         @id @default(cuid())
+  brandId     String
+  brand       Brand          @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  taskId      String
+  task        Task           @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  runId       String
+  run         Run            @relation(fields: [runId], references: [id], onDelete: Cascade)
+  toolUseId   String
+  tool        String
+  input       Json
+  summary     String
+  amountMinor Int?
+  status      ApprovalStatus @default(pending)
+  decidedBy   String?
+  note        String?
+  decidedAt   DateTime?
+  createdAt   DateTime       @default(now())
+
+  @@unique([runId, toolUseId])
+  @@index([brandId, status])
+}
+
+model Event {
+  id          String    @id @default(cuid())
+  brandId     String
+  brand       Brand     @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  type        String
+  source      String
+  payload     Json      @default("{}")
+  occurredAt  DateTime  @default(now())
+  processedAt DateTime?
+
+  @@index([brandId, type, occurredAt])
+}
+
+enum JobKind {
+  run_task
+  resume_run
+  sync_connector
+  process_event
+  tick
+}
+
+enum JobStatus {
+  queued
+  running
+  done
+  failed
+}
+
+/// Postgres job queue, claimed with FOR UPDATE SKIP LOCKED (packages/engine/src/queue.ts).
+model Job {
+  id          String    @id @default(cuid())
+  kind        JobKind
+  payload     Json      @default("{}")
+  status      JobStatus @default(queued)
+  priority    Int       @default(0)
+  runAt       DateTime  @default(now())
+  attempts    Int       @default(0)
+  maxAttempts Int       @default(5)
+  /// Unique while the job is queued or running; cleared when it finishes so the same work can be queued again later.
+  dedupeKey   String?   @unique
+  lockedAt    DateTime?
+  lockedBy    String?
+  lastError   String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([status, runAt, priority])
 }
