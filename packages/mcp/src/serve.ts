@@ -1,16 +1,15 @@
 import { createServer } from "node:http";
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 
-export const text = (s: string) => ({ content: [{ type: "text" as const, text: s }] });
-export const json = (data: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(data, null, 2) }], structuredContent: data as Record<string, unknown> });
+type Connectable = { connect(t: Transport): Promise<void>; close(): Promise<void> };
 
 /**
  * Run an MCP server over stdio (default) or Streamable HTTP (`--http`, PORT env, POST /mcp).
  * HTTP mode is stateless: a fresh server + transport per request.
  */
-export async function serve(make: () => McpServer, opts: { name: string; defaultPort: number }) {
+export async function serve(make: () => Connectable, opts: { name: string; defaultPort: number }) {
   if (!process.argv.includes("--http")) {
     await make().connect(new StdioServerTransport());
     return;
