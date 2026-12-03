@@ -24,7 +24,7 @@ const ROWS = [
 ];
 
 const X = ({ onClick, label }: { onClick?: () => void; label: string }) => (
-  <button type="button" onClick={onClick} aria-label={label} className="flex h-5 w-5 items-center justify-center rounded text-muted transition-colors hover:bg-paper-3 hover:text-ink">
+  <button type="button" onClick={onClick} aria-label={label} className="flex h-4 w-4 items-center justify-center text-ink/60 hover:text-ink">
     <svg viewBox="0 0 12 12" className="h-3 w-3" stroke="currentColor" strokeWidth="1.3" aria-hidden><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" /></svg>
   </button>
 );
@@ -84,29 +84,21 @@ export function HeroDemo() {
   const shown = user ? input : typed;
 
   return (
-    <div className="relative rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(20,19,15,0.04),0_30px_60px_-36px_rgba(20,19,15,0.35)]">
-      {/* title bar */}
-      <div className="flex h-11 items-center justify-between border-b border-line px-4">
-        <div className="flex items-center gap-2 label text-[12px] text-ink-2">
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-muted" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><path d="M4 1.5h5.5L13 5v9.5H4z" /><path d="M9.5 1.5V5H13" /></svg>
-          board / {path === "idea" ? "brand-kit" : "brand-audit"}.md
-        </div>
-        <span className="flex items-center gap-1.5 label text-[11px] text-accent-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent-2 [animation:pulse-dot_1.8s_ease-in-out_infinite]" />
-          {rows >= ROWS.length ? "ready" : "working"}
-        </span>
-      </div>
-
-      {/* prompt */}
-      <div className="border-b border-line p-4">
-        <div className="flex min-h-16 flex-wrap content-start items-center gap-x-2 gap-y-2 text-[15px] text-ink-2">
-          <span>Build a</span>
-          <span className="inline-flex h-8 items-center rounded-md border border-line bg-paper-2 px-2.5 font-medium text-ink">{path === "idea" ? "brand kit" : "brand audit"}</span>
-          <span>for</span>
-          <span className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-paper-2 pl-2.5 pr-2 font-medium text-ink">
+    <div className="flex w-full flex-col gap-5 border border-white/20 bg-white/10 p-3 backdrop-blur-[10px]">
+      <div className="flex flex-col gap-4 border border-white bg-white px-1 py-3 text-ink">
+        <div className="flex min-h-24 flex-wrap content-start items-center gap-2 px-2">
+          <span className="label text-xs text-black/70 opacity-60">Build</span>
+          <span className="flex h-8 items-center bg-black/[0.06] p-1">
+            <span className="flex h-6 items-center gap-1.5 bg-white pl-1.5 pr-1">
+              <span aria-hidden className="grid h-3.5 w-3.5 place-items-center bg-blue text-[8px] text-white">▦</span>
+              <span className="label text-xs">{path === "idea" ? "Brand kit" : "Brand audit"}</span>
+            </span>
+          </span>
+          <span className="label text-xs text-black/70 opacity-60">for</span>
+          <span className="flex h-8 flex-wrap items-center gap-1.5 bg-black/[0.06] py-1 pl-1 pr-2.5">
             {shown && !user && (
-              <span className="flex items-center gap-1.5">
-                <span>{shown}</span>
+              <span className="flex h-6 items-center gap-1.5 bg-white pl-1.5 pr-1">
+                <span className="label text-xs">{shown}</span>
                 <X label="Clear" onClick={() => { setUser(true); setInput(""); setRows(0); }} />
               </span>
             )}
@@ -117,63 +109,52 @@ export function HeroDemo() {
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && go()}
               placeholder={user ? "e.g. protein coffee" : ""}
-              className={`h-6 bg-transparent text-[15px] text-ink outline-none placeholder:text-muted ${user ? "w-44 border-l-2 border-accent pl-1.5" : "w-1.5 border-l-2 border-accent animate-blink"}`}
+              className={`label h-6 bg-transparent text-xs outline-none placeholder:text-black/35 ${user ? "w-44 border-l border-ink/70 pl-1" : "w-2 border-l border-ink/70 animate-blink"}`}
             />
           </span>
-          <span>in</span>
-          <button type="button" onClick={() => setCountryIdx((i) => (i + 1) % (COUNTRIES.length - 1))} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-paper-2 px-2.5 font-medium text-ink transition-colors hover:border-line-strong" aria-label="Change country">
-            <span aria-hidden>{country.flag}</span>
-            {country.name}
-            <svg viewBox="0 0 12 12" className="h-3 w-3 text-muted" stroke="currentColor" fill="none" strokeWidth="1.4" aria-hidden><path d="M3 4.5l3 3 3-3" /></svg>
-          </button>
+          <span className="label text-xs text-black/70 opacity-60">in</span>
+          <span className="flex h-8 items-center bg-black/[0.06] p-1">
+            <button type="button" onClick={() => setCountryIdx((i) => (i + 1) % (COUNTRIES.length - 1))} className="flex h-6 items-center gap-1.5 bg-white pl-1.5 pr-1.5" aria-label="Change country">
+              <span aria-hidden className="text-xs">{country.flag}</span>
+              <span className="label text-xs">{country.name}</span>
+              <svg viewBox="0 0 12 12" className="h-3 w-3 opacity-60" stroke="currentColor" fill="none" strokeWidth="1.3" aria-hidden><path d="M3 4.5l3 3 3-3" /></svg>
+            </button>
+          </span>
         </div>
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <div role="group" aria-label="Path" className="flex items-center rounded-lg border border-line bg-paper-2 p-0.5">
+        <div className="flex items-center justify-between gap-3 px-2">
+          <div role="group" aria-label="Path" className="flex flex-wrap items-center gap-2">
             {(["idea", "brand"] as const).map((p) => (
-              <button key={p} type="button" aria-pressed={path === p} onClick={() => setPath(p)} className={`h-8 rounded-md px-3 text-[13px] font-semibold transition-all ${path === p ? "bg-white text-ink shadow-[0_1px_2px_rgba(20,19,15,0.12)]" : "text-muted hover:text-ink"}`}>
-                {p === "idea" ? "I have an idea" : "I have a brand"}
+              <button key={p} type="button" aria-pressed={path === p} onClick={() => setPath(p)} className={`h-9 border px-3 label text-xs transition-colors ${path === p ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:bg-paper-2"}`}>
+                #{p === "idea" ? "I have an idea" : "I have a brand"}
               </button>
             ))}
           </div>
-          <div className="flex items-center gap-2">
-            <span className="hidden sm:flex"><X label="Reset" onClick={() => { setUser(true); setInput(""); setRows(0); }} /></span>
-            <button type="button" onClick={go} disabled={busy} aria-label="Generate brand kit" className="btn btn-accent btn-sm !px-3.5">
-              {busy ? <span className="h-3 w-3 animate-spin rounded-full border-2 border-white border-t-transparent" /> : <>Run <span className="arrow">→</span></>}
+          <div className="flex items-center">
+            <span className="hidden size-9 items-center justify-center sm:flex"><X label="Reset" onClick={() => { setUser(true); setInput(""); setRows(0); }} /></span>
+            <button type="button" onClick={go} disabled={busy} aria-label="Generate brand kit" className="flex size-9 items-center justify-center bg-ink text-white transition-transform active:scale-95 disabled:opacity-60">
+              {busy ? <span className="h-3 w-3 animate-spin border-2 border-white border-t-transparent" /> : <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><path d="M10 15.5v-11M5.5 9 10 4.5 14.5 9" /></svg>}
             </button>
           </div>
         </div>
       </div>
 
-      {/* departments */}
-      <div className="px-4 pb-3 pt-4">
-        <div className="flex items-baseline justify-between">
-          <p className="eyebrow text-muted">Departments reporting</p>
-          <p className="label num text-[12px] text-muted"><span className="text-ink">{rows}</span> / {ROWS.length}</p>
-        </div>
-        <div className="mt-3 h-[3px] overflow-hidden rounded-full bg-paper-3">
-          <div className="h-full rounded-full bg-ink transition-[width] duration-500 ease-out" style={{ width: `${(rows / ROWS.length) * 100}%` }} />
-        </div>
-        <div className="mt-2 overflow-x-auto no-scrollbar">
-          <ul className="min-w-[500px] divide-y divide-line">
-            {ROWS.slice(0, 7).map((r, i) => {
-              const on = rows > i;
-              return (
-                <li key={i} className={`grid h-10 grid-cols-[26px_92px_160px_1fr_18px] items-center text-[13px] transition-opacity duration-500 ${on ? "opacity-100" : "opacity-35"}`}>
-                  <span className="label num text-[11px] text-muted">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="truncate font-medium text-ink">{r.dept}</span>
-                  <span className="truncate label text-[12px] text-accent-ink">{r.agent}</span>
-                  <span className="truncate text-ink-2">{on ? r.out : "—"}</span>
-                  <span className="flex justify-end">
-                    {on ? (
-                      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-accent-2" fill="none" stroke="currentColor" strokeWidth="2" aria-label="done"><path d="M3.5 8.5l3 3 6-7" /></svg>
-                    ) : (
-                      <span className="h-1.5 w-1.5 rounded-full bg-line-strong" />
-                    )}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
+      <div className="px-1">
+        <p className="label text-sm text-white/60">Departments reporting <span className="text-white">{rows}</span><span className="text-white/40">/{ROWS.length}</span></p>
+        <div className="mt-3 overflow-x-auto no-scrollbar">
+          <div className="min-w-[560px] border border-white/20">
+            <div className="grid grid-cols-[36px_110px_170px_1fr_64px] border-b border-white/20 bg-white/10 label text-xs text-white/70">
+              {["#", "Department", "Agent", "Delivers", ""].map((h) => <div key={h} className="px-3 py-2.5 border-r border-white/15 last:border-r-0">{h}</div>)}
+            </div>
+            {ROWS.slice(0, 7).map((r, i) => (
+              <div key={i} className="grid grid-cols-[36px_110px_170px_1fr_64px] border-b border-white/10 last:border-b-0 label text-xs text-white h-9 items-center">
+                <div className="px-3 text-white/50">{i + 1}</div>
+                <div className={`px-3 truncate transition-opacity duration-300 ${rows > i ? "opacity-100" : "opacity-0"}`}>{r.dept}</div>
+                <div className={`px-3 truncate transition-opacity duration-300 ${rows > i ? "opacity-100" : "opacity-0"}`}>{r.agent}</div>
+                <div className={`px-3 truncate transition-opacity duration-300 ${rows > i ? "opacity-100" : "opacity-0"}`}>{r.out}</div>
+                <div className={`px-3 transition-opacity duration-300 ${rows > i ? "opacity-100" : "opacity-0"}`}><span className="bg-white px-1.5 py-0.5 text-[10px] text-ink">done</span></div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>

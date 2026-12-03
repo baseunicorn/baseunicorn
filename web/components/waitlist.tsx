@@ -7,7 +7,7 @@ export function WaitlistForm({ plan, currency, onDone }: { plan: "starter" | "gr
   const [state, setState] = useState<"idle" | "busy" | "ok" | "err">("idle");
   const [msg, setMsg] = useState("");
   if (state === "ok")
-    return <div className="flex h-11 items-center justify-center gap-2 rounded-xl border border-mint/30 bg-mint-soft text-sm font-semibold"><span className="stamp text-mint !text-[10px]">on the list</span>We&apos;ll email you</div>;
+    return <div className="flex h-11 items-center justify-center gap-2 border border-ink bg-paper-2 text-sm font-semibold"><span className="stamp animate-stamp text-mint !text-[10px]">on the list</span>We&apos;ll email you</div>;
   return (
     <form
       className="flex flex-col gap-2"
