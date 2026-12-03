@@ -7,7 +7,6 @@ import { Nubs } from "./highlight";
 type Agent = { slug: string; name: string; title: string; reportsTo: string | null; skills: string[]; mission: string };
 type Team = { slug: string; name: string; description: string; manager: string; agents: Agent[] };
 const TEAMS = company.teams as Team[];
-const SKILLS = company.skills as Record<string, { status: string }>;
 
 /** 5×5 pixel glyphs per department — drawn, not icon-font. */
 const GLYPHS: Record<string, string> = {
@@ -103,7 +102,6 @@ export function CompanyGrid() {
                 </span>
                 <span className="flex gap-1.5">
                   <span className="chip">{sub}</span>
-                  {filter !== "all" && a.skills.some((s) => SKILLS[s]?.status === "ready") && <span className="chip !bg-blue !text-white">hero skills</span>}
                 </span>
               </span>
             </a>

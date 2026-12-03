@@ -207,7 +207,7 @@ export function ComplianceView({ d }: { d: ComplianceData }) {
         <div className=" border border-line overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-paper-2">
             <div className="font-semibold">Your label check</div>
-            <span className={`stamp ${d.labelCheck.verdict === "PASS" ? "text-mint" : d.labelCheck.verdict === "BLOCKED" ? "text-rose" : "text-amber"}`}>{d.labelCheck.verdict}</span>
+            <span className={`label text-sm font-semibold ${d.labelCheck.verdict === "PASS" ? "text-mint" : d.labelCheck.verdict === "BLOCKED" ? "text-rose" : "text-amber"}`}>{d.labelCheck.verdict}</span>
           </div>
           <div className="overflow-x-auto"><table className="table-x min-w-[44rem]"><thead><tr><th>Rule</th><th>Status</th><th>Evidence</th><th>Fix</th><th>Source</th></tr></thead><tbody>
             {d.labelCheck.findings.map((x) => (
