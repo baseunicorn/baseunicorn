@@ -21,8 +21,8 @@ export default async function AppHome() {
   ]);
   return (
     <Shell>
-      <PageHero lead="The" hl="Board Room" align="left" sub={<span className="flex flex-wrap items-center gap-3"><span className="label text-sm">{session?.user?.email}</span><SignOut /></span>}>
-        <Link href="/start" className="btn btn-ink mt-8">New brand kit</Link>
+      <PageHero eyebrow="Founder · Board seat" lead="The" hl="Board Room" align="left" sub={<span className="flex flex-wrap items-center gap-3"><span className="label text-sm">{session?.user?.email}</span><SignOut /></span>}>
+        <Link href="/start" className="btn btn-white mt-8">New brand kit</Link>
       </PageHero>
       <div className="wrap pb-24">
         <h2 className="display text-[28px] text-ink">Companies</h2>

@@ -10,7 +10,7 @@ export default function IdeaPage() {
   return (
     <Shell>
       <PageHero lead="Tell Us The" hl="Idea" sub="One line is enough. Nine departments turn it into a brand kit you can share." />
-      <div className="wrap grid gap-8 pb-24 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="wrap grid gap-8 pb-24 pt-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="border border-line bg-white p-5 sm:p-8"><IdeaForm /></div>
         <aside className="lg:sticky lg:top-6 self-start border border-line bg-paper-2">
           <div className="border-b border-line bg-ink px-5 py-3 label text-sm text-white">What you&apos;ll get</div>

@@ -41,154 +41,208 @@ const CROWN = [
 ];
 
 /**
- * Pixel-noise background for emerald sections: soft blobs of lighter/darker cells, a faint pixel crown,
- * and a slow twinkle. On mouse devices the field follows the cursor: it drifts a few pixels with the pointer
- * (parallax) and the cells under the pointer light up and fade like a pixel trail.
- * Absolutely positioned; put it inside a `relative isolate overflow-hidden` parent.
+ * Jaali lattice: the carved stone screen of Mughal buildings, as pixels. A 10-cell tile holds an
+ * eight-point star (a square ring and a diamond ring laid over each other) with diagonal ties to the
+ * next tile. It only shows through the lens around the pointer.
  */
-export function PixelField({ cell = 8, seed = 7, crown = true, tone = "blue", className = "" }: { cell?: number; seed?: number; crown?: boolean; tone?: "blue" | "light"; className?: string }) {
+const JP = 10;
+function jaali(x: number, y: number) {
+  const u = Math.abs((((x % JP) + JP) % JP) - (JP - 1) / 2);
+  const v = Math.abs((((y % JP) + JP) % JP) - (JP - 1) / 2);
+  if (Math.max(u, v) === 2.5) return true; // square ring
+  if (u + v === 4) return true; // diamond ring
+  if (u === v && u >= 3.5) return true; // diagonal ties to the neighbouring stars
+  return false;
+}
+
+const STEPS = 12; // brightness is quantised so only cells whose step changes get repainted
+const JAALI = 100;
+
+/**
+ * Pixel-noise background: soft blobs of lighter/darker cells and a faint pixel crown.
+ *
+ * Mouse behaviour (the cursor itself is never replaced):
+ * - a soft pool of light eases after the pointer and drifts back to rest over the crown when it leaves;
+ * - inside a small lens around the pointer a gold jaali lattice shows through, with a dithered edge.
+ * Elements marked `data-quiet` inside the same parent keep the pixels calm behind them so text stays legible.
+ * Static on touch devices and under reduced motion. Put it inside a `relative isolate overflow-hidden` parent.
+ */
+export function PixelField({ cell = 8, seed = 7, crown = true, tone = "blue", lens = true, className = "" }: { cell?: number; seed?: number; crown?: boolean; tone?: "blue" | "light"; lens?: boolean; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current;
-    if (!canvas) return;
+    const host = canvas?.parentElement;
+    if (!canvas || !host) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     const noise = makeNoise(seed);
     const noise2 = makeNoise(seed + 11);
-    const dither = rng(seed + 3);
-    let w = 0, h = 0, cols = 0, rows = 0;
-    let levels: Float32Array = new Float32Array(0);
-    let heat: Float32Array = new Float32Array(0);
-    const active = new Set<number>();
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
     const light = tone === "light";
-    const color = (v: number) => (light ? `rgba(1,1,1,${Math.min(0.09, Math.abs(v) * 0.22)})` : v > 0 ? `rgba(150,255,200,${v * 0.85})` : `rgba(0,34,20,${-v})`);
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let y = 0; y < rows; y++)
-        for (let x = 0; x < cols; x++) {
-          const v = levels[y * cols + x];
-          if (Math.abs(v) < 0.015) continue;
-          ctx.fillStyle = color(v);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(pointer: fine)").matches;
+
+    // colour per quantised step: positive = lighter cells, negative = darker wells
+    const fill = (s: number) => {
+      if (s === JAALI) return light ? "rgba(0,119,75,0.16)" : "rgba(236,200,128,0.3)";
+      const v = s / (STEPS * 3);
+      if (light) return `rgba(1,1,1,${Math.min(0.09, Math.abs(v) * 0.22)})`;
+      return v > 0 ? `rgba(150,255,200,${v * 0.85})` : `rgba(0,34,20,${-v})`;
+    };
+    const palette = new Map<number, string>();
+    const colour = (s: number) => palette.get(s) ?? (palette.set(s, fill(s)), palette.get(s)!);
+
+    let w = 0, h = 0, cols = 0, rows = 0, sigma = 1, radius = 140;
+    let base = new Float32Array(0), quiet = new Float32Array(0), edge = new Float32Array(0), drawn = new Int16Array(0);
+    const pos = { x: 0, y: 0 }, target = { x: 0, y: 0 };
+    let lensK = 0, lensT = 0, raf = 0, visible = true;
+    const rest = () => ({ x: w * 0.7, y: h * 0.26 });
+
+    const markQuiet = () => {
+      quiet.fill(1);
+      const box = canvas.getBoundingClientRect();
+      const pad = 40;
+      host.querySelectorAll<HTMLElement>("[data-quiet]").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const l = r.left - box.left, t = r.top - box.top, rr = l + r.width, b = t + r.height;
+        const x0 = Math.max(0, Math.floor((l - pad) / cell)), x1 = Math.min(cols - 1, Math.floor((rr + pad) / cell));
+        const y0 = Math.max(0, Math.floor((t - pad) / cell)), y1 = Math.min(rows - 1, Math.floor((b + pad) / cell));
+        for (let y = y0; y <= y1; y++)
+          for (let x = x0; x <= x1; x++) {
+            const cx = (x + 0.5) * cell, cy = (y + 0.5) * cell;
+            const d = Math.hypot(Math.max(l - cx, 0, cx - rr), Math.max(t - cy, 0, cy - b));
+            const q = 0.3 + 0.7 * Math.min(1, d / pad);
+            const i = y * cols + x;
+            if (q < quiet[i]) quiet[i] = q;
+          }
+      });
+    };
+
+    const step = (i: number) => {
+      const x = i % cols, y = (i - x) / cols;
+      const dx = (x + 0.5) * cell - pos.x, dy = (y + 0.5) * cell - pos.y;
+      const d2 = dx * dx + dy * dy;
+      const q = quiet[i];
+      if (lensK > 0 && q > 0.9) {
+        const k = Math.min(1, Math.max(0, (radius - Math.sqrt(d2)) / (radius * 0.5))) * lensK;
+        if (k > edge[i] && jaali(x, y)) return JAALI;
+      }
+      const pool = Math.exp(-d2 / (2 * sigma * sigma));
+      const v = base[i] * q * (0.75 + 0.5 * pool);
+      return Math.max(-STEPS, Math.min(STEPS, Math.round(v * STEPS * 3)));
+    };
+
+    const paint = (all = false) => {
+      for (let i = 0; i < drawn.length; i++) {
+        const s = step(i);
+        if (!all && s === drawn[i]) continue;
+        drawn[i] = s;
+        const x = i % cols, y = (i - x) / cols;
+        ctx.clearRect(x * cell, y * cell, cell, cell);
+        if (s !== 0) {
+          ctx.fillStyle = colour(s);
           ctx.fillRect(x * cell, y * cell, cell, cell);
         }
+      }
     };
+
     const build = () => {
       const r = canvas.getBoundingClientRect();
       w = Math.ceil(r.width);
       h = Math.ceil(r.height);
+      if (!w || !h) return;
       canvas.width = w;
       canvas.height = h;
       cols = Math.ceil(w / cell);
       rows = Math.ceil(h / cell);
-      levels = new Float32Array(cols * rows);
-      heat = new Float32Array(cols * rows);
-      active.clear();
-      // crown placement: right half, large
+      const n = cols * rows;
+      base = new Float32Array(n);
+      quiet = new Float32Array(n);
+      edge = new Float32Array(n);
+      drawn = new Int16Array(n);
+      sigma = Math.max(w, h) * 0.2;
+      radius = Math.min(150, Math.max(70, Math.min(w, h) * 0.35));
+      const dither = rng(seed + 3);
       const cs = Math.max(4, Math.floor(Math.min(cols * 0.5, rows * 1.1) / 13));
       const cx0 = Math.floor(cols * 0.52), cy0 = Math.floor(rows * 0.12);
       for (let y = 0; y < rows; y++)
         for (let x = 0; x < cols; x++) {
-          const n = noise(x / 18, y / 14) * 0.7 + noise2(x / 6, y / 6) * 0.3;
+          const nv = noise(x / 18, y / 14) * 0.7 + noise2(x / 6, y / 6) * 0.3;
           let v = 0;
-          if (n > 0.58) v = (n - 0.58) * 0.55; // light blobs
-          else if (n < 0.34) v = -(0.34 - n) * 0.7; // dark wells
-          // per-cell dither so the pixel grid reads everywhere
+          if (nv > 0.58) v = (nv - 0.58) * 0.55; // light blobs
+          else if (nv < 0.34) v = -(0.34 - nv) * 0.7; // dark wells
           const d = dither();
-          v += d < 0.12 ? 0.05 : d > 0.9 ? -0.06 : 0;
+          v += d < 0.12 ? 0.05 : d > 0.9 ? -0.06 : 0; // per-cell dither so the grid reads everywhere
           if (crown) {
             const gx = Math.floor((x - cx0) / cs), gy = Math.floor((y - cy0) / cs);
             if (gy >= 0 && gy < CROWN.length && gx >= 0 && gx < 13 && CROWN[gy][gx] === "#") v += 0.07 + noise2(x / 3, y / 3) * 0.06;
           }
-          levels[y * cols + x] = v;
+          const i = y * cols + x;
+          base[i] = v;
+          edge[i] = 0.05 + dither() * 0.95;
         }
-      draw();
+      const p = rest();
+      if (!lensT) { pos.x = target.x = p.x; pos.y = target.y = p.y; }
+      markQuiet();
+      ctx.clearRect(0, 0, w, h);
+      paint(true);
     };
-    build();
-    const ro = new ResizeObserver(build);
-    ro.observe(canvas);
-    let t = 0;
-    const r = rng(seed + 99);
-    const tick = () => {
-      // twinkle: nudge a handful of cells
-      for (let i = 0; i < 40; i++) {
-        const idx = Math.floor(r() * levels.length);
-        if (active.has(idx)) continue;
-        const x = idx % cols, y = Math.floor(idx / cols);
-        const base = levels[idx];
-        const v = base + (r() - 0.5) * 0.08;
-        ctx.clearRect(x * cell, y * cell, cell, cell);
-        if (Math.abs(v) > 0.015) {
-          ctx.fillStyle = color(v);
-          ctx.fillRect(x * cell, y * cell, cell, cell);
-        }
-      }
-      t = window.setTimeout(tick, 140);
-    };
-    if (!reduce) tick();
 
-    // ---- cursor: pixel trail + parallax drift (mouse only, not in light tone) ----
-    const glow = (v: number) => `rgba(205,255,228,${Math.min(0.75, v * 0.7)})`;
-    const paint = (idx: number) => {
-      const x = idx % cols, y = Math.floor(idx / cols);
-      ctx.clearRect(x * cell, y * cell, cell, cell);
-      const base = levels[idx];
-      if (Math.abs(base) > 0.015) {
-        ctx.fillStyle = color(base);
-        ctx.fillRect(x * cell, y * cell, cell, cell);
-      }
-      const hv = heat[idx];
-      if (hv > 0.02) {
-        ctx.fillStyle = glow(hv);
-        ctx.fillRect(x * cell, y * cell, cell, cell);
-      }
+    const tick = () => {
+      raf = 0;
+      pos.x += (target.x - pos.x) * 0.085;
+      pos.y += (target.y - pos.y) * 0.085;
+      lensK += (lensT - lensK) * 0.12;
+      const settled = Math.abs(target.x - pos.x) < 0.5 && Math.abs(target.y - pos.y) < 0.5 && Math.abs(lensT - lensK) < 0.01;
+      if (settled) { pos.x = target.x; pos.y = target.y; lensK = lensT; }
+      paint();
+      if (!settled && visible) raf = requestAnimationFrame(tick);
     };
-    let raf = 0, running = false;
-    const frame = () => {
-      for (const idx of active) {
-        heat[idx] *= 0.9;
-        paint(idx);
-        if (heat[idx] < 0.02) { heat[idx] = 0; paint(idx); active.delete(idx); }
-      }
-      if (active.size) raf = requestAnimationFrame(frame);
-      else running = false;
-    };
-    const R = 5; // radius in cells
+    const kick = () => { if (!raf && visible) raf = requestAnimationFrame(tick); };
+
     const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse" || !cols) return;
-      const rect = canvas.getBoundingClientRect();
-      const px = e.clientX - rect.left, py = e.clientY - rect.top;
-      if (px < 0 || py < 0 || px > rect.width || py > rect.height) return;
-      // parallax: drift up to 10px with the pointer
-      const nx = px / rect.width - 0.5, ny = py / rect.height - 0.5;
-      canvas.style.transform = `translate3d(${nx * 10}px, ${ny * 10}px, 0)`;
-      const cx = Math.floor(px / cell), cy = Math.floor(py / cell);
-      for (let y = cy - R; y <= cy + R; y++) {
-        if (y < 0 || y >= rows) continue;
-        for (let x = cx - R; x <= cx + R; x++) {
-          if (x < 0 || x >= cols) continue;
-          const d = Math.hypot(x - cx, y - cy);
-          if (d > R) continue;
-          // keep it pixel-y: outer ring lights only a scatter of cells
-          const idx = y * cols + x;
-          if (d > R * 0.45 && ((idx * 2654435761) >>> 0) % 3 !== 0) continue;
-          const f = (1 - d / (R + 1)) ** 1.4;
-          if (f > heat[idx]) { heat[idx] = f; active.add(idx); }
-        }
-      }
-      if (!running) { running = true; raf = requestAnimationFrame(frame); }
+      if (e.pointerType !== "mouse" || !visible || !w) return;
+      const r = canvas.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const inside = x >= 0 && y >= 0 && x <= r.width && y <= r.height;
+      const p = inside ? { x, y } : rest();
+      target.x = p.x;
+      target.y = p.y;
+      lensT = inside && lens ? 1 : 0;
+      kick();
     };
-    const interactive = !reduce && !light && window.matchMedia("(pointer: fine)").matches;
-    if (interactive) window.addEventListener("pointermove", onMove, { passive: true });
+    const onLeave = () => {
+      const p = rest();
+      target.x = p.x;
+      target.y = p.y;
+      lensT = 0;
+      kick();
+    };
+
+    build();
+    let cols0 = cols, rows0 = rows;
+    const ro = new ResizeObserver(() => {
+      const r = canvas.getBoundingClientRect();
+      if (Math.ceil(r.width / cell) !== cols0 || Math.ceil(r.height / cell) !== rows0) { build(); cols0 = cols; rows0 = rows; }
+    });
+    ro.observe(canvas);
+    let alive = true;
+    document.fonts?.ready.then(() => { if (alive) { markQuiet(); paint(); } });
+    const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) kick(); });
+    io.observe(canvas);
+    if (!still) {
+      window.addEventListener("pointermove", onMove, { passive: true });
+      document.documentElement.addEventListener("pointerleave", onLeave);
+    }
     return () => {
+      alive = false;
       ro.disconnect();
-      clearTimeout(t);
+      io.disconnect();
       cancelAnimationFrame(raf);
-      if (interactive) window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
     };
-  }, [cell, seed, crown, tone]);
-  return <canvas ref={ref} aria-hidden className={`pointer-events-none absolute -inset-3 -z-10 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)] pixelated transition-transform duration-700 ease-out ${className}`} />;
+  }, [cell, seed, crown, tone, lens]);
+  return <canvas ref={ref} aria-hidden className={`pointer-events-none absolute inset-0 -z-10 h-full w-full pixelated ${className}`} />;
 }
 
 /**
@@ -229,7 +283,7 @@ export function PixelBand({ top, bottom, seed = 3, className = "" }: { top: stri
   );
 }
 
-/** Striped side rails on wide screens (blue sections). */
+/** Jaali-bordered side rails on wide screens (emerald sections). */
 export function Rails() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-y-0 inset-x-0 -z-10 hidden lg:block">
