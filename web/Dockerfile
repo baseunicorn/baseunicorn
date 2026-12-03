@@ -9,4 +9,6 @@ ENV NODE_ENV=production PORT=3000
 EXPOSE 3000
 WORKDIR /app/web
 # `prisma db push` keeps the schema in sync (never `migrate dev`), then serve.
-CMD ["sh", "-c", "npx prisma db push --skip-generate && npx next start -p ${PORT}"]
+# A blank AUTH_SECRET (fresh `cp .env.example .env`) gets a random one per container start, so sign-in works
+# out of the box; set AUTH_SECRET in .env to keep sessions across restarts.
+CMD ["sh", "-c", "export AUTH_SECRET=\"${AUTH_SECRET:-$(openssl rand -base64 32)}\" && npx prisma db push --skip-generate && npx next start -p ${PORT}"]
