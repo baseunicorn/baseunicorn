@@ -9,7 +9,7 @@ Claude Code: work top to bottom. Tick `[x]` when a task's acceptance check passe
 - [ ] Install Node 24, pnpm, Docker. Get an Anthropic API key
 - [ ] Optional keys: Shopify dev store (Partner account), Razorpay test keys, Google Ads dev token, Meta app token, Shiprocket test account
 - [ ] Record the playbook brain dump (docs/PLAYBOOK_INTAKE.md)
-- [ ] Turn on email sign-up on https://mogulos.vercel.app (database is already connected; only the email sender is missing):
+- [x] Turn on email sign-up on https://baseunicorn.com (done 3 Dec 2026: Resend domain verified, sign-in email delivered):
   1. Create a Resend account at https://resend.com → API Keys → create a key with Sending access (starts with `re_`)
   2. Verify a sending domain in Resend → Domains (add its DNS records at your registrar). Without a verified domain, the test sender `onboarding@resend.dev` only delivers to your own Resend email
   3. From `web/`, run `vercel env add AUTH_RESEND_KEY production` and `vercel env add AUTH_EMAIL_FROM production` (`BaseUnicorn <login@baseunicorn.com>`; verify baseunicorn.com in step 2), or add both in Vercel → mogulos (the project keeps its old name until renamed) → Settings → Environment Variables
