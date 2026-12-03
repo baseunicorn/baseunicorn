@@ -7,7 +7,7 @@ import { MobileMenu } from "./mobile-menu";
 const NAV = [
   { href: "/#company", label: "Company" },
   { href: "/#steps", label: "How it works" },
-  { href: "/#compare", label: "Compare" },
+  { href: "/#kits", label: "Sample kits" },
   { href: "/pricing", label: "Pricing" },
   { href: "/oss", label: "Open source" },
 ];

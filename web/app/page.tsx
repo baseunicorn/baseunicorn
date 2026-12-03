@@ -8,6 +8,8 @@ import { HeroDemo } from "@/components/hero-demo";
 import { Hl, Type } from "@/components/highlight";
 import { LogoMark } from "@/components/logo";
 import { PixelBand, PixelField, Rails } from "@/components/pixels";
+import { MorningBoard } from "@/components/morning-board";
+import { SampleKits } from "@/components/sample-kits";
 import { Steps } from "@/components/steps";
 import { SITE } from "@/lib/site";
 
@@ -77,9 +79,9 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-              <div className="mx-auto mt-10 flex max-w-[1224px] flex-col items-center gap-5 border-t border-white/20 px-4 pt-8 sm:px-8 lg:flex-row lg:justify-between xl:px-0">
+              <div className="mx-auto mt-10 flex max-w-[1224px] flex-col items-center gap-5 border-t border-white/20 px-4 pt-8 sm:px-8 xl:flex-row xl:justify-between xl:px-0">
                 <p className="shrink-0 label text-sm text-white/60">Runs on open infrastructure</p>
-                <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 lg:justify-end">
+                <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 xl:justify-end">
                   {INFRA.map((t) => (
                     <li key={t.name}><ToolMark tool={t} iconClass="h-[18px] w-[18px]" className="label text-sm text-white/80" /></li>
                   ))}
@@ -97,6 +99,17 @@ export default function Home() {
           </div>
         </section>
 
+        {/* SAMPLE KITS */}
+        <section id="kits" className="bg-white scroll-mt-4">
+          <div className="mx-auto max-w-[1336px] border-x border-t border-line px-4 py-20 sm:px-8 lg:px-[56px] lg:py-[120px]">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">One Idea In,<br />A Brand Out</h2>
+              <p className="max-w-[440px] text-base leading-[1.6] text-ink/70">Four sample kits from the engine, before any AI. Real shelf prices, landed cost and margin by channel, so you know where the brand makes money before you spend.</p>
+            </div>
+            <div className="mt-12 lg:mt-[68px]"><SampleKits /></div>
+          </div>
+        </section>
+
         {/* STEPS */}
         <section id="steps" className="relative isolate overflow-hidden bg-blue text-white scroll-mt-4">
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(60%_80%_at_12%_8%,#005c3a_0%,#005c3a_45%,transparent_100%)]" />
@@ -105,6 +118,17 @@ export default function Home() {
           <div className="mx-auto max-w-[1224px] px-4 pb-16 pt-20 sm:px-8 xl:px-0 lg:pb-[126px] lg:pt-[120px]">
             <h2 className="text-center display text-[35px] sm:text-[48px] leading-none text-white">Launch In 3 Steps</h2>
             <Steps />
+          </div>
+        </section>
+
+        {/* MORNING */}
+        <section id="morning" className="bg-white scroll-mt-4">
+          <div className="mx-auto max-w-[1224px] px-4 pt-20 sm:px-8 xl:px-0 lg:pt-[120px]">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">Your Morning,<br />Five Minutes</h2>
+              <p className="max-w-[440px] text-base leading-[1.6] text-ink/70">Departments work overnight. Anything that spends money, changes a price, orders stock or goes public waits here for you. Try it.</p>
+            </div>
+            <div className="mt-12 lg:mt-[68px]"><MorningBoard /></div>
           </div>
         </section>
 

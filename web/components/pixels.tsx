@@ -41,8 +41,10 @@ const CROWN = [
 ];
 
 /**
- * Pixel-noise background for blue sections: soft blobs of lighter/darker blue cells, a faint pixel crown,
- * and a slow twinkle. Absolutely positioned; put it inside a `relative isolate overflow-hidden` parent.
+ * Pixel-noise background for emerald sections: soft blobs of lighter/darker cells, a faint pixel crown,
+ * and a slow twinkle. On mouse devices the field follows the cursor: it drifts a few pixels with the pointer
+ * (parallax) and the cells under the pointer light up and fade like a pixel trail.
+ * Absolutely positioned; put it inside a `relative isolate overflow-hidden` parent.
  */
 export function PixelField({ cell = 8, seed = 7, crown = true, tone = "blue", className = "" }: { cell?: number; seed?: number; crown?: boolean; tone?: "blue" | "light"; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -56,6 +58,8 @@ export function PixelField({ cell = 8, seed = 7, crown = true, tone = "blue", cl
     const dither = rng(seed + 3);
     let w = 0, h = 0, cols = 0, rows = 0;
     let levels: Float32Array = new Float32Array(0);
+    let heat: Float32Array = new Float32Array(0);
+    const active = new Set<number>();
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const light = tone === "light";
@@ -79,6 +83,8 @@ export function PixelField({ cell = 8, seed = 7, crown = true, tone = "blue", cl
       cols = Math.ceil(w / cell);
       rows = Math.ceil(h / cell);
       levels = new Float32Array(cols * rows);
+      heat = new Float32Array(cols * rows);
+      active.clear();
       // crown placement: right half, large
       const cs = Math.max(4, Math.floor(Math.min(cols * 0.5, rows * 1.1) / 13));
       const cx0 = Math.floor(cols * 0.52), cy0 = Math.floor(rows * 0.12);
@@ -108,6 +114,7 @@ export function PixelField({ cell = 8, seed = 7, crown = true, tone = "blue", cl
       // twinkle: nudge a handful of cells
       for (let i = 0; i < 40; i++) {
         const idx = Math.floor(r() * levels.length);
+        if (active.has(idx)) continue;
         const x = idx % cols, y = Math.floor(idx / cols);
         const base = levels[idx];
         const v = base + (r() - 0.5) * 0.08;
@@ -120,12 +127,68 @@ export function PixelField({ cell = 8, seed = 7, crown = true, tone = "blue", cl
       t = window.setTimeout(tick, 140);
     };
     if (!reduce) tick();
+
+    // ---- cursor: pixel trail + parallax drift (mouse only, not in light tone) ----
+    const glow = (v: number) => `rgba(205,255,228,${Math.min(0.75, v * 0.7)})`;
+    const paint = (idx: number) => {
+      const x = idx % cols, y = Math.floor(idx / cols);
+      ctx.clearRect(x * cell, y * cell, cell, cell);
+      const base = levels[idx];
+      if (Math.abs(base) > 0.015) {
+        ctx.fillStyle = color(base);
+        ctx.fillRect(x * cell, y * cell, cell, cell);
+      }
+      const hv = heat[idx];
+      if (hv > 0.02) {
+        ctx.fillStyle = glow(hv);
+        ctx.fillRect(x * cell, y * cell, cell, cell);
+      }
+    };
+    let raf = 0, running = false;
+    const frame = () => {
+      for (const idx of active) {
+        heat[idx] *= 0.9;
+        paint(idx);
+        if (heat[idx] < 0.02) { heat[idx] = 0; paint(idx); active.delete(idx); }
+      }
+      if (active.size) raf = requestAnimationFrame(frame);
+      else running = false;
+    };
+    const R = 5; // radius in cells
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || !cols) return;
+      const rect = canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left, py = e.clientY - rect.top;
+      if (px < 0 || py < 0 || px > rect.width || py > rect.height) return;
+      // parallax: drift up to 10px with the pointer
+      const nx = px / rect.width - 0.5, ny = py / rect.height - 0.5;
+      canvas.style.transform = `translate3d(${nx * 10}px, ${ny * 10}px, 0)`;
+      const cx = Math.floor(px / cell), cy = Math.floor(py / cell);
+      for (let y = cy - R; y <= cy + R; y++) {
+        if (y < 0 || y >= rows) continue;
+        for (let x = cx - R; x <= cx + R; x++) {
+          if (x < 0 || x >= cols) continue;
+          const d = Math.hypot(x - cx, y - cy);
+          if (d > R) continue;
+          // keep it pixel-y: outer ring lights only a scatter of cells
+          const idx = y * cols + x;
+          if (d > R * 0.45 && ((idx * 2654435761) >>> 0) % 3 !== 0) continue;
+          const f = (1 - d / (R + 1)) ** 1.4;
+          if (f > heat[idx]) { heat[idx] = f; active.add(idx); }
+        }
+      }
+      if (!running) { running = true; raf = requestAnimationFrame(frame); }
+    };
+    const interactive = !reduce && !light && window.matchMedia("(pointer: fine)").matches;
+    if (interactive) window.addEventListener("pointermove", onMove, { passive: true });
     return () => {
       ro.disconnect();
       clearTimeout(t);
+      cancelAnimationFrame(raf);
+      if (interactive) window.removeEventListener("pointermove", onMove);
     };
   }, [cell, seed, crown, tone]);
-  return <canvas ref={ref} aria-hidden className={`pointer-events-none absolute inset-0 -z-10 h-full w-full pixelated ${className}`} />;
+  return <canvas ref={ref} aria-hidden className={`pointer-events-none absolute -inset-3 -z-10 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)] pixelated transition-transform duration-700 ease-out ${className}`} />;
 }
 
 /**
