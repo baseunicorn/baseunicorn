@@ -1,16 +1,19 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { PLANS } from "@/lib/plans";
+import { PLAN_ROWS, PLANS } from "@/lib/plans";
 import { track } from "./analytics";
 import { WaitlistForm } from "./waitlist";
 
-const Check = ({ on = true }: { on?: boolean }) =>
-  on ? (
-    <svg viewBox="0 0 16 16" className="mt-[3px] h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden><path d="M3 8.5l3 3 7-7" /></svg>
-  ) : (
-    <svg viewBox="0 0 16 16" className="mt-[3px] h-4 w-4 shrink-0 opacity-50" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden><path d="M4 4l8 8M12 4l-8 8" /></svg>
-  );
+const Tick = () => (
+  <svg viewBox="0 0 16 16" className="h-4 w-4 text-blue" fill="none" stroke="currentColor" strokeWidth="1.8" aria-label="Included"><path d="M3 8.5l3 3 7-7" /></svg>
+);
+
+function Cell({ v }: { v: string }) {
+  if (v === "✓") return <Tick />;
+  if (v === "—") return <span className="text-ink/30" aria-label="Not included">—</span>;
+  return <>{v}</>;
+}
 
 export function PricingTable() {
   const [cur, setCur] = useState<"INR" | "USD">("INR");
@@ -25,34 +28,55 @@ export function PricingTable() {
           </button>
         ))}
       </div>
-      <div className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {PLANS.map((p) => {
-          const price = cur === "INR" ? p.inr : p.usd;
-          const [amt, per] = price.includes("/") ? price.split("/") : [price, ""];
-          return (
-            <div key={p.id} className={`flex flex-col border bg-white p-5 ${p.highlight ? "border-ink shadow-[6px_6px_0_0_#010101]" : "border-line"}`}>
-              <div className="flex items-baseline gap-2">
-                <span className="display text-[32px] leading-none text-ink">{amt}</span>
-                <span className="text-xs text-ink/60">{per ? `/ ${per}` : p.id === "oss" ? "forever" : ""}</span>
-              </div>
-              <p className="mt-3 text-sm text-ink/60 min-h-[40px]">{p.blurb}</p>
-              <div className="my-5 h-px bg-line" />
-              <p className="label text-xs text-ink/50 uppercase">{p.name}</p>
-              <ul className="mt-3 flex-1 space-y-2.5 text-sm text-ink">
-                {p.features.map((f) => <li key={f} className="flex gap-2"><Check />{f}</li>)}
-              </ul>
-              <div className="mt-6">
-                {p.id === "oss" ? (
-                  <Link href="/oss" className="btn w-full border border-line hover:border-ink">Self-host</Link>
-                ) : open === p.id ? (
-                  <WaitlistForm plan={p.id} currency={cur} />
-                ) : (
-                  <button onClick={() => setOpen(p.id)} className={`btn w-full ${p.highlight ? "btn-ink" : "border border-line hover:border-ink"}`}>{p.cta}</button>
-                )}
-              </div>
+
+      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        {PLANS.map((p) => (
+          <div key={p.id} className={`flex flex-col border bg-white p-5 ${p.highlight ? "border-ink shadow-[6px_6px_0_0_#010101]" : "border-line"} ${p.id === "local" ? "bg-paper-2" : ""}`}>
+            <p className="label text-xs uppercase text-ink/50">{p.name}</p>
+            <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <span className="display text-[32px] leading-none text-ink">{cur === "INR" ? p.inr : p.usd}</span>
+              <span className="text-xs text-ink/60">{p.per ? `/ ${p.per}` : p.id === "local" ? "MIT licence" : "forever"}</span>
             </div>
-          );
-        })}
+            <p className="mt-3 flex-1 text-sm leading-[1.5] text-ink/60">{p.blurb}</p>
+            <div className="mt-6">
+              {p.action.kind === "link" ? (
+                <Link href={p.action.href} className="btn w-full border border-line bg-white hover:border-ink">{p.action.label}</Link>
+              ) : open === p.id ? (
+                <WaitlistForm plan={p.action.plan} currency={cur} source="pricing" />
+              ) : (
+                <button onClick={() => setOpen(p.id)} className={`btn w-full ${p.highlight ? "btn-ink" : "border border-line hover:border-ink"}`}>Join waitlist</button>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <p className="mt-10 label text-xs text-ink/50 lg:hidden">Swipe to compare →</p>
+      <div className="mt-4 overflow-x-auto pb-3 lg:mt-10">
+        <table className="w-full min-w-[880px] table-fixed border-collapse border border-line text-left text-sm">
+          <caption className="sr-only">What each plan includes</caption>
+          <thead>
+            <tr className="bg-paper-2">
+              <th scope="col" className="w-[200px] border-b border-line px-4 py-3 label text-xs font-normal text-ink/50">Compare plans</th>
+              {PLANS.map((p) => (
+                <th key={p.id} scope="col" className={`border-b border-l border-line px-4 py-3 display text-[15px] font-normal ${p.highlight ? "bg-ink text-white" : "text-ink"}`}>{p.name}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {PLAN_ROWS.map((r) => (
+              <tr key={r.label} className="border-b border-line last:border-b-0">
+                <th scope="row" className="px-4 py-3 align-top font-normal">
+                  <span className="display text-[15px] text-ink">{r.label}</span>
+                  {r.note && <span className="mt-1 block text-xs leading-[1.4] text-ink/50">{r.note}</span>}
+                </th>
+                {r.values.map((v, i) => (
+                  <td key={PLANS[i].id} className="border-l border-line px-4 py-3 align-top text-ink/80"><Cell v={v} /></td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );
