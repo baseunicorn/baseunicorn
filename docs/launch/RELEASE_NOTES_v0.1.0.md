@@ -15,7 +15,7 @@ BaseUnicorn is the open-source operating system a consumer brand runs on. Every 
 ## Get started
 ```bash
 npx paperclipai onboard --yes
-git clone https://github.com/<ORG>/baseunicorn
+git clone https://github.com/baseunicorn/baseunicorn
 npx paperclipai company import ./baseunicorn/company --target new --yes
 ```
 
