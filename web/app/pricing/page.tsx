@@ -24,7 +24,7 @@ export default function PricingPage() {
         <div className="mt-10">
           <Banner title="Running 5+ brands?" sub="Agencies and operators: multi-brand, partner network and custom packs." action={<Link href="mailto:hello@mogulos.app" className="btn btn-ink shrink-0 self-start sm:self-auto">Let&apos;s Talk</Link>} />
         </div>
-        <p className="mt-4 text-xs text-ink/60">Prices in rupees for India and US dollars elsewhere. Billing opens with hosted v1; join the waitlist to lock launch pricing.</p>
+        <p className="mt-4 text-xs text-muted">Prices in rupees for India and US dollars elsewhere. Billing opens with hosted v1; join the waitlist to lock launch pricing.</p>
       </div>
       <div className="mt-16"><TickerBand /></div>
       <section className="wrap py-20 lg:py-28">

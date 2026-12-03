@@ -1,12 +1,9 @@
-/** Headline emphasis: signal-gradient text with a soft glow. <Hl>agents</Hl>. */
-export function Hl({ children, tone = "light", animate = false, delay = 0 }: { children: React.ReactNode; tone?: "light" | "dark"; animate?: boolean; delay?: number }) {
+/** Headline emphasis: the phrase turns italic in the accent colour. <Hl>agents</Hl>. */
+export function Hl({ children, animate = false, delay = 0 }: { children: React.ReactNode; tone?: "light" | "dark"; animate?: boolean; delay?: number }) {
   return (
-    <span
-      className={`relative inline-block [&_*]:!text-transparent text-signal-anim ${tone === "light" ? "drop-shadow-[0_0_28px_rgba(139,123,255,0.45)]" : ""} ${animate ? "tw-hl" : ""}`}
-      style={{ ["--d" as string]: delay }}
-    >
+    <em className={`italic text-accent [&_*]:!text-accent ${animate ? "tw-hl" : ""}`} style={{ ["--d" as string]: delay }}>
       {children}
-    </span>
+    </em>
   );
 }
 
@@ -16,7 +13,7 @@ export function Nubs(props: { tone?: "dark" | "light"; size?: number }) {
   return null;
 }
 
-/** Typewriter text: characters resolve in one by one. Screen readers get the plain string. */
+/** Headline text: characters settle in one by one. Screen readers get the plain string. */
 export function Type({ text, start = 0, className }: { text: string; start?: number; className?: string }) {
   return (
     <span className={className} aria-hidden="true">

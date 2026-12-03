@@ -27,33 +27,33 @@ export function ApprovalsInbox({ brandId, live }: { brandId: string; live: boole
     } else setStamp((s) => ({ ...s, [id]: "" }));
   };
 
-  if (!items) return <div className="h-40 animate-pulse bg-paper-3" />;
+  if (!items) return <div className="h-40 animate-pulse rounded-2xl bg-paper-3" />;
   const pending = items.filter((i) => i.status === "pending");
   const decided = items.filter((i) => i.status !== "pending");
   return (
     <div className="space-y-3">
-      {pending.length === 0 && <p className="border border-dashed border-line p-5 text-sm text-ink/60">Inbox zero. Your departments are working.</p>}
+      {pending.length === 0 && <p className="rounded-2xl border border-dashed border-line p-5 text-sm text-ink-2">Inbox zero. Your departments are working.</p>}
       {pending.map((a) => (
-        <article key={a.id} className="relative overflow-hidden border border-line bg-white p-5">
+        <article key={a.id} className="glow-card relative overflow-hidden p-5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="chip !bg-ink !text-white">{a.team}</span>
-            {a.detail?.week && <span className="label text-xs text-ink/50">week {a.detail.week} · {a.detail.theme}</span>}
+            <span className="text-[13px] font-semibold text-ink">{a.team}</span>
+            {a.detail?.week && <span className="label text-xs text-muted">week {a.detail.week} · {a.detail.theme}</span>}
           </div>
-          <p className="mt-3 pr-24 display text-[17px] leading-[1.35] text-ink text-pretty">{a.title}</p>
+          <p className="mt-3 pr-24 text-[16px] font-medium leading-[1.45] text-ink text-pretty">{a.title}</p>
           <div className="mt-4 flex gap-2">
             <button onClick={() => decide(a.id, "approved")} disabled={!!stamp[a.id]} className="btn btn-ink btn-sm">Approve</button>
-            <button onClick={() => decide(a.id, "rejected")} disabled={!!stamp[a.id]} className="btn btn-sm border border-line hover:border-ink">Decline</button>
+            <button onClick={() => decide(a.id, "rejected")} disabled={!!stamp[a.id]} className="btn btn-sm btn-line">Decline</button>
           </div>
-          {stamp[a.id] && <span className={`stamp animate-stamp absolute right-5 top-1/2 -translate-y-1/2 bg-white ${stamp[a.id] === "approved" ? "text-mint" : "text-rose"}`}>{stamp[a.id]}</span>}
+          {stamp[a.id] && <span className={`stamp animate-rise absolute right-5 top-1/2 -translate-y-1/2 ${stamp[a.id] === "approved" ? "text-mint" : "text-rose"}`}>{stamp[a.id]}</span>}
         </article>
       ))}
       {decided.length > 0 && (
-        <details className="border border-line bg-paper-2">
-          <summary className="cursor-pointer px-5 py-3 label text-sm text-ink/60">{decided.length} decided</summary>
+        <details className="panel overflow-hidden">
+          <summary className="cursor-pointer px-5 py-3 label text-sm text-ink-2">{decided.length} decided</summary>
           <ul>
             {decided.map((a) => (
-              <li key={a.id} className="flex justify-between gap-3 border-t border-line bg-white px-5 py-3 text-sm">
-                <span className="text-ink/60">{a.title}</span>
+              <li key={a.id} className="flex justify-between gap-3 border-t border-line px-5 py-3 text-sm">
+                <span className="text-ink-2">{a.title}</span>
                 <span className={`label text-xs ${a.status === "approved" ? "text-mint" : "text-rose"}`}>{a.status}</span>
               </li>
             ))}
