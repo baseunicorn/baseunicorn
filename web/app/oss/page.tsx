@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { CopyCommand } from "@/components/copy-command";
 import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
 import { Hl, Nubs } from "@/components/highlight";
-import { PixelBand, PixelField, Rails } from "@/components/pixels";
+import { HeroFrame } from "@/components/page-shell";
 import { COUNTS, SITE } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Open source", description: "Self-host Mogul OS in minutes. MIT licensed." };
@@ -26,13 +25,9 @@ export default function OssPage() {
   return (
     <>
       <main className="flex-1">
-        <section className="relative isolate overflow-hidden bg-blue text-white">
-          <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(60%_80%_at_12%_8%,#005c3a_0%,#005c3a_40%,transparent_100%)]" />
-          <PixelField seed={19} />
-          <Rails />
-          <Header tone="blue" />
+        <HeroFrame seed={19}>
           <div className="wrap grid gap-12 pb-20 pt-12 lg:grid-cols-[1fr_1fr] lg:pt-20">
-            <div className="flex flex-col gap-6">
+            <div data-quiet className="flex flex-col gap-6">
               <p className="label text-sm text-white/60">MIT · SELF-HOST</p>
               <h1 className="display text-[34px] sm:text-[52px] leading-[1.05] text-white/60">Own the whole<br /><Hl><span className="text-white">company</span></Hl></h1>
               <p className="max-w-md text-base leading-[1.6]">The agents, skills, compliance packs, MCP servers and this web app are all open. Run it on your laptop or your own cloud.</p>
@@ -45,8 +40,7 @@ export default function OssPage() {
               <CopyCommand label="…or run everything with Docker" command="docker compose -f deploy/docker-compose.yml --profile core up" />
             </div>
           </div>
-          <PixelBand top="#00774b" bottom="#ffffff" seed={23} />
-        </section>
+        </HeroFrame>
 
         <section className="wrap grid gap-12 py-20 lg:grid-cols-[1fr_1fr] lg:py-28">
           <div>

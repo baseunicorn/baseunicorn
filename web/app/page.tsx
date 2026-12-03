@@ -41,7 +41,7 @@ export default function Home() {
             <Header tone="blue" />
             <div className="mx-auto grid max-w-[1224px] grid-cols-[minmax(0,1fr)] gap-12 px-4 pb-16 pt-10 sm:px-8 xl:px-0 lg:grid-cols-[530px_minmax(0,1fr)] lg:gap-0 lg:pb-[53px] lg:pt-[60px]">
               <div className="flex min-w-0 flex-col justify-between gap-16 lg:pt-[78px]">
-                <div className="flex flex-col gap-6 lg:pr-[40px]">
+                <div data-quiet className="flex flex-col gap-6 lg:pr-[40px]">
                   <h1 aria-label="You be the mogul. We'll run the rest." className="display text-[28px] min-[400px]:text-[32px] sm:text-[48px] leading-[1.05] text-white/60 whitespace-nowrap">
                     <Type text="You be the " />
                     <span className="text-white"><Type text="<mogul>" start={11} /></span>
@@ -53,7 +53,7 @@ export default function Home() {
                     The open-source operating system for consumer brands. 12 AI departments, from formulation to fulfilment. You approve, they execute.
                   </p>
                 </div>
-                <CopyCommand label="Paste this into your terminal" command={SITE.quickstart} />
+                <div data-quiet><CopyCommand label="Paste this into your terminal" command={SITE.quickstart} /></div>
               </div>
               <div className="min-w-0 lg:pl-10 lg:pt-[78px]">
                 <HeroDemo />
@@ -103,7 +103,7 @@ export default function Home() {
           <PixelField seed={21} crown={false} />
           <Rails />
           <div className="mx-auto max-w-[1224px] px-4 pb-16 pt-20 sm:px-8 xl:px-0 lg:pb-[126px] lg:pt-[120px]">
-            <h2 className="text-center display text-[35px] sm:text-[48px] leading-none text-white">Launch In 3 Steps</h2>
+            <h2 data-quiet className="text-center display text-[35px] sm:text-[48px] leading-none text-white">Launch In 3 Steps</h2>
             <Steps />
           </div>
         </section>
@@ -171,7 +171,7 @@ export default function Home() {
           <PixelField seed={13} />
           <Rails />
           <div className="mx-auto flex max-w-[1224px] flex-col items-center px-4 py-24 text-center sm:px-8 lg:py-[150px]">
-            <h2 className="display text-[35px] sm:text-[58px] leading-[0.95] sm:leading-[0.9] text-white/80 text-balance">
+            <h2 data-quiet className="display text-[35px] sm:text-[58px] leading-[0.95] sm:leading-[0.9] text-white/80 text-balance">
               Give your brand <Hl><span className="text-white">a company</span></Hl>
               <br />
               not another tool
