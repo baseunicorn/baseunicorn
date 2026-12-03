@@ -2,12 +2,16 @@
 import { useState } from "react";
 import { track } from "./analytics";
 
-export function WaitlistForm({ plan, currency, onDone }: { plan: "starter" | "growth" | "scale"; currency: "INR" | "USD"; onDone?: () => void }) {
+/**
+ * Email capture over /api/waitlist. `plan` is the waitlist bucket the API accepts: a paid plan, or
+ * "updates" for general early access (desktop app). `source` only goes to analytics.
+ */
+export function WaitlistForm({ plan, currency, onDone, autoFocus = true, cta = "Join", done = "You\u2019re on the list. We\u2019ll email you.", source }: { plan: "starter" | "growth" | "scale" | "updates"; currency: "INR" | "USD"; onDone?: () => void; autoFocus?: boolean; cta?: string; done?: string; source?: string }) {
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "busy" | "ok" | "err">("idle");
   const [msg, setMsg] = useState("");
   if (state === "ok")
-    return <div className="flex h-11 items-center justify-center gap-2 border border-line bg-paper-2 text-sm font-semibold"><span className="text-mint">✓</span>You&apos;re on the list. We&apos;ll email you.</div>;
+    return <div className="flex h-11 items-center justify-center gap-2 border border-line bg-paper-2 text-sm font-semibold"><span className="text-mint">✓</span>{done}</div>;
   return (
     <form
       className="flex flex-col gap-2"
@@ -18,7 +22,7 @@ export function WaitlistForm({ plan, currency, onDone }: { plan: "starter" | "gr
         const j = await res.json().catch(() => ({}));
         if (res.ok) {
           setState("ok");
-          track("waitlist_join", { plan, currency });
+          track("waitlist_join", { plan, currency, source });
           onDone?.();
         } else {
           setState("err");
@@ -27,8 +31,8 @@ export function WaitlistForm({ plan, currency, onDone }: { plan: "starter" | "gr
       }}
     >
       <div className="flex">
-        <input type="email" required autoFocus placeholder="you@brand.com" value={email} onChange={(e) => setEmail(e.target.value)} className="field min-w-0 flex-1" aria-label="Email" />
-        <button className="btn btn-ink shrink-0 !px-4" disabled={state === "busy"}>{state === "busy" ? "…" : "Join"}</button>
+        <input type="email" required autoFocus={autoFocus} placeholder="you@brand.com" value={email} onChange={(e) => setEmail(e.target.value)} className="field min-w-0 flex-1" aria-label="Email" />
+        <button className="btn btn-ink shrink-0 !px-4" disabled={state === "busy"}>{state === "busy" ? "…" : cta}</button>
       </div>
       {state === "err" && <p className="text-xs text-rose" role="alert">{msg}</p>}
     </form>

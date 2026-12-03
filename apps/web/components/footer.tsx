@@ -4,8 +4,8 @@ import { Wordmark } from "./logo";
 import { Subscribe } from "./subscribe";
 
 const COLS: { h: string; l: [string, string][] }[] = [
-  { h: "Product", l: [["Brand kit", "/start"], ["Brand audit", "/start/brand"], ["Pricing", "/pricing"], ["My brands", "/app"]] },
-  { h: "Open source", l: [["Self-host", "/oss"], ["GitHub", SITE.repoUrl], ["Add a pack", "/oss#contribute"], ["Licences", `${SITE.repoUrl}/blob/main/docs/LICENSING.md`]] },
+  { h: "Product", l: [["Free brand kit", "/start/idea"], ["Store audit (soon)", "/start/brand"], ["Pricing", "/pricing"], ["My brands", "/app"]] },
+  { h: "Open source", l: [["Self-host", "/oss"], ["Desktop app (soon)", "/oss#desktop"], ["GitHub", SITE.repoUrl], ["Contribute", "/oss#contribute"], ["Licences", `${SITE.repoUrl}/blob/main/docs/LICENSING.md`]] },
   { h: "Legal", l: [["Disclaimer", "/oss#disclaimer"], ["Privacy", "/oss#privacy"]] },
 ];
 const link = "display text-lg leading-[1.5] text-white/80 transition-colors hover:text-white";

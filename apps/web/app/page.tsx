@@ -10,13 +10,16 @@ import { LogoMark } from "@/components/logo";
 import { PixelBand, PixelField, Rails } from "@/components/pixels";
 import { MorningBoard } from "@/components/morning-board";
 import { SampleKits } from "@/components/sample-kits";
+import { RunModes } from "@/components/run-modes";
+import { StatusTag } from "@/components/status";
 import { Steps } from "@/components/steps";
+import { TwoPaths } from "@/components/two-paths";
 import { SITE } from "@/lib/site";
 
 
 const ROWS: [string, string, string, string, string][] = [
   ["You get", "12 AI departments", "One team, one layer", "~12 tools to wire up", "Your nights"],
-  ["Who works", "Agents — you approve", "Their account manager", "You, across tabs", "You"],
+  ["Who works", "Agents; you approve", "Their account manager", "You, across tabs", "You"],
   ["Compliance", "Cited, dated rules", "Rarely in scope", "Not covered", "Guesswork"],
   ["Pricing", "Free, or ₹999/mo", "₹1–5 lakh / month", "₹30k–1 lakh / month", "Free, until it isn't"],
   ["Audit trail", "Every decision logged", "Email threads", "Scattered", "None"],
@@ -44,14 +47,13 @@ export default function Home() {
             <div className="mx-auto grid max-w-[1224px] grid-cols-[minmax(0,1fr)] gap-12 px-4 pb-16 pt-10 sm:px-8 xl:px-0 lg:grid-cols-[530px_minmax(0,1fr)] lg:gap-0 lg:pb-[53px] lg:pt-[60px]">
               <div className="flex min-w-0 flex-col justify-between gap-16 lg:pt-[78px]">
                 <div data-quiet className="flex flex-col gap-6 lg:pr-[40px]">
-                  <h1 aria-label="Launch your brand, no team needed." className="display text-[28px] min-[400px]:text-[32px] sm:text-[48px] leading-[1.05] text-white/60 whitespace-nowrap">
-                    <Type text="Launch your " />
-                    <span className="text-white"><Type text="brand," start={12} /></span>
+                  <h1 aria-label="The operating system your brand runs on." className="display text-[22px] min-[400px]:text-[26px] sm:text-[40px] leading-[1.1] text-white/60 whitespace-nowrap">
+                    <Type text="The operating system" />
                     <br />
-                    <Hl animate delay={19}><span className="text-white"><Type text="no team needed" start={19} className="tw-caret" /></span></Hl>
+                    <Hl animate delay={21}><span className="text-white"><Type text="your brand runs on" start={21} className="tw-caret" /></span></Hl>
                   </h1>
-                  <p className="text-base leading-[1.6] text-white max-w-[420px] text-pretty">
-                    Snacks, skincare, supplements, coffee: tell us what you want to sell. An AI team names it, prices it, checks the label laws, finds manufacturers and plans your launch. <span className="text-white/70">You approve every rupee.</span>
+                  <p className="text-base leading-[1.6] text-white max-w-[440px] text-pretty">
+                    Every department of your brand, from customer support and shipping to stock, money and ads, is a team of AI agents. You approve anything that matters: spending, prices, messages to customers. The rest runs on its own. <span className="text-white/70">Any product, any country. Open source.</span>
                   </p>
                 </div>
                 <div data-quiet className="flex flex-col gap-4">
@@ -59,7 +61,7 @@ export default function Home() {
                     <Link href="/start/idea" className="btn btn-white btn-lg">Get my free brand kit →</Link>
                     <Link href="/start/brand" className="btn btn-glass btn-lg">I already sell</Link>
                   </div>
-                  <p className="label text-xs text-white/60">Free · no card · ready in about 2 minutes · <Link href="/oss" className="underline decoration-white/40 underline-offset-2 hover:text-white">self-host instead</Link></p>
+                  <p className="label text-xs leading-[1.7] text-white/60">Brand kit: free, no card, about 2 minutes · Store audit and ops agents: early access · <Link href="/oss" className="underline decoration-white/40 underline-offset-2 hover:text-white">self-host instead</Link></p>
                 </div>
               </div>
               <div className="min-w-0 lg:pl-10 lg:pt-[78px]">
@@ -70,7 +72,7 @@ export default function Home() {
 
           <section>
             <div className="wrap-wide pt-11">
-              <p className="text-center display text-lg leading-[1.6] text-white">Plugs into the stack you already run</p>
+              <p className="text-center display text-lg leading-[1.6] text-white">Connectors we&apos;re building, Shopify first</p>
               <div className="group/strip mt-[46px] overflow-hidden mask-fade-x">
                 <div className="flex w-max animate-ticker [animation-direction:reverse] group-hover/strip:[animation-play-state:paused]">
                   {[0, 1].map((k) => (
@@ -97,9 +99,20 @@ export default function Home() {
           </section>
         </div>
 
+        {/* TWO PATHS */}
+        <section id="start" className="bg-white scroll-mt-4">
+          <div className="mx-auto max-w-[1224px] px-4 pb-20 pt-20 sm:px-8 xl:px-0 lg:pb-[120px] lg:pt-[120px]">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">Two Ways In</h2>
+              <p className="max-w-[440px] text-base leading-[1.6] text-ink/70">Still shaping an idea? Start with the free tools. Already selling? Your store is where the agents earn their keep. Each item says whether you can use it today.</p>
+            </div>
+            <div className="mt-12 lg:mt-[68px]"><TwoPaths /></div>
+          </div>
+        </section>
+
         {/* COMPANY */}
         <section id="company" className="bg-white scroll-mt-4">
-          <div className="mx-auto max-w-[1336px] border-x border-line px-4 py-20 sm:px-8 lg:px-[56px] lg:pb-[136px] lg:pt-[132px]">
+          <div className="mx-auto max-w-[1336px] border-x border-t border-line px-4 py-20 sm:px-8 lg:px-[56px] lg:pb-[136px] lg:pt-[132px]">
             <CompanyGrid />
           </div>
         </section>
@@ -121,7 +134,7 @@ export default function Home() {
           <PixelField seed={21} crown={false} />
           <Rails />
           <div className="mx-auto max-w-[1224px] px-4 pb-16 pt-20 sm:px-8 xl:px-0 lg:pb-[126px] lg:pt-[120px]">
-            <h2 data-quiet className="text-center display text-[35px] sm:text-[48px] leading-none text-white">Launch In 3 Steps</h2>
+            <h2 data-quiet className="text-center display text-[35px] sm:text-[48px] leading-none text-white">How It Works</h2>
             <Steps />
           </div>
         </section>
@@ -130,8 +143,11 @@ export default function Home() {
         <section id="morning" className="bg-white scroll-mt-4">
           <div className="mx-auto max-w-[1224px] px-4 pt-20 sm:px-8 xl:px-0 lg:pt-[120px]">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-              <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">Your Morning,<br />Five Minutes</h2>
-              <p className="max-w-[440px] text-base leading-[1.6] text-ink/70">Once you launch, your AI team works overnight. Anything that spends money, changes a price, orders stock or posts publicly waits for your yes. Try approving one.</p>
+              <div>
+                <StatusTag s="early" className="mb-5" />
+                <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">Your Morning,<br />Five Minutes</h2>
+              </div>
+              <p className="max-w-[440px] text-base leading-[1.6] text-ink/70">With your store connected, your teams work overnight and you get one brief and one inbox. Anything that spends money, changes a price, orders stock or messages a customer waits for your yes. Demo brand, made-up numbers: try approving one.</p>
             </div>
             <div className="mt-12 lg:mt-[68px]"><MorningBoard /></div>
           </div>
@@ -184,12 +200,27 @@ export default function Home() {
               <div className="relative flex flex-col gap-6 px-6 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-10">
                 <div>
                   <h3 className="display text-[28px] sm:text-[32px] leading-[1.1]">Get Your Free Brand Kit</h3>
-                  <p className="mt-2 text-sm text-white/70">Names, cost-to-MRP, cited compliance and a 30-day plan. No card, about ten minutes.</p>
+                  <p className="mt-2 text-sm text-white/70">Names, cost-to-MRP, cited compliance and a 30-day plan. No card, about two minutes.</p>
                 </div>
-                <Link href="/start" className="btn btn-ink shrink-0 self-start sm:self-auto">Get Started</Link>
+                <Link href="/start/idea" className="btn btn-ink shrink-0 self-start sm:self-auto">Get Started</Link>
               </div>
             </div>
-            <p className="mt-4 text-right text-xs text-ink/70">*Agency and SaaS figures are typical ranges for an early Indian D2C brand, not quotes.</p>
+            <p className="mt-4 text-right text-xs text-ink/70">The BaseUnicorn column is the product as designed: the brand kit is live today, the ops agents are in early access. *Agency and SaaS figures are typical ranges for an early Indian D2C brand, not quotes.</p>
+          </div>
+        </section>
+
+        {/* RUN IT YOUR WAY */}
+        <section id="run" className="bg-white scroll-mt-4">
+          <div className="mx-auto max-w-[1224px] border-t border-line px-4 pb-20 pt-20 sm:px-8 xl:px-0 lg:pb-[120px] lg:pt-[120px]">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">Free To Own,<br />Paid To Run</h2>
+              <p className="max-w-[440px] text-base leading-[1.6] text-ink/70">All of it is open source under the MIT licence, with nothing held back. Run it free on your laptop or your own server, or pay for Cloud to keep it running 24/7 for you.</p>
+            </div>
+            <div className="mt-12 lg:mt-[68px]"><RunModes /></div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/pricing" className="btn btn-ink">See plans</Link>
+              <Link href="/oss" className="btn border border-line hover:border-ink">How to run it yourself</Link>
+            </div>
           </div>
         </section>
 
@@ -206,11 +237,11 @@ export default function Home() {
               not another tool
             </h2>
             <div className="mt-[72px] flex w-full max-w-[620px] flex-col items-center gap-8 [&>div]:items-center">
-              <CopyCommand label="Paste this into your terminal" command={SITE.quickstart} />
               <div className="flex flex-wrap justify-center gap-3">
-                <Link href="/start/idea" className="btn btn-white">I have an idea</Link>
-                <Link href="/start/brand" className="btn btn-glass">I have a brand</Link>
+                <Link href="/start/idea" className="btn btn-white">Get my free brand kit →</Link>
+                <Link href="/start/brand" className="btn btn-glass">I already sell</Link>
               </div>
+              <CopyCommand label="Or self-host: paste this into your terminal" command={SITE.quickstart} />
             </div>
           </div>
           <PixelBand top="#00774b" bottom="#010101" seed={17} />
