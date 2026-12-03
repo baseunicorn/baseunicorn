@@ -1,0 +1,71 @@
+{
+ "description": "RDAP bootstrap file for Domain Name System registrations",
+ "publication": "2026-12-02T20:00:03Z",
+ "services": [
+  [
+   [
+    "ca"
+   ],
+   [
+    "https://rdap.ca.fury.ca/rdap/"
+   ]
+  ],
+  [
+   [
+    "au"
+   ],
+   [
+    "https://rdap.cctld.au/rdap/"
+   ]
+  ],
+  [
+   [
+    "shop"
+   ],
+   [
+    "https://rdap.gmoregistry.net/rdap/"
+   ]
+  ],
+  [
+   [
+    "in"
+   ],
+   [
+    "https://rdap.nixiregistry.in/rdap/"
+   ]
+  ],
+  [
+   [
+    "uk"
+   ],
+   [
+    "https://rdap.nominet.uk/uk/"
+   ]
+  ],
+  [
+   [
+    "sg"
+   ],
+   [
+    "https://rdap.sgnic.sg/rdap/"
+   ]
+  ],
+  [
+   [
+    "com"
+   ],
+   [
+    "https://rdap.verisign.com/com/v1/"
+   ]
+  ],
+  [
+   [
+    "net"
+   ],
+   [
+    "https://rdap.verisign.com/net/v1/"
+   ]
+  ]
+ ],
+ "version": "1.0"
+}
