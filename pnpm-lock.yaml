@@ -177,16 +177,10 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: ^1.20.0
         version: 1.32.2(zod@4.6.7)
-      js-yaml:
-        specifier: ^5.5.0
-        version: 5.5.0
       zod:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@types/js-yaml':
-        specifier: ^4.0.9
-        version: 4.0.9
       '@types/node':
         specifier: ^22
         version: 22.20.7
