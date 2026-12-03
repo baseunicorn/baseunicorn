@@ -39,11 +39,11 @@ export default async function BrandHome({ params }: { params: Promise<{ id: stri
       <section className="relative isolate overflow-hidden">
         <PixelField className="[mask-image:linear-gradient(to_bottom,#000_40%,transparent)]" />
         <div className="wrap pb-10 pt-12">
-          <Link href="/app" className="label text-sm text-ink/50 hover:text-ink">← my brands</Link>
+          <Link href="/app" className="label text-sm text-muted hover:text-ink">← my brands</Link>
           <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="label text-sm text-ink/50">{country.flag} {country.name} · {categoryBySlug(brand.category).name} · {brand.currency}</p>
-              <h1 className="display mt-3 text-[40px] sm:text-[56px] leading-none text-ink">{brand.name}</h1>
+              <p className="label text-sm text-muted">{country.flag} {country.name} · {categoryBySlug(brand.category).name} · {brand.currency}</p>
+              <h1 className="display mt-3 text-[48px] sm:text-[72px] leading-[0.95] text-ink">{brand.name}</h1>
             </div>
             {brand.kit && <Link href={`/kit/${brand.kit.shareSlug}`} className="btn btn-line">Open brand kit</Link>}
           </div>
@@ -51,22 +51,22 @@ export default async function BrandHome({ params }: { params: Promise<{ id: stri
       </section>
       <div className="wrap pb-24">
         <section>
-          <h2 className="display text-[28px] text-ink">Morning brief</h2>
+          <h2 className="display text-[38px] leading-none text-ink">Morning brief</h2>
           <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {brief.map(([k, v]) => (
               <div key={k} className="glow-card p-5">
-                <div className="label text-xs uppercase text-ink/45">{k}</div>
-                <div className="display mt-3 text-[26px] sm:text-[32px] leading-none text-ink">{v}</div>
+                <div className="eyebrow text-muted">{k}</div>
+                <div className="display num mt-3 text-[30px] sm:text-[36px] leading-none text-ink">{v}</div>
               </div>
             ))}
           </div>
-          <p className="mt-3 text-xs text-ink/60">Live revenue, RTO, cash and stock cover appear here once Shopify, Razorpay and your shipping aggregator are connected in Paperclip.</p>
+          <p className="mt-3 text-xs text-ink-2">Live revenue, RTO, cash and stock cover appear here once Shopify, Razorpay and your shipping aggregator are connected in Paperclip.</p>
         </section>
         <div className="mt-14 grid items-start gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           <section>
             <div className="flex items-baseline justify-between gap-3">
-              <h2 className="display text-[28px] text-ink">Approval inbox</h2>
-              <span className="label text-xs text-ink/50">{brand.paperclipCompanyId ? "mirrors Paperclip · 30 s" : "from your launch plan"}</span>
+              <h2 className="display text-[38px] leading-none text-ink">Approval inbox</h2>
+              <span className="label text-xs text-muted">{brand.paperclipCompanyId ? "mirrors Paperclip · 30 s" : "from your launch plan"}</span>
             </div>
             <div className="mt-5"><ApprovalsInbox brandId={brand.id} live={Boolean(brand.paperclipCompanyId)} /></div>
           </section>

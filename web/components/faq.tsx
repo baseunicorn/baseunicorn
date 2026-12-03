@@ -13,7 +13,7 @@ export function Faq({ title, items }: { title: React.ReactNode; items: [string, 
               <span className="text-[17px] font-medium tracking-[-0.01em] text-ink">{q}</span>
               <svg viewBox="0 0 16 16" className={`h-4 w-4 shrink-0 transition-transform ${open === i ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden><path d="M4 6l4 4 4-4" /></svg>
             </button>
-            {open === i && <p className="px-2 pb-5 -mt-1 text-sm leading-[1.6] text-ink/60">{a}</p>}
+            {open === i && <p className="px-2 pb-5 -mt-1 text-sm leading-[1.6] text-ink-2">{a}</p>}
           </li>
         ))}
       </ul>

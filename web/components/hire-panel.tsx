@@ -9,21 +9,21 @@ export function HirePanel({ brandId, brandName, status, companyId, log, papercli
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(log);
   return (
-    <div className="relative isolate overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(90%_120%_at_0%_0%,rgba(139,123,255,0.22),transparent_60%),radial-gradient(70%_100%_at_100%_100%,rgba(62,230,255,0.12),transparent_60%)] p-6 text-white">
+    <div className="relative overflow-hidden rounded-2xl border border-line bg-paper-2 p-6 text-ink">
       {companyId ? (
         <div className="space-y-4">
           <span className="stamp text-mint">hired</span>
           <p className="text-sm">Your company is live in Paperclip. The Brand CEO has its kickoff task.</p>
-          <p className="label text-xs text-white/60">company id: {companyId}</p>
+          <p className="label text-xs text-ink-2">company id: {companyId}</p>
         </div>
       ) : (
         <div className="space-y-4">
-          <p className="eyebrow text-white/50">Hire your company</p>
-          <h3 className="display text-[26px] leading-[1.1]">12 teams. 34 agents. One import.</h3>
-          <p className="text-sm text-white/75">Creates a Paperclip company named <b>{brandName}</b> and assigns the Brand CEO the 30-day launch plan.</p>
+          <p className="eyebrow text-ink-2">Hire your company</p>
+          <h3 className="display text-[32px] leading-[1.05]">12 teams. 34 agents. One import.</h3>
+          <p className="text-sm text-ink">Creates a Paperclip company named <b>{brandName}</b> and assigns the Brand CEO the 30-day launch plan.</p>
           {paperclip ? (
             <button
-              className="btn btn-white"
+              className="btn btn-ink"
               disabled={busy || status === "hiring"}
               onClick={async () => {
                 setBusy(true);
@@ -39,7 +39,7 @@ export function HirePanel({ brandId, brandName, status, companyId, log, papercli
             </button>
           ) : (
             <div className="space-y-4">
-              <p className="text-xs text-white/60">This deployment isn&apos;t connected to Paperclip. Run it yourself:</p>
+              <p className="text-xs text-ink-2">This deployment isn&apos;t connected to Paperclip. Run it yourself:</p>
               <CopyCommand agents={false} command="npx paperclipai onboard --yes" />
               <CopyCommand agents={false} command={CLONE_COMMAND} />
               <CopyCommand agents={false} command={hireCommand(brandName)} />

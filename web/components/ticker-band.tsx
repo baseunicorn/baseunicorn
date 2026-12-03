@@ -7,24 +7,22 @@ const TOOLS: Tool[] = [
   { name: "ONDC", generic: "grid" }, { name: "FoSCoS", generic: "shield" },
 ];
 
-/** Logo ticker framed by light beams — used between sections on inner pages. */
+/** Logo ticker on a warm band — used between sections on inner pages. */
 export function TickerBand({ label = "Plugs into the stack you already run" }: { label?: string }) {
   return (
-    <section className="relative isolate overflow-hidden">
-      <div className="beam" />
-      <div className="py-12 text-white">
-        <p className="text-center eyebrow text-white/40">{label}</p>
+    <section className="band">
+      <div className="py-10 text-ink">
+        <p className="text-center eyebrow text-muted">{label}</p>
         <div className="group/strip mt-8 overflow-hidden mask-fade-x">
           <div className="flex w-max animate-ticker [animation-direction:reverse] group-hover/strip:[animation-play-state:paused]">
             {[0, 1].map((k) => (
               <ul key={k} className="flex shrink-0" aria-hidden={k === 1}>
-                {TOOLS.map((t) => <li key={t.name} className="flex h-12 shrink-0 items-center px-8 sm:px-11"><ToolMark tool={t} iconClass="h-6 w-6" className="text-[19px] font-medium tracking-[-0.02em] text-white/45 transition-colors duration-300 hover:text-white" /></li>)}
+                {TOOLS.map((t) => <li key={t.name} className="flex h-12 shrink-0 items-center px-8 sm:px-11"><ToolMark tool={t} iconClass="h-[18px] w-[18px]" className="text-[15px] font-semibold tracking-[-0.01em] text-ink/45 transition-colors duration-300 hover:text-ink" /></li>)}
               </ul>
             ))}
           </div>
         </div>
       </div>
-      <div className="beam" />
     </section>
   );
 }

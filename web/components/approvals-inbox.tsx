@@ -32,12 +32,12 @@ export function ApprovalsInbox({ brandId, live }: { brandId: string; live: boole
   const decided = items.filter((i) => i.status !== "pending");
   return (
     <div className="space-y-3">
-      {pending.length === 0 && <p className="rounded-2xl border border-dashed border-line p-5 text-sm text-ink/60">Inbox zero. Your departments are working.</p>}
+      {pending.length === 0 && <p className="rounded-2xl border border-dashed border-line p-5 text-sm text-ink-2">Inbox zero. Your departments are working.</p>}
       {pending.map((a) => (
         <article key={a.id} className="glow-card relative overflow-hidden p-5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="chip !bg-accent/15 !text-[#c9c1ff] !border-accent/30">{a.team}</span>
-            {a.detail?.week && <span className="label text-xs text-ink/50">week {a.detail.week} · {a.detail.theme}</span>}
+            <span className="text-[13px] font-semibold text-ink">{a.team}</span>
+            {a.detail?.week && <span className="label text-xs text-muted">week {a.detail.week} · {a.detail.theme}</span>}
           </div>
           <p className="mt-3 pr-24 text-[16px] font-medium leading-[1.45] text-ink text-pretty">{a.title}</p>
           <div className="mt-4 flex gap-2">
@@ -49,11 +49,11 @@ export function ApprovalsInbox({ brandId, live }: { brandId: string; live: boole
       ))}
       {decided.length > 0 && (
         <details className="panel overflow-hidden">
-          <summary className="cursor-pointer px-5 py-3 label text-sm text-ink/60">{decided.length} decided</summary>
+          <summary className="cursor-pointer px-5 py-3 label text-sm text-ink-2">{decided.length} decided</summary>
           <ul>
             {decided.map((a) => (
               <li key={a.id} className="flex justify-between gap-3 border-t border-line px-5 py-3 text-sm">
-                <span className="text-ink/60">{a.title}</span>
+                <span className="text-ink-2">{a.title}</span>
                 <span className={`label text-xs ${a.status === "approved" ? "text-mint" : "text-rose"}`}>{a.status}</span>
               </li>
             ))}

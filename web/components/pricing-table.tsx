@@ -30,14 +30,15 @@ export function PricingTable() {
           const price = cur === "INR" ? p.inr : p.usd;
           const [amt, per] = price.includes("/") ? price.split("/") : [price, ""];
           return (
-            <div key={p.id} className={`relative flex flex-col rounded-2xl border p-6 ${p.highlight ? "border-accent/60 bg-[linear-gradient(180deg,rgba(139,123,255,0.16),rgba(255,255,255,0.02))] shadow-[0_30px_80px_-30px_rgba(139,123,255,0.7)]" : "border-line bg-white/[0.025]"}`}>
+            <div key={p.id} className={`relative flex flex-col rounded-2xl border p-6 ${p.highlight ? "border-ink bg-white shadow-[0_1px_2px_rgba(20,19,15,0.06),0_24px_50px_-30px_rgba(20,19,15,0.45)]" : "border-line bg-white"}`}>
+              {p.highlight && <span aria-hidden className="absolute inset-x-6 top-0 h-[3px] rounded-b-full bg-accent" />}
               <div className="flex items-baseline gap-2">
-                <span className={`display text-[36px] leading-none ${p.highlight ? "text-signal" : "text-ink"}`}>{amt}</span>
-                <span className="text-xs text-ink/60">{per ? `/ ${per}` : p.id === "oss" ? "forever" : ""}</span>
+                <span className="display num text-[44px] leading-none text-ink">{amt}</span>
+                <span className="text-xs text-ink-2">{per ? `/ ${per}` : p.id === "oss" ? "forever" : ""}</span>
               </div>
-              <p className="mt-3 text-sm text-ink/60 min-h-[40px]">{p.blurb}</p>
+              <p className="mt-3 text-sm text-ink-2 min-h-[40px]">{p.blurb}</p>
               <div className="my-5 h-px bg-line" />
-              <p className="label text-xs text-ink/50 uppercase">{p.name}</p>
+              <p className="label text-xs text-muted uppercase">{p.name}</p>
               <ul className="mt-3 flex-1 space-y-2.5 text-sm text-ink">
                 {p.features.map((f) => <li key={f} className="flex gap-2 text-ink-2"><span className="text-accent-2"><Check /></span>{f}</li>)}
               </ul>
