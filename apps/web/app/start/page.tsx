@@ -4,17 +4,17 @@ import { Nubs } from "@/components/highlight";
 import { PageHero, Shell } from "@/components/page-shell";
 import { PixelField } from "@/components/pixels";
 
-export const metadata: Metadata = { title: "Start", description: "Get a free brand kit for your idea, or audit the brand you already run." };
+export const metadata: Metadata = { title: "Start", description: "Starting a brand? Get a free brand kit. Already selling? Join early access for the store audit and ops agents." };
 
 const DOORS = [
-  { href: "/start/idea", tag: "DOOR A · ASPIRING FOUNDERS", title: "I have an idea", desc: "Not selling yet? Get names, a price that leaves you a margin, the licences and label rules you need, factories to call and a 30-day plan.", cta: "Build my brand kit", lines: ["Idea: protein coffee", "→ 9 departments get to work", "→ your kit is ready in ~2 min"] },
-  { href: "/start/brand", tag: "DOOR B · RUNNING BRANDS", title: "I have a brand", desc: "Already selling? Paste your store link or a label photo. We check your label, your margins, failed deliveries and your listings, and tell you what to fix first.", cta: "Audit my brand", lines: ["Store: calmora.in", "→ label check: 3 fixes needed", "→ returns 28% · you keep 29%"] },
+  { href: "/start/idea", tag: "STARTING A BRAND · LIVE TODAY", title: "I have an idea", desc: "Not selling yet? Get names, a price that leaves you a margin, the licences and label rules you need, factories to call and a 30-day plan.", cta: "Build my brand kit", lines: ["Idea: protein coffee", "→ 9 departments get to work", "→ your kit is ready in ~2 min"] },
+  { href: "/start/brand", tag: "ALREADY SELLING · EARLY ACCESS", title: "I already sell", desc: "Running a store? The store audit and the ops agents that run your daily work are in early access. Join the list, and get a free brand kit with a label check for your product today.", cta: "Join early access", lines: ["Store audit · early access", "→ listings, pricing, margin", "→ label rules, returns risk", "→ what to fix first"] },
 ];
 
 export default function StartPage() {
   return (
     <Shell>
-      <PageHero lead="Pick Your" hl="Door" sub="Both are free. Neither needs a card. Sign up only when you want to save the kit." />
+      <PageHero lead="Pick Your" hl="Door" sub="Both are free and neither needs a card. Sign up only when you want to save your work." />
       <div className="wrap grid gap-4 pb-24 md:grid-cols-2">
         {DOORS.map((d) => (
           <Link key={d.href} href={d.href} className="hatch-card group">
