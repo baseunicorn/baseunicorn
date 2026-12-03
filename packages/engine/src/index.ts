@@ -6,4 +6,5 @@ export { enqueue } from "./queue";
 export { decideApproval, resumeRun, runTask, type EngineDeps, type RunOutcome } from "./loop";
 export { setAutonomy, levelFor, needsApproval, type Level } from "./policy";
 export { emitEvent, processEvent, tick } from "./triggers";
+export { hire, type HireResult } from "./hire";
 export { AnthropicModel, ScriptedModel, type ModelClient } from "./model";
