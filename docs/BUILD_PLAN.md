@@ -22,7 +22,7 @@ Claude Code: work top to bottom. Tick `[x]` when a task's acceptance check passe
 - [x] **Acceptance (verified 2 Dec 2026, Paperclip 2026.824.1: 34 agents, 106 skills, org chart correct):** `npx paperclipai onboard --yes`, then `npx paperclipai company import ./company --target new --yes`. Company shows 12 teams and 34 agents with no errors
 
 ### 2. Reused skills (10:00–12:00)
-- [ ] Adapt about 25 marketing and growth skills from coreyhaines31/marketingskills (MIT) into our stubs, e.g. email-flows, seo-aeo, pr-pitch, creative-testing-loop, organic-social-calendar, pricing-ladder, competitor-teardown, affiliate-program, reviews-and-ugc
+- [x] Adapt about 25 marketing and growth skills from coreyhaines31/marketingskills (MIT) into our stubs, e.g. email-flows, seo-aeo, pr-pitch, creative-testing-loop, organic-social-calendar, pricing-ladder, competitor-teardown, affiliate-program, reviews-and-ugc (27 adapted, 3 Dec 2026)
 - [ ] Use msitarzewski/agency-agents (MIT) e-commerce agents as reference to enrich agent prompts
 - [x] **Acceptance:** at least 60 skills have `status: draft` or `ready`. None reads like a generic template (spot-check 10)
 

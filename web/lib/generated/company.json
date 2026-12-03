@@ -525,15 +525,15 @@
   },
   "ad-creative-factory": {
    "slug": "ad-creative-factory",
-   "description": "Produce a weekly batch of ad creatives from proven angles and fresh hooks.",
-   "status": "draft",
+   "description": "Produce a weekly batch of 6–12 ad creatives grounded in winning ads, reviews and ad comments, built to each platform's specs, ready for the creative testing loop.",
+   "status": "ready",
    "approval": "required before publishing ads"
   },
   "affiliate-program": {
    "slug": "affiliate-program",
-   "description": "Run an affiliate/referral program for creators and partners.",
-   "status": "draft",
-   "approval": "commission changes need approval"
+   "description": "Run a commission-based affiliate program for creators, coaches and content sites, with commissions sized from contribution margin and fraud controls.",
+   "status": "ready",
+   "approval": "required before launching the program, changing commission rates, or paying out"
   },
   "approval-policy": {
    "slug": "approval-policy",
@@ -543,9 +543,9 @@
   },
   "attribution-sanity-check": {
    "slug": "attribution-sanity-check",
-   "description": "Sanity-check platform-reported attribution against real sales.",
-   "status": "draft",
-   "approval": "none"
+   "description": "Sanity-check what ad platforms claim against real orders, using store data, a post-purchase survey and holdout tests, so budget follows actual sales.",
+   "status": "ready",
+   "approval": "required before running a holdout that pauses spend, or adding a survey to checkout"
   },
   "b2b-order-desk": {
    "slug": "b2b-order-desk",
@@ -651,15 +651,15 @@
   },
   "community-playbook": {
    "slug": "community-playbook",
-   "description": "Build a community around the brand where customers help each other.",
-   "status": "draft",
-   "approval": "none"
+   "description": "Build a customer community around a shared identity (not the product) where members help each other, with a 90-day launch plan and health metrics.",
+   "status": "ready",
+   "approval": "required before launching a community space, an ambassador program or any member perk with a cost"
   },
   "competitor-teardown": {
    "slug": "competitor-teardown",
-   "description": "Tear down 3–5 competitors' product, price, claims, channels, ads and reviews to find where to beat them.",
-   "status": "draft",
-   "approval": "none"
+   "description": "Tear down 3–5 competitors' product, price, claims, channels, ads and reviews to find where the brand can win, keeping every fact dated and sourced.",
+   "status": "ready",
+   "approval": "none (research only); comparison pages that name competitors need approval before publishing"
   },
   "compliance-calendar": {
    "slug": "compliance-calendar",
@@ -669,9 +669,9 @@
   },
   "consumer-research": {
    "slug": "consumer-research",
-   "description": "Find out what target customers actually want, in their words, before committing to a spec or claims.",
-   "status": "draft",
-   "approval": "required before running paid surveys or contacting customers"
+   "description": "Find out what target customers actually want, in their own words, before committing to a spec, claims or price — by mining existing signal, then interviewing and surveying.",
+   "status": "ready",
+   "approval": "required before running paid surveys, paying incentives, or contacting customers"
   },
   "contract-drafter": {
    "slug": "contract-drafter",
@@ -699,21 +699,21 @@
   },
   "creative-testing-loop": {
    "slug": "creative-testing-loop",
-   "description": "Test new ad creatives weekly and graduate winners.",
-   "status": "draft",
-   "approval": "publishing needs approval"
+   "description": "Test a fixed batch of new ad creatives every week against the current winners, graduate the ones that beat target CAC, and retire fatigued ads.",
+   "status": "ready",
+   "approval": "required before launching new ads or raising the test budget"
   },
   "creator-discovery": {
    "slug": "creator-discovery",
-   "description": "Find creators whose audience matches the customer, with real engagement.",
-   "status": "draft",
-   "approval": "none"
+   "description": "Find and vet creators whose audience matches the target customer, judged on real engagement, audience fit and brand safety rather than follower count.",
+   "status": "ready",
+   "approval": "none (shortlist only); outreach goes through creator-outreach"
   },
   "creator-outreach": {
    "slug": "creator-outreach",
-   "description": "Draft outreach and manage creator deals.",
-   "status": "draft",
-   "approval": "sending messages and fees need approval"
+   "description": "Draft creator outreach, structure the deal (gift, flat, hybrid or affiliate), and manage deliverables, usage rights and disclosure.",
+   "status": "ready",
+   "approval": "required before sending outreach, agreeing any fee, shipping product, or signing a creator agreement"
   },
   "cx-sop": {
    "slug": "cx-sop",
@@ -741,9 +741,9 @@
   },
   "email-flows": {
    "slug": "email-flows",
-   "description": "Build lifecycle email flows: welcome, abandoned cart, post-purchase, replenishment, win-back.",
-   "status": "draft",
-   "approval": "publishing flows needs approval"
+   "description": "Build lifecycle email flows (welcome, abandoned cart, post-purchase, replenishment, win-back) timed to how fast customers use up the product.",
+   "status": "ready",
+   "approval": "required before publishing or switching on any flow, and before any discount code goes live"
   },
   "epr-packaging-calc": {
    "slug": "epr-packaging-calc",
@@ -777,15 +777,15 @@
   },
   "google-ads-ops": {
    "slug": "google-ads-ops",
-   "description": "Run Google Search/Shopping/PMax through MCP within guardrails.",
-   "status": "draft",
-   "approval": "budget increases above threshold need approval"
+   "description": "Run Google Search, Shopping and Performance Max through MCP: protect the brand name, keep the product feed clean, prune search terms weekly, and hold ROAS above break-even.",
+   "status": "ready",
+   "approval": "required before launching campaigns, raising daily budget above the approved cap, or changing bid strategy targets"
   },
   "growth-plan": {
    "slug": "growth-plan",
-   "description": "Write the quarterly growth plan: targets, channel budgets, experiments, guardrails.",
-   "status": "draft",
-   "approval": "budgets need approval"
+   "description": "Write the quarterly growth plan: revenue and margin targets, a channel portfolio with budgets and kill criteria, the experiment backlog, and the guardrails.",
+   "status": "ready",
+   "approval": "required for the plan's budgets and targets"
   },
   "identity-system": {
    "slug": "identity-system",
@@ -849,9 +849,9 @@
   },
   "kpi-dashboard": {
    "slug": "kpi-dashboard",
-   "description": "Maintain the KPI dashboard and weekly review.",
-   "status": "draft",
-   "approval": "none"
+   "description": "Maintain one KPI dashboard with a single written definition per metric, refreshed daily and reviewed weekly, so every team argues about decisions, not numbers.",
+   "status": "ready",
+   "approval": "none (read-only reporting)"
   },
   "label-check": {
    "slug": "label-check",
@@ -873,9 +873,9 @@
   },
   "loyalty-and-referral": {
    "slug": "loyalty-and-referral",
-   "description": "Design loyalty and referral programs that pay back.",
-   "status": "draft",
-   "approval": "launch needs approval"
+   "description": "Design customer referral and loyalty programs whose rewards cost less than the margin they bring back, and prevent subscription churn.",
+   "status": "ready",
+   "approval": "required before launching or changing rewards, points value or subscription save offers"
   },
   "marketplace-ads": {
    "slug": "marketplace-ads",
@@ -891,9 +891,9 @@
   },
   "meta-ads-ops": {
    "slug": "meta-ads-ops",
-   "description": "Run Meta ads through MCP within budget and margin guardrails.",
-   "status": "draft",
-   "approval": "budget increases above threshold need approval"
+   "description": "Run Meta (Facebook/Instagram) ads through MCP with a simple account structure, broad targeting, creative-led testing, and hard budget and margin guardrails.",
+   "status": "ready",
+   "approval": "required before launching campaigns, raising daily budget above the approved cap, or changing the optimisation event"
   },
   "moq-negotiation-prep": {
    "slug": "moq-negotiation-prep",
@@ -921,15 +921,15 @@
   },
   "nps-and-surveys": {
    "slug": "nps-and-surveys",
-   "description": "Run NPS and post-purchase surveys and route insights.",
-   "status": "draft",
-   "approval": "none"
+   "description": "Run NPS, a post-purchase attribution question and short product surveys, then route each insight to the team that can act on it.",
+   "status": "ready",
+   "approval": "required before adding surveys to checkout or offering survey incentives"
   },
   "organic-social-calendar": {
    "slug": "organic-social-calendar",
-   "description": "Plan and produce the organic social calendar.",
-   "status": "draft",
-   "approval": "publishing needs approval"
+   "description": "Plan and produce a 4-week organic social calendar built on content pillars, hooks that stop the scroll, and the brand's own customer language.",
+   "status": "ready",
+   "approval": "required before publishing; batch approval of the week's posts is fine"
   },
   "packaging-sourcing": {
    "slug": "packaging-sourcing",
@@ -957,15 +957,15 @@
   },
   "pr-pitch": {
    "slug": "pr-pitch",
-   "description": "Pitch stories to journalists and newsletters with real numbers.",
-   "status": "draft",
-   "approval": "sending pitches needs approval"
+   "description": "Pitch stories to journalists, newsletters and podcasts using the brand's real numbers, and respond fast to press requests and trending stories.",
+   "status": "ready",
+   "approval": "required before any pitch, press release or quote is sent to a third party"
   },
   "pricing-ladder": {
    "slug": "pricing-ladder",
-   "description": "Design the price ladder across pack sizes, bundles and subscriptions so each step raises AOV without killing margin.",
-   "status": "draft",
-   "approval": "required before changing any published price"
+   "description": "Design the price ladder across pack sizes, bundles and subscriptions so each step raises AOV without killing conversion or breaching the margin floor.",
+   "status": "ready",
+   "approval": "required before any price, MRP, bundle or subscription discount changes"
   },
   "product-brief": {
    "slug": "product-brief",
@@ -975,21 +975,21 @@
   },
   "product-listing": {
    "slug": "product-listing",
-   "description": "Write product pages that convert and stay compliant.",
-   "status": "draft",
-   "approval": "required before publishing"
+   "description": "Write product pages that convert and stay compliant: clear value proposition, proof, objection handling and every mandatory declaration.",
+   "status": "ready",
+   "approval": "required before publishing or changing a live product page"
   },
   "product-photo-brief": {
    "slug": "product-photo-brief",
-   "description": "Brief product photography for listings and ads.",
-   "status": "draft",
-   "approval": "required before booking a shoot"
+   "description": "Brief product photography (and any AI-edited imagery) for store, marketplace and ad use, with a shot list that covers every channel's image rules in one shoot.",
+   "status": "ready",
+   "approval": "required before paying a photographer or studio, and before AI-edited images are published"
   },
   "promo-calendar": {
    "slug": "promo-calendar",
-   "description": "Plan promotions around sale events with margin floors.",
-   "status": "draft",
-   "approval": "required before any discount goes live"
+   "description": "Plan promotions around the year's sale events and launches with a margin floor on every offer, real (not fake) urgency, and stock ready before the date.",
+   "status": "ready",
+   "approval": "required before any promotion, discount code or sale price goes live"
   },
   "purchase-order": {
    "slug": "purchase-order",
@@ -1041,9 +1041,9 @@
   },
   "reviews-and-ugc": {
    "slug": "reviews-and-ugc",
-   "description": "Collect reviews and UGC after delivery and use them in marketing.",
-   "status": "draft",
-   "approval": "none"
+   "description": "Collect reviews and customer photos/videos after delivery, mine them for customer language, and reuse them in marketing with permission.",
+   "status": "ready",
+   "approval": "required before review incentives go live and before UGC is used in paid ads"
   },
   "rfq-contract-manufacturer": {
    "slug": "rfq-contract-manufacturer",
@@ -1059,9 +1059,9 @@
   },
   "seo-aeo": {
    "slug": "seo-aeo",
-   "description": "Earn search and AI-answer visibility with content that answers buyer questions.",
-   "status": "draft",
-   "approval": "publishing needs approval"
+   "description": "Earn search and AI-answer visibility for the brand with pages that answer real buyer questions, then track whether search engines and AI assistants cite you.",
+   "status": "ready",
+   "approval": "required before publishing pages that carry product or health claims"
   },
   "shipping-setup": {
    "slug": "shipping-setup",
@@ -1113,9 +1113,9 @@
   },
   "ugc-brief": {
    "slug": "ugc-brief",
-   "description": "Brief creators for user-generated content that sounds real and stays compliant.",
-   "status": "draft",
-   "approval": "required before contacting creators"
+   "description": "Brief creators for user-generated content that sounds like a real customer, uses proven hooks, and stays inside approved claims.",
+   "status": "ready",
+   "approval": "required before UGC is used in paid ads"
   },
   "unit-economics": {
    "slug": "unit-economics",
@@ -1131,9 +1131,9 @@
   },
   "video-script": {
    "slug": "video-script",
-   "description": "Write short-form video scripts (15–45 s) with a hook in the first 2 seconds.",
-   "status": "draft",
-   "approval": "required before publishing"
+   "description": "Write short-form video scripts (15–45 s) with a hook in the first 2 seconds, one idea per video, and shot lists the team or a creator can film on a phone.",
+   "status": "ready",
+   "approval": "required before publishing or using in ads"
   },
   "weekly-plan": {
    "slug": "weekly-plan",
@@ -1143,9 +1143,9 @@
   },
   "whatsapp-flows": {
    "slug": "whatsapp-flows",
-   "description": "Build WhatsApp utility and marketing flows with a BSP.",
-   "status": "draft",
-   "approval": "publishing needs approval"
+   "description": "Build WhatsApp utility and marketing flows through a Business Solution Provider (BSP), with opt-in, template approval, per-message cost control and quality-rating protection.",
+   "status": "ready",
+   "approval": "required before switching on any flow or sending any marketing broadcast"
   },
   "wismo-replies": {
    "slug": "wismo-replies",
@@ -1159,8 +1159,8 @@
   "agents": 34,
   "skills": 106,
   "skillStatus": {
-   "draft": 91,
-   "ready": 15
+   "draft": 64,
+   "ready": 42
   }
  }
 }
