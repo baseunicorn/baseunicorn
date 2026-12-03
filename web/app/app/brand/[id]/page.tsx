@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ApprovalsInbox } from "@/components/approvals-inbox";
-import { Shell } from "@/components/page-shell";
-import { PixelField } from "@/components/pixels";
+import { HeroFrame, Shell } from "@/components/page-shell";
 import { HirePanel } from "@/components/hire-panel";
 import { currentUserId } from "@/lib/auth";
 import { categoryBySlug, countryByCode, formatMoney } from "@/lib/catalog";
@@ -36,19 +35,18 @@ export default async function BrandHome({ params }: { params: Promise<{ id: stri
 
   return (
     <Shell>
-      <section className="relative isolate overflow-hidden">
-        <PixelField tone="light" seed={6} className="[mask-image:linear-gradient(to_bottom,#000_30%,transparent)]" />
-        <div className="wrap pb-10 pt-12">
-          <Link href="/app" className="label text-sm text-ink/50 hover:text-ink">← my brands</Link>
+      <HeroFrame seed={6}>
+        <div className="wrap pb-10 pt-10 sm:pt-14">
+          <Link href="/app" className="label text-sm text-white/60 hover:text-white">← my brands</Link>
           <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="label text-sm text-ink/50">{country.flag} {country.name} · {categoryBySlug(brand.category).name} · {brand.currency}</p>
-              <h1 className="display mt-3 text-[40px] sm:text-[56px] leading-none text-ink">{brand.name}</h1>
+            <div data-quiet>
+              <p className="label text-sm text-white/60">{country.flag} {country.name} · {categoryBySlug(brand.category).name} · {brand.currency}</p>
+              <h1 className="display mt-3 text-[40px] sm:text-[56px] leading-none text-white">{brand.name}</h1>
             </div>
-            {brand.kit && <Link href={`/kit/${brand.kit.shareSlug}`} className="btn border border-line bg-white hover:border-ink">Open brand kit</Link>}
+            {brand.kit && <Link href={`/kit/${brand.kit.shareSlug}`} className="btn btn-white">Open brand kit</Link>}
           </div>
         </div>
-      </section>
+      </HeroFrame>
       <div className="wrap pb-24">
         <section>
           <h2 className="display text-[28px] text-ink">Morning brief</h2>

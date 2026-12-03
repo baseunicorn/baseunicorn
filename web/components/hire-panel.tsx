@@ -14,7 +14,7 @@ export function HirePanel({ brandId, brandName, status, companyId, log, papercli
       <PixelField seed={44} crown={false} />
       {companyId ? (
         <div className="space-y-4">
-          <span className="stamp bg-white text-mint">hired</span>
+          <p className="label text-sm text-white">✓ Company hired</p>
           <p className="text-sm">Your company is live in Paperclip. The Brand CEO has its kickoff task.</p>
           <p className="label text-xs text-white/60">company id: {companyId}</p>
         </div>

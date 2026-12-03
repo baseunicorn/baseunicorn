@@ -1,7 +1,7 @@
-/** Corner-plus highlight box used in headlines: <Hl>agents</Hl>. */
+/** Corner marks for the highlight box: a tiny diamond, echoing the jaali in the background. */
 const Plus = ({ className }: { className: string }) => (
   <svg viewBox="0 0 10 10" className={`absolute h-2.5 w-2.5 ${className}`} aria-hidden="true">
-    <path d="M5 0v10M0 5h10" stroke="currentColor" strokeWidth="1.2" />
+    <path d="M5 1 9 5 5 9 1 5z" fill="currentColor" />
   </svg>
 );
 

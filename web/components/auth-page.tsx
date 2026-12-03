@@ -12,11 +12,11 @@ export function AuthPage({ mode, kit, check }: { mode: "login" | "signup"; kit?:
         hl={mode === "signup" ? "On The Board" : "Board Room"}
         sub={kit ? "Sign in to save this brand kit and hire your company." : "Your kits, your brands and every approval waiting for you."}
       />
-      <div className="wrap max-w-[440px] pb-24">
+      <div className="wrap max-w-[440px] pb-24 pt-6">
         <div className="border border-line bg-white p-6 sm:p-8 shadow-[6px_6px_0_0_#010101]">
           {check ? (
             <div className="space-y-4 text-center">
-              <span className="stamp text-mint">sent</span>
+              <p className="label text-sm text-mint">✓ Link sent</p>
               <p className="text-sm">Check your inbox for a sign-in link.</p>
             </div>
           ) : authEnabled() ? (

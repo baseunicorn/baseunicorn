@@ -1,0 +1,32 @@
+name: Bug report
+description: Something in the web app, an MCP server, the company package or the Docker setup is broken
+labels: [bug]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [web app, brand kit, company package (agents/skills), pack rules, MCP server, Docker / install, docs]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead.
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. …\n2. …\n3. …"
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      placeholder: v0.1.0 or a commit SHA
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Node version, Docker or pnpm dev, Paperclip version. Remove any keys or personal data from logs.

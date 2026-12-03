@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@/components/analytics";
-import { CursorFX } from "@/components/cursor-fx";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -24,7 +23,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${mono.variable} ${body.variable}`}>
       <body className="min-h-dvh flex flex-col">
         <Analytics />
-        <CursorFX />
         {children}
       </body>
     </html>

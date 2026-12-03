@@ -11,6 +11,38 @@ Mogul OS is the open-source operating system a consumer brand runs on. Every dep
 - **Free brand kit** at the front door: names with trademark + domain checks, positioning, spec, cost-to-MRP by channel, cited compliance checklist, suppliers, channel plan, 30-day launch plan
 - MIT licensed. Hosted plans coming for people who'd rather not run servers.
 
+**Try the free brand kit, or join the hosted waitlist:** https://mogulos.vercel.app
+
+<!-- DEMO GIF: replace with docs/assets/demo.gif once the D8 dogfood run is recorded -->
+> 🎬 *Demo GIF coming with v0.1.0: idea → brand kit → hire the company → first approval.*
+
+## Architecture: core + packs
+
+```
+            ┌─────────────── You (the board) ───────────────┐
+            │   approve spend, messages, publishing, filing  │
+            └──────────────────────┬─────────────────────────┘
+                                   │ Paperclip approvals / web inbox
+┌──────────────────────────────────▼──────────────────────────────────┐
+│ CORE (country-neutral)  company/                                     │
+│ 12 teams · 34 agents · 106 skills, running on Paperclip              │
+│ MCP: compliance-engine · supplier-graph · brand-graph                │
+└──────────────────────────────────┬──────────────────────────────────┘
+                                   │ loads rules + references for your market
+┌──────────────────────────────────▼──────────────────────────────────┐
+│ PACKS  company/packs/<country>-<category>/                            │
+│ cited rules (source URL + as-of date) · references · local skills    │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+The core never hard-codes a country. Everything specific to a market (tax, labelling law, payment habits, channels) lives in a pack.
+
+| Pack | Scope | Status |
+|---|---|---|
+| [`global-packaged-goods`](company/packs/global-packaged-goods) | Baseline for any packaged consumer product: label elements, claims hygiene, marketplace basics. Always loaded | v0.1 |
+| [`in-food-supplements`](company/packs/in-food-supplements) | 🇮🇳 Food and health supplements: FSSAI, Legal Metrology, EPR, trademarks, GST, COD/RTO, quick commerce | v0.1 |
+| *Your country × category* | [Request a pack](../../issues/new?template=pack_request.yml) or build one ([`docs/PACKS_SPEC.md`](docs/PACKS_SPEC.md)) | — |
+
 ## 60-second quickstart (hire the company)
 
 ```bash
@@ -65,14 +97,20 @@ With a database: set `DATABASE_URL` and `AUTH_SECRET` in `web/.env.local`, then 
 Third-party servers (Razorpay, Google Ads, Shopify, Meta, Shiprocket): see [`docs/MCP_SETUP.md`](docs/MCP_SETUP.md).
 
 ## Contribute
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first. Issues labelled [`good first issue`](../../issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are a good place to start.
 - **Add a pack** for your country × category (`/new-pack` in Claude Code, spec in [`docs/PACKS_SPEC.md`](docs/PACKS_SPEC.md)). At least 10 rules, every one with a source and as-of date, reviewed by someone from that market.
 - **Sharpen a skill** with real operator experience. Numbers beat adjectives.
 - **Add a verified supplier** to `mcp/supplier-graph/seed/suppliers.csv` (licence numbers we can check).
 
 ## Licence
-Code: MIT. Playbook content: CC BY-SA 4.0. Third-party tools keep their own licences ([`docs/LICENSING.md`](docs/LICENSING.md)).
+| What | Licence |
+|---|---|
+| Code, the Paperclip company package (agents, skills, teams), MCP servers, web app | [MIT](LICENSE) |
+| Playbook prose and pack reference guides (`company/packs/*/references/`) | [CC BY-SA 4.0](LICENSE-CONTENT.md) |
+| Third-party tools | Their own licences ([`docs/LICENSING.md`](docs/LICENSING.md)) |
 
-*Not legal, tax or regulatory advice. Agents prepare the work; humans decide.*
+## Compliance disclaimer
+MogulOS is **not legal, tax or regulatory advice**. Every rule in a pack cites a source URL and an as-of date; rules marked `unverified` are labelled "check with an expert" and never block. Regulations change: check the primary source and a qualified professional before you print a label, make a claim or file anything. Agents prepare the work; humans decide.
 
 ---
 Built in Bangalore by Varun S Rao, from running a real supplements brand end to end.
