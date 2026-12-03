@@ -1,8 +1,10 @@
 # BaseUnicorn: product blueprint (v0.1, 2 Dec 2026)
 
+> **Superseded (3 Dec 2026).** Historical v0.1 document. `docs/ARCHITECTURE.md` is the source of truth; where this disagrees, ARCHITECTURE wins.
+
 **BaseUnicorn is the open-source operating system a consumer brand runs on. Every department of a brand is an AI agent team, the founder approves and decides, and the rest runs itself. It works for any product, in any country.**
 
-Built on Paperclip (MIT). Hosted plans are for people who want to use it as-is. Varun's job is to create the content and market it.
+Built on our own open-source agent engine (MIT). Hosted plans are for people who want to use it as-is. Varun's job is to create the content and market it.
 
 ---
 
@@ -65,7 +67,7 @@ Each department becomes one team in BaseUnicorn. ✅ means an open-source tool o
 - Bookkeeping, invoicing, tax (GST/VAT/US sales tax), e-invoices and e-way bills, payout and COD reconciliation, supplier payables, unit economics and P&L, cash flow, financing, investor updates. ✅ ERPNext + India Compliance (both GPL, run as a separate service); 🔨 reconciliation agent and P&L skills
 
 ### K. People & operations
-- Hiring freelancers and agencies, SOPs/wiki, tasks and projects, approvals, meetings, vendor management. ✅ Paperclip provides tasks, org chart, approvals and budgets; ✅ Cal.com (MIT) for meetings
+- Hiring freelancers and agencies, SOPs/wiki, tasks and projects, approvals, meetings, vendor management. ✅ the engine provides tasks, org chart, approvals and budgets; ✅ Cal.com (MIT) for meetings
 
 ### L. Data & analytics
 - Dashboards, attribution, cohorts/LTV, forecasting, morning brief. ✅ PostHog (MIT core), Metabase (AGPL); 🔨 brand-graph daily brief
@@ -76,7 +78,7 @@ Each department becomes one team in BaseUnicorn. ✅ means an open-source tool o
 
 1. **Start.** Two ways in: "I have an idea" or "I have a brand" (paste a store or Amazon link, or upload a label photo). Pick a country and a category.
 2. **Shape (10 minutes, free).** Get a brand kit: name and trademark check, positioning, label compliance check, cost-to-MRP, manufacturer shortlist, store preview. **This is the moment that earns the signup.**
-3. **Hire your company.** One click creates the brand as a Paperclip company: CEO agent, departments A–L as teams, budgets, and the founder as the board.
+3. **Hire your company.** One click creates the brand's agent team: CEO agent, departments A–L as teams, budgets, and the founder as the board.
 4. **Make.** RFQs go out, quotes come back, samples are tracked, licences and labels are prepared. The founder approves at each gate.
 5. **Launch.** Store, marketplaces, payments, shipping, ads and WhatsApp flows go live. Approval inbox for spend and claims.
 6. **Run (daily autopilot).** Morning brief, then agents handle tickets, NDR calls, reconciliations, reorders, creatives and reports. Humans handle relationships, signatures and judgement calls.
@@ -86,21 +88,18 @@ Each department becomes one team in BaseUnicorn. ✅ means an open-source tool o
 
 ## 4. Architecture
 
-- **Engine:** Paperclip (MIT), verified 2 Dec 2026:
-  - The published npm package ran.
-  - A custom brand company package (agentcompanies/v1 markdown) imported and created a company with its agents and a skill.
-  - Agents run on Claude Code (claude-local adapter); other adapters exist: Codex, Gemini, Cursor, OpenClaw and others.
+- **Engine:** our own agent loop, approvals and Postgres queue (ARCHITECTURE §6).
 - **BaseUnicorn package** (MIT, markdown):
-  - 12 teams, about 30 agents, about 100 skills, a country × category pack folder, and a .paperclip.yaml listing required secrets.
+  - 12 teams, about 30 agents, about 100 skills, a country × category pack folder.
 - **MCP layer:**
   - Existing servers we connect: Shopify, Razorpay, Google Ads, Meta Ads, Shiprocket, Activepieces.
   - New servers we write: Supplier Graph, Compliance Engine and Brand Graph.
 - **Systems of record:** optional, self-hostable, installed per brand through Docker Compose profiles (ERPNext, Twenty, Chatwoot, listmonk, Postiz, PostHog, Penpot, Documenso).
-- **Front door:** our own Next.js app (landing page, onboarding, brand kit, simplified approval inbox). It calls the Paperclip API, because Paperclip's own UI is aimed at technical users.
+- **Front door:** our own Next.js app (landing page, onboarding, brand kit, simplified approval inbox). It is also the cockpit for running the brand.
 
 ### Licence rules (verified against each repo's LICENSE file)
 - **Embed or fork freely:**
-  - MIT: Paperclip, Medusa, Cal.com, InvenTree, Razorpay MCP, marketingskills, agency-agents, Claude Agent SDK
+  - MIT: Medusa, Cal.com, InvenTree, Razorpay MCP, marketingskills, agency-agents, Claude Agent SDK
   - BSD-3: Saleor
   - Apache-2.0: Google Ads MCP
   - MPL-2.0: Penpot
@@ -117,12 +116,11 @@ Each department becomes one team in BaseUnicorn. ✅ means an open-source tool o
 3. Write 15 hero skills from Varun's ops playbook: RFQ, cost-to-MRP, label check, NDR/RTO, quick-commerce onboarding, reorder planning, P&L.
 4. Write one pack: *Food & Supplements × India*. Add a general pack covering labelling, tax and EPR basics.
 5. Wire up the MCPs: Shopify, Razorpay, Google Ads, Meta Ads.
-6. Test end to end: run `paperclipai company import`, then one real SKU.
+6. Test end to end with one real SKU.
 
 **Day 2 — the front door and the launch**
-1. Build the Next.js landing page and signup, with the two entry paths, the brand-kit flow (calling Claude, then creating the Paperclip company through its API) and a pricing page.
-2. Write a one-command install: Docker Compose with Paperclip and BaseUnicorn.
-3. Submit a PR to paperclipai/companies adding "BaseUnicorn — Consumer Brand Company". It's the first commerce company in their catalog, which gives free distribution.
-4. Launch content: demo video, README, X/LinkedIn thread, Product Hunt draft.
+1. Build the Next.js landing page and signup, with the two entry paths, the brand-kit flow (calling Claude, then creating the brand) and a pricing page.
+2. Write a one-command install: Docker Compose with Postgres and BaseUnicorn.
+3. Launch content: demo video, README, X/LinkedIn thread, Product Hunt draft.
 
 **Weeks 2–4:** Supplier Graph v1, more packs (Beauty × India; Supplements × US), a systems-of-record bundle, the hosted cloud tier.

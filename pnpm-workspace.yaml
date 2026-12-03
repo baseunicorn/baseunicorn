@@ -1,6 +1,6 @@
 packages:
-  - web
-  - mcp/*
+  - apps/*
+  - packages/*
 onlyBuiltDependencies:
   - "@prisma/client"
   - "@prisma/engines"

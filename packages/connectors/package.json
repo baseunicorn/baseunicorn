@@ -1,0 +1,15 @@
+{
+  "name": "@baseunicorn/connectors",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "exports": { ".": "./src/index.ts", "./*": "./src/*.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": { "@baseunicorn/core": "workspace:*" },
+  "devDependencies": { "@types/node": "^22", "typescript": "^5", "vitest": "^5.1.2" }
+}

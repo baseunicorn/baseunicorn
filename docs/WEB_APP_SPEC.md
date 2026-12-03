@@ -1,6 +1,8 @@
-# Web app spec (web/)
+# Web app spec (apps/web/)
 
-Stack: Next.js (App Router) · TypeScript · Tailwind · Prisma (**`db push` only**) · Zod · BullMQ + Redis for kit generation jobs · Auth.js (email magic link and Google) · Anthropic SDK (Haiku for extraction, Sonnet for reasoning).
+> **Superseded (3 Dec 2026).** Historical v0.1 document. `docs/ARCHITECTURE.md` is the source of truth; where this disagrees, ARCHITECTURE wins.
+
+Stack: Next.js (App Router) · TypeScript · Tailwind · Prisma (**`db push` only**) · Zod · Auth.js (email magic link and Google) · Anthropic SDK (Haiku for extraction, Sonnet for reasoning).
 
 ## Routes
 | Route | Purpose |
@@ -12,7 +14,7 @@ Stack: Next.js (App Router) · TypeScript · Tailwind · Prisma (**`db push` onl
 | `/kit/[id]` | Brand kit page (streams sections as they generate). Share link. Download as MD or PDF. CTA "Hire your company" |
 | `/signup`, `/login` | Auth. The kit is created anonymously and claimed on signup |
 | `/app` | My brands: list of kits and companies, status, open approvals |
-| `/app/brand/[id]` | Brand overview: kit, Paperclip company link, approvals inbox (mirrors Paperclip), morning brief |
+| `/app/brand/[id]` | Brand overview: kit, approvals inbox, morning brief (see ARCHITECTURE §11 for the v1 cockpit) |
 | `/pricing` | 4 plans with INR and USD toggle. v0.1 has a waitlist checkout only |
 | `/oss` | Self-host instructions, GitHub link, contribute a pack |
 
@@ -30,23 +32,12 @@ Stack: Next.js (App Router) · TypeScript · Tailwind · Prisma (**`db push` onl
 
 Target: under 90 s end to end, under ₹15 in model cost per kit.
 
-## Prisma schema (starting point)
-```prisma
-model User { id String @id @default(cuid()) email String @unique name String? createdAt DateTime @default(now()) kits Kit[] brands Brand[] plan String @default("free") }
-model Kit  { id String @id @default(cuid()) userId String? user User? @relation(fields:[userId], references:[id]) path String /* idea|brand */ country String category String input Json sections Json status String @default("queued") shareSlug String @unique createdAt DateTime @default(now()) brand Brand? }
-model Brand { id String @id @default(cuid()) userId String user User @relation(fields:[userId], references:[id]) kitId String? @unique kit Kit? @relation(fields:[kitId], references:[id]) name String country String category String currency String paperclipCompanyId String? status String @default("shaping") createdAt DateTime @default(now()) approvals Approval[] }
-model Approval { id String @id @default(cuid()) brandId String brand Brand @relation(fields:[brandId], references:[id]) paperclipRef String? title String detail Json status String @default("pending") decidedAt DateTime? }
-model Waitlist { id String @id @default(cuid()) email String plan String currency String createdAt DateTime @default(now()) }
-```
-Write the shared Zod schemas in `web/lib/schemas.ts` (KitInput, KitSection, LabelJson) and reuse them in the MCP servers through `mcp/shared`.
+## Prisma schema
+The one schema lives in `packages/core/prisma/schema.prisma` (ARCHITECTURE §8).
+Shared Zod schemas live in `packages/core/src/schemas.ts` (KitInput, KitSection, LabelJson) and are used by the web app and the MCP server.
 
-## Paperclip integration
-- Env: `PAPERCLIP_API_BASE`, `PAPERCLIP_API_KEY`
-- "Hire your company":
-  1. Call the import endpoint (or run the CLI in a worker): `paperclipai company import <repo>/company --target new --new-company-name "<brand>" --yes --api-base $PAPERCLIP_API_BASE`.
-  2. Store the returned company ID.
-  3. Create the kickoff task for `brand-ceo`.
-- Approvals inbox: poll the Paperclip approvals API every 30 s (webhooks later).
+## Hire your company
+Superseded by the engine (ARCHITECTURE §6) and the hire flow in BUILD_PLAN Phases 2 and 5.
 
 ## Analytics
 Track these events: `kit_started`, `kit_completed`, `signup`, `hire_company`, `approval_decided`, `pricing_view`, `waitlist_join`. Use PostHog cloud for v0.1.

@@ -1,9 +1,11 @@
 # MCP servers
 
-Every server is TypeScript and uses `@modelcontextprotocol/sdk`, with stdio and Streamable HTTP transports and Zod input schemas. Shared Zod types live in `mcp/shared/`.
+> **Superseded (4 Dec 2026).** The three servers below are now core tools in `packages/core/src/tools` (brand from the run context, not arguments), exported by one server in `packages/mcp`. `create_brand`, `create_rfq` and `add_supplier` were dropped: brands are created by the app, `draft_rfq` logs the RFQ, and community suppliers come in by pull request. Tool behaviour otherwise matches this spec.
+
+Every server is TypeScript and uses `@modelcontextprotocol/sdk`, with stdio and Streamable HTTP transports and Zod input schemas. Shared Zod types live in `packages/core/src/schemas.ts`; the servers live in `packages/mcp`.
 
 ## 1. brand-graph (P1, but the web app needs the schema on day 2)
-The store of brand facts that every agent reads and writes. Prisma (`db push`): SQLite in dev, Postgres in prod.
+The store of brand facts that every agent reads and writes. Prisma (`db push`): the one Postgres schema in `packages/core`.
 
 | Tool | Input | Output |
 |---|---|---|
@@ -41,7 +43,7 @@ Implementation: the deterministic part evaluates `check` field-presence expressi
 | `draft_rfq` | sku_id, supplier_ids[] | RFQ messages, sent only after approval |
 | `add_supplier` | supplier | adds to the seed directory (community) |
 
-Seed data: `mcp/supplier-graph/seed/suppliers.csv` (Varun's vetted list, then community additions). IndiaMART and TradeIndia appear only as `discovery_links`, never scraped.
+Seed data: `packages/core/data/suppliers.csv` (Varun's vetted list, then community additions). IndiaMART and TradeIndia appear only as `discovery_links`, never scraped.
 
 ## 4. Existing MCP servers we connect
 | Server | Source | Licence | Used by |
@@ -53,4 +55,4 @@ Seed data: `mcp/supplier-graph/seed/suppliers.csv` (Varun's vetted list, then co
 | Shiprocket MCP | Shiprocket | vendor | logistics-coordinator |
 | Activepieces | github.com/activepieces/activepieces | MIT core | glue (Sheets, Gmail, WhatsApp BSPs) |
 
-Configuration lives in `deploy/mcp.json` and in the Paperclip agent adapter config.
+Configuration lives in `deploy/mcp.json`. Phase 1 replaces these servers with one `packages/mcp` server exporting the core tools.

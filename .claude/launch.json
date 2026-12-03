@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "web", "runtimeExecutable": "node", "runtimeArgs": ["web/node_modules/next/dist/bin/next", "dev", "web", "--port", "3000"], "port": 3000 }
+    { "name": "web", "runtimeExecutable": "node", "runtimeArgs": ["apps/web/node_modules/next/dist/bin/next", "dev", "apps/web", "--port", "3000"], "port": 3000 },
+    { "name": "web-standalone", "runtimeExecutable": "sh", "runtimeArgs": ["-c", "PORT=3007 HOSTNAME=127.0.0.1 DATABASE_URL=postgresql://varunrao@localhost:5432/baseunicorn_v1_dev AUTH_SECRET=local-dev AUTH_ALLOW_PREVIEW_LOGIN=true node apps/web/.next/standalone/apps/web/server.js"], "port": 3007 }
   ]
 }
