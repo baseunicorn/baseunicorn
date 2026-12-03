@@ -144,10 +144,10 @@ export function BrandForm() {
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           {([
             ["monthlyOrders", "Orders / month", ""],
-            ["codShare", "COD share", "%"],
-            ["rtoRate", "RTO rate", "%"],
-            ["adSpendShare", "Ads as % of revenue", "%"],
-            ["repeatRate", "90-day repeat", "%"],
+            ["codShare", "Cash-on-delivery orders", "%"],
+            ["rtoRate", "COD orders returned", "%"],
+            ["adSpendShare", "Ad spend, % of sales", "%"],
+            ["repeatRate", "Buy again within 90 days", "%"],
           ] as const).map(([k, l, suffix]) => (
             <div key={k}>
               <label className="text-xs text-muted block mb-1" htmlFor={k}>{l}</label>

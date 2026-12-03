@@ -21,9 +21,9 @@ export function Logo({ className = "" }: { className?: string }) {
 /** Big footer wordmark. */
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-4 sm:gap-7 ${className}`}>
-      <LogoMark className="h-14 w-14 sm:h-[104px] sm:w-[104px]" />
-      <span className="display text-[3.5rem] sm:text-[6.5rem] tracking-[-0.04em] leading-none">baseunicorn</span>
+    <span className={`inline-flex items-center gap-3 sm:gap-5 lg:gap-7 ${className}`}>
+      <LogoMark className="h-10 w-10 md:h-16 md:w-16 lg:h-[104px] lg:w-[104px]" />
+      <span className="display text-[2.25rem] sm:text-[3.5rem] md:text-[4.5rem] lg:text-[6.5rem] tracking-[-0.04em] leading-none">baseunicorn</span>
     </span>
   );
 }

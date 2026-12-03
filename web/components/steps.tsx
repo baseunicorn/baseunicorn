@@ -27,7 +27,7 @@ function Box({ children }: { children: React.ReactNode }) {
 }
 
 function KitIllustration({ on }: { on: boolean }) {
-  const items = ["Names", "Cost-to-MRP", "Compliance", "Suppliers", "Launch plan"];
+  const items = ["Names", "Money", "Label rules", "Factories", "Launch plan"];
   return (
     <div className="relative w-[250px] bg-white px-4 py-3 text-ink">
       <p className="text-sm text-ink/60">Brand kit · protein coffee</p>

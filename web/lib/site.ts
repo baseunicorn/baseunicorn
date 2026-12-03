@@ -3,9 +3,9 @@ import company from "./generated/company.json";
 
 export const SITE = {
   name: "BaseUnicorn",
-  tagline: "You be the mogul. We'll run the rest.",
+  tagline: "Launch your consumer brand without hiring a team.",
   description:
-    "The open-source operating system a consumer brand runs on. Every department is an AI agent team — you approve, they execute. Any product, any country.",
+    "Tell us your product idea. An AI team names it, prices it, checks the label rules, finds manufacturers and plans your launch. You approve every rupee. Free to start.",
   repo: REPO,
   repoUrl: REPO_URL,
   url: process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),

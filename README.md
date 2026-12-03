@@ -1,6 +1,6 @@
 # BaseUnicorn
 
-**You be the mogul. We'll run the rest.**
+**Launch your consumer brand, no team needed.**
 
 BaseUnicorn is the open-source operating system a consumer brand runs on. Every department — strategy, product, sourcing, regulatory, brand, commerce, growth, customer experience, fulfilment, finance and data — is a team of AI agents. You sit on the board and approve the decisions. The agents do the work. It works for any product, in any country.
 
