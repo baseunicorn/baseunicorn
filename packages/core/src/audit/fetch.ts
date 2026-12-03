@@ -1,6 +1,6 @@
 /**
  * Reads a public store politely (CLAUDE.md rule 11): marketplaces are never fetched, robots.txt is obeyed for every
- * path, we identify ourselves, and we make at most three requests (robots.txt, /products.json, the home page).
+ * path, we identify ourselves, and we make at most five requests (robots.txt, /products.json, the home page and, on Shopify, the two standard policy pages).
  */
 import { REPO_URL } from "../repo";
 import type { HomeSignals, Snapshot, SnapshotProduct } from "./schemas";
@@ -64,6 +64,9 @@ export function robotsAllows(robots: string, path: string): boolean {
   return best ? best.allow : true;
 }
 
+export const decodeEntities = (s: string) =>
+  s.replace(/&amp;/g, "&").replace(/&#39;|&rsquo;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+
 export const stripHtml = (html: string) =>
   html
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
@@ -117,8 +120,13 @@ export function parseHome(html: string): HomeSignals {
   const meta = (p: string) => html.match(new RegExp(`<meta[^>]+(?:property|name)=["']${p}["'][^>]*content=["']([^"']*)`, "i"))?.[1] ?? html.match(new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]+(?:property|name)=["']${p}["']`, "i"))?.[1] ?? "";
   const text = stripHtml(html).toLowerCase();
   const reviews = html.match(/(judge\.me|judgeme|yotpo|loox|stamped\.io|okendo|reviews\.io|trustpilot|junip|fera\.ai|ali-reviews|growave)/i)?.[1] ?? null;
+  const links = html.match(/<a\s[^>]*href=/gi)?.length ?? 0;
+  const appPixels = html.match(/webPixelsConfigList:\s*\[([\s\S]{0,20000}?)\]\s*,/)?.[1].match(/"type":"APP"/g)?.length ?? 0;
   return {
-    title: (html.match(/<title[^>]*>([^<]*)/i)?.[1] ?? "").trim(),
+    title: decodeEntities((html.match(/<title[^>]*>([^<]*)/i)?.[1] ?? "").trim()),
+    siteName: decodeEntities(meta("og:site_name").trim()),
+    linksReadable: links >= 15,
+    appPixels,
     metaDescription: meta("description").trim(),
     ogImage: Boolean(meta("og:image")),
     shopify: has(html, /cdn\.shopify\.com|Shopify\.theme|myshopify\.com/i),
@@ -150,7 +158,7 @@ async function get(fetcher: Fetcher, url: string, ms: number): Promise<Response 
   }
 }
 
-const MAX_HTML = 600_000;
+const MAX_HTML = 900_000;
 
 /** Fetch the public snapshot of a store. Never throws for network problems: they become notes. */
 export async function fetchSnapshot(rawUrl: string, fetcher: Fetcher = fetch): Promise<Snapshot> {
@@ -178,8 +186,19 @@ export async function fetchSnapshot(rawUrl: string, fetcher: Fetcher = fetch): P
   else if (allowed(homePath)) notes.push(`The page didn't load${homeRes ? ` (status ${homeRes.status})` : ""}.`);
 
   if (!products.length && !home) throw new AuditUrlError("We couldn't read anything from that store. Check the address, or try your Shopify store's .myshopify.com address.");
-  const storeName = home?.title.split(/[|–—-]/)[0].trim() || url.hostname.replace(/^www\./, "");
-  return { platform: products.length || home?.shopify ? "shopify" : "website", url: origin, storeName, products, truncated: products.length >= 250, home, notes };
+
+  // Shopify serves its legal pages at fixed paths: check them directly instead of guessing from the page's links.
+  const shopify = products.length > 0 || Boolean(home?.shopify);
+  if (shopify && home) {
+    const policy = async (path: string) => (allowed(path) ? ((await get(fetcher, `${origin}${path}`, 6000))?.status === 200 ? true : null) : null);
+    const [refund, shipping] = await Promise.all([policy("/policies/refund-policy"), policy("/policies/shipping-policy")]);
+    if (refund) home.returnsPolicy = true;
+    if (shipping) home.shippingPolicy = true;
+  }
+  if (home && !home.linksReadable) notes.push("This page builds its menus with JavaScript, so link-based checks (tracking, WhatsApp, signup form) were skipped rather than guessed.");
+  if (home && home.appPixels && !(home.pixels.meta && home.pixels.google)) notes.push(`The store loads ${home.appPixels} tracking pixel${home.appPixels === 1 ? "" : "s"} through Shopify apps; we can't see which networks, so pixel checks were skipped.`);
+  const storeName = home?.siteName || home?.title.split(/[|–—:-]/)[0].trim() || url.hostname.replace(/^www\./, "");
+  return { platform: shopify ? "shopify" : "website", url: origin, storeName, products, truncated: products.length >= 250, home, notes };
 }
 
 /** Pasted Amazon listing → snapshot. No network. */

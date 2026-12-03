@@ -167,10 +167,11 @@ function complianceRules(s: Snapshot, country: string, category: string): { draf
     .map(([id, t]) => ({
       id: `label-${id}`,
       area: "compliance",
-      // Unverified rules never block on their own (DECISIONS); a disease claim is high everywhere.
-      severity: id.includes("NUTRA-002") || (t.severity === "blocker" && t.verified) ? "high" : t.severity === "minor" ? "low" : "medium",
+      // Read from description text only (themes often show maker details in tabs we can't see), so at most medium;
+      // a disease claim found in the text is high everywhere.
+      severity: id.includes("NUTRA-002") ? "high" : t.severity === "minor" ? "low" : "medium",
       title: `${t.title} (${id})`,
-      evidence: `${t.count} of ${sample.length} product pages: ${t.evidence}${t.verified ? "" : " This rule is unverified in our pack: confirm it with a regulatory consultant."}`,
+      evidence: `${t.count} of ${sample.length} product descriptions: ${t.evidence.replace(/^Missing or invalid:/, "Not found in the description text:")}${t.verified ? "" : " This rule is unverified in our pack: confirm it with a regulatory consultant."}`,
       fix: `${t.fix}${t.source ? ` Source: ${t.source}` : ""}`,
     }));
   return {
@@ -189,11 +190,12 @@ function returnsRules(s: Snapshot, country: string, category: string): Draft[] {
   const h = s.home;
   if (!h) return [];
   const out: Draft[] = [];
-  if (!h.returnsPolicy) out.push({ id: "returns-policy", area: "returns", severity: "high", title: "No returns policy linked", evidence: "We found no returns or refund policy link on the page.", fix: "Publish a short, clear returns policy and link it in the footer and on product pages. Unclear policies raise disputes and chargebacks." });
-  if (!h.shippingPolicy) out.push({ id: "shipping-policy", area: "returns", severity: "medium", title: "No shipping policy linked", evidence: "No shipping or delivery policy link found.", fix: "State delivery times by region and shipping charges. \"Where is my order?\" is the top support ticket for young brands." });
+  const sizeText = h.sizeChart || s.products.some((p) => /size (chart|guide)/i.test(p.text));
+  if (!h.returnsPolicy && (h.linksReadable || h.shopify)) out.push({ id: "returns-policy", area: "returns", severity: "high", title: "No returns policy found", evidence: h.shopify ? "No refund policy at Shopify's standard /policies/refund-policy page, and no returns link on the home page." : "We found no returns or refund policy link on the page.", fix: "Publish a short, clear returns policy and link it in the footer and on product pages. Unclear policies raise disputes and chargebacks." });
+  if (!h.shippingPolicy && (h.linksReadable || h.shopify)) out.push({ id: "shipping-policy", area: "returns", severity: "medium", title: "No shipping policy linked", evidence: "No shipping or delivery policy link found.", fix: "State delivery times by region and shipping charges. \"Where is my order?\" is the top support ticket for young brands." });
   if (country === "IN" && h.cod && !h.prepaidNudge) out.push({ id: "cod-rto", area: "returns", severity: "medium", title: "Cash on delivery with no prepaid nudge", evidence: "COD is offered but we found no prepaid discount or offer. COD orders in India are commonly returned-to-origin at 20-30%.", fix: "Offer 5-10% off or free shipping on prepaid, confirm COD orders by WhatsApp/IVR before dispatch, and block repeat-RTO pincodes." });
-  if (["fashion", "footwear-accessories", "sports-fitness"].includes(category) && !h.sizeChart) out.push({ id: "size-chart", area: "returns", severity: "high", title: "No size guide found", evidence: "Wrong size is the most common reason for apparel and footwear returns.", fix: "Add a size chart with body measurements (cm and inches) and a \"fits like\" note on every product." });
-  if (!h.tracking) out.push({ id: "tracking", area: "returns", severity: "low", title: "No order-tracking page", evidence: "No \"track your order\" link found.", fix: "Add a tracking page and send tracking links by WhatsApp/SMS/email at dispatch." });
+  if (["fashion", "footwear-accessories", "sports-fitness"].includes(category) && !sizeText && h.linksReadable) out.push({ id: "size-chart", area: "returns", severity: "high", title: "No size guide found", evidence: "Wrong size is the most common reason for apparel and footwear returns.", fix: "Add a size chart with body measurements (cm and inches) and a \"fits like\" note on every product." });
+  if (!h.tracking && h.linksReadable) out.push({ id: "tracking", area: "returns", severity: "low", title: "No order-tracking page", evidence: "No \"track your order\" link found.", fix: "Add a tracking page and send tracking links by WhatsApp/SMS/email at dispatch." });
   return out;
 }
 
@@ -202,11 +204,12 @@ function growthRules(s: Snapshot, country: string): Draft[] {
   const h = s.home;
   const out: Draft[] = [];
   if (h) {
-    if (!h.pixels.meta) out.push({ id: "meta-pixel", area: "growth", severity: "high", title: "No Meta pixel", evidence: "We found no Facebook/Instagram pixel on the page.", fix: "Install the Meta pixel and the Conversions API (Shopify's Facebook channel does both) before running any Instagram ads." });
-    if (!h.pixels.google) out.push({ id: "google-tag", area: "growth", severity: "medium", title: "No Google Analytics or Tag Manager", evidence: "No Google tag found.", fix: "Install GA4 (via Shopify's Google channel) so you can see which channels actually sell." });
+    const pixelsKnown = h.appPixels === 0;
+    if (!h.pixels.meta && pixelsKnown) out.push({ id: "meta-pixel", area: "growth", severity: "high", title: "No Meta pixel", evidence: "We found no Facebook/Instagram pixel on the page.", fix: "Install the Meta pixel and the Conversions API (Shopify's Facebook channel does both) before running any Instagram ads." });
+    if (!h.pixels.google && pixelsKnown) out.push({ id: "google-tag", area: "growth", severity: "medium", title: "No Google Analytics or Tag Manager", evidence: "No Google tag found.", fix: "Install GA4 (via Shopify's Google channel) so you can see which channels actually sell." });
     if (!h.reviewsApp) out.push({ id: "reviews", area: "growth", severity: "high", title: "No product reviews", evidence: "No reviews app found on the page.", fix: "Add a reviews app (Judge.me has a free plan) and request a review 7-10 days after delivery." });
-    if (!h.emailCapture) out.push({ id: "email-capture", area: "growth", severity: "medium", title: "No email or SMS capture", evidence: "No signup form found.", fix: "Add a signup with a first-order offer and a 3-email welcome flow. Owned lists are the cheapest repeat sales." });
-    if (country === "IN" && !h.whatsapp) out.push({ id: "whatsapp", area: "growth", severity: "low", title: "No WhatsApp contact", evidence: "Indian shoppers expect to ask questions on WhatsApp.", fix: "Add a WhatsApp chat button and use it for COD confirmation and order updates." });
+    if (!h.emailCapture && h.linksReadable) out.push({ id: "email-capture", area: "growth", severity: "medium", title: "No email or SMS capture", evidence: "No signup form found.", fix: "Add a signup with a first-order offer and a 3-email welcome flow. Owned lists are the cheapest repeat sales." });
+    if (country === "IN" && !h.whatsapp && h.linksReadable) out.push({ id: "whatsapp", area: "growth", severity: "low", title: "No WhatsApp contact", evidence: "Indian shoppers expect to ask questions on WhatsApp.", fix: "Add a WhatsApp chat button and use it for COD confirmation and order updates." });
   }
   if (s.platform !== "amazon" && s.products.length && s.products.length < T.smallCatalog && !s.products.some((p) => /\b(combo|bundle|pack of|kit|set of)\b/i.test(p.title)))
     out.push({ id: "bundles", area: "growth", severity: "medium", title: "No bundles or multipacks", evidence: `${s.products.length} products and none sold as a bundle.`, fix: "Add a 2-pack or starter kit priced near your free-shipping threshold. It lifts order value without more ad spend." });

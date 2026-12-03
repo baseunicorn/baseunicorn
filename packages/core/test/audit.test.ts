@@ -53,10 +53,28 @@ describe("polite fetching (CLAUDE.md rule 11)", () => {
     expect(seen.some((u) => u.includes("products.json"))).toBe(false);
     expect(r.output.notes.join(" ")).toMatch(/robots\.txt/);
   });
-  it("makes at most three requests", async () => {
+  it("makes at most five requests, including Shopify's standard policy pages", async () => {
     const { fetcher, seen } = store();
-    await runAudit({ url: "https://brewfuel.in", country: "IN", category: "supplements" }, { fetcher, call: null });
-    expect(seen.length).toBeLessThanOrEqual(3);
+    const r = await runAudit({ url: "https://brewfuel.in", country: "IN", category: "supplements" }, { fetcher, call: null });
+    expect(seen.length).toBeLessThanOrEqual(5);
+    expect(seen.some((u) => u.endsWith("/policies/refund-policy"))).toBe(true);
+    expect(r.output.store.name).toBe("Brewfuel & Co");
+  });
+  it("a refund policy page found at Shopify's standard path clears the returns finding", async () => {
+    const { fetcher } = store();
+    const withPolicy: Fetcher = async (url, init) => (url.endsWith("/policies/refund-policy") ? new Response("<h1>Refund policy</h1>", { status: 200 }) : fetcher(url, init));
+    const r = await runAudit({ url: "https://brewfuel.in", country: "IN", category: "supplements" }, { fetcher: withPolicy, call: null });
+    expect(r.output.findings.some((f) => f.id === "returns-policy")).toBe(false);
+  });
+  it("skips link and pixel checks it can't judge on JavaScript-rendered pages", async () => {
+    const js = '<html><head><title>Shop</title><script>window.Shopify={};Shopify.theme={};webPixelsConfigList: [{"id":"1","type":"APP"},{"id":"2","type":"APP"}],</script></head><body><div id="app"></div></body></html>';
+    const fetcher: Fetcher = async (url) => (new URL(url).pathname === "/" ? new Response(js, { status: 200 }) : new Response("", { status: 404 }));
+    const r = await runAudit({ url: "https://jsstore.com", country: "IN", category: "fashion" }, { fetcher, call: null });
+    const ids = r.output.findings.map((f) => f.id);
+    for (const id of ["meta-pixel", "google-tag", "email-capture", "whatsapp", "tracking", "size-chart"]) expect(ids).not.toContain(id);
+    expect(ids).toContain("returns-policy"); // Shopify store and /policies/refund-policy is 404: genuinely missing
+    expect(r.output.notes.join(" ")).toMatch(/JavaScript/);
+    expect(r.output.notes.join(" ")).toMatch(/2 tracking pixels/);
   });
 });
 
@@ -70,7 +88,7 @@ describe("parsers", () => {
   });
   it("reads home-page signals", () => {
     const h = parseHome(fx("home.html"));
-    expect(h).toMatchObject({ title: "Brewfuel | Protein Coffee", shopify: true, cod: true, prepaidNudge: false, returnsPolicy: false, shippingPolicy: true, reviewsApp: null, emailCapture: false });
+    expect(h).toMatchObject({ title: "Brewfuel | Protein Coffee", siteName: "Brewfuel & Co", linksReadable: true, appPixels: 0, shopify: true, cod: true, prepaidNudge: false, returnsPolicy: false, shippingPolicy: true, reviewsApp: null, emailCapture: false });
     expect(h.pixels).toEqual({ meta: false, google: true, tiktok: false });
   });
   it("extracts listing declarations from product text", () => {

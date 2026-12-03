@@ -615,3 +615,29 @@ model Job {
 
   @@index([status, runAt, priority])
 }
+
+// ───────────────────────── Front door: free-tool usage and cache (Phase 3, appended; see DECISIONS)
+
+/// One row per free-tool use: per-IP rate limit and cost log. The IP is stored only as a salted SHA-256 hash.
+model FreeToolUse {
+  id           String   @id @default(cuid())
+  kind         ToolKind
+  ipHash       String
+  ms           Int
+  modelCalls   Int      @default(0)
+  costMicroUsd Int      @default(0)
+  toolResultId String?
+  at           DateTime @default(now())
+
+  @@index([ipHash, kind, at])
+  @@index([kind, at])
+}
+
+/// Small shared key-value cache with expiry (RDAP answers and the IANA bootstrap, 24 h).
+model ToolCache {
+  key       String   @id
+  value     Json
+  expiresAt DateTime
+
+  @@index([expiresAt])
+}

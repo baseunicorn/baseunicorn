@@ -54,6 +54,7 @@ export function screenName(name: string, category: string): Verdict {
   if (letters.length < MIN) return { ok: false, reason: `Too short (under ${MIN} letters)` };
   if (letters.length > MAX) return { ok: false, reason: `Too long (over ${MAX} letters)` };
   if (/\d/.test(name)) return { ok: false, reason: "Contains digits" };
+  if (/(.)\1\1/i.test(name)) return { ok: false, reason: "Three of the same letter in a row" };
   if (name.trim().split(/\s+/).length > 2) return { ok: false, reason: "More than two words" };
   const banned = name.match(BANNED_RE);
   if (banned) return { ok: false, reason: `Contains "${banned[1].toLowerCase()}" (a claim word or an offensive word)` };
@@ -78,8 +79,14 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
 /** 16+ deterministic candidates: the kit's three, then coined, compound and prefixed variants of the idea's keywords. */
 export function engineCandidates(idea: string, categorySlug: string): { name: string; rationale: string }[] {
   const category = categoryBySlug(categorySlug);
-  const out = engineNames(idea, category);
   const kw = keywords(idea);
+  // Drop the kit's compounds that end in a chopped-off keyword ("RootCooki"): they read as typos.
+  // Single coined words ("Protora") are stems on purpose and stay.
+  const chopped = (n: string) => {
+    const parts = n.split(/(?=[A-Z])|\s+/).filter(Boolean);
+    return parts.length > 1 && parts.some((p) => kw.some((w) => p.length >= 3 && p.length < w.length && w.startsWith(p.toLowerCase())));
+  };
+  const out = engineNames(idea, category).filter((c) => !chopped(c.name));
   const words = kw.length ? kw.slice(0, 4) : [category.name.split(/\W/)[0].toLowerCase()];
   const seed = hash(idea + categorySlug);
   words.forEach((w, i) => {

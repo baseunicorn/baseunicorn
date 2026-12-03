@@ -46,6 +46,11 @@ export type SnapshotProduct = z.infer<typeof SnapshotProduct>;
 
 export const HomeSignals = z.object({
   title: z.string(),
+  siteName: z.string(),
+  /** False when the page renders its links with JavaScript: link-based checks are then unknown, not missing. */
+  linksReadable: z.boolean(),
+  /** Shopify app pixels (web pixels manager). We can't tell which network each one is. */
+  appPixels: z.number().int(),
   metaDescription: z.string(),
   ogImage: z.boolean(),
   shopify: z.boolean(),

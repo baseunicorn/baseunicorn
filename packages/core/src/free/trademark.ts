@@ -90,7 +90,7 @@ export function runTrademark(input: TrademarkInput): TrademarkOutput {
   const descriptive = [...new Set(norm(input.name).length ? generic.filter((w) => norm(input.name).includes(w)) : [])].map((w) => `"${w}" describes the product. Descriptive words are hard to register and easy for others to use.`);
   const risk: TrademarkOutput["risk"] = topScore >= 80 ? "high" : topScore >= 65 || descriptive.length ? "medium" : "low";
   const nextSteps = [
-    `Search each registry below for "${input.name}" in class ${classes}. Also try one-letter changes and sound-alikes.`,
+    `Search each registry for "${input.name}" in class ${classes}. Also try one-letter changes and sound-alikes.`,
     "Search the marketplaces you'll sell on (Amazon, Flipkart, Nykaa) for the name in your category.",
     risk === "low" ? "If nothing close turns up, ask a trademark attorney for a full clearance search before you print packaging." : "Something close already exists. Pick another name, or get a trademark attorney's opinion before spending on packaging.",
   ];

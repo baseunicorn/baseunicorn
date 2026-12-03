@@ -29,7 +29,7 @@ export function fallbackSummary(storeName: string, findings: AuditFinding[], sco
   if (!top.length) return { headline: `${storeName} covers the basics well`, body: `We found no major gaps in what we could read. Score ${score}/100. Connect the store to track margin, stock and returns daily.`, firstFixes: [] };
   const areas = [...new Set(top.map((f) => f.area))].join(", ");
   return {
-    headline: `${storeName}: first fix ${top[0].title.charAt(0).toLowerCase()}${top[0].title.slice(1).replace(/ \([^)]*\)$/, "")}`,
+    headline: `${storeName}: start with "${top[0].title.replace(/ \([^)]*\)$/, "")}"`,
     body: `We found ${findings.length} issue${findings.length === 1 ? "" : "s"} (${high.length} high priority), mostly in ${areas}. Score ${score}/100. Fixing the three below should move sales or margin the most.`,
     firstFixes: top.map((f) => f.fix.split(/(?<=\.)\s/)[0]),
   };
