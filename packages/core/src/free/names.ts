@@ -19,7 +19,13 @@ const BANNED = [
   // offensive or awkward
   "sex", "porn", "kill", "dead", "drug", "dope", "weed", "nazi", "anal", "butt", "damn", "hell", "shit", "fuck", "piss", "crap",
 ];
-const BANNED_RE = new RegExp(`(${BANNED.join("|")})`, "i");
+/** Word parts split on spaces and camel case: "CureVita" → cure, vita. */
+const parts = (name: string) => name.split(/[\s-]+|(?<=[a-z])(?=[A-Z])/).map((p) => p.toLowerCase().replace(/[^a-z0-9]/g, "")).filter(Boolean);
+/** Short banned words (dr, rx, iso…) must be a whole part; longer ones match at the start of a part ("Curevita"), never mid-word ("Dreamora", "Secure"). */
+export function bannedWord(name: string): string | null {
+  for (const part of parts(name)) for (const w of BANNED) if (w.length <= 3 ? part === w : part.startsWith(w)) return w;
+  return null;
+}
 
 const MIN = 4;
 const MAX = 14;
@@ -56,8 +62,8 @@ export function screenName(name: string, category: string): Verdict {
   if (/\d/.test(name)) return { ok: false, reason: "Contains digits" };
   if (/(.)\1\1/i.test(name)) return { ok: false, reason: "Three of the same letter in a row" };
   if (name.trim().split(/\s+/).length > 2) return { ok: false, reason: "More than two words" };
-  const banned = name.match(BANNED_RE);
-  if (banned) return { ok: false, reason: `Contains "${banned[1].toLowerCase()}" (a claim word or an offensive word)` };
+  const banned = bannedWord(name);
+  if (banned) return { ok: false, reason: `Contains "${banned}" (a claim word or an offensive word)` };
   const score = pronounceability(name);
   if (score < 55) return { ok: false, reason: "Hard to say out loud" };
   const near = closestBrand(name, category);
@@ -110,7 +116,7 @@ const AiNames = z.object({ names: z.array(z.object({ name: z.string(), rationale
 const SYSTEM = `You name consumer brands. Return 12 original brand names for the product.
 Rules: 4-12 letters, at most two words, easy to say in English and Hindi, no real existing brand names, no health or
 superlative claims (no cure, doctor, organic, best, pure, natural), no digits. Mix coined words, compounds and short real words.
-Each rationale is one plain sentence under 20 words.`;
+Each rationale is one plain sentence under 12 words.`;
 
 export async function runNames(input: NamesInput, call?: StructuredCall): Promise<{ output: NamesOutput; meta: Omit<ToolMeta, "ms"> }> {
   const category = categoryBySlug(input.category);

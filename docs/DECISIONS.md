@@ -51,6 +51,7 @@
 | 2026-12-04 | Phase 3 funnel: every result ends Save (email → `Lead`) → brand kit (`/start/idea`) → audit (`/audit`) → connect store. Until Phase 4 ships Shopify connect, "Connect my store" goes to `/signup?intent=connect-store` | Wired only inside Phase 3 pages; the marketing session owns the landing and shared header/footer |
 | 2026-12-04 | `components/analytics.tsx`: `TrackEvent` gains a `FunnelEvent` union (tool_run, tool_result_view, tool_saved, tool_shared, funnel_next, audit_started, audit_completed, connect_store_click). One-line change in a shared file | The task asked to use the existing `track()`; a typed union keeps event names consistent |
 | 2026-12-04 | `pnpm-lock.yaml` synced: Phase 1 removed `js-yaml` from `packages/mcp` but the lockfile kept it, so `pnpm install --frozen-lockfile` (CI) failed at v1/engine HEAD | Separate commit so it merges cleanly if Phase 2 makes the same fix |
+| 2026-12-04 | Free-tool fast tier: Haiku runs with thinking off at low effort and a 4.5 s cut-off; name rationales are kept under 12 words. Banned claim words match as whole word parts (short words like "dr") or at the start of a part (longer ones like "cure"), not mid-word | Measured live: with adaptive thinking and 20-word rationales Haiku took ~4.2 s and the old 4 s cut-off dropped every call to the engine. Thinking off + shorter output gives 3.4-4.2 s, so names stay under 5 s. Substring matching wrongly dropped "Dreamora" and "Nidravi" |
 
 ## Earlier log (pre-v1; superseded where it conflicts with the v1 decisions above)
 | Date | Decision | Why |

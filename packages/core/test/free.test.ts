@@ -106,6 +106,11 @@ describe("names", () => {
   });
   it("filters banned words, length and near-brands", () => {
     expect(screenName("CureVita", "supplements")).toMatchObject({ ok: false });
+    expect(screenName("Curevita", "supplements")).toMatchObject({ ok: false });
+    expect(screenName("Dr Bean", "supplements")).toMatchObject({ ok: false });
+    // claim words inside a longer word are fine (found live: Haiku's "Dreamora" was wrongly dropped for "dr")
+    expect(screenName("Dreamora", "supplements").ok).toBe(true);
+    expect(screenName("Nidravi", "supplements").ok).toBe(true);
     expect(screenName("Abc", "supplements")).toMatchObject({ ok: false });
     expect(screenName("Muscleblaze", "supplements")).toMatchObject({ ok: false });
     expect(screenName("Lumora", "supplements").ok).toBe(true);

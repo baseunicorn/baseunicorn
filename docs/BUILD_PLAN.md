@@ -106,7 +106,7 @@ Acceptance: each tool returns in under 5 s (audit under 60 s); the cost per use 
 
 Acceptance (verified 4 Dec 2026 on the dev server against a local Postgres, no API key so model calls were not exercised live): trademark and identity ~1 ms server time, names 5-7 ms (engine), domain 0.75-1.45 s uncached, audit 0.9-2.1 s on three live Shopify stores; cost per use logged in `FreeToolUse`; every result shareable at `/r/<slug>`; 52 core tests (RDAP on recorded payloads, contrast, names filter, trademark, audit rules on fixtures, scripted model cost) + 2 web tests. Live Haiku/Sonnet latency and cost still to be measured with a key (see DECISIONS).
 
-- [ ] Follow-up (before production runs with a real key): measure live latency and cost with `cd packages/core && pnpm exec tsx scripts/measure-free-tools.ts` (needs `ANTHROPIC_API_KEY` in `apps/web/.env.local`; about 6 calls, under ₹10). Estimates until then: names ~$0.0003, audit ~$0.007-0.012 per use
+- [x] Follow-up: live latency and cost measured 4 Dec 2026 (`packages/core/scripts/measure-free-tools.ts`, 3 names + 3 audits + 2 Haiku probes). Names (Haiku, thinking off): 3.4-4.2 s, ~450 in / ~500 out tokens, ~$0.0003 per use. Audit (Sonnet, low effort): 3.7-5.1 s, 840-1,460 in / 200-300 out tokens, $0.004-0.006 per use. Both inside §5 and the < 5 s / < 60 s targets
 
 **Prompt**
 ```
