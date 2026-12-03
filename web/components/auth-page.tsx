@@ -13,7 +13,7 @@ export function AuthPage({ mode, kit, check }: { mode: "login" | "signup"; kit?:
         sub={kit ? "Sign in to save this brand kit and hire your company." : "Your kits, your brands and every approval waiting for you."}
       />
       <div className="wrap max-w-[440px] pb-24">
-        <div className="panel p-6 sm:p-8 ">
+        <div className="border border-line bg-white p-6 sm:p-8 shadow-[6px_6px_0_0_#010101]">
           {check ? (
             <div className="space-y-4 text-center">
               <span className="stamp text-mint">sent</span>
@@ -22,14 +22,14 @@ export function AuthPage({ mode, kit, check }: { mode: "login" | "signup"; kit?:
           ) : authEnabled() ? (
             <>
               <AuthForm providers={authProviders} callbackUrl={callbackUrl} mode={mode} />
-              <p className="mt-6 text-center text-sm text-ink-2">
+              <p className="mt-6 text-center text-sm text-ink/60">
                 {mode === "signup" ? <>Have an account? <Link className="text-ink underline" href={`/login${kit ? `?kit=${kit}` : ""}`}>Log in</Link></> : <>New here? <Link className="text-ink underline" href={`/signup${kit ? `?kit=${kit}` : ""}`}>Create an account</Link></>}
               </p>
             </>
           ) : (
             <div className="space-y-3 text-sm">
-              <p className="display text-[26px] leading-tight text-ink">Accounts aren&apos;t switched on here yet.</p>
-              <p className="text-ink-2">Saving kits needs a database and a sign-in provider. Your kit is still safe in its link — bookmark it. Self-hosting? Set <code className="label">DATABASE_URL</code> and <code className="label">AUTH_SECRET</code> (see <Link className="text-ink underline" href="/oss">the self-host guide</Link>).</p>
+              <p className="display text-lg text-ink">Accounts aren&apos;t switched on here yet.</p>
+              <p className="text-ink/60">Saving kits needs a database and a sign-in provider. Your kit is still safe in its link — bookmark it. Self-hosting? Set <code className="label">DATABASE_URL</code> and <code className="label">AUTH_SECRET</code> (see <Link className="text-ink underline" href="/oss">the self-host guide</Link>).</p>
               {kit && <Link href={`/kit/${kit}`} className="btn btn-ink mt-2">Back to my kit</Link>}
             </div>
           )}
