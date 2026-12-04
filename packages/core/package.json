@@ -8,6 +8,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./tools": "./src/tools/index.ts",
+    "./tools/*": "./src/tools/*.ts",
     "./content": "./src/content/index.ts",
     "./suppliers": "./src/suppliers/index.ts",
     "./ops": "./src/ops/index.ts",

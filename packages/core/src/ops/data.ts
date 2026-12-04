@@ -262,6 +262,10 @@ export async function deriveEvents(brandId: string, now = new Date()): Promise<D
     ev("orders.rto_spike", today, { rto_pct: p7, avg_pct: p28, closed_shipments: closed7, courier: top((s) => s.courier), pincode: top((s) => s.order.postcode) });
   }
 
+  // order.ndr_raised — a courier reported a failed delivery attempt (orders from the last 14 days), once per shipment
+  for (const s of await db().shipment.findMany({ where: { brandId, ndrReason: { not: null }, rto: false, status: "failed", order: { placedAt: { gte: new Date(now.getTime() - 14 * 86_400_000) } } }, include: { order: { select: { number: true, paymentMethod: true, postcode: true } } } }))
+    ev("order.ndr_raised", s.id, { order: s.order.number, awb: s.awb, courier: s.courier, ndr_reason: s.ndrReason, payment_method: s.order.paymentMethod, pincode: s.order.postcode });
+
   // payout.mismatch — payouts settled in the last 30 days
   for (const g of await payoutGaps(brandId, new Date(now.getTime() - 30 * 86_400_000), now))
     if (Math.abs(g.gapMinor) > a.payoutGapToleranceMinor) ev("payout.mismatch", g.id, { provider: g.provider, payout_id: g.externalId, gap_minor: g.gapMinor, expected_minor: g.expectedMinor, paid_minor: g.paidMinor, missing_orders: g.missingOrders.length });

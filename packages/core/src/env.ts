@@ -10,6 +10,12 @@ const Env = z.object({
   AUTH_RESEND_KEY: z.string().optional(),
   AUTH_EMAIL_FROM: z.string().optional(),
   STORAGE_DIR: z.string().optional(),
+  /** Encrypts connector tokens (AES-256-GCM). Any long random string; changing it disconnects every integration. */
+  ENGINE_SECRET_KEY: z.string().optional(),
+  SHOPIFY_API_KEY: z.string().optional(),
+  SHOPIFY_API_SECRET: z.string().optional(),
+  SHOPIFY_API_VERSION: z.string().default("2026-10"),
+  NEXT_PUBLIC_SITE_URL: z.string().optional(),
 });
 export type Env = z.infer<typeof Env>;
 
