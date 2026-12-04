@@ -1,0 +1,58 @@
+# Clean-machine self-host check (BUILD_PLAN Phase 7, "Dockerfile + compose verified on a clean machine"):
+# a fresh Linux runner does exactly what deploy/docker-compose.yml says,
+# `cp .env.example .env` then `docker compose -f deploy/docker-compose.yml up --build`, and the app must answer on localhost.
+name: compose-smoke
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compose-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  self-host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fresh .env from the template (no secrets filled in)
+        run: cp .env.example .env
+
+      - name: Build and start (postgres + web)
+        run: docker compose -f deploy/docker-compose.yml up --build -d
+
+      - name: Web app answers on localhost:3000
+        run: |
+          for i in $(seq 1 90); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/ || true)
+            [ "$code" = "200" ] && echo "home page 200 after ~$((i*5))s" && break
+            sleep 5
+          done
+          [ "$code" = "200" ] || { echo "web never returned 200 (last: $code)"; exit 1; }
+          for path in /start /oss /pricing; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:3000$path")
+            echo "$path -> $c"; [ "$c" = "200" ] || exit 1
+          done
+
+      - name: Sign-in works with a blank AUTH_SECRET (Auth.js session endpoint)
+        run: |
+          c=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/api/auth/session)
+          echo "/api/auth/session -> $c"; [ "$c" = "200" ]
+
+      - name: All containers still running
+        run: |
+          docker compose -f deploy/docker-compose.yml ps
+          bad=$(docker compose -f deploy/docker-compose.yml ps -a --format '{{.Service}} {{.State}}' | grep -v ' running' || true)
+          [ -z "$bad" ] || { echo "not running: $bad"; exit 1; }
+
+      - name: Logs on failure
+        if: failure()
+        run: docker compose -f deploy/docker-compose.yml logs --no-color --tail 200
