@@ -224,24 +224,24 @@ enum BrandStatus {
 }
 
 model Brand {
-  id                     String        @id @default(cuid())
+  id                     String           @id @default(cuid())
   workspaceId            String
-  workspace              Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
-  kitId                  String?       @unique
-  kit                    Kit?          @relation(fields: [kitId], references: [id], onDelete: SetNull)
+  workspace              Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  kitId                  String?          @unique
+  kit                    Kit?             @relation(fields: [kitId], references: [id], onDelete: SetNull)
   name                   String
   country                String
   category               String
   currency               String
-  timezone               String        @default("UTC")
-  channels               String[]      @default([])
-  profile                Json          @default("{}")
-  approvalThresholdMinor Int           @default(0)
-  monthlyAiBudgetMinor   Int           @default(0)
-  autonomy               Json          @default("{}")
-  status                 BrandStatus   @default(shaping)
-  createdAt              DateTime      @default(now())
-  updatedAt              DateTime      @updatedAt
+  timezone               String           @default("UTC")
+  channels               String[]         @default([])
+  profile                Json             @default("{}")
+  approvalThresholdMinor Int              @default(0)
+  monthlyAiBudgetMinor   Int              @default(0)
+  autonomy               Json             @default("{}")
+  status                 BrandStatus      @default(shaping)
+  createdAt              DateTime         @default(now())
+  updatedAt              DateTime         @updatedAt
   skus                   Sku[]
   suppliers              Supplier[]
   rfqs                   Rfq[]
@@ -255,6 +255,21 @@ model Brand {
   tasks                  Task[]
   approvals              Approval[]
   events                 Event[]
+  integrations           Integration[]
+  syncLogs               SyncLog[]
+  products               Product[]
+  variants               Variant[]
+  inventoryLevels        InventoryLevel[]
+  customers              Customer[]
+  orders                 Order[]
+  orderLines             OrderLine[]
+  shipments              Shipment[]
+  returns                Return[]
+  payouts                Payout[]
+  adSpend                AdSpendDaily[]
+  reviews                Review[]
+  tickets                Ticket[]
+  purchaseOrders         PurchaseOrder[]
 
   @@index([workspaceId])
 }
@@ -579,6 +594,8 @@ model Event {
   payload     Json      @default("{}")
   occurredAt  DateTime  @default(now())
   processedAt DateTime?
+  /// Derived events (core/ops) set this so the same fact is raised once, whether it came from a webhook-driven or a polled sync.
+  dedupeKey   String?   @unique
 
   @@index([brandId, type, occurredAt])
 }
@@ -643,4 +660,355 @@ model ToolCache {
   expiresAt DateTime
 
   @@index([expiresAt])
+}
+
+// ───────────────────────── Connectors and operating data (Phase 4, ARCHITECTURE §7, §8)
+// Every operating-data row keeps source + externalId + raw, unique per brand, so re-syncing is an upsert (idempotent).
+
+enum IntegrationStatus {
+  connected
+  error
+  revoked
+}
+
+model Integration {
+  id         String            @id @default(cuid())
+  brandId    String
+  brand      Brand             @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  key        String // shopify | razorpay | …
+  status     IntegrationStatus @default(connected)
+  scopes     String[]          @default([])
+  /// AES-256-GCM of the access token (packages/connectors/src/crypto.ts, key from ENGINE_SECRET_KEY).
+  ciphertext String
+  /// Non-secret settings, e.g. {"shop": "x.myshopify.com", "apiVersion": "2026-10", "auth": "oauth"}.
+  meta       Json              @default("{}")
+  lastSyncAt DateTime?
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+  syncLogs   SyncLog[]
+
+  @@unique([brandId, key])
+}
+
+enum SyncKind {
+  full
+  incremental
+  webhook
+}
+
+enum SyncStatus {
+  running
+  ok
+  failed
+}
+
+model SyncLog {
+  id            String      @id @default(cuid())
+  brandId       String
+  brand         Brand       @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  integrationId String
+  integration   Integration @relation(fields: [integrationId], references: [id], onDelete: Cascade)
+  kind          SyncKind
+  status        SyncStatus  @default(running)
+  counts        Json        @default("{}")
+  error         String?
+  startedAt     DateTime    @default(now())
+  endedAt       DateTime?
+
+  @@index([integrationId, startedAt])
+  @@index([brandId, startedAt])
+}
+
+model Product {
+  id          String    @id @default(cuid())
+  brandId     String
+  brand       Brand     @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  source      String
+  externalId  String
+  title       String
+  handle      String    @default("")
+  status      String    @default("active")
+  vendor      String    @default("")
+  productType String    @default("")
+  raw         Json      @default("{}")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  variants    Variant[]
+
+  @@unique([brandId, source, externalId])
+}
+
+model Variant {
+  id              String           @id @default(cuid())
+  brandId         String
+  brand           Brand            @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  source          String
+  externalId      String
+  productId       String
+  product         Product          @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sku             String           @default("")
+  title           String           @default("")
+  priceMinor      Int
+  /// Unit cost (COGS). Null when the store has none; ops then falls back to the brand's default COGS %.
+  costMinor       Int?
+  inventoryItemId String?
+  raw             Json             @default("{}")
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  inventory       InventoryLevel[]
+  orderLines      OrderLine[]
+
+  @@unique([brandId, source, externalId])
+  @@index([brandId, sku])
+}
+
+model InventoryLevel {
+  id         String   @id @default(cuid())
+  brandId    String
+  brand      Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  source     String
+  /// "<inventory item>:<location>"
+  externalId String
+  variantId  String
+  variant    Variant  @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  location   String
+  available  Int
+  at         DateTime
+  raw        Json     @default("{}")
+
+  @@unique([brandId, source, externalId])
+  @@index([variantId])
+}
+
+/// No names, emails or phone numbers are synced: operations need location and history only (ARCHITECTURE §13).
+model Customer {
+  id              String    @id @default(cuid())
+  brandId         String
+  brand           Brand     @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  source          String
+  externalId      String
+  city            String    @default("")
+  region          String    @default("")
+  country         String    @default("")
+  postcode        String    @default("")
+  ordersCount     Int       @default(0)
+  totalSpentMinor Int       @default(0)
+  firstSeenAt     DateTime?
+  raw             Json      @default("{}")
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  orders          Order[]
+
+  @@unique([brandId, source, externalId])
+}
+
+enum PaymentMethod {
+  prepaid
+  cod
+}
+
+model Order {
+  id                String        @id @default(cuid())
+  brandId           String
+  brand             Brand         @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  source            String
+  externalId        String
+  number            String
+  /// open | closed | cancelled
+  status            String
+  financialStatus   String        @default("")
+  fulfillmentStatus String        @default("")
+  paymentMethod     PaymentMethod
+  currency          String
+  subtotalMinor     Int           @default(0)
+  totalMinor        Int
+  discountMinor     Int           @default(0)
+  shippingMinor     Int           @default(0)
+  taxMinor          Int           @default(0)
+  refundedMinor     Int           @default(0)
+  channel           String        @default("online_store")
+  customerId        String?
+  customer          Customer?     @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  postcode          String        @default("")
+  tags              String[]      @default([])
+  /// When the customer placed the order (the store's created_at). Row timestamps are createdAt/updatedAt.
+  placedAt          DateTime
+  cancelledAt       DateTime?
+  raw               Json          @default("{}")
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  lines             OrderLine[]
+  shipments         Shipment[]
+  returns           Return[]
+
+  @@unique([brandId, source, externalId])
+  @@index([brandId, placedAt])
+}
+
+model OrderLine {
+  id            String   @id @default(cuid())
+  brandId       String
+  brand         Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  source        String
+  externalId    String
+  orderId       String
+  order         Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variantId     String?
+  variant       Variant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  sku           String   @default("")
+  title         String   @default("")
+  quantity      Int
+  /// Unit price before discounts.
+  priceMinor    Int
+  /// Discount on the whole line.
+  discountMinor Int      @default(0)
+  raw           Json     @default("{}")
+
+  @@unique([brandId, source, externalId])
+  @@index([orderId])
+}
+
+model Shipment {
+  id          String    @id @default(cuid())
+  brandId     String
+  brand       Brand     @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  source      String
+  externalId  String
+  orderId     String
+  order       Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  courier     String    @default("")
+  awb         String    @default("")
+  /// in_transit | delivered | failed | rto | cancelled | pending
+  status      String
+  ndrReason   String?
+  rto         Boolean   @default(false)
+  /// What the brand paid the courier (forward + reverse on RTO). Null when unknown: ops uses the brand's default.
+  costMinor   Int?
+  shippedAt   DateTime?
+  deliveredAt DateTime?
+  raw         Json      @default("{}")
+
+  @@unique([brandId, source, externalId])
+  @@index([orderId])
+}
+
+model Return {
+  id          String   @id @default(cuid())
+  brandId     String
+  brand       Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  source      String
+  externalId  String
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  amountMinor Int
+  quantity    Int      @default(0)
+  restocked   Int      @default(0)
+  reason      String   @default("")
+  returnedAt  DateTime
+  raw         Json     @default("{}")
+
+  @@unique([brandId, source, externalId])
+  @@index([orderId])
+}
+
+model Payout {
+  id          String   @id @default(cuid())
+  brandId     String
+  brand       Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  source      String
+  externalId  String
+  provider    String
+  amountMinor Int
+  feesMinor   Int      @default(0)
+  settledAt   DateTime
+  /// Order externalIds this payout settles.
+  orderRefs   Json     @default("[]")
+  raw         Json     @default("{}")
+
+  @@unique([brandId, source, externalId])
+  @@index([brandId, settledAt])
+}
+
+model AdSpendDaily {
+  id           String   @id @default(cuid())
+  brandId      String
+  brand        Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  source       String
+  /// "<campaign>:<YYYY-MM-DD>"
+  externalId   String
+  platform     String
+  campaignId   String
+  campaignName String   @default("")
+  date         DateTime @db.Date
+  spendMinor   Int
+  impressions  Int      @default(0)
+  clicks       Int      @default(0)
+  purchases    Int      @default(0)
+  revenueMinor Int      @default(0)
+  raw          Json     @default("{}")
+
+  @@unique([brandId, source, externalId])
+  @@index([brandId, date])
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  brandId    String
+  brand      Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  source     String
+  externalId String
+  rating     Int
+  body       String   @default("")
+  productId  String?
+  postedAt   DateTime
+  raw        Json     @default("{}")
+
+  @@unique([brandId, source, externalId])
+  @@index([brandId, postedAt])
+}
+
+model Ticket {
+  id         String   @id @default(cuid())
+  brandId    String
+  brand      Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  source     String
+  externalId String
+  channel    String
+  subject    String   @default("")
+  status     String   @default("open")
+  orderId    String?
+  openedAt   DateTime
+  raw        Json     @default("{}")
+
+  @@unique([brandId, source, externalId])
+  @@index([brandId, openedAt])
+}
+
+enum PurchaseOrderStatus {
+  draft
+  approved
+  sent
+  received
+  cancelled
+}
+
+/// Written by draft_po. A draft commits no money; sending it to the supplier is a separate approved step.
+model PurchaseOrder {
+  id           String              @id @default(cuid())
+  brandId      String
+  brand        Brand               @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  supplierName String
+  supplierId   String?
+  status       PurchaseOrderStatus @default(draft)
+  /// [{variantId, sku, quantity, unitCostMinor}]
+  lines        Json
+  totalMinor   Int
+  expectedAt   DateTime?
+  note         String              @default("")
+  createdBy    String
+  taskId       String?
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+
+  @@index([brandId, status])
 }
