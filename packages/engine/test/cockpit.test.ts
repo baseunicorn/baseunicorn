@@ -38,6 +38,9 @@ describe.skipIf(!hasTestDb)("cockpit: the v1 demo path", () => {
     expect(hired.hired).toContain("chief-of-staff");
     expect(hired.kickoffTaskId).toBeTruthy();
     expect(jobs.some((j) => j.kind === "run_task" && j.payload?.taskId === hired.kickoffTaskId)).toBe(true);
+    // Alerts raised by the demo data before the team existed are replayed to it
+    const lowEvent = await db().event.findFirstOrThrow({ where: { brandId: brand.id, type: "inventory.low_cover" } });
+    expect(jobs).toContainEqual(expect.objectContaining({ kind: "process_event", payload: { eventId: lowEvent.id } }));
     expect((await hireTeam(brand.id, "founder", { content, caps: { billing: false }, enqueue, now: NOW })).kickoffTaskId).toBe(hired.kickoffTaskId); // kickoff once
 
     // Next tick at 08:00 IST: the morning brief routine fires (scheduler sets the slot first, then fires on time)

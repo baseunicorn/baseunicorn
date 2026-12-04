@@ -50,7 +50,12 @@ export async function hireTeam(brandId: string, by: string, opts: Opts = {}) {
     kickoff = await db().task.findUnique({ where: { dedupeKey: `kickoff:${brandId}` } });
     if (created.count && kickoff) await (opts.enqueue ?? queueEnqueue)({ kind: "run_task", payload: { taskId: kickoff.id }, dedupeKey: `run_task:${kickoff.id}` });
   }
-  return { ...result, kickoffTaskId: kickoff?.id ?? null };
+  // Events from the last day (e.g. raised by the first sync, before anyone was hired) now reach the new team.
+  // Safe to repeat: a task is created at most once per event × trigger.
+  const since = new Date((opts.now ?? new Date()).getTime() - 86_400_000);
+  const recent = await db().event.findMany({ where: { brandId, occurredAt: { gte: since } }, select: { id: true } });
+  for (const e of recent) await (opts.enqueue ?? queueEnqueue)({ kind: "process_event", payload: { eventId: e.id }, dedupeKey: `process_event:${e.id}` });
+  return { ...result, kickoffTaskId: kickoff?.id ?? null, replayedEvents: recent.length };
 }
 
 /** The founder gives an agent a task. */
