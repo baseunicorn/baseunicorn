@@ -10,6 +10,7 @@ Domain logic and data. No HTTP handlers, no React. The only Prisma schema lives 
 | `src/channels.ts` | Channel types, commercial models, which revenue measure each produces |
 | `src/integrations.ts` | Integration modes, honest status labels, provider capability registry |
 | `src/lifecycle.ts` | Lifecycle stages, stage states, progress computed from milestones |
+| `src/workflow-catalog.ts` | Run Pack v1: the 12 workflow definitions (docs/WORKFLOWS.md) |
 | `src/workflow.ts` | Workflow definition contract, run states and allowed transitions, spec risk class → existing `Risk` mapping |
 
 ## Rules

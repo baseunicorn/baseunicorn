@@ -82,3 +82,14 @@ So the order of value is **truth → alerts → proposed action → approved act
 3. CM definitions: CM1 = net revenue − landed COGS; CM2 = CM1 − (shipping + packaging + payment/marketplace/platform fees + RTO cost); CM3 = CM2 − ad spend. Confirm.
 4. Which q-com platform's reports first (recommend Blinkit, then Zepto)? Varun to supply sample exports (anonymised) for parser fixtures.
 5. Start the Amazon SP-API developer application now (calendar time).
+
+## 8. Update, 4 Dec 2026 (evening): D2C first, keep the stack, workflows are the product
+Varun's direction: run a D2C brand efficiently **without changing its tools** (Shopify, Zoho, Meta, Shiprocket, Razorpay stay), with agents and one dashboard taking over the cross-tool work. Monetisation is secondary to that.
+
+What changed:
+- The product is now the workflow catalogue in `docs/WORKFLOWS.md`: **Run Pack v1** (12 workflows) then Wave 2 (12 more), built from research into where Indian D2C brands lose time and money (COD/RTO, NDR, WISMO, weight disputes, COD remittance, gateway payouts, stockouts, ad waste, retention, q-com).
+- Positioning against Shopify Sidekick: Sidekick works inside Shopify; BaseUnicorn works across the tools Sidekick can't see.
+- Quick-commerce recovery is one Wave 2 workflow (W21), not the wedge.
+- Build order follows the workflows: runner + brief/P&L (Shopify only) → Shiprocket (RTO/COD) → Razorpay + messaging → Zoho (replenishment, close) → Meta read-only → one cockpit (release gate: Unbrand runs a week on it) → Wave 2 → build journey → scale.
+- Customer zero is Unbrand. Proof metric: Varun's weekly ops hours halved, with every rupee saved traceable.
+- Section 6 above is superseded by `docs/BUILD_PLAN_V2.md`; sections 2–5 still hold.

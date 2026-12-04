@@ -3,7 +3,7 @@
 ## Start of every session (in this order, nothing more)
 1. `IDEA.md` — north star, problem, product laws. Short; read fully.
 2. This file.
-3. The **current phase only** in `docs/BUILD_PLAN_V2.md`.
+3. The **current phase only** in `docs/BUILD_PLAN_V2.md`, and the rows of `docs/WORKFLOWS.md` that phase builds.
 4. `tail -40 docs/DECISIONS.md`.
 Read anything else on demand: `docs/ARCHITECTURE.md` by section, `docs/spec/SPEC_v2.md` **only by line range from `docs/spec/INDEX.md`**. Each package has its own `CLAUDE.md`, which loads when you work there.
 
