@@ -1,10 +1,13 @@
 ---
-name: "reviews-and-ugc"
-description: "Collect reviews and UGC after delivery and use them in marketing."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Reviews and ugc
+slug: reviews-and-ugc
+description: Collect reviews and UGC after delivery and use them in marketing.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Reviews and ugc

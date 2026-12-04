@@ -9,7 +9,7 @@
 - [ ] Docs / infra
 
 ## Checklist
-- [ ] `pnpm typecheck`, `pnpm test` and `pnpm verify` pass locally
+- [ ] `pnpm typecheck`, `pnpm test` and `pnpm content:check` pass locally
 - [ ] New compliance rules have `source:` + `as_of:`, or `status: unverified`
 - [ ] Anything irreversible (spend, third-party messages, publishing, signing/filing, price changes) routes through an approval
 - [ ] No secrets, `.env` files, customer data or supplier PII

@@ -1,10 +1,13 @@
 ---
-name: "brand-kit"
-description: "Produce the brand kit for a new product idea or an existing brand: product & customer, names, positioning, spec, cost-to-MRP, compliance, suppliers, channels and a 30-day plan."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before acting on any section (naming, pricing, outreach)"
+name: Brand kit
+slug: brand-kit
+description: 'Produce the brand kit for a new product idea or an existing brand: product & customer, names, positioning, spec, cost-to-MRP, compliance, suppliers, channels and a 30-day plan.'
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before acting on any section (naming, pricing, outreach)
+source: original
 ---
 
 # Brand kit

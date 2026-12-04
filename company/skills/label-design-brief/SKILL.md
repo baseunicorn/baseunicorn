@@ -1,10 +1,13 @@
 ---
-name: "label-design-brief"
-description: "Brief the label designer with all mandatory declarations, hierarchy and constraints."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Label design brief
+slug: label-design-brief
+description: Brief the label designer with all mandatory declarations, hierarchy and constraints.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Label design brief

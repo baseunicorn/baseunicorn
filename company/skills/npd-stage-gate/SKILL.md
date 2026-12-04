@@ -1,10 +1,13 @@
 ---
-name: "npd-stage-gate"
-description: "Run new products through stage gates (brief → samples → tests → label & licence → pilot → launch) with clear pass criteria."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "every gate is a board approval"
+name: Npd stage gate
+slug: npd-stage-gate
+description: Run new products through stage gates (brief → samples → tests → label & licence → pilot → launch) with clear pass criteria.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: every gate is a board approval
+source: original
 ---
 
 # Npd stage gate

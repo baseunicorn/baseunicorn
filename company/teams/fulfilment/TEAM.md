@@ -1,10 +1,10 @@
 ---
-name: "Fulfilment & Logistics"
-description: "OMS, shipping, NDR/RTO/COD, returns logistics, 3PL"
+name: Fulfilment & Logistics
 slug: fulfilment
-manager: ../../agents/ops-lead/AGENTS.md
-includes:
-  - ../../agents/logistics-coordinator/AGENTS.md
+description: OMS, shipping, NDR/RTO/COD, returns logistics, 3PL
+manager: ops-lead
+members:
+  - logistics-coordinator
 tags:
   - fulfilment
 ---

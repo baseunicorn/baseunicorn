@@ -1,11 +1,16 @@
 ---
-name: "coa-check"
-description: "Check every certificate of analysis (COA) against the approved spec before a batch is released, and catch the failures that make labels lie."
-status: "ready"
-reviewed_by: "pending — Varun to confirm thresholds"
-packs: [global-packaged-goods, in-food-supplements]
-source: "original"
-approval: "batch release always needs human sign-off (batch-release)"
+name: Coa check
+slug: coa-check
+description: Check every certificate of analysis (COA) against the approved spec before a batch is released, and catch the failures that make labels lie.
+status: ready
+packs:
+  - global-packaged-goods
+  - in-food-supplements
+tools:
+  - record_decision
+approval: batch release always needs human sign-off (batch-release)
+source: original
+reviewed_by: pending — Varun to confirm thresholds
 ---
 
 # Coa check

@@ -1,7 +1,7 @@
 [
  {
-  "slug": "global-packaged-goods",
   "name": "global-packaged-goods",
+  "slug": "global-packaged-goods",
   "description": "Country-neutral baseline for any packaged consumer product. Common label elements, claims hygiene, marketplace basics. Always loaded.",
   "country": "global",
   "category": "all",
@@ -75,8 +75,8 @@
   ]
  },
  {
-  "slug": "in-food-supplements",
   "name": "in-food-supplements",
+  "slug": "in-food-supplements",
   "description": "India pack for food and health supplements / nutraceuticals. FSSAI licensing and labelling, Legal Metrology, EPR, trademarks, GST basics, COD/RTO, quick commerce.",
   "country": "IN",
   "category": [
@@ -214,11 +214,11 @@
     "title": "Health supplements — category name, recommended daily usage and mandatory advisories",
     "rule": "Label must carry the words \"HEALTH SUPPLEMENT\" (or the specific category), the recommended usage, \"NOT FOR MEDICINAL USE\", and a statement not to exceed the recommended daily usage. Check the operationalised Nutra Regulations 2022 text for the exact wording.",
     "severity": "blocker",
+    "check": "category in [supplements, wellness-ayurveda] -> label.warnings and label.usage",
     "applies_to": [
      "supplements",
      "wellness-ayurveda"
     ],
-    "check": "category in [supplements, wellness-ayurveda] -> label.warnings and label.usage",
     "source": "https://fssai.gov.in/cms/health-supplements.php",
     "as_of": "2026-12-02",
     "status": "unverified",
@@ -229,12 +229,12 @@
     "title": "No claim to cure, mitigate, treat or prevent a disease",
     "rule": "Health supplements and nutraceuticals may not make medicinal claims. Structure/function and nutrient-function claims must be substantiated and permitted.",
     "severity": "blocker",
+    "check": "claims-check",
     "applies_to": [
      "supplements",
      "wellness-ayurveda",
      "food-beverage"
     ],
-    "check": "claims-check",
     "source": "https://www.fssai.gov.in/upload/uploadfiles/files/FAQs_Nutraceutical_Regulations_06_10_2020.pdf",
     "as_of": "2026-12-02",
     "status": "unverified",

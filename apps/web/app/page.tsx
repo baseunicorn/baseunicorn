@@ -61,7 +61,7 @@ export default function Home() {
                     <Link href="/start/idea" className="btn btn-white btn-lg">Get my free brand kit →</Link>
                     <Link href="/start/brand" className="btn btn-glass btn-lg">I already sell</Link>
                   </div>
-                  <p className="label text-xs leading-[1.7] text-white/60">Brand kit: free, no card, about 2 minutes · Store audit and ops agents: early access · <Link href="/oss" className="underline decoration-white/40 underline-offset-2 hover:text-white">self-host instead</Link></p>
+                  <p className="label text-xs leading-[1.7] text-white/60">Free tools, brand kit and store audit: live, no card · Ops agents: early access · <Link href="/oss" className="underline decoration-white/40 underline-offset-2 hover:text-white">self-host instead</Link></p>
                 </div>
               </div>
               <div className="min-w-0 lg:pl-10 lg:pt-[78px]">
@@ -205,7 +205,7 @@ export default function Home() {
                 <Link href="/start/idea" className="btn btn-ink shrink-0 self-start sm:self-auto">Get Started</Link>
               </div>
             </div>
-            <p className="mt-4 text-right text-xs text-ink/70">The BaseUnicorn column is the product as designed: the brand kit is live today, the ops agents are in early access. *Agency and SaaS figures are typical ranges for an early Indian D2C brand, not quotes.</p>
+            <p className="mt-4 text-right text-xs text-ink/70">The BaseUnicorn column is the product as designed: the free tools, brand kit and store audit are live today; the ops agents are in early access. *Agency and SaaS figures are typical ranges for an early Indian D2C brand, not quotes.</p>
           </div>
         </section>
 

@@ -1,10 +1,13 @@
 ---
-name: "compliance-calendar"
-description: "Keep every renewal, return and filing date with reminders."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Compliance calendar
+slug: compliance-calendar
+description: Keep every renewal, return and filing date with reminders.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Compliance calendar

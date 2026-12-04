@@ -1,10 +1,13 @@
 ---
-name: "ad-creative-factory"
-description: "Produce a weekly batch of ad creatives from proven angles and fresh hooks."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before publishing ads"
+name: Ad creative factory
+slug: ad-creative-factory
+description: Produce a weekly batch of ad creatives from proven angles and fresh hooks.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before publishing ads
+source: original
 ---
 
 # Ad creative factory

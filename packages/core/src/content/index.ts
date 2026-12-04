@@ -1,90 +1,73 @@
 /**
- * Content loader: agents, skills and packs from company/ (markdown + YAML front-matter), read from disk.
- * Phase 2 swaps the source for the compiled packages/core/generated/content.json; callers keep this interface.
+ * Content loader: agents, teams, skills, triggers and packs in the `baseunicorn/v1` format.
+ * Two sources behind one interface:
+ *   compiledContent() — packages/core/generated/content.json (built by `pnpm content:build`); the default
+ *   fileContent()     — reads company/ live from disk (tests, and editing content without rebuilding)
  */
 import fs from "node:fs";
-import path from "node:path";
 import { fileURLToPath } from "node:url";
-import * as yaml from "js-yaml";
-import { Pack, PackRule } from "../schemas";
+import type { Pack } from "../schemas";
+import { formatProblems, readCompany } from "./compile";
+import { repoRoot } from "./frontmatter";
+import { CompiledContent, type CompiledAgent, type ContentTrigger, type TeamFrontMatter } from "./schema";
+
+export { frontMatter, repoRoot } from "./frontmatter";
+export * from "./schema";
 
 export type SkillDoc = { slug: string; description: string; status: string; body: string };
+export type AgentTrigger = ContentTrigger & { agentSlug: string };
+
 export interface ContentSource {
   agentBody(slug: string): string | null;
   skill(slug: string): SkillDoc | null;
   packs(): Pack[];
+  agents(): CompiledAgent[];
+  agent(slug: string): CompiledAgent | null;
+  teams(): TeamFrontMatter[];
+  /** Every agent's triggers, or one agent's. */
+  triggers(agentSlug?: string): AgentTrigger[];
 }
 
-/** The repo root (holds company/). BASEUNICORN_ROOT overrides; otherwise walk up from this file and from cwd. */
-export function repoRoot(): string {
-  if (process.env.BASEUNICORN_ROOT) return path.resolve(process.env.BASEUNICORN_ROOT);
-  for (const start of [path.dirname(fileURLToPath(import.meta.url)), process.cwd()]) {
-    let dir = start;
-    for (;;) {
-      if (fs.existsSync(path.join(dir, "company", "COMPANY.md"))) return dir;
-      const up = path.dirname(dir);
-      if (up === dir) break;
-      dir = up;
-    }
-  }
-  throw new Error("Cannot find company/ — set BASEUNICORN_ROOT to the repository root");
-}
-
-export function frontMatter(text: string): { data: Record<string, unknown>; body: string } {
-  const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-  if (!m) return { data: {}, body: text };
-  return { data: (yaml.load(m[1]) as Record<string, unknown>) ?? {}, body: m[2] };
-}
-
-const iso = (v: unknown) => (v instanceof Date ? v.toISOString().slice(0, 10) : v === undefined || v === null ? undefined : String(v));
-
-/** Read company/packs/** live from YAML. */
-export function loadPacksFromDisk(dir = path.join(repoRoot(), "company", "packs")): Pack[] {
-  const out: Pack[] = [];
-  for (const slug of fs.readdirSync(dir).filter((d) => fs.statSync(path.join(dir, d)).isDirectory()).sort()) {
-    const { data: fm } = frontMatter(fs.readFileSync(path.join(dir, slug, "PACK.md"), "utf8"));
-    const rules: PackRule[] = [];
-    const rdir = path.join(dir, slug, "rules");
-    if (fs.existsSync(rdir))
-      for (const f of fs.readdirSync(rdir).filter((f) => f.endsWith(".yaml")).sort())
-        for (const r of (yaml.load(fs.readFileSync(path.join(rdir, f), "utf8")) as Record<string, unknown>[]) ?? [])
-          rules.push(PackRule.parse({ ...r, as_of: iso(r.as_of), file: `${slug}/rules/${f}` }));
-    out.push(
-      Pack.parse({
-        slug, name: String(fm.name ?? slug), description: String(fm.description ?? ""), country: String(fm.country ?? "global"),
-        category: (fm.category as string | string[]) ?? "all", version: String(fm.version ?? "0.0.0"), as_of: iso(fm.as_of) ?? "",
-        maintainer: fm.maintainer ? String(fm.maintainer) : undefined, rules,
-      }),
-    );
-  }
-  return out;
-}
-
-const SLUG = /^[a-z0-9][a-z0-9-]*$/;
-
-/** Reads company/ from disk, caching each file after the first read. */
-export function fileContent(root = repoRoot()): ContentSource {
-  const C = path.join(root, "company");
-  const cache = new Map<string, unknown>();
-  const memo = <T>(key: string, f: () => T): T => {
-    if (!cache.has(key)) cache.set(key, f());
-    return cache.get(key) as T;
-  };
-  const read = (p: string) => (fs.existsSync(p) ? fs.readFileSync(p, "utf8") : null);
+/** A ContentSource over compiled content (lazily supplied). */
+export function contentFrom(get: () => CompiledContent): ContentSource {
+  let idx: { c: CompiledContent; agents: Map<string, CompiledAgent>; skills: Map<string, SkillDoc> } | null = null;
+  const I = () =>
+    (idx ??= (() => {
+      const c = get();
+      return {
+        c,
+        agents: new Map(c.agents.map((a) => [a.slug, a])),
+        skills: new Map(c.skills.map((s) => [s.slug, { slug: s.slug, description: s.description, status: s.status, body: s.body }])),
+      };
+    })());
   return {
-    agentBody: (slug) => (SLUG.test(slug) ? memo(`a:${slug}`, () => { const t = read(path.join(C, "agents", slug, "AGENTS.md")); return t ? frontMatter(t).body.trim() : null; }) : null),
-    skill: (slug) =>
-      SLUG.test(slug)
-        ? memo(`s:${slug}`, () => {
-            const t = read(path.join(C, "skills", slug, "SKILL.md"));
-            if (!t) return null;
-            const { data, body } = frontMatter(t);
-            return { slug, description: String(data.description ?? ""), status: String(data.status ?? "stub").split(/\s/)[0], body: body.trim() };
-          })
-        : null,
-    packs: () => memo("packs", () => loadPacksFromDisk(path.join(C, "packs"))),
+    agentBody: (slug) => I().agents.get(slug)?.body ?? null,
+    skill: (slug) => I().skills.get(slug) ?? null,
+    packs: () => I().c.packs.map(({ body: _body, skills: _skills, events: _events, ...p }) => p),
+    agents: () => I().c.agents,
+    agent: (slug) => I().agents.get(slug) ?? null,
+    teams: () => I().c.teams,
+    triggers: (agentSlug) => I().c.agents.filter((a) => !agentSlug || a.slug === agentSlug).flatMap((a) => a.triggers.map((t) => ({ ...t, agentSlug: a.slug }))),
   };
 }
+
+/** Reads company/ from disk on first use. Throws if a file doesn't match the schema (run `pnpm content:check`). */
+export function fileContent(root?: string): ContentSource {
+  return contentFrom(() => {
+    const { content, problems } = readCompany(root ?? repoRoot());
+    if (problems.length) throw new Error(`company/ has invalid files (run pnpm content:check):\n${formatProblems(problems)}`);
+    return content;
+  });
+}
+
+export const COMPILED_PATH = fileURLToPath(new URL("../../generated/content.json", import.meta.url));
+
+/** The compiled content.json (falls back to reading company/ when it hasn't been built). */
+export function compiledContent(file = COMPILED_PATH): ContentSource {
+  if (!fs.existsSync(file)) return fileContent();
+  return contentFrom(() => CompiledContent.parse(JSON.parse(fs.readFileSync(file, "utf8"))));
+}
+
 
 let shared: ContentSource | null = null;
-export const content = () => (shared ??= fileContent());
+export const content = () => (shared ??= compiledContent());

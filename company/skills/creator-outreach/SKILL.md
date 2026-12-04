@@ -1,10 +1,13 @@
 ---
-name: "creator-outreach"
-description: "Draft outreach and manage creator deals."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "sending messages and fees need approval"
+name: Creator outreach
+slug: creator-outreach
+description: Draft outreach and manage creator deals.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: sending messages and fees need approval
+source: original
 ---
 
 # Creator outreach

@@ -1,10 +1,13 @@
 ---
-name: "product-brief"
-description: "Write the product brief: who it's for, the job, must-haves, claims, format, target cost and price."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before RFQs go out"
+name: Product brief
+slug: product-brief
+description: 'Write the product brief: who it''s for, the job, must-haves, claims, format, target cost and price.'
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before RFQs go out
+source: original
 ---
 
 # Product brief

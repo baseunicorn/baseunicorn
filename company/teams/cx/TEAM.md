@@ -1,10 +1,10 @@
 ---
-name: "Customer Experience"
-description: "Support, WISMO, returns, reviews, surveys"
+name: Customer Experience
 slug: cx
-manager: ../../agents/cx-lead/AGENTS.md
-includes:
-  - ../../agents/support-agent/AGENTS.md
+description: Support, WISMO, returns, reviews, surveys
+manager: cx-lead
+members:
+  - support-agent
 tags:
   - cx
 ---

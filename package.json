@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "BaseUnicorn \u2014 the open-source operating system a consumer brand runs on",
+  "description": "BaseUnicorn — the open-source operating system a consumer brand runs on",
   "license": "MIT",
   "packageManager": "pnpm@10.12.1",
   "engines": {
@@ -16,15 +16,16 @@
     "lint": "pnpm -r lint",
     "test": "pnpm -r test",
     "db:push": "pnpm --filter @baseunicorn/core db:push",
-    "content:sync": "node scripts/sync-content.mjs",
-    "verify": "bash scripts/verify-package.sh",
     "engine": "pnpm --filter @baseunicorn/engine engine",
-    "mcp": "pnpm --filter @baseunicorn/mcp start"
+    "mcp": "pnpm --filter @baseunicorn/mcp start",
+    "content:check": "tsx scripts/content.ts check",
+    "content:build": "tsx scripts/content.ts build"
   },
   "devDependencies": {
     "@eslint/js": "^9",
     "eslint": "^9",
     "js-yaml": "^5.5.0",
+    "tsx": "^4.23.15",
     "typescript": "^5",
     "typescript-eslint": "^8",
     "vitest": "^5.1.2"

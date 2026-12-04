@@ -1,10 +1,13 @@
 ---
-name: "competitor-teardown"
-description: "Tear down 3–5 competitors' product, price, claims, channels, ads and reviews to find where to beat them."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Competitor teardown
+slug: competitor-teardown
+description: Tear down 3–5 competitors' product, price, claims, channels, ads and reviews to find where to beat them.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Competitor teardown

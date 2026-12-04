@@ -1,0 +1,4 @@
+- id: XX-LBL-001
+  title: A verified rule with no citation
+  severity: blocker
+  status: verified

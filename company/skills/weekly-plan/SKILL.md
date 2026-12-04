@@ -1,10 +1,13 @@
 ---
-name: "weekly-plan"
-description: "Turn goals, the morning briefs and open approvals into a ranked weekly plan for each department lead."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required for any plan item that spends money or messages third parties"
+name: Weekly plan
+slug: weekly-plan
+description: Turn goals, the morning briefs and open approvals into a ranked weekly plan for each department lead.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required for any plan item that spends money or messages third parties
+source: original
 ---
 
 # Weekly plan

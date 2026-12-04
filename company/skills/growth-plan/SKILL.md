@@ -1,10 +1,13 @@
 ---
-name: "growth-plan"
-description: "Write the quarterly growth plan: targets, channel budgets, experiments, guardrails."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "budgets need approval"
+name: Growth plan
+slug: growth-plan
+description: 'Write the quarterly growth plan: targets, channel budgets, experiments, guardrails.'
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: budgets need approval
+source: original
 ---
 
 # Growth plan

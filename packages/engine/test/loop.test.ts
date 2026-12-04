@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { db } from "@baseunicorn/core/db";
 import { hasTestDb, resetDb } from "./db";
-import { deps, effects, makeBrand, makeTask, resetEffects, testRegistry } from "./fixtures";
+import { deps, effects, makeBrand, makeTask, resetEffects, testContent, testRegistry } from "./fixtures";
 import { call, calls, ScriptedModel, say, type Message } from "../src/model";
 import { decideApproval, execute, resumeRun, runTask } from "../src/loop";
 import { setAutonomy } from "../src/policy";
@@ -159,7 +159,7 @@ describe.skipIf(!hasTestDb)("agent loop", () => {
   it("the execute gate refuses an irreversible tool without an approved Approval row", async () => {
     const { brand } = await makeBrand();
     const tool = testRegistry.get("test_refund")!;
-    const ctx = { brandId: brand.id, brand: { ...brand }, content: { agentBody: () => null, skill: () => null, packs: () => [] }, now: new Date(), runId: "r1" };
+    const ctx = { brandId: brand.id, brand: { ...brand }, content: testContent, now: new Date(), runId: "r1" };
     const r = await execute(tool, { order: "#9", amount: 1 }, ctx, "toolu_x");
     expect(r.is_error).toBe(true);
     const forged = await execute(tool, { order: "#9", amount: 1 }, { ...ctx, approval: { id: "nope", status: "approved", note: null } }, "toolu_x");

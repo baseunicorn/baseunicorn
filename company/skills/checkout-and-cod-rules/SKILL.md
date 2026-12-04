@@ -1,10 +1,13 @@
 ---
-name: "checkout-and-cod-rules"
-description: "Configure checkout payment options and COD rules to balance conversion and RTO."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before changing checkout"
+name: Checkout and cod rules
+slug: checkout-and-cod-rules
+description: Configure checkout payment options and COD rules to balance conversion and RTO.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before changing checkout
+source: original
 ---
 
 # Checkout and cod rules

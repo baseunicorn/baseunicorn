@@ -12,7 +12,9 @@ export function Analytics() {
   return null;
 }
 
-export type TrackEvent = "kit_started" | "kit_completed" | "signup" | "hire_company" | "approval_decided" | "pricing_view" | "waitlist_join";
+export type TrackEvent = "kit_started" | "kit_completed" | "signup" | "hire_company" | "approval_decided" | "pricing_view" | "waitlist_join" | FunnelEvent;
+/** Free-tool funnel (ARCHITECTURE §1.3): run → view → save → next step (kit → audit → connect store). */
+export type FunnelEvent = "tool_run" | "tool_result_view" | "tool_saved" | "tool_shared" | "funnel_next" | "audit_started" | "audit_completed" | "connect_store_click";
 export function track(event: TrackEvent, props?: Record<string, unknown>) {
   if (KEY && posthog.__loaded) posthog.capture(event, props);
 }

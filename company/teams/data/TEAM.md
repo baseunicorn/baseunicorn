@@ -1,9 +1,9 @@
 ---
-name: "Data & Analytics"
-description: "Dashboards, attribution, cohorts, forecasting"
+name: Data & Analytics
 slug: data
-manager: ../../agents/data-analyst/AGENTS.md
-includes: []
+description: Dashboards, attribution, cohorts, forecasting
+manager: data-analyst
+members: []
 tags:
   - data
 ---

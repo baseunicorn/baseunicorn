@@ -1,10 +1,13 @@
 ---
-name: "cx-sop"
-description: "Write CX SOPs: response times, tone, refunds/returns policy, escalation."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Cx sop
+slug: cx-sop
+description: 'Write CX SOPs: response times, tone, refunds/returns policy, escalation.'
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Cx sop

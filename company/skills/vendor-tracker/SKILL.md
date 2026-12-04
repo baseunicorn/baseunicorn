@@ -1,10 +1,13 @@
 ---
-name: "vendor-tracker"
-description: "Track every partner and vendor — owner, status, contract, next action — so no touchpoint falls through."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Vendor tracker
+slug: vendor-tracker
+description: Track every partner and vendor — owner, status, contract, next action — so no touchpoint falls through.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Vendor tracker

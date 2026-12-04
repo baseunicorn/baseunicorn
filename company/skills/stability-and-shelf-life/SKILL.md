@@ -1,10 +1,13 @@
 ---
-name: "stability-and-shelf-life"
-description: "Plan and track stability studies to set a defensible shelf life."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before printing a shelf life longer than data supports"
+name: Stability and shelf life
+slug: stability-and-shelf-life
+description: Plan and track stability studies to set a defensible shelf life.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before printing a shelf life longer than data supports
+source: original
 ---
 
 # Stability and shelf life

@@ -1,10 +1,13 @@
 ---
-name: "distributor-onboarding"
-description: "Onboard distributors with clear territories, margins and credit terms."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "signing and credit limits need approval"
+name: Distributor onboarding
+slug: distributor-onboarding
+description: Onboard distributors with clear territories, margins and credit terms.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: signing and credit limits need approval
+source: original
 ---
 
 # Distributor onboarding

@@ -18,7 +18,7 @@ export const RUN_MODES: RunMode[] = [
     who: "For brands that want it running 24/7 without thinking about servers.",
     price: "Free to start · plans from ₹999 / $19 a month",
     status: "early",
-    statusNote: "Brand kit and sign-in work today. Agents running your store are in early access.",
+    statusNote: "Free tools, store audit, brand kit and sign-in work today. Agents running your store are in early access.",
     facts: [
       ["Your data", "Our managed Postgres, backed up"],
       ["Agents run", "On our servers, 24/7"],

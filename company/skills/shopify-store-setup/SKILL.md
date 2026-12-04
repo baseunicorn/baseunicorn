@@ -1,10 +1,13 @@
 ---
-name: "shopify-store-setup"
-description: "Set up the Shopify store through Shopify MCP: theme, products, payments, shipping, policies, analytics."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before going live or changing prices"
+name: Shopify store setup
+slug: shopify-store-setup
+description: 'Set up the Shopify store through Shopify MCP: theme, products, payments, shipping, policies, analytics.'
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before going live or changing prices
+source: original
 ---
 
 # Shopify store setup

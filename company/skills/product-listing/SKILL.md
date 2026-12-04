@@ -1,10 +1,13 @@
 ---
-name: "product-listing"
-description: "Write product pages that convert and stay compliant."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before publishing"
+name: Product listing
+slug: product-listing
+description: Write product pages that convert and stay compliant.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before publishing
+source: original
 ---
 
 # Product listing

@@ -1,11 +1,11 @@
 ---
-name: "Regulatory & Legal"
-description: "Licences, labels, claims, trademarks, contracts, policies, EPR, recalls"
+name: Regulatory & Legal
 slug: regulatory
-manager: ../../agents/regulatory-lead/AGENTS.md
-includes:
-  - ../../agents/compliance-officer/AGENTS.md
-  - ../../agents/legal-counsel/AGENTS.md
+description: Licences, labels, claims, trademarks, contracts, policies, EPR, recalls
+manager: regulatory-lead
+members:
+  - compliance-officer
+  - legal-counsel
 tags:
   - regulatory
 ---

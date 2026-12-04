@@ -1,10 +1,13 @@
 ---
-name: "attribution-sanity-check"
-description: "Sanity-check platform-reported attribution against real sales."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Attribution sanity check
+slug: attribution-sanity-check
+description: Sanity-check platform-reported attribution against real sales.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Attribution sanity check

@@ -1,11 +1,11 @@
 ---
-name: "Strategy & Insights"
-description: "Category research, competitors, consumers, pricing, positioning, business plan"
+name: Strategy & Insights
 slug: strategy
-manager: ../../agents/strategy-lead/AGENTS.md
-includes:
-  - ../../agents/market-researcher/AGENTS.md
-  - ../../agents/pricing-analyst/AGENTS.md
+description: Category research, competitors, consumers, pricing, positioning, business plan
+manager: strategy-lead
+members:
+  - market-researcher
+  - pricing-analyst
 tags:
   - strategy
 ---

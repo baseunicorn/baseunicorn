@@ -1,10 +1,13 @@
 ---
-name: "shipping-setup"
-description: "Set up shipping aggregator, rate cards, packaging and pickup."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "contract changes need approval"
+name: Shipping setup
+slug: shipping-setup
+description: Set up shipping aggregator, rate cards, packaging and pickup.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: contract changes need approval
+source: original
 ---
 
 # Shipping setup
