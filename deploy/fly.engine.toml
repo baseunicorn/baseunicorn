@@ -1,0 +1,19 @@
+# The engine worker on Fly.io (Mumbai). From the repository root:
+#   fly launch --no-deploy --copy-config --config deploy/fly.engine.toml --name <your-app>
+#   fly secrets set --config deploy/fly.engine.toml DATABASE_URL=... ANTHROPIC_API_KEY=... ENGINE_SECRET_KEY=... AUTH_RESEND_KEY=... AUTH_EMAIL_FROM=...
+#   fly deploy --config deploy/fly.engine.toml --dockerfile deploy/Dockerfile
+# No public port: the worker only talks to Postgres and the model API. Full steps: docs/DEPLOY.md.
+app = "baseunicorn-engine"
+primary_region = "bom"
+
+[env]
+  BASEUNICORN_MODE = "cloud"
+  NODE_ENV = "production"
+
+[processes]
+  engine = "engine"
+
+[[vm]]
+  processes = ["engine"]
+  size = "shared-cpu-1x"
+  memory = "1gb"
