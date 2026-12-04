@@ -1,10 +1,13 @@
 ---
-name: "financing-options"
-description: "Compare financing options: revenue-based financing, working capital, equity, grants."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "applying needs approval"
+name: Financing options
+slug: financing-options
+description: 'Compare financing options: revenue-based financing, working capital, equity, grants.'
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: applying needs approval
+source: original
 ---
 
 # Financing options

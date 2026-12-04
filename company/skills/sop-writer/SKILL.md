@@ -1,10 +1,13 @@
 ---
-name: "sop-writer"
-description: "Write a standard operating procedure from a recurring task so any agent or person can run it the same way."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Sop writer
+slug: sop-writer
+description: Write a standard operating procedure from a recurring task so any agent or person can run it the same way.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Sop writer

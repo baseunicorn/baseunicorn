@@ -79,12 +79,12 @@ Phase 1 from docs/BUILD_PLAN.md on branch v1/engine. Build the engine exactly as
 ## Phase 2 — Content v1 (½ day) · branch `v1/content`
 Goal: `company/` speaks our own format, is validated, and declares plans, connectors and triggers.
 
-- [ ] Zod schema for `baseunicorn/v1` front-matter (§9); converter script for all agents, teams, skills and packs
-- [ ] `pnpm content:check` and `pnpm content:build` (→ `packages/core/generated/content.json`), both wired into CI
-- [ ] Add `plan`, `tools`, `connectors` and `triggers` to the 6 v1 ops agents in §7.4 and to the Brand CEO
-- [ ] `engine/src/hire.ts`: create a brand's Agents and Triggers from content, filtered by plan
+- [x] Zod schema for `baseunicorn/v1` front-matter (§9); converter script for all agents, teams, skills and packs
+- [x] `pnpm content:check` and `pnpm content:build` (→ `packages/core/generated/content.json`), both wired into CI
+- [x] Add `plan`, `tools`, `connectors` and `triggers` to the 6 v1 ops agents in §7.4 and to the Brand CEO
+- [x] `engine/src/hire.ts`: create a brand's Agents and Triggers from content, filtered by plan
 
-Acceptance: content:check passes; hire on a test brand creates the right agents per plan; one deliberately broken fixture fails the check with a clear message.
+Acceptance (verified 4 Dec 2026: content:check passes on company/; 5 hire tests against the local test Postgres; the broken fixture in `packages/core/test/fixtures/broken-company` fails with one line per fault): content:check passes; hire on a test brand creates the right agents per plan; one deliberately broken fixture fails the check with a clear message.
 
 **Prompt**
 ```

@@ -1,10 +1,13 @@
 ---
-name: "review-replies"
-description: "Reply to public reviews helpfully and fast."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "replies on sensitive issues need approval"
+name: Review replies
+slug: review-replies
+description: Reply to public reviews helpfully and fast.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: replies on sensitive issues need approval
+source: original
 ---
 
 # Review replies

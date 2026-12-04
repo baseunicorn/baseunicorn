@@ -1,10 +1,13 @@
 ---
-name: "purchase-order"
-description: "Draft purchase orders with the agreed price, quantity, specs and terms."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before issuing any PO"
+name: Purchase order
+slug: purchase-order
+description: Draft purchase orders with the agreed price, quantity, specs and terms.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before issuing any PO
+source: original
 ---
 
 # Purchase order

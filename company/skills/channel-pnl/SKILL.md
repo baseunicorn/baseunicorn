@@ -1,10 +1,13 @@
 ---
-name: "channel-pnl"
-description: "Run a monthly P&L by channel."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Channel pnl
+slug: channel-pnl
+description: Run a monthly P&L by channel.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Channel pnl

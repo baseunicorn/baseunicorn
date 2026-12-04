@@ -1,10 +1,10 @@
 ---
-name: "Leadership"
-description: "Brand CEO and chief of staff: goals, priorities, approvals, morning brief"
+name: Leadership
 slug: leadership
-manager: ../../agents/brand-ceo/AGENTS.md
-includes:
-  - ../../agents/chief-of-staff/AGENTS.md
+description: 'Brand CEO and chief of staff: goals, priorities, approvals, morning brief'
+manager: brand-ceo
+members:
+  - chief-of-staff
 tags:
   - leadership
 ---

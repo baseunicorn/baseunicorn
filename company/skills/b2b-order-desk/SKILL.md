@@ -1,10 +1,13 @@
 ---
-name: "b2b-order-desk"
-description: "Handle B2B orders: quotes, POs, invoicing, dispatch and follow-up."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "quotes below floor price need approval"
+name: B2b order desk
+slug: b2b-order-desk
+description: 'Handle B2B orders: quotes, POs, invoicing, dispatch and follow-up.'
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: quotes below floor price need approval
+source: original
 ---
 
 # B2b order desk

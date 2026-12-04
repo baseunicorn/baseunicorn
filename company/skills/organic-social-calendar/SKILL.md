@@ -1,10 +1,13 @@
 ---
-name: "organic-social-calendar"
-description: "Plan and produce the organic social calendar."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "publishing needs approval"
+name: Organic social calendar
+slug: organic-social-calendar
+description: Plan and produce the organic social calendar.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: publishing needs approval
+source: original
 ---
 
 # Organic social calendar

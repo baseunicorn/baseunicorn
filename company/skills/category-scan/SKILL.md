@@ -1,10 +1,13 @@
 ---
-name: "category-scan"
-description: "Size and map a category: demand signals, price bands, leading brands, channels and white space."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Category scan
+slug: category-scan
+description: 'Size and map a category: demand signals, price bands, leading brands, channels and white space.'
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Category scan

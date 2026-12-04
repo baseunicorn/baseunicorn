@@ -1,10 +1,13 @@
 ---
-name: "nps-and-surveys"
-description: "Run NPS and post-purchase surveys and route insights."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Nps and surveys
+slug: nps-and-surveys
+description: Run NPS and post-purchase surveys and route insights.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Nps and surveys

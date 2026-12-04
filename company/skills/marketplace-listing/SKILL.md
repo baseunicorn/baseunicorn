@@ -1,10 +1,13 @@
 ---
-name: "marketplace-listing"
-description: "Create and optimise marketplace listings (Amazon, Flipkart, others)."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before publishing"
+name: Marketplace listing
+slug: marketplace-listing
+description: Create and optimise marketplace listings (Amazon, Flipkart, others).
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before publishing
+source: original
 ---
 
 # Marketplace listing

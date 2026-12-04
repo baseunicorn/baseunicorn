@@ -1,10 +1,13 @@
 ---
-name: "meta-ads-ops"
-description: "Run Meta ads through MCP within budget and margin guardrails."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "budget increases above threshold need approval"
+name: Meta ads ops
+slug: meta-ads-ops
+description: Run Meta ads through MCP within budget and margin guardrails.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: budget increases above threshold need approval
+source: original
 ---
 
 # Meta ads ops

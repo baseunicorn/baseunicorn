@@ -1,11 +1,15 @@
 ---
-name: in-ndr-rto-recovery
+name: NDR → RTO recovery (India)
+slug: in-ndr-rto-recovery
 description: Work the daily failed-delivery (NDR) queue for Indian shipments to stop orders returning to origin (RTO), and tighten COD rules from the results.
 status: ready
-reviewed_by: pending — Varun to confirm thresholds
-packs: [in-food-supplements, global-packaged-goods]
-source: original
+packs:
+  - in-food-supplements
+  - global-packaged-goods
+tools: []
 approval: required to change COD rules or offer refunds/discounts above threshold
+source: original
+reviewed_by: pending — Varun to confirm thresholds
 ---
 
 # NDR → RTO recovery (India)

@@ -1,10 +1,13 @@
 ---
-name: "marketplace-ads"
-description: "Run marketplace sponsored ads to break-even ACoS targets."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "budget increases above threshold need approval"
+name: Marketplace ads
+slug: marketplace-ads
+description: Run marketplace sponsored ads to break-even ACoS targets.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: budget increases above threshold need approval
+source: original
 ---
 
 # Marketplace ads

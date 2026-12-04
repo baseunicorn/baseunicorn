@@ -1,10 +1,13 @@
 ---
-name: "batch-release"
-description: "Decide whether a finished batch can be sold, based on COA, retained samples and packaging checks."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "release always needs human sign-off"
+name: Batch release
+slug: batch-release
+description: Decide whether a finished batch can be sold, based on COA, retained samples and packaging checks.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: release always needs human sign-off
+source: original
 ---
 
 # Batch release

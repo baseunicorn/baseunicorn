@@ -24,14 +24,15 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",
     "@prisma/client": "^6.19.3",
-    "zod": "^4.6.7",
-    "js-yaml": "^5.5.0"
+    "croner": "^9.1.0",
+    "js-yaml": "^5.5.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
     "@types/node": "^22",
     "prisma": "6.19.3",
     "typescript": "^5",
-    "vitest": "^5.1.2",
-    "@types/js-yaml": "^4.0.9"
+    "vitest": "^5.1.2"
   }
 }

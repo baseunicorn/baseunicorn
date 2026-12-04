@@ -1,10 +1,13 @@
 ---
-name: "go-no-go"
-description: "Make the go / no-go call on a product idea with explicit criteria and numbers."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "the founder makes the final call"
+name: Go no go
+slug: go-no-go
+description: Make the go / no-go call on a product idea with explicit criteria and numbers.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: the founder makes the final call
+source: original
 ---
 
 # Go no go

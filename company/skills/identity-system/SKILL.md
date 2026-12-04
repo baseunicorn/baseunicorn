@@ -1,10 +1,13 @@
 ---
-name: "identity-system"
-description: "Turn guidelines into a usable identity kit: logo files, colour tokens, type, templates."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Identity system
+slug: identity-system
+description: 'Turn guidelines into a usable identity kit: logo files, colour tokens, type, templates.'
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Identity system

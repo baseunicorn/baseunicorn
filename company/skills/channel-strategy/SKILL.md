@@ -1,10 +1,13 @@
 ---
-name: "channel-strategy"
-description: "Choose which channels to open, in what order, based on margin, fit and capability."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before opening a channel"
+name: Channel strategy
+slug: channel-strategy
+description: Choose which channels to open, in what order, based on margin, fit and capability.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before opening a channel
+source: original
 ---
 
 # Channel strategy

@@ -63,7 +63,7 @@ pnpm install
 pnpm dev                     # web on http://localhost:3000 (works with no database: kits live in their links)
 pnpm typecheck && pnpm lint && pnpm test
 pnpm build                   # Next.js standalone build
-pnpm verify                  # lint the company/ content
+pnpm content:check           # validate the company/ content
 ```
 
 With a database: put `DATABASE_URL` and `AUTH_SECRET` in `.env` (or `apps/web/.env.local`), then run `pnpm db:push` (we use `prisma db push`, never `prisma migrate`). Use a local Postgres or a separate Neon branch, never production. Without a sign-in provider configured, local dev offers an email-only preview sign-in.

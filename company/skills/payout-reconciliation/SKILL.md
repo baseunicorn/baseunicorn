@@ -1,10 +1,13 @@
 ---
-name: "payout-reconciliation"
-description: "Reconcile payment-gateway and marketplace payouts against orders."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "disputes with money impact need approval"
+name: Payout reconciliation
+slug: payout-reconciliation
+description: Reconcile payment-gateway and marketplace payouts against orders.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: disputes with money impact need approval
+source: original
 ---
 
 # Payout reconciliation

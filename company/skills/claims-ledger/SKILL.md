@@ -1,10 +1,13 @@
 ---
-name: "claims-ledger"
-description: "Keep a ledger of every factual claim the brand makes or relies on, with its source and date."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Claims ledger
+slug: claims-ledger
+description: Keep a ledger of every factual claim the brand makes or relies on, with its source and date.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Claims ledger

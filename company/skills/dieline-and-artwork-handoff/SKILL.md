@@ -1,10 +1,13 @@
 ---
-name: "dieline-and-artwork-handoff"
-description: "Hand off artwork to the printer with the right dieline, specs and proofs, and catch errors before plates are made."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before release to the printer"
+name: Dieline and artwork handoff
+slug: dieline-and-artwork-handoff
+description: Hand off artwork to the printer with the right dieline, specs and proofs, and catch errors before plates are made.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before release to the printer
+source: original
 ---
 
 # Dieline and artwork handoff

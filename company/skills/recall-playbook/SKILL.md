@@ -1,10 +1,13 @@
 ---
-name: "recall-playbook"
-description: "Run a product recall or quality incident calmly and by the book."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "every external step needs board approval"
+name: Recall playbook
+slug: recall-playbook
+description: Run a product recall or quality incident calmly and by the book.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: every external step needs board approval
+source: original
 ---
 
 # Recall playbook

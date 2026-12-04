@@ -1,10 +1,13 @@
 ---
-name: "cash-flow-13-week"
-description: "Maintain a 13-week cash forecast."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Cash flow 13 week
+slug: cash-flow-13-week
+description: Maintain a 13-week cash forecast.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Cash flow 13 week

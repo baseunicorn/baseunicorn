@@ -1,10 +1,13 @@
 ---
-name: "epr-packaging-calc"
-description: "Calculate EPR obligations for packaging placed on the market and plan compliance."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before buying EPR certificates or filing"
+name: Epr packaging calc
+slug: epr-packaging-calc
+description: Calculate EPR obligations for packaging placed on the market and plan compliance.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before buying EPR certificates or filing
+source: original
 ---
 
 # Epr packaging calc

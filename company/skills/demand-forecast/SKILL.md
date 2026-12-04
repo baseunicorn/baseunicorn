@@ -1,10 +1,13 @@
 ---
-name: "demand-forecast"
-description: "Forecast weekly demand by SKU and channel for inventory and cash planning."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Demand forecast
+slug: demand-forecast
+description: Forecast weekly demand by SKU and channel for inventory and cash planning.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Demand forecast

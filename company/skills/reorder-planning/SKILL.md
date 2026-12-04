@@ -1,11 +1,15 @@
 ---
-name: "reorder-planning"
-description: "Set reorder points and order quantities for every SKU so you never stock out and never sit on expiring stock."
-status: "ready"
-reviewed_by: "pending — Varun to confirm thresholds"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before issuing a purchase order"
+name: Reorder planning
+slug: reorder-planning
+description: Set reorder points and order quantities for every SKU so you never stock out and never sit on expiring stock.
+status: ready
+packs:
+  - global-packaged-goods
+tools:
+  - record_decision
+approval: required before issuing a purchase order
+source: original
+reviewed_by: pending — Varun to confirm thresholds
 ---
 
 # Reorder planning

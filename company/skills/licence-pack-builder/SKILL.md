@@ -1,10 +1,13 @@
 ---
-name: "licence-pack-builder"
-description: "Assemble the document pack for any licence or registration for a human to file."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "filing is done by a human"
+name: Licence pack builder
+slug: licence-pack-builder
+description: Assemble the document pack for any licence or registration for a human to file.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: filing is done by a human
+source: original
 ---
 
 # Licence pack builder

@@ -1,10 +1,13 @@
 ---
-name: "product-photo-brief"
-description: "Brief product photography for listings and ads."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before booking a shoot"
+name: Product photo brief
+slug: product-photo-brief
+description: Brief product photography for listings and ads.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before booking a shoot
+source: original
 ---
 
 # Product photo brief
