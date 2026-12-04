@@ -13,6 +13,7 @@ import Resend from "next-auth/providers/resend";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { z } from "zod";
 import { db, hasDb } from "@baseunicorn/core/db";
+import { confirmLink, signInEmail } from "./signin-link";
 
 export const authProviders = {
   google: Boolean(process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET),
@@ -28,7 +29,23 @@ function providers(): Provider[] {
   const list: Provider[] = [];
   if (authProviders.google) list.push(Google);
   if (authProviders.email)
-    list.push(Resend({ apiKey: process.env.AUTH_RESEND_KEY, from: process.env.AUTH_EMAIL_FROM ?? "BaseUnicorn <login@baseunicorn.com>" }));
+    list.push(
+      Resend({
+        apiKey: process.env.AUTH_RESEND_KEY,
+        from: process.env.AUTH_EMAIL_FROM ?? "BaseUnicorn <login@baseunicorn.com>",
+        // The email links to /login/confirm (a button), not straight to the one-time callback: scanners open links
+        // before people do and used the token up (lib/signin-link.ts).
+        async sendVerificationRequest({ identifier, url, provider }) {
+          const mail = signInEmail(confirmLink(url), new URL(url).host);
+          const res = await fetch("https://api.resend.com/emails", {
+            method: "POST",
+            headers: { Authorization: `Bearer ${provider.apiKey}`, "Content-Type": "application/json" },
+            body: JSON.stringify({ from: provider.from, to: identifier, subject: mail.subject, html: mail.html, text: mail.text }),
+          });
+          if (!res.ok) throw new Error(`Resend error ${res.status}: ${await res.text()}`);
+        },
+      }),
+    );
   if (authProviders.preview)
     list.push(
       Credentials({
@@ -51,7 +68,7 @@ const config: NextAuthConfig = {
   adapter: hasDb() ? PrismaAdapter(db()) : undefined,
   session: { strategy: "jwt" },
   providers: providers(),
-  pages: { signIn: "/login", verifyRequest: "/login?check=1" },
+  pages: { signIn: "/login", verifyRequest: "/login?check=1", error: "/login" },
   trustHost: true,
   // `||`, not `??`: a blank AUTH_SECRET= line from .env.example must count as unset.
   secret: process.env.AUTH_SECRET || (process.env.NODE_ENV !== "production" ? "dev-only-baseunicorn-secret" : undefined),
