@@ -5,7 +5,7 @@
  *   fileContent()     — reads company/ live from disk (tests, and editing content without rebuilding)
  */
 import fs from "node:fs";
-import { fileURLToPath } from "node:url";
+import path from "node:path";
 import type { Pack } from "../schemas";
 import { formatProblems, readCompany } from "./compile";
 import { repoRoot } from "./frontmatter";
@@ -60,10 +60,11 @@ export function fileContent(root?: string): ContentSource {
   });
 }
 
-export const COMPILED_PATH = fileURLToPath(new URL("../../generated/content.json", import.meta.url));
+/** Resolved lazily: bundlers (Next) rewrite import.meta.url, so computing it at load time breaks the web build. */
+export const compiledPath = () => path.join(repoRoot(), "packages/core/generated/content.json");
 
 /** The compiled content.json (falls back to reading company/ when it hasn't been built). */
-export function compiledContent(file = COMPILED_PATH): ContentSource {
+export function compiledContent(file = compiledPath()): ContentSource {
   if (!fs.existsSync(file)) return fileContent();
   return contentFrom(() => CompiledContent.parse(JSON.parse(fs.readFileSync(file, "utf8"))));
 }

@@ -1,3 +1,4 @@
+import { localDay } from "@baseunicorn/core/ops";
 /** System prompt and task context. The system prompt is deterministic per agent (no timestamps) so it caches. */
 import type { ContentSource } from "@baseunicorn/core/content";
 
@@ -41,8 +42,8 @@ type TaskCtx = {
   children: { title: string; status: string; result: string | null; agent: { slug: string } | null }[];
 };
 
-export function buildTaskContext(t: TaskCtx, now: Date) {
-  const lines = [`Today is ${now.toISOString().slice(0, 10)}.`, ``, `# Task: ${t.title}`, `From: ${t.createdBy} (${t.origin})`];
+export function buildTaskContext(t: TaskCtx, now: Date, timezone = "UTC") {
+  const lines = [`Today is ${localDay(now, timezone)} (${timezone}); yesterday was ${localDay(new Date(now.getTime() - 86_400_000), timezone)}.`, ``, `# Task: ${t.title}`, `From: ${t.createdBy} (${t.origin})`];
   if (t.body) lines.push(``, t.body);
   if (t.children.length) {
     lines.push(``, `## Subtasks`);

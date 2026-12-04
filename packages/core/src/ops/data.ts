@@ -209,6 +209,7 @@ export async function snapshotDay(brandId: string, day: string) {
   const { from, to } = dayRange(day, 1, brand.timezone);
   const p = await pnl(brandId, from, to);
   const data = {
+    source: "ops",
     currency: p.currency,
     revenue: p.netRevenueMinor,
     gross_sales: p.grossSalesMinor,
@@ -287,6 +288,10 @@ export async function deriveEvents(brandId: string, now = new Date()): Promise<D
     const roas = last.spendMinor ? last.revenueMinor / last.spendMinor : null;
     if (roas != null && avgRoas > 0 && roas <= avgRoas * a.roasDropRatio) ev("ads.roas_drop", `${last.platform}:${last.campaignId}:${day}`, { ...base, roas: round2(roas), avg_roas: round2(avgRoas), spend_minor: last.spendMinor });
   }
+
+  // ticket.created — tickets opened in the last 24 hours that are still open
+  for (const t of await db().ticket.findMany({ where: { brandId, status: "open", openedAt: { gte: new Date(now.getTime() - 86_400_000), lte: now } } }))
+    ev("ticket.created", t.id, { ticket: t.id, channel: t.channel, subject: t.subject, order: t.orderId });
 
   // reviews.negative — new reviews at or below 2 stars in the last 7 days
   for (const r of await db().review.findMany({ where: { brandId, rating: { lte: 2 }, postedAt: { gte: new Date(now.getTime() - 7 * 86_400_000) } } }))

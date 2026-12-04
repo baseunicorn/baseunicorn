@@ -132,7 +132,7 @@ async function driveLeased(runId: string, env: Env): Promise<RunOutcome> {
       where: { id: task.id },
       include: { comments: { orderBy: { createdAt: "asc" }, take: 50 }, children: { include: { agent: { select: { slug: true } } }, orderBy: { createdAt: "asc" } } },
     });
-    messages = [{ role: "user", content: buildTaskContext(full, env.now()) }];
+    messages = [{ role: "user", content: buildTaskContext(full, env.now(), brand.timezone) }];
   }
   let pending = run.pending as Pending | null;
   let steps = run.steps;

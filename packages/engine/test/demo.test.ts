@@ -13,9 +13,8 @@ describe.skipIf(!hasTestDb)("pnpm seed:demo", () => {
   it("90 days of data that powers every metric and every derived event", async () => {
     const r = await seedDemo({ now: NOW, enqueue: async () => {}, hireAgents: false });
     expect(r.orders).toBeGreaterThan(3000);
-    // Every derived event type has a planted cause; the two connector events without a v1 source are the exception
-    const derivable = CORE_EVENT_TYPES.filter((t) => t !== "ticket.created");
-    expect([...new Set(r.events)].sort()).toEqual([...derivable].sort());
+    // Every core event type has a planted cause in the demo data
+    expect([...new Set(r.events)].sort()).toEqual([...CORE_EVENT_TYPES].sort());
 
     const { from, to } = dayRange("2026-12-03", 30, "Asia/Kolkata");
     const p = await pnl(DEMO_BRAND_ID, from, to);
