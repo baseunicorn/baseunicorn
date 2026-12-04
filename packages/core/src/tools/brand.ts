@@ -6,6 +6,7 @@
 import type { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { db } from "../db";
+import { localDay } from "../ops/time";
 import { fromMinor, toMinor } from "../money";
 import { SupplierNeed } from "../schemas";
 import { loadSuppliers, searchSuppliers, validateGstin } from "../suppliers";
@@ -223,22 +224,31 @@ const Kpis = z.object({ revenue: z.number(), orders: z.number(), aov: z.number()
 
 export const recordKpisTool = defineTool({
   name: "record_kpis",
-  description: "Store a KPI snapshot for a period (e.g. 2026-12, 2026-W49 or 2026-12-03).",
-  input: z.object({ period: z.string(), kpis: Kpis }),
+  description: "Add KPIs or notes to a period's snapshot (e.g. 2026-12, 2026-W49 or 2026-12-03). Numbers the ops engine computed from store data (revenue, orders, CM1–CM3, RTO…) are kept: your values only fill keys it doesn't have.",
+  input: z.object({ period: z.string(), kpis: Kpis.extend({ notes: z.string().max(2000).optional(), stock_alerts: z.array(z.string()).max(20).optional() }) }),
   risk: "write",
   summarize: (i) => `Record KPIs for ${i.period}`,
-  run: async ({ period, kpis }, ctx) => db().kpiSnapshot.upsert({ where: { brandId_period: { brandId: ctx.brandId, period } }, update: { data: kpis }, create: { brandId: ctx.brandId, period, data: kpis } }),
+  async run({ period, kpis }, ctx) {
+    const existing = await db().kpiSnapshot.findUnique({ where: { brandId_period: { brandId: ctx.brandId, period } } });
+    const prior = (existing?.data ?? {}) as Record<string, unknown>;
+    const kept = Object.keys(kpis).filter((k) => prior.source === "ops" && k in prior && k !== "notes" && k !== "stock_alerts");
+    const data = J({ ...kpis, ...(prior.source === "ops" ? prior : {}), ...(kpis.notes ? { notes: kpis.notes } : {}), ...(kpis.stock_alerts ? { stock_alerts: kpis.stock_alerts } : {}) });
+    await db().kpiSnapshot.upsert({ where: { brandId_period: { brandId: ctx.brandId, period } }, update: { data }, create: { brandId: ctx.brandId, period, data } });
+    return { period, saved: true, ...(kept.length ? { kept_from_store_data: kept } : {}) };
+  },
 });
 
 export const getKpisTool = defineTool({
   name: "get_kpis",
-  description: "revenue, orders, AOV, CAC, ROAS, RTO %, CM1/CM2, cash for a period (latest if omitted).",
+  description: "KPI snapshot for a period: revenue (net), orders, AOV, CM1–CM3, ad spend, ROAS, RTO %, COD share. Daily periods are YYYY-MM-DD in the brand's timezone; default is yesterday. Money in minor units.",
   input: z.object({ period: z.string().optional() }),
   risk: "read",
-  summarize: () => "Get KPIs",
+  summarize: (i) => `Get KPIs${i.period ? ` for ${i.period}` : ""}`,
   async run({ period }, ctx) {
-    const snap = await db().kpiSnapshot.findFirst({ where: { brandId: ctx.brandId, ...(period ? { period } : {}) }, orderBy: { createdAt: "desc" } });
-    return snap ? { period: snap.period, ...(snap.data as object) } : { period: period ?? null, note: "No KPI snapshot yet. Connect Shopify (Phase 4) so the data analyst can build one." };
+    const b = await db().brand.findUniqueOrThrow({ where: { id: ctx.brandId }, select: { timezone: true, currency: true } });
+    const want = period ?? localDay(new Date(ctx.now.getTime() - 86_400_000), b.timezone);
+    const snap = await db().kpiSnapshot.findUnique({ where: { brandId_period: { brandId: ctx.brandId, period: want } } });
+    return snap ? { period: snap.period, currency: b.currency, ...(snap.data as object) } : { period: want, note: "No KPI snapshot for this period. It is written after each store sync; connect Shopify or check the last sync." };
   },
 });
 

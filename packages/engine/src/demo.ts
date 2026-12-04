@@ -74,21 +74,40 @@ const pick = <T extends { w: number }>(r: () => number, xs: T[]) => {
 const J = (v: unknown) => v as Prisma.InputJsonValue;
 const chunks = <T>(xs: T[], n = 1000) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n));
 
-export async function seedDemo(opts: { now?: Date; ownerEmail?: string; enqueue?: (j: EnqueueInput) => Promise<unknown>; hireAgents?: boolean } = {}) {
+export const DEMO_TABLES = ["orderLine", "shipment", "return", "order", "customer", "inventoryLevel", "variant", "product", "payout", "adSpendDaily", "review", "ticket"] as const;
+
+/**
+ * Without `brandId`: (re)creates the shared demo brand `demo_vitalo` in `demo_workspace`.
+ * With `brandId`: fills that existing brand with demo data (replacing earlier demo rows, never touching store rows).
+ */
+export async function seedDemo(opts: { now?: Date; ownerEmail?: string; brandId?: string; enqueue?: (j: EnqueueInput) => Promise<unknown>; hireAgents?: boolean } = {}) {
   const now = opts.now ?? new Date();
   const r = rng(20261204);
   const today = localDay(now, TZ);
 
-  await db().brand.deleteMany({ where: { id: DEMO_BRAND_ID } });
-  await db().workspace.upsert({ where: { id: DEMO_WORKSPACE_ID }, create: { id: DEMO_WORKSPACE_ID, name: "Demo workspace", plan: "starter" }, update: { plan: "starter" } });
-  if (opts.ownerEmail) {
-    const user = await db().user.upsert({ where: { email: opts.ownerEmail.toLowerCase() }, create: { email: opts.ownerEmail.toLowerCase() }, update: {} });
-    await db().membership.upsert({ where: { workspaceId_userId: { workspaceId: DEMO_WORKSPACE_ID, userId: user.id } }, create: { workspaceId: DEMO_WORKSPACE_ID, userId: user.id, role: "owner" }, update: { role: "owner" } });
+  let brand;
+  if (opts.brandId) {
+    const existing = await db().brand.findUniqueOrThrow({ where: { id: opts.brandId } });
+    for (const t of DEMO_TABLES) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      await (db() as any)[t].deleteMany({ where: { brandId: existing.id, source: SRC } });
+    }
+    await db().kpiSnapshot.deleteMany({ where: { brandId: existing.id } });
+    const profile = { ...((existing.profile ?? {}) as Record<string, unknown>), ops: ASSUMPTIONS, demo: true };
+    brand = await db().brand.update({ where: { id: existing.id }, data: { currency: "INR", timezone: TZ, status: "active", profile: J(profile), approvalThresholdMinor: existing.approvalThresholdMinor || 2_500_000 } });
+  } else {
+    await db().brand.deleteMany({ where: { id: DEMO_BRAND_ID } });
+    await db().workspace.upsert({ where: { id: DEMO_WORKSPACE_ID }, create: { id: DEMO_WORKSPACE_ID, name: "Demo workspace", plan: "starter" }, update: { plan: "starter" } });
+    if (opts.ownerEmail) {
+      const user = await db().user.upsert({ where: { email: opts.ownerEmail.toLowerCase() }, create: { email: opts.ownerEmail.toLowerCase() }, update: {} });
+      await db().membership.upsert({ where: { workspaceId_userId: { workspaceId: DEMO_WORKSPACE_ID, userId: user.id } }, create: { workspaceId: DEMO_WORKSPACE_ID, userId: user.id, role: "owner" }, update: { role: "owner" } });
+    }
+    brand = await db().brand.create({
+      data: { id: DEMO_BRAND_ID, workspaceId: DEMO_WORKSPACE_ID, name: "Vitalo (demo)", country: "IN", category: "supplements", currency: "INR", timezone: TZ, channels: ["d2c"], status: "active", approvalThresholdMinor: 2_500_000, profile: { ops: ASSUMPTIONS, demo: true } },
+    });
   }
-  const brand = await db().brand.create({
-    data: { id: DEMO_BRAND_ID, workspaceId: DEMO_WORKSPACE_ID, name: "Vitalo (demo)", country: "IN", category: "supplements", currency: "INR", timezone: TZ, channels: ["d2c"], status: "active", approvalThresholdMinor: 2_500_000, profile: { ops: ASSUMPTIONS, demo: true } },
-  });
   const b = brand.id;
+  const pre = b === DEMO_BRAND_ID ? "demo" : `demo_${b}`;
 
   // Catalogue and stock
   const variants: { id: string; sku: string; price: number; weight: number }[] = [];
@@ -107,7 +126,7 @@ export async function seedDemo(opts: { now?: Date; ownerEmail?: string; enqueue?
   // Customers
   const customers = Array.from({ length: 2600 }, (_, i) => {
     const place = pick(r, PLACES);
-    return { id: `demo_c${i}`, brandId: b, source: SRC, externalId: `demo-customer-${i}`, city: place.city, region: place.region, country: "IN", postcode: place.postcode, firstSeenAt: new Date(dayStart(addDays(today, -DAYS - 30), TZ).getTime() + r() * (DAYS + 30) * 86_400_000) };
+    return { id: `${pre}_c${i}`, brandId: b, source: SRC, externalId: `demo-customer-${i}`, city: place.city, region: place.region, country: "IN", postcode: place.postcode, firstSeenAt: new Date(dayStart(addDays(today, -DAYS - 30), TZ).getTime() + r() * (DAYS + 30) * 86_400_000) };
   });
 
   // Orders
@@ -125,7 +144,7 @@ export async function seedDemo(opts: { now?: Date; ownerEmail?: string; enqueue?
     const count = d === 0 ? Math.round(base * 0.4) : Math.round(base * (dow === 0 || dow === 6 ? 1.15 : 1) * (0.8 + r() * 0.4));
     for (let k = 0; k < count; k++) {
       n++;
-      const id = `demo_o${n}`;
+      const id = `${pre}_o${n}`;
       const externalId = `demo-order-${n}`;
       const placedAt = new Date(start + (8 + r() * 15.9) * 3_600_000);
       if (placedAt > now) continue;

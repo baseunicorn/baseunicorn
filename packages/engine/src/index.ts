@@ -9,3 +9,5 @@ export { emitEvent, processEvent, tick } from "./triggers";
 export { emitDerived, requestSync, scheduleSyncs, syncConnector, syncJob } from "./sync";
 export { hire, type HireResult } from "./hire";
 export { AnthropicModel, ScriptedModel, type ModelClient } from "./model";
+export * from "./cockpit";
+export { seedDemo, DEMO_BRAND_ID } from "./demo";

@@ -37,6 +37,21 @@ export const TOOL_MIN_PLAN: Readonly<Record<string, PlanName>> = {
  */
 export const CONNECTOR_LIMIT: Readonly<Record<PlanName, number | null>> = { free: 0, starter: 3, growth: null, scale: null };
 
+/** Brands a workspace may run on each plan (§1.4; Free = one brand for kits, no agents). */
+export const BRAND_LIMIT: Readonly<Record<PlanName, number | null>> = { free: 1, starter: 1, growth: 1, scale: 5 };
+/** Members (seats) per workspace. */
+export const SEAT_LIMIT: Readonly<Record<PlanName, number | null>> = { free: 1, starter: 1, growth: 3, scale: 10 };
+
+export type Entitlements = { plan: PlanName; trial: boolean; trialEndsAt: Date | null; brands: number | null; seats: number | null; connectors: number | null; agents: boolean };
+
+/** What a workspace gets right now. Without billing (desktop, self-host) everything is unlimited. */
+export function entitlements(ws: { plan: PlanName; trialEndsAt: Date | null }, opts: { billing: boolean; now?: Date }): Entitlements {
+  if (!opts.billing) return { plan: UNLIMITED_PLAN, trial: false, trialEndsAt: null, brands: null, seats: null, connectors: null, agents: true };
+  const plan = effectivePlan(ws, opts);
+  const trial = plan !== ws.plan;
+  return { plan, trial, trialEndsAt: trial ? ws.trialEndsAt : null, brands: BRAND_LIMIT[plan], seats: SEAT_LIMIT[plan], connectors: CONNECTOR_LIMIT[plan], agents: plan !== "free" };
+}
+
 export const toolMinPlan = (tool: string): PlanName => TOOL_MIN_PLAN[tool] ?? "starter";
 
 export const planAtLeast = (have: PlanName, need: PlanName) => planRank(have) >= planRank(need);
