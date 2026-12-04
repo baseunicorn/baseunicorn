@@ -1,4 +1,4 @@
-import type { AuditOutput } from "@baseunicorn/core/audit/schemas";
+import { AUDIT_CTA, type AuditOutput } from "@baseunicorn/core/audit/schemas";
 import type { DomainOutput, NamesOutput, TrademarkOutput } from "@baseunicorn/core/free/schemas";
 import { formatMinor } from "@baseunicorn/core/money";
 import { FunnelLink } from "./funnel";
@@ -97,7 +97,7 @@ export function TrademarkResult({ out, input }: { out: TrademarkOutput; input: {
 
 export function AuditResult({ out }: { out: AuditOutput }) {
   const by = (a: string) => out.findings.filter((f) => f.area === a);
-  const AREAS: [string, string][] = [["listing", "Listing quality"], ["pricing", "Price and margin"], ["compliance", "Label rules"], ["returns", "Returns and RTO risk"], ["growth", "Growth gaps"]];
+  const AREAS: [string, string][] = [["listing", "Listing quality"], ["pricing", "Price and margin"], ["compliance", "Label and claims"], ["returns", "Returns and RTO risk"], ["growth", "Growth gaps"]];
   return (
     <div className="space-y-8">
       <div className="grid gap-px border border-line bg-line sm:grid-cols-[200px_1fr]">
@@ -140,7 +140,8 @@ export function AuditResult({ out }: { out: AuditOutput }) {
                   </div>
                   <p className="mt-2 text-sm text-muted">{f.evidence}</p>
                   <p className="mt-2 text-sm"><strong>Fix:</strong> {f.fix}</p>
-                  <p className="mt-3 label text-xs text-blue">{f.cta}</p>
+                  {/* The current wording, not the stored one: older saved audits said agents "can" already do this. */}
+                  <p className="mt-3 label text-xs text-blue">{AUDIT_CTA}</p>
                 </article>
               ))}
             </div>

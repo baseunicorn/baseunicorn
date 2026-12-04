@@ -83,10 +83,122 @@
    "food",
    "supplements"
   ],
-  "version": "0.2.0",
-  "as_of": "2026-12-03",
+  "version": "0.3.0",
+  "as_of": "2026-12-04",
   "maintainer": "Varun S Rao",
   "rules": [
+   {
+    "id": "IN-FSSAI-CLM-001",
+    "title": "Disease claim: treat, cure, prevent or control a disease or condition",
+    "rule": "No claim may say or suggest the food is suitable to prevent, alleviate, treat or cure a disease, disorder or particular physiological condition unless another FSS regulation specifically permits it (Advertising and Claims Reg. 10(1)); health supplements and nutraceuticals may not claim to treat, cure, mitigate or prevent any specific disease, disorder or condition unless the Food Authority permits it (Nutra Reg. 5(13)(a)). The only disease-risk-reduction statements usable without approval are the eight in Schedule III (e.g. soluble fibre and blood cholesterol, sodium and blood pressure), each with its own conditions; any other needs prior approval (Reg. 7(3), Reg. 11).",
+    "severity": "blocker",
+    "check": "claims-scan",
+    "source": "https://fssai.gov.in/docs/food-law/regulations/Compendium_Advertising_Claims_Regulations_14_12_2022.pdf",
+    "as_of": "2026-12-04",
+    "status": "verified",
+    "citation": "FSS (Advertising and Claims) Regulations, 2018, Reg. 10(1), 7(3), 11 and Schedule III; FSS (Health Supplements, Nutraceuticals ...) Regulations, 2022, Reg. 5(13)(a)",
+    "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-04 — pending human sign-off",
+    "patterns": [
+     "\\b(cures?|cured|curing|heals?|healing|treats?|treating|treatment\\s+(of|for)|prevents?|preventing|prevention\\s+of|mitigates?|remed(y|ies)\\s+for|fights?|beats?)\\b[^.!?\\n]{0,40}?\\b(diseases?|disorders?|diabet(es|ic)|cancer|tumou?rs?|hypertension|high\\s+blood\\s+pressure|cholesterol|arthritis|asthma|pcos|pcod|thyroid|obesity|infections?|covid(-?19)?|common\\s+colds?|colds|cough|flu|fever|anxiety|depression|insomnia|kidney\\s+stones?|fatty\\s+liver|piles|ulcers?|anaemia|anemia|fatigue|joint\\s+pain|acidity|constipation)\\b",
+     "\\b(controls?|manages?|lowers?|reduces?|regulates?|normali[sz]es?|reverses?)\\s+(your\\s+)?(blood\\s+sugar|sugar\\s+levels?|diabetes|blood\\s+pressure|bp|cholesterol|thyroid|uric\\s+acid)\\b",
+     "\\b(cures?|curing|heals?)\\b",
+     "\\banti[- ]?(diabetic|cancer|tumou?r|inflammatory|viral|bacterial)\\b"
+    ],
+    "fix": "Remove \"{match}\". Foods and supplements may not claim to prevent, treat or control a disease. If you sell a Schedule III ingredient (for example oat beta-glucan or soluble fibre), use that schedule's exact statement and conditions; anything else needs prior FSSAI approval.",
+    "file": "in-food-supplements/rules/claims.yaml"
+   },
+   {
+    "id": "IN-FSSAI-CLM-002",
+    "title": "Immunity claim that is not a listed or approved claim",
+    "rule": "\"Boosts immunity\" is a health (function) claim. It must be scientifically substantiated, and a benefit attributed to the product itself needs statistically significant results from well-designed human intervention studies, run under GCP and peer reviewed (Advertising and Claims Reg. 4(6), 7(2), 7(5)). The only immunity statement listed in the regulations is \"Zinc supports a healthy immune system\", for foods fortified under the Fortification Regulations (Schedule IV). Health supplements and nutraceuticals may only make claims listed in the Advertising and Claims Regulations; any other claim needs prior Food Authority approval (Nutra Reg. 5(13)(c)).",
+    "severity": "major",
+    "check": "claims-scan",
+    "source": "https://www.fssai.gov.in/upload/advisories/2022/03/6243ef28079ceDirection_Nutra_30_03_2022.pdf",
+    "as_of": "2026-12-04",
+    "status": "verified",
+    "citation": "FSS (Health Supplements, Nutraceuticals ...) Regulations, 2022, Reg. 5(13)(b)-(c); FSS (Advertising and Claims) Regulations, 2018, Reg. 4(6), 7(2), 7(5) and Schedule IV",
+    "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-04 — pending human sign-off",
+    "patterns": [
+     "\\b(boosts?|boosting|builds?|building|strengthens?|strengthening|enhances?|enhancing|improves?|improving|increases?|increasing|supercharges?|supports?|supporting)\\s+(your\\s+|the\\s+|natural\\s+|a\\s+healthy\\s+)?(immunity|immune\\s+(system|health|response|function|defen[cs]es?))\\b",
+     "\\b(immunity|immune)[- ]?(boost(er|ers|ing)?|builder|support)\\b"
+    ],
+    "fix": "Remove \"{match}\". Immunity is not a claim FSSAI lists for this kind of product: supplements need prior FSSAI approval for it, and foods need human-study evidence for the exact product. The one listed wording, \"Zinc supports a healthy immune system\", is only for zinc-fortified foods that meet the fortification standard.",
+    "file": "in-food-supplements/rules/claims.yaml"
+   },
+   {
+    "id": "IN-FSSAI-CLM-003",
+    "title": "Weight-loss or fat-burning claim",
+    "rule": "Fat-burning and weight-loss statements are health (function) claims: they need substantiation, and human intervention studies when the benefit is attributed to the product (Advertising and Claims Reg. 4(6), 7(2), 7(5)). None is listed in the regulations, so health supplements and nutraceuticals need prior Food Authority approval to make one (Nutra Reg. 5(13)(c)). Foods sold for weight management form their own regulated category, Food for Special Dietary Use for weight management, with composition and labelling rules of its own (Nutra Reg. 3, para 3.1.1).",
+    "severity": "major",
+    "check": "claims-scan",
+    "source": "https://www.fssai.gov.in/upload/advisories/2022/03/6243ef28079ceDirection_Nutra_30_03_2022.pdf",
+    "as_of": "2026-12-04",
+    "status": "verified",
+    "citation": "FSS (Health Supplements, Nutraceuticals ...) Regulations, 2022, Reg. 5(13)(c) and Reg. 3 para 3.1.1; FSS (Advertising and Claims) Regulations, 2018, Reg. 4(6), 7(2), 7(5)",
+    "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-04 — pending human sign-off",
+    "patterns": [
+     "\\b(burns?|burning|melts?|melting|torch(es)?|blasts?|cuts?|cutting|sheds?|shedding|loses?|lose|losing|reduces?|reducing)\\s+(belly\\s+|body\\s+|stubborn\\s+|excess\\s+|extra\\s+|unwanted\\s+)?(fat|weight|kilos|kgs?|inches)\\b(\\s+(fast|faster|quickly|naturally|in\\s+\\d+\\s+days))?",
+     "\\bfat[- ]?(burn(er|ers|ing)?|cutter|loss|melt(er|ing)?)\\b",
+     "\\b(weight[- ]?loss|slimming|slim\\s+down|lose\\s+\\d+\\s*(kg|kgs|kilos|pounds|lbs))\\b"
+    ],
+    "fix": "Remove \"{match}\". Weight-loss and fat-burning claims are not listed by FSSAI: a supplement needs prior FSSAI approval to make one, and a food sold for weight management must meet the special-dietary-use standard. Describe what is in the product (for example protein per serving) instead.",
+    "file": "in-food-supplements/rules/claims.yaml"
+   },
+   {
+    "id": "IN-FSSAI-CLM-004",
+    "title": "Doctor-recommended or medically approved claim",
+    "rule": "The label may not carry \"recommended by the medical or nutrition or health professionals\" or any words implying the food is recommended, prescribed or approved by medical practitioners or approved for medical purpose (Advertising and Claims Reg. 10(2)). Claims in advertisements, including websites and online listings, must be consistent with the label (Reg. 2(1)(b), 4(12)).",
+    "severity": "major",
+    "check": "claims-scan",
+    "source": "https://fssai.gov.in/docs/food-law/regulations/Compendium_Advertising_Claims_Regulations_14_12_2022.pdf",
+    "as_of": "2026-12-04",
+    "status": "verified",
+    "citation": "FSS (Advertising and Claims) Regulations, 2018, Reg. 10(2), 4(12), 2(1)(b)",
+    "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-04 — pending human sign-off",
+    "patterns": [
+     "\\b(doctors?|dermatologists?|nutritionists?|dietitians?|dieticians?|physicians?|experts?|medically)[- ](recommended|approved|trusted|prescribed|endorsed)\\b",
+     "\\b(recommended|approved|prescribed|endorsed)\\s+by\\s+(\\d+\\s+|top\\s+|leading\\s+)?(doctors?|dermatologists?|nutritionists?|dietitians?|dieticians?|physicians?|medical|health(care)?\\s+professionals?)\\b"
+    ],
+    "fix": "Remove \"{match}\". FSSAI bars any wording that says or implies doctors or health professionals recommend or approve a food.",
+    "file": "in-food-supplements/rules/claims.yaml"
+   },
+   {
+    "id": "IN-FSSAI-CLM-005",
+    "title": "\"Clinically proven\" or similar claim needs human-study evidence",
+    "rule": "A health benefit attributed directly to the product must rest on statistically significant results from well-designed human intervention studies, conducted by or under the guidance of established research institutions in line with GCP, and peer reviewed or published in a reputed peer-reviewed journal (Advertising and Claims Reg. 7(5)). Every nutrition or health attribute must be substantiated by validated methods (Reg. 4(6)), and claims must not mislead (Reg. 4(1)).",
+    "severity": "minor",
+    "check": "claims-scan",
+    "source": "https://fssai.gov.in/docs/food-law/regulations/Compendium_Advertising_Claims_Regulations_14_12_2022.pdf",
+    "as_of": "2026-12-04",
+    "status": "verified",
+    "citation": "FSS (Advertising and Claims) Regulations, 2018, Reg. 7(5), 4(6), 4(1)",
+    "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-04 — pending human sign-off",
+    "patterns": [
+     "\\b(clinically|scientifically|medically)\\s+(proven|tested|studied|validated|backed|shown)\\b",
+     "\\bclinical(ly)?\\s+(stud(y|ies)|trials?)\\s+(show|shows|showed|prove|proves|proved|confirm|confirms)\\b"
+    ],
+    "fix": "Keep \"{match}\" only if you hold a peer-reviewed, GCP human study on this exact product (not on one ingredient) and can name it. Otherwise remove it.",
+    "file": "in-food-supplements/rules/claims.yaml"
+   },
+   {
+    "id": "IN-FSSAI-CLM-006",
+    "title": "\"100% natural\", \"pure\", \"home-made\" and similar words outside FSSAI's conditions",
+    "rule": "\"Natural\", \"fresh\", \"pure\", \"original\", \"traditional\", \"authentic\", \"genuine\" and \"real\" may only be used under the conditions in Schedule V; \"home-made\", \"home cooked\" and similar words that may mislead may not be used (Reg. 9(2)). \"Natural\" is for a single food with nothing added and only minimal processing; a composite food may not be called natural but may say \"made from natural ingredients\" if every ingredient qualifies; \"natural goodness\", \"naturally better\" and \"nature's way\" may not be used (Schedule V, item 1). \"Pure\" is for a single-ingredient food with nothing added; compound foods may say \"made with pure ingredients\" only if every ingredient qualifies (Schedule V, item 3).",
+    "severity": "minor",
+    "check": "claims-scan",
+    "source": "https://fssai.gov.in/docs/food-law/regulations/Compendium_Advertising_Claims_Regulations_14_12_2022.pdf",
+    "as_of": "2026-12-04",
+    "status": "verified",
+    "citation": "FSS (Advertising and Claims) Regulations, 2018, Reg. 9(2) and Schedule V, items 1 and 3",
+    "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-04 — pending human sign-off",
+    "patterns": [
+     "\\b100\\s*(%|percent|per\\s+cent)\\s+(natural|pure|real|genuine|authentic)\\b",
+     "\\b(all[- ]natural|natural\\s+goodness|naturally\\s+better|nature'?s\\s+way)\\b",
+     "\\b(home[- ]?made|home[- ]cooked)\\b"
+    ],
+    "fix": "Check \"{match}\" against FSSAI's conditions: only a single food with nothing added can be called natural or pure; a blend can say \"made from natural ingredients\" only if every ingredient qualifies. \"Natural goodness\", \"nature's way\" and \"home-made\" may not be used at all.",
+    "file": "in-food-supplements/rules/claims.yaml"
+   },
    {
     "id": "IN-FSSAI-LBL-001",
     "title": "FSSAI logo and 14-digit licence/registration number on the label",

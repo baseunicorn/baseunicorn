@@ -81,7 +81,8 @@ export const Snapshot = z.object({
 });
 export type Snapshot = z.infer<typeof Snapshot>;
 
-export const AUDIT_CTA = "BaseUnicorn agents can fix and watch this.";
+/** Agents are in early access, so the promise is future tense (DECISIONS 2026-12-04). */
+export const AUDIT_CTA = "In early access: BaseUnicorn agents will fix and watch this.";
 export const FindingArea = z.enum(["listing", "pricing", "compliance", "returns", "growth"]);
 export const AuditFinding = z.object({
   id: z.string(),

@@ -124,6 +124,10 @@ export const PackRule = z.object({
   superseded_by: z.string().optional(),
   citation: z.string().optional(),
   verified_by: z.string().optional(),
+  /** Claims rules (`check: claims-scan`): case-insensitive regular expressions. Any match in listing or label text fails the rule. */
+  patterns: z.array(z.string()).optional(),
+  /** Claims rules: the plain-language fix shown with a match. `{match}` is replaced by the matched phrase. */
+  fix: z.string().optional(),
   file: z.string().optional(),
 });
 

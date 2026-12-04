@@ -119,11 +119,13 @@ describe("audit rules", () => {
     const { fetcher } = store();
     const r = await runAudit({ url: "https://brewfuel.in", country: "IN", category: "supplements" }, { fetcher, call: null });
     expect(r.output.compliance?.packs).toEqual(["global-packaged-goods", "in-food-supplements"]);
-    const claim = r.output.findings.find((f) => f.id === "label-IN-FSSAI-NUTRA-002");
+    const claim = r.output.findings.find((f) => f.id === "claim-IN-FSSAI-CLM-001");
     expect(claim?.severity).toBe("high");
-    expect(claim?.evidence).toMatch(/cure fatigue/);
-    // IN-FSSAI-NUTRA-002 is verified against the Nutra Regulations 2022, so no "confirm with a consultant" caveat.
+    expect(claim?.evidence).toMatch(/cure fatigue/i);
+    // IN-FSSAI-CLM-001 is verified against the FSSAI-published text, so no "confirm with a consultant" caveat.
     expect(claim?.evidence).not.toMatch(/unverified/);
+    // The disease claim is reported once, by the claims scan, not again by the label rules.
+    expect(r.output.findings.some((f) => f.id === "label-IN-FSSAI-NUTRA-002")).toBe(false);
   });
   it("skips label checks where no pack exists", async () => {
     const { fetcher } = store();
