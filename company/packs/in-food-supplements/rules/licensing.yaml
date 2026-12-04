@@ -7,13 +7,15 @@
   as_of: 2026-12-02
   status: unverified
 - id: IN-FSSAI-NOVEL-001
-  title: Non-standardised or novel ingredients need FSSAI product approval
-  rule: Ingredients outside the permitted schedules need product approval before sale. Budget 6–9 months in practice.
+  title: "Non-specified or novel ingredients need FSSAI approval before sale"
+  rule: "Novel foods and ingredients not listed in the Nutra Regulations are outside those regulations and need approval under the FSS (Approval of Non-Specified Food and Food Ingredients) Regulations, 2017. A botanical with a documented history of safe use (30+ years in its country of origin or 15+ years in India) can be added with prior FSSAI approval on evidence. The regulation sets no timeline; plan for several months and do not print packaging until approval is in hand."
   severity: blocker
   check: licence
-  source: https://www.mondaq.com/india/food-and-drugs-law/1700482/
-  as_of: 2026-12-02
-  status: unverified
+  source: https://www.fssai.gov.in/upload/advisories/2022/03/6243ef28079ceDirection_Nutra_30_03_2022.pdf
+  citation: "FSS (Health Supplements, Nutraceuticals, FSDU, FSMP, Prebiotic and Probiotic Food) Regulations, 2022, Reg. 5(2)(d), 5(3)"
+  as_of: 2026-12-03
+  status: verified
+  verified_by: Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off
 - id: IN-EPR-001
   title: EPR registration for plastic packaging (brand owners)
   rule: Brand owners using plastic packaging register on the CPCB EPR portal and meet recycling targets; micro and small brand owners with a Udyam certificate may be exempt. FY25-26 annual returns deferred to 31 Dec 2026.

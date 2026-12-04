@@ -121,7 +121,9 @@ describe("audit rules", () => {
     expect(r.output.compliance?.packs).toEqual(["global-packaged-goods", "in-food-supplements"]);
     const claim = r.output.findings.find((f) => f.id === "label-IN-FSSAI-NUTRA-002");
     expect(claim?.severity).toBe("high");
-    expect(claim?.evidence).toMatch(/unverified/);
+    expect(claim?.evidence).toMatch(/cure fatigue/);
+    // IN-FSSAI-NUTRA-002 is verified against the Nutra Regulations 2022, so no "confirm with a consultant" caveat.
+    expect(claim?.evidence).not.toMatch(/unverified/);
   });
   it("skips label checks where no pack exists", async () => {
     const { fetcher } = store();
