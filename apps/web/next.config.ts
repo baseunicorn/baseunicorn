@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
   // Trace files from the monorepo root so workspace packages (packages/core, Prisma engines) are included.
   outputFileTracingRoot: path.join(__dirname, "../.."),
-  transpilePackages: ["@baseunicorn/core"],
+  transpilePackages: ["@baseunicorn/core", "@baseunicorn/connectors", "@baseunicorn/engine"],
   serverExternalPackages: ["@prisma/client", ".prisma/client"],
   poweredByHeader: false,
 };

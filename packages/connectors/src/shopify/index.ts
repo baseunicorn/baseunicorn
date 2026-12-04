@@ -18,3 +18,4 @@ export * from "./normalise";
 export * from "./oauth";
 export * from "./webhooks";
 export { syncShopify, writeOrder } from "./sync";
+export { SHOP_QUERY } from "./queries";

@@ -35,9 +35,15 @@ importers:
       '@auth/prisma-adapter':
         specifier: ^2.11.3
         version: 2.11.3(@prisma/client@6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3))
+      '@baseunicorn/connectors':
+        specifier: workspace:*
+        version: link:../../packages/connectors
       '@baseunicorn/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@baseunicorn/engine':
+        specifier: workspace:*
+        version: link:../../packages/engine
       '@prisma/client':
         specifier: ^6.19.3
         version: 6.19.3(prisma@6.19.3(typescript@5.9.3))(typescript@5.9.3)
