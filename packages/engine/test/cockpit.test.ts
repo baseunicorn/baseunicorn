@@ -4,7 +4,8 @@
  * → PO approval (digest sent) → approve → run resumes and completes → every step is in Runs.
  */
 import { beforeEach, describe, expect, it } from "vitest";
-import { personalWorkspace } from "@baseunicorn/core/brand";
+import { createBrandFromKit, personalWorkspace, PlanLimitError } from "@baseunicorn/core/brand";
+import type { StoredKit } from "@baseunicorn/core/kit/store";
 import { fileContent } from "@baseunicorn/core/content";
 import { db } from "@baseunicorn/core/db";
 import { entitlements } from "@baseunicorn/core/plans";
@@ -90,6 +91,23 @@ describe.skipIf(!hasTestDb)("cockpit: the v1 demo path", () => {
     expect(run.status).toBe("done");
     expect(JSON.stringify(run.messages)).toContain("draft_po");
     expect(await db().task.findUniqueOrThrow({ where: { id: reorder.id } })).toMatchObject({ status: "done", result: "Drafted PO for 400 units (₹4,60,000)." });
+  });
+
+  it("saving a kit as a brand obeys the plan's brand limit too", async () => {
+    const user = await db().user.create({ data: { email: "kits@example.test" } });
+    const ws = await personalWorkspace(user.id); // Free plan, no trial outside cloud
+    const kit = async (title: string): Promise<StoredKit> => {
+      const input = { path: "idea" as const, idea: title, details: "", country: "IN" as const, category: "supplements" as const };
+      const row = await db().kit.create({ data: { path: "idea", country: "IN", category: "supplements", title, input, shareSlug: title.replace(/\W/g, "").toLowerCase(), userId: user.id, status: "complete" } });
+      return { id: row.id, shareSlug: row.shareSlug, input, title, sections: [], status: "complete", stateless: false, userId: user.id, createdAt: row.createdAt };
+    };
+    const first = await kit("First kit");
+    const b1 = await createBrandFromKit(first, user.id, "One", { billing: true });
+    expect((await createBrandFromKit(first, user.id, "One", { billing: true })).id).toBe(b1.id); // same kit again: no new brand
+    await expect(createBrandFromKit(await kit("Second kit"), user.id, "Two", { billing: true })).rejects.toThrow(PlanLimitError);
+    await expect(createBrand(ws.id, { name: "Three", country: "IN", category: "supplements" }, { caps: { billing: true } })).rejects.toThrow(/free plan runs 1 brand/);
+    await createBrandFromKit(await kit("Third kit"), user.id, "Three", { billing: false }); // desktop/self-host: unlimited
+    expect(await db().brand.count({ where: { workspaceId: ws.id } })).toBe(2);
   });
 
   it("run a routine now; plan limits on brands and seats; trial = Growth for 14 days", async () => {

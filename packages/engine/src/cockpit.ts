@@ -4,6 +4,7 @@
  * run a routine now, switch agents on/off, change settings. Plus the approvals digest the scheduler sends.
  */
 import type { Prisma } from "@prisma/client";
+import { assertCanAddBrand, PlanLimitError } from "@baseunicorn/core/brand";
 import { countryByCode } from "@baseunicorn/core/catalog";
 import type { ContentSource } from "@baseunicorn/core/content";
 import { db } from "@baseunicorn/core/db";
@@ -22,9 +23,12 @@ type Opts = { enqueue?: Enqueue; now?: Date; caps?: Pick<Capabilities, "billing"
 export class CockpitError extends Error {}
 
 export async function createBrand(workspaceId: string, b: { name: string; country: string; category: string; timezone?: string }, opts: Opts = {}) {
-  const ws = await db().workspace.findUniqueOrThrow({ where: { id: workspaceId }, include: { _count: { select: { brands: true } } } });
-  const ent = entitlements(ws, { billing: (opts.caps ?? caps()).billing, now: opts.now });
-  if (ent.brands != null && ws._count.brands >= ent.brands) throw new CockpitError(`Your ${ent.plan} plan runs ${ent.brands} brand${ent.brands === 1 ? "" : "s"}. Upgrade to add another.`);
+  try {
+    await assertCanAddBrand(workspaceId, { billing: (opts.caps ?? caps()).billing, now: opts.now });
+  } catch (e) {
+    if (e instanceof PlanLimitError) throw new CockpitError(e.message);
+    throw e;
+  }
   const country = countryByCode(b.country);
   return db().brand.create({ data: { workspaceId, name: b.name.trim().slice(0, 80), country: b.country, category: b.category, currency: country.currency, timezone: b.timezone ?? (b.country === "IN" ? "Asia/Kolkata" : "UTC") } });
 }

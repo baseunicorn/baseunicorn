@@ -4,7 +4,7 @@
  */
 import { countryByCode } from "./catalog";
 import { db } from "./db";
-import { TRIAL } from "./plans";
+import { entitlements, TRIAL } from "./plans";
 import { caps } from "./runtime";
 import type { LaunchPlan } from "./kit/engine";
 import type { NameOption } from "./kit/names";
@@ -55,12 +55,24 @@ export function launchApprovals(kit: Pick<StoredKit, "sections">) {
   return (launch?.weeks ?? []).flatMap((w) => w.tasks.filter((t) => t.approval).map((t) => ({ week: w.week, theme: w.theme, task: t.task, team: t.team })));
 }
 
-export async function createBrandFromKit(kit: StoredKit, userId: string, chosenName?: string) {
+/** The workspace's plan doesn't allow another brand (cloud only; desktop and self-host are unlimited). */
+export class PlanLimitError extends Error {}
+
+/** Throws PlanLimitError when the workspace already runs as many brands as its plan allows. One check for every way a brand is created. */
+export async function assertCanAddBrand(workspaceId: string, opts: { billing?: boolean; now?: Date } = {}) {
+  const ws = await db().workspace.findUniqueOrThrow({ where: { id: workspaceId }, include: { _count: { select: { brands: true } } } });
+  const ent = entitlements(ws, { billing: opts.billing ?? caps().billing, now: opts.now });
+  if (ent.brands != null && ws._count.brands >= ent.brands)
+    throw new PlanLimitError(`Your ${ent.plan} plan runs ${ent.brands} brand${ent.brands === 1 ? "" : "s"}. Upgrade to add another.`);
+}
+
+export async function createBrandFromKit(kit: StoredKit, userId: string, chosenName?: string, opts: { billing?: boolean; now?: Date } = {}) {
   const existing = await db().brand.findFirst({ where: { kitId: kit.id, ...memberOf(userId) } });
   if (existing) return existing;
   const names = (kit.sections.find((s) => s.key === "names")?.data as { options?: NameOption[] } | undefined)?.options ?? [];
   const name = (chosenName || (kit.input.path === "brand" ? kit.input.brandName || kit.input.productName : names[0]?.name) || kit.title).slice(0, 80);
   const workspace = await personalWorkspace(userId);
+  await assertCanAddBrand(workspace.id, opts);
   const country = countryByCode(kit.input.country);
   return db().brand.create({
     data: { workspaceId: workspace.id, kitId: kit.id, name, country: kit.input.country, category: kit.input.category, currency: country.currency, channels: kit.input.path === "brand" ? kit.input.channels : [] },
