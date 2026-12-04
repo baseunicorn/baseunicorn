@@ -124,7 +124,7 @@ export function AuditForm({ initial }: { initial?: { url?: string; country?: str
         });
       }}
     >
-      <div className="flex gap-2" role="tablist">
+      <div className="flex flex-wrap gap-2" role="tablist">
         <button type="button" role="tab" aria-selected={mode === "store"} className="tab" onClick={() => setMode("store")}>My store (Shopify / website)</button>
         <button type="button" role="tab" aria-selected={mode === "amazon"} className="tab" onClick={() => setMode("amazon")}>Amazon listing</button>
       </div>
