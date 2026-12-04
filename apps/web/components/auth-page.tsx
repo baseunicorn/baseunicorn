@@ -3,7 +3,11 @@ import { authEnabled, authProviders } from "@/lib/auth";
 import { AuthForm } from "./auth-form";
 import { PageHero, Shell } from "./page-shell";
 
-export function AuthPage({ mode, kit, check }: { mode: "login" | "signup"; kit?: string; check?: boolean }) {
+const ERRORS: Record<string, string> = {
+  Verification: "That sign-in link was already used or has expired. Enter your email for a new one.",
+};
+
+export function AuthPage({ mode, kit, check, error }: { mode: "login" | "signup"; kit?: string; check?: boolean; error?: string }) {
   const callbackUrl = kit ? `/app/claim?kit=${encodeURIComponent(kit)}` : "/app";
   return (
     <Shell footer={false}>
@@ -21,6 +25,7 @@ export function AuthPage({ mode, kit, check }: { mode: "login" | "signup"; kit?:
             </div>
           ) : authEnabled() ? (
             <>
+              {error && <p role="alert" className="mb-4 border border-line bg-paper-2 p-3 text-sm">{ERRORS[error] ?? "Sign-in didn't work. Try again, or ask for a new link."}</p>}
               <AuthForm providers={authProviders} callbackUrl={callbackUrl} mode={mode} />
               <p className="mt-6 text-center text-sm text-ink/60">
                 {mode === "signup" ? <>Have an account? <Link className="text-ink underline" href={`/login${kit ? `?kit=${kit}` : ""}`}>Log in</Link></> : <>New here? <Link className="text-ink underline" href={`/signup${kit ? `?kit=${kit}` : ""}`}>Create an account</Link></>}
