@@ -24,7 +24,7 @@ describe("baseunicorn MCP server", () => {
   it("lists only brandless reference tools when no brand is set", async () => {
     const { tools } = await (await connect()).listTools();
     const names = tools.map((t) => t.name).sort();
-    expect(names).toEqual(["check_claims", "check_label", "compliance_calendar", "list_packs", "read_pack_rules", "read_skill", "required_licences", "search_suppliers", "verify_gstin", "verify_licence"]);
+    expect(names).toEqual(["check_claims", "check_label", "compliance_calendar", "cost_to_mrp", "list_packs", "read_pack_rules", "read_skill", "required_licences", "search_suppliers", "verify_gstin", "verify_licence"]);
     expect(tools.find((t) => t.name === "check_label")!.inputSchema.type).toBe("object");
   });
 

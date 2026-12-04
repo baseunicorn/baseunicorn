@@ -252,5 +252,28 @@ export const getKpisTool = defineTool({
   },
 });
 
-export const SUPPLIER_TOOLS = [searchSuppliersTool, verifyGstinTool, verifyLicenceTool, draftRfqTool];
+/**
+ * Hand-off tool: no email/WhatsApp connector exists yet, so after the founder approves, the exact message is returned
+ * for them to send. One call per supplier, so the founder approves each third-party message on its own (CLAUDE rule 10).
+ */
+export const sendSupplierMessageTool = defineTool({
+  name: "send_supplier_message",
+  description: "Send one supplier one message (email or WhatsApp), e.g. a drafted RFQ. One call per supplier. Needs the founder's approval every time until autonomy is raised. Until a messaging connector is connected, the approved text is handed to the founder to send.",
+  input: z.object({
+    supplier: z.string().min(1).describe("Supplier id (sup_001…) or name"),
+    channel: z.enum(["email", "whatsapp"]),
+    rfq_id: z.string().optional().describe("The RFQ this message belongs to (from draft_rfq)"),
+    text: z.string().min(1).max(5000),
+  }),
+  risk: "write",
+  external: true,
+  group: "supplier_messages",
+  summarize: (i) => `${i.channel} to supplier ${i.supplier}${i.rfq_id ? ` (RFQ ${i.rfq_id})` : ""}: "${i.text.slice(0, 140)}${i.text.length > 140 ? "…" : ""}"`,
+  async run(i, ctx) {
+    if (i.rfq_id && !(await db().rfq.findFirst({ where: { id: i.rfq_id, brandId: ctx.brandId }, select: { id: true } }))) throw new ToolError(`RFQ ${i.rfq_id} not found`);
+    return { status: "handed_off", supplier: i.supplier, channel: i.channel, rfq_id: i.rfq_id ?? null, text: i.text, note: "No messaging connector is connected, so nothing was sent automatically. The founder sends this text." };
+  },
+});
+
+export const SUPPLIER_TOOLS = [searchSuppliersTool, verifyGstinTool, verifyLicenceTool, draftRfqTool, sendSupplierMessageTool];
 export const BRAND_TOOLS = [getBrandTool, updateBrandTool, listSkusTool, upsertSkuTool, listBrandSuppliersTool, upsertSupplierTool, updateRfqTool, recordDecisionTool, addClaimTool, listClaimsTool, saveLabelCheckTool, recordKpisTool, getKpisTool];

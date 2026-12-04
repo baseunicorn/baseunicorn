@@ -25,7 +25,7 @@ reviewed_by: pending — Varun to confirm thresholds
 ## Steps
 1. Build one RFQ document per product from the template below. Keep it identical for every CM so quotes compare like for like.
 2. Ask every CM for the same fields: price per unit at 3 volume tiers, MOQ, lead time (first batch and repeat), payment terms (advance %), who supplies packaging, testing included (in-house or third-party COA), stability data, formula ownership and tech-transfer terms, licence numbers and certifications.
-3. Draft the message for each CM, by email and in a short WhatsApp version. **Request board approval before sending.**
+3. Draft the message for each CM with `draft_rfq`, by email and in a short WhatsApp version. Then call `send_supplier_message` once per CM: each send is its own founder approval, so the founder can drop one CM without blocking the rest. **Nothing is sent before the founder approves.**
 4. Log each RFQ in the brand graph `rfqs/<id>` with its status. Follow up after 3 working days, then again after 7.
 5. When quotes arrive, extract them into the standard table (use Haiku for extraction) and hand over to `quote-comparison`.
 

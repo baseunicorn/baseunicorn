@@ -6,6 +6,7 @@ status: ready
 packs:
   - global-packaged-goods
 tools:
+  - cost_to_mrp
   - record_decision
   - upsert_sku
 approval: required before an MRP is printed on artwork or published on any channel
@@ -30,7 +31,7 @@ reviewed_by: pending — Varun to confirm thresholds
 ## Steps
 1. Build landed cost per unit: product + primary pack + secondary pack + label + inbound freight (3–5% of goods) + testing amortised over the batch (e.g. ₹40,000 of tests ÷ 3,000 units = ₹13/unit) + shrinkage allowance (1–2%).
 2. Work back from a target: MRP candidates at 4×, 5× and 6× landed cost for supplements and beauty, 2.5–3.5× for food and home care, 1.8–2.2× for electronics.
-3. For each MRP candidate, compute per channel: selling price after the usual discount → net of tax → minus channel fees → minus fulfilment (shipping ÷ units per order, plus RTO provision on COD) → minus landed cost = CM1; minus marketing = CM2.
+3. For each MRP candidate, call `cost_to_mrp` (deterministic; never do this arithmetic yourself) and read per channel: selling price after the usual discount → net of tax → minus channel fees → minus fulfilment (shipping ÷ units per order, plus RTO provision on COD) → minus landed cost = CM1; minus marketing = CM2.
 4. Price-ladder check: compare price per serving / per 100 g against the 3 nearest competitors from competitor-teardown. Note where you sit (value, mid, premium).
 5. Pick the MRP with CM2 ≥ 15% on the lead channel and ≥ 5% on every channel you plan to open in the first 90 days. Prefer psychological endings (₹499, ₹999, $24.99).
 6. Write the model to brand-graph (`upsert_sku` with mrp and unit_cost) and attach the table to the task.

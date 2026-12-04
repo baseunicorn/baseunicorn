@@ -26,7 +26,7 @@ reviewed_by: pending — Varun to confirm thresholds
 
 ## Steps
 1. Resolve packs: always `global-packaged-goods`, plus `<country>-<category>`. If there is no matching pack, warn: "pack coming soon — only general rules checked".
-2. Call `compliance-engine.check_label(packs, label_json)`.
+2. Call `check_label` (packs, label_json).
 3. For each finding, add a plain-language fix and the exact wording to change.
 4. Run `claims-check` on every claim (for example "high protein", "boosts immunity", "dermatologist tested").
 5. Produce the report.

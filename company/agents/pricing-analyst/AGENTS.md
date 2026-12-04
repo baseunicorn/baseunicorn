@@ -13,6 +13,7 @@ tools:
   - get_brand
   - record_decision
   - upsert_sku
+  - cost_to_mrp
 connectors: []
 triggers: []
 ---

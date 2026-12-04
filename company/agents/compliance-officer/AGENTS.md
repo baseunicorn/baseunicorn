@@ -14,6 +14,9 @@ skills:
 tools:
   - get_brand
   - record_decision
+  - check_label
+  - check_claims
+  - required_licences
 connectors: []
 triggers: []
 ---

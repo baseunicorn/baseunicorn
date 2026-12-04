@@ -2,13 +2,14 @@
 import { BRAND_TOOLS, SUPPLIER_TOOLS } from "./brand";
 import { COMPLIANCE_TOOLS } from "./compliance";
 import { OPS_TOOLS } from "./ops";
+import { PRICING_TOOLS } from "./pricing";
 import { makeRegistry, type AnyTool } from "./define";
 import { WORK_TOOLS } from "./work";
 
 export * from "./define";
 export { WORK_TOOLS } from "./work";
 
-export const BUILTIN_TOOLS: AnyTool[] = [...WORK_TOOLS, ...COMPLIANCE_TOOLS, ...SUPPLIER_TOOLS, ...BRAND_TOOLS, ...OPS_TOOLS];
+export const BUILTIN_TOOLS: AnyTool[] = [...WORK_TOOLS, ...COMPLIANCE_TOOLS, ...SUPPLIER_TOOLS, ...BRAND_TOOLS, ...OPS_TOOLS, ...PRICING_TOOLS];
 export const registry = makeRegistry(BUILTIN_TOOLS);
 export const WORK_TOOL_NAMES = new Set(WORK_TOOLS.map((t) => t.name));
 
