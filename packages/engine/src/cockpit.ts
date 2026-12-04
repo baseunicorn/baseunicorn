@@ -128,12 +128,19 @@ export async function updateBrandSettings(brandId: string, s: { name?: string; t
   if (s.timezone && s.timezone !== brand.timezone) await db().trigger.updateMany({ where: { brandId, kind: "cron" }, data: { nextRunAt: null } });
 }
 
-/** Adds a member by email (seat limit applies). */
+/**
+ * Adds a member by email, or changes an existing member's role (seat limit applies to new members only).
+ * The workspace owner's role is never changed here, so an admin can't demote the owner.
+ */
 export async function addMember(workspaceId: string, email: string, role: "admin" | "member", opts: Opts = {}) {
-  const ws = await db().workspace.findUniqueOrThrow({ where: { id: workspaceId }, include: { _count: { select: { memberships: true } } } });
-  const ent = entitlements(ws, { billing: (opts.caps ?? caps()).billing, now: opts.now });
-  if (ent.seats != null && ws._count.memberships >= ent.seats) throw new CockpitError(`Your ${ent.plan} plan has ${ent.seats} seat${ent.seats === 1 ? "" : "s"}.`);
   const user = await db().user.upsert({ where: { email: email.toLowerCase() }, create: { email: email.toLowerCase() }, update: {} });
+  const existing = await db().membership.findUnique({ where: { workspaceId_userId: { workspaceId, userId: user.id } } });
+  if (existing?.role === "owner") throw new CockpitError("That person owns this workspace; their role can't be changed here.");
+  if (!existing) {
+    const ws = await db().workspace.findUniqueOrThrow({ where: { id: workspaceId }, include: { _count: { select: { memberships: true } } } });
+    const ent = entitlements(ws, { billing: (opts.caps ?? caps()).billing, now: opts.now });
+    if (ent.seats != null && ws._count.memberships >= ent.seats) throw new CockpitError(`Your ${ent.plan} plan has ${ent.seats} seat${ent.seats === 1 ? "" : "s"}.`);
+  }
   await db().membership.upsert({ where: { workspaceId_userId: { workspaceId, userId: user.id } }, create: { workspaceId, userId: user.id, role }, update: { role } });
   return user;
 }

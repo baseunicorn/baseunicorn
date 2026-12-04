@@ -99,6 +99,10 @@ describe.skipIf(!hasTestDb)("cockpit: the v1 demo path", () => {
     await db().membership.create({ data: { workspaceId: ws.id, userId: (await db().user.create({ data: { email: "o@example.test" } })).id, role: "owner" } });
     await expect(addMember(ws.id, "two@example.test", "member", { caps: { billing: true } })).rejects.toThrow(/1 seat/);
     await addMember(ws.id, "two@example.test", "member", { caps: { billing: false } });
+    // Changing an existing member's role needs no free seat; the owner can never be demoted this way.
+    await addMember(ws.id, "two@example.test", "admin", { caps: { billing: true } });
+    await expect(addMember(ws.id, "o@example.test", "member", { caps: { billing: true } })).rejects.toThrow(/owns this workspace/);
+    expect((await db().membership.findMany({ where: { workspaceId: ws.id }, include: { user: true }, orderBy: { createdAt: "asc" } })).map((m) => [m.user.email, m.role])).toEqual([["o@example.test", "owner"], ["two@example.test", "admin"]]);
 
     const now = new Date("2026-12-04T00:00:00Z");
     expect(entitlements({ plan: "free", trialEndsAt: new Date("2026-12-18T00:00:00Z") }, { billing: true, now })).toMatchObject({ plan: "growth", trial: true, seats: 3, agents: true });
