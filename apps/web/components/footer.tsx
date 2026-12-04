@@ -4,8 +4,9 @@ import { Wordmark } from "./logo";
 import { Subscribe } from "./subscribe";
 
 const COLS: { h: string; l: [string, string][] }[] = [
-  { h: "Product", l: [["Free brand kit", "/start/idea"], ["Free tools", "/tools"], ["Store audit", "/audit"], ["Pricing", "/pricing"], ["My brands", "/app"]] },
-  { h: "Open source", l: [["Self-host", "/oss"], ["Desktop app (soon)", "/oss#desktop"], ["GitHub", SITE.repoUrl], ["Contribute", "/oss#contribute"], ["Licences", `${SITE.repoUrl}/blob/main/docs/LICENSING.md`]] },
+  { h: "Product", l: [["Workflows", "/workflows"], ["Early access", "/#early-access"], ["Pricing", "/pricing"], ["Trust", "/trust"], ["My brands", "/app"]] },
+  { h: "Free", l: [["Leak check", "/leak-check"], ["Store audit", "/audit"], ["Brand kit", "/start/idea"], ["All free tools", "/tools"]] },
+  { h: "Open source", l: [["Self-host", "/oss"], ["GitHub", SITE.repoUrl], ["Contribute", "/oss#contribute"], ["Licences", `${SITE.repoUrl}/blob/main/docs/LICENSING.md`]] },
   { h: "Legal", l: [["Disclaimer", "/oss#disclaimer"], ["Privacy", "/oss#privacy"]] },
 ];
 const link = "display text-lg leading-[1.5] text-white/80 transition-colors hover:text-white";
@@ -24,7 +25,7 @@ export function Footer() {
             <p className="display text-lg leading-[1.5] mt-10">Subscribe to build notes</p>
             <div className="mt-3"><Subscribe /></div>
           </div>
-          <nav className="grid grid-cols-2 gap-y-10 sm:grid-cols-[221px_221px_161px]">
+          <nav className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:gap-x-12">
             {COLS.map((c) => (
               <div key={c.h}>
                 <p className="display text-lg leading-[1.5]">{c.h}</p>
@@ -42,7 +43,7 @@ export function Footer() {
           <p className="display text-lg leading-[1.5] text-white/80">© {new Date().getFullYear()} BaseUnicorn contributors · MIT</p>
           <div className="flex flex-wrap items-center gap-9">
             <span className="display text-lg leading-[1.5] text-white/80">Built in Bangalore</span>
-            <span className="display text-lg leading-[1.5] text-white/80">Agents do · You decide</span>
+            <span className="display text-lg leading-[1.5] text-white/80">Your tools stay · You decide</span>
           </div>
         </div>
       </div>

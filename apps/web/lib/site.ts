@@ -3,9 +3,8 @@ import company from "@baseunicorn/core/generated/company.json";
 
 export const SITE = {
   name: "BaseUnicorn",
-  tagline: "Launch your consumer brand without hiring a team.",
-  description:
-    "Tell us your product idea. An AI team names it, prices it, checks the label rules, finds manufacturers and plans your launch. You approve every rupee. Free to start.",
+  tagline: "Keep your tools. We run the work between them.",
+  description: "BaseUnicorn does the daily work between Shopify, Shiprocket, Razorpay, Zoho and Meta, and asks before anything that matters.",
   repo: REPO,
   repoUrl: REPO_URL,
   url: process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
