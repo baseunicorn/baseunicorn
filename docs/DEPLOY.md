@@ -31,11 +31,14 @@ engine reads them, so it must match), `ANTHROPIC_API_KEY`, `AUTH_SECRET`, `AUTH_
 The engine can also run without its own machine. `GET /api/engine/run` (with `Authorization: Bearer <CRON_SECRET>`)
 queues the scheduler tick and works through due jobs for up to 200 seconds, then returns.
 1. Vercel → Settings → Environment Variables: `CRON_SECRET` (at least 32 characters, e.g. `openssl rand -hex 32`), Production. Redeploy.
-2. A free scheduler calls it every minute. On cron-job.org: URL `https://baseunicorn.com/api/engine/run`, every 1 minute,
-   Advanced → Headers → `Authorization: Bearer <CRON_SECRET>`, any timeout: the endpoint answers 202 at once and keeps working in the background. `?wait=1` waits and returns the counts, for a manual check.
-   Vercel's own cron needs the Pro plan for every-minute runs; on Pro, add it to `apps/web/vercel.json` instead.
+2. Something calls it on a schedule. The repo does this itself: `.github/workflows/engine-tick.yml` sends one
+   authenticated POST every 5 minutes (repo secret `CRON_SECRET`, same value as on Vercel). The work runs on Vercel;
+   GitHub only sends the request. GitHub can start scheduled runs late and pauses them after 60 days without repo
+   activity (re-enable under Actions). Any other scheduler works too (cron-job.org, Vercel Cron on Pro): call
+   `https://baseunicorn.com/api/engine/run` with header `Authorization: Bearer <CRON_SECRET>`; it answers 202 at once.
+   `?wait=1` waits and returns the counts, for a manual check.
 
-Agent work starts within a minute instead of at once. A run longer than the function limit resumes on a later call from
+Agent work starts within about 5 minutes instead of at once. A run longer than the function limit resumes on a later call from
 its saved transcript. An always-on worker (Fly, Docker) can be added later; both share the queue safely.
 
 ## Before calling a release done
