@@ -118,14 +118,15 @@ Phase 3 from docs/BUILD_PLAN.md on branch v1/front-door. Build the free tools an
 ## Phase 4 — Shopify connector + operating data (1½ days) · branch `v1/shopify`
 Goal: the moat starts working. A real store's data flows in and becomes metrics agents can use.
 
-- [ ] Connector, operating-data and Integration/SyncLog models from §8
-- [ ] `packages/connectors/shopify`: OAuth app install, full + incremental sync (products, variants, inventory, orders, customers, refunds), webhooks (orders, fulfillments, inventory) with HMAC verification, encrypted tokens
-- [ ] `core/ops`: CM1/CM2/CM3 per order, RTO %, days of cover, sales velocity, payout gaps (where data exists), daily KPI snapshot
-- [ ] Derived events after each sync (§6.4) → `process_event` → triggers → tasks
-- [ ] Ops tools: `query_sales`, `query_inventory`, `query_orders`, `query_pnl`, `draft_po` (write), `shopify.update_price` / `shopify.create_discount` (irreversible)
-- [ ] Polling path: when `capabilities.webhooks` is false, incremental sync every `pollEvery` produces the same events webhooks would (test: same fixture → same events either way)
-- [ ] OAuth broker route (`/api/oauth/<connector>/start|callback`) that can hand the token to the desktop app via `baseunicorn://connected?...` instead of storing it (stores nothing in that flow)
-- [ ] `pnpm seed:demo`: 90 days of realistic demo data for a demo brand
+- [x] Connector, operating-data and Integration/SyncLog models from §8
+- [x] `packages/connectors/shopify`: OAuth app install, full + incremental sync (products, variants, inventory, orders, customers, refunds), webhooks (orders, fulfillments, inventory) with HMAC verification, encrypted tokens
+- [x] `core/ops`: CM1/CM2/CM3 per order, RTO %, days of cover, sales velocity, payout gaps (where data exists), daily KPI snapshot
+- [x] Derived events after each sync (§6.4) → `process_event` → triggers → tasks
+- [x] Ops tools: `query_sales`, `query_inventory`, `query_orders`, `query_pnl`, `draft_po` (write), `shopify_update_price` / `shopify_create_discount` (irreversible; `_` not `.`, see DECISIONS)
+- [x] Polling path: when `capabilities.webhooks` is false, incremental sync every `pollEvery` produces the same events webhooks would (test: same fixture → same events either way)
+- [x] OAuth broker route (`/api/oauth/<connector>/start|callback`) that can hand the token to the desktop app via `baseunicorn://connected?...` instead of storing it (stores nothing in that flow)
+- [x] `pnpm seed:demo`: 90 days of realistic demo data for a demo brand
+- [ ] Follow-up for Varun's checkpoint: run `pnpm shopify:connect` (admin token) and the OAuth install against a real Shopify dev store; compare the printed 30-day numbers with Shopify's reports. The GraphQL queries are tested against hand-built payloads in Shopify's documented shape, not yet against a live store
 
 Acceptance: connecting a Shopify dev store syncs data and is idempotent (running it twice changes nothing); webhooks create events, and polling creates the same events; ops metrics match hand-calculated fixtures; the demo seed powers every metric.
 

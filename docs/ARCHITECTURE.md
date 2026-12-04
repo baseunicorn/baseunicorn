@@ -215,7 +215,7 @@ export const defineConnector = (c: {
   scopes: string[];
   sync: { full(ctx): Promise<void>; incremental(ctx, since: Date): Promise<void> };  // writes normalised rows
   webhooks?: { topics: string[]; handle(ctx, topic, payload): Promise<EventInput[]> };
-  actions: Tool[];               // e.g. shopify.update_price (irreversible), shopify.create_discount (irreversible)
+  actions: Tool[];               // e.g. shopify_update_price (irreversible), shopify_create_discount (irreversible)
 }) => c;
 ```
 Tokens are stored encrypted (AES-256-GCM, key from `ENGINE_SECRET_KEY`). Every sync writes a `SyncLog` row.
