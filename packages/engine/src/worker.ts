@@ -25,7 +25,7 @@ export async function handleJob(job: Job, deps: EngineDeps, capabilities: TickCa
     case "process_event":
       return processEvent(p.eventId, deps.enqueue);
     case "tick":
-      return tick({ caps: capabilities, enqueue: deps.enqueue });
+      return tick({ caps: capabilities, enqueue: deps.enqueue, notify: deps.notify });
     case "sync_connector":
       return syncConnector(p.integrationId, p.kind === "full" ? "full" : "incremental", { enqueue: deps.enqueue, now: deps.now?.() });
   }

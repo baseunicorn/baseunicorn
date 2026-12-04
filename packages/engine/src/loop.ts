@@ -207,10 +207,10 @@ async function processCalls(p: Pending, c: CallEnv): Promise<{ parked: false; re
         approval = await db().approval.create({
           data: {
             brandId: c.ctxBase.brandId, taskId: c.taskId, runId: c.runId, toolUseId: call.id, tool: tool.name,
-            input: parsed.data as Prisma.InputJsonValue, summary: tool.summarize(parsed.data), amountMinor: tool.amountMinor?.(parsed.data, ctx),
+            input: parsed.data as Prisma.InputJsonValue, summary: tool.summarize(parsed.data), amountMinor: tool.amountMinor?.(parsed.data, ctx), createdAt: ctx.now,
           },
         });
-        await safeNotify(c, { title: tool.askFounder ? `Question from your ${c.ctxBase.agent?.slug}` : `Approval needed: ${approval.summary}`, body: `${c.brand.name}: ${approval.summary}` });
+        // The founder hears about it in the next digest (cockpit.ts sendDigests), batched per brand.
       }
       if (approval.status === "pending") return { parked: true, pending: { calls: p.calls, index: i, results }, approvalId: approval.id };
       if (approval.status !== "approved") {

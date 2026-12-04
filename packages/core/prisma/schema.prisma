@@ -579,6 +579,8 @@ model Approval {
   decidedBy   String?
   note        String?
   decidedAt   DateTime?
+  /// Set when this approval went out in a founder digest (email or OS notification), so it is sent once.
+  notifiedAt  DateTime?
   createdAt   DateTime       @default(now())
 
   @@unique([runId, toolUseId])

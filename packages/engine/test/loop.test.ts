@@ -64,8 +64,7 @@ describe.skipIf(!hasTestDb)("agent loop", () => {
     expect((await db().task.findUniqueOrThrow({ where: { id: task.id } })).status).toBe("waiting_approval");
     const approval = await db().approval.findFirstOrThrow({ where: { taskId: task.id } });
     expect(approval).toMatchObject({ status: "pending", tool: "test_refund", summary: "Refund ₹499 on #1001", amountMinor: 49900 });
-    expect(notices[0].title).toMatch(/Approval needed/);
-    expect(notices[0].to).toMatch(/@example\.test$/);
+    expect(notices).toEqual([]); // approvals reach the founder through the batched digest (cockpit.test.ts)
 
     // Resuming before a decision does nothing.
     expect((await resumeRun(parked.status === "waiting_approval" ? parked.runId : "", d)).status).toBe("skipped");
