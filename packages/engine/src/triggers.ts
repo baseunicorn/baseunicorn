@@ -9,6 +9,7 @@ import { db } from "@baseunicorn/core/db";
 import type { Capabilities } from "@baseunicorn/core/runtime";
 import { matches, render } from "./condition";
 import { enqueue as queueEnqueue, releaseStale, type EnqueueInput } from "./queue";
+import { scheduleSyncs } from "./sync";
 
 type Enqueue = (j: EnqueueInput) => Promise<unknown>;
 /** How late a cron slot may fire when catch-up is off (one missed tick plus slack). */
@@ -68,10 +69,11 @@ function latestSlot(cron: string, tz: string, from: Date, now: Date) {
  *   catchUp on (desktop, after sleep): the latest missed slot runs once, older missed slots are skipped;
  *   catchUp off: only slots that are on time (within ON_TIME_GRACE_MS) run; long-missed ones are skipped.
  */
-export async function tick(opts: { now?: Date; caps: Pick<Capabilities, "catchUp">; enqueue?: Enqueue }) {
+export async function tick(opts: { now?: Date; caps: Pick<Capabilities, "catchUp"> & Partial<Pick<Capabilities, "pollEvery" | "webhooks">>; enqueue?: Enqueue }) {
   const now = opts.now ?? new Date();
   const enqueue = opts.enqueue ?? queueEnqueue;
   const released = await releaseStale(now);
+  const syncs = await scheduleSyncs(now, opts.caps, enqueue);
 
   const fresh = await db().trigger.findMany({ where: { kind: "cron", enabled: true, nextRunAt: null }, include: { brand: { select: { timezone: true } } } });
   for (const t of fresh) if (t.cron) await db().trigger.update({ where: { id: t.id }, data: { nextRunAt: nextSlot(t.cron, t.brand.timezone, now) } });
@@ -91,5 +93,5 @@ export async function tick(opts: { now?: Date; caps: Pick<Capabilities, "catchUp
       if (await createTriggeredTask(t, `trigger:${t.id}:cron:${slot.toISOString()}`, { slot: slot.toISOString() }, undefined, enqueue)) fired++;
     } else skipped++;
   }
-  return { fired, skipped, released };
+  return { fired, skipped, released, syncs };
 }

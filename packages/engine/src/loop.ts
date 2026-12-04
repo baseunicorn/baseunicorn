@@ -15,6 +15,7 @@ import type Anthropic from "@anthropic-ai/sdk";
 import { costMicroUsd, finalText, toolUses, type Message, type ModelClient, type ModelResponse, type ToolUse } from "./model";
 import { assertBudget, BudgetExceeded, levelFor, needsApproval } from "./policy";
 import { buildSystemPrompt, buildTaskContext } from "./prompt";
+import { connectorFor } from "@baseunicorn/connectors";
 import { enqueue as queueEnqueue, type EnqueueInput } from "./queue";
 
 export type EngineDeps = {
@@ -24,6 +25,8 @@ export type EngineDeps = {
   now?: () => Date;
   enqueue?: (job: EnqueueInput) => Promise<unknown>;
   notify?: (n: Notice) => Promise<void>;
+  /** Connector actions for a brand (default: stored integrations via packages/connectors). */
+  connector?: (brandId: string) => ToolCtx["connector"];
 };
 
 export type RunOutcome =
@@ -48,6 +51,7 @@ function resolve(deps: EngineDeps) {
     now: deps.now ?? (() => new Date()),
     enqueue: deps.enqueue ?? queueEnqueue,
     notify: deps.notify ?? coreNotify,
+    connector: deps.connector ?? ((brandId: string) => connectorFor(brandId)),
   };
 }
 type Env = ReturnType<typeof resolve>;
@@ -142,6 +146,7 @@ async function driveLeased(runId: string, env: Env): Promise<RunOutcome> {
     content: env.content,
     now: env.now(),
     enqueue: (job) => env.enqueue(job),
+    connector: env.connector(brand.id),
   };
   const save = (data: Prisma.RunUpdateInput) =>
     db().run.update({ where: { id: runId }, data: { messages: messages as unknown as Prisma.InputJsonValue, steps, leaseUntil: new Date(env.now().getTime() + RUN_LEASE_MS), ...data } });

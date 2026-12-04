@@ -6,7 +6,7 @@
 import type { Prisma } from "@prisma/client";
 import { z } from "zod";
 import { db } from "../db";
-import { formatMinor, toMinor } from "../money";
+import { formatMinor } from "../money";
 import { dayRange, inventory, localDay, orders, payoutGaps, pnl, sales } from "../ops";
 import { defineTool, ToolError, type ToolCtx } from "./define";
 
@@ -88,32 +88,28 @@ export const queryPayoutsTool = defineTool({
   },
 });
 
-const PoLine = z.object({ sku: z.string().describe("Variant SKU"), quantity: z.number().int().positive(), unit_cost: z.number().nonnegative().optional().describe("Major units, e.g. 245.5; defaults to the variant's cost") });
+const PoLine = z.object({ sku: z.string().describe("Variant SKU"), quantity: z.number().int().positive(), unit_cost_minor: z.number().int().nonnegative().describe("Unit cost in minor units (query_inventory shows unitCostMinor)") });
 
 export const draftPoTool = defineTool({
   name: "draft_po",
-  description: "Draft a purchase order (supplier, SKUs, quantities, unit costs) and return its cash impact. A draft commits no money; sending it to the supplier is a separate step the founder approves. Asks first when the total is above the brand's approval threshold.",
+  description: "Draft a purchase order (supplier, SKUs, quantities, unit costs in minor units) and return its cash impact. A draft commits no money; sending it to the supplier is a separate step the founder approves. Asks first when the total is above the brand's approval threshold.",
   input: z.object({ supplier: z.string().min(1), supplier_id: z.string().optional(), lines: z.array(PoLine).min(1).max(50), expected_by: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(), note: z.string().max(2000).default("") }),
   risk: "write",
   group: "purchase_orders",
   moneyOrLegal: true,
-  amountMinor: (i, ctx) => i.lines.reduce((s, l) => s + (l.unit_cost != null ? toMinor(l.unit_cost, ctx.brand.currency) * l.quantity : 0), 0) || undefined,
+  amountMinor: (i) => i.lines.reduce((s, l) => s + l.unit_cost_minor * l.quantity, 0),
   summarize: (i) => `Draft PO to ${i.supplier}: ${i.lines.map((l) => `${l.quantity} × ${l.sku}`).join(", ")}`,
   async run(i, ctx) {
     const cur = ctx.brand.currency;
     const variants = await db().variant.findMany({ where: { brandId: ctx.brandId, sku: { in: i.lines.map((l) => l.sku) } }, select: { id: true, sku: true, costMinor: true } });
     const bySku = new Map(variants.map((v) => [v.sku, v]));
-    const lines = i.lines.map((l) => {
-      const v = bySku.get(l.sku);
-      const unit = l.unit_cost != null ? toMinor(l.unit_cost, cur) : v?.costMinor;
-      if (unit == null) throw new ToolError(`No unit cost for ${l.sku}: pass unit_cost`);
-      return { variantId: v?.id ?? null, sku: l.sku, quantity: l.quantity, unitCostMinor: unit, lineTotalMinor: unit * l.quantity };
-    });
+    const lines = i.lines.map((l) => ({ variantId: bySku.get(l.sku)?.id ?? null, sku: l.sku, quantity: l.quantity, unitCostMinor: l.unit_cost_minor, lineTotalMinor: l.unit_cost_minor * l.quantity }));
+    const unknown = lines.filter((l) => !l.variantId).map((l) => l.sku);
     const total = lines.reduce((s, l) => s + l.lineTotalMinor, 0);
     const po = await db().purchaseOrder.create({
       data: { brandId: ctx.brandId, supplierName: i.supplier, supplierId: i.supplier_id, lines: lines as unknown as Prisma.InputJsonValue, totalMinor: total, expectedAt: i.expected_by ? new Date(i.expected_by) : null, note: i.note, createdBy: ctx.agent ? `agent:${ctx.agent.slug}` : "founder", taskId: ctx.taskId },
     });
-    return { purchase_order_id: po.id, status: po.status, currency: cur, total_minor: total, total: formatMinor(total, cur), lines, next: "Draft saved. Sending it to the supplier needs the founder's approval." };
+    return { purchase_order_id: po.id, status: po.status, currency: cur, total_minor: total, total: formatMinor(total, cur), lines, ...(unknown.length ? { warning: `Not in the catalogue: ${unknown.join(", ")}` } : {}), next: "Draft saved. Sending it to the supplier needs the founder's approval." };
   },
 });
 

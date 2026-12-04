@@ -11,6 +11,7 @@ import { shopify } from "./shopify";
 
 export * from "./contract";
 export { decryptSecret, encryptSecret } from "./crypto";
+export * from "./shopify";
 
 export const CONNECTORS: Record<string, Connector> = { shopify };
 export const getConnector = (key: string) => {
