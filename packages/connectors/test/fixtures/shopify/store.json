@@ -1,0 +1,776 @@
+{
+ "variants": [
+  {
+   "id": "gid://shopify/ProductVariant/11",
+   "sku": "WPI-1KG-CHOC",
+   "title": "Chocolate",
+   "price": "2499.00",
+   "updatedAt": "2026-11-01T10:00:00Z",
+   "product": {
+    "id": "gid://shopify/Product/1",
+    "title": "Whey Protein 1kg",
+    "handle": "whey-protein-1kg",
+    "status": "ACTIVE",
+    "vendor": "Acme Nutrition",
+    "productType": "Protein"
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/111",
+    "tracked": true,
+    "unitCost": {
+     "amount": "1100.00"
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/12",
+   "sku": "WPI-1KG-VAN",
+   "title": "Vanilla",
+   "price": "2499.00",
+   "updatedAt": "2026-11-01T10:00:00Z",
+   "product": {
+    "id": "gid://shopify/Product/1",
+    "title": "Whey Protein 1kg",
+    "handle": "whey-protein-1kg",
+    "status": "ACTIVE",
+    "vendor": "Acme Nutrition",
+    "productType": "Protein"
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/112",
+    "tracked": true,
+    "unitCost": {
+     "amount": "1100.00"
+    }
+   }
+  },
+  {
+   "id": "gid://shopify/ProductVariant/13",
+   "sku": "SHK-700",
+   "title": "Default Title",
+   "price": "399.00",
+   "updatedAt": "2026-11-01T10:00:00Z",
+   "product": {
+    "id": "gid://shopify/Product/2",
+    "title": "Shaker Bottle",
+    "handle": "shaker-bottle",
+    "status": "ACTIVE",
+    "vendor": "Acme Nutrition",
+    "productType": "Accessories"
+   },
+   "inventoryItem": {
+    "id": "gid://shopify/InventoryItem/113",
+    "tracked": true,
+    "unitCost": null
+   }
+  }
+ ],
+ "inventory": [
+  {
+   "id": "gid://shopify/InventoryItem/111",
+   "tracked": true,
+   "variant": {
+    "id": "gid://shopify/ProductVariant/11"
+   },
+   "inventoryLevels": {
+    "nodes": [
+     {
+      "id": "gid://shopify/InventoryLevel/111?inventory_item_id=111",
+      "updatedAt": "2026-12-03T12:00:00Z",
+      "location": {
+       "id": "gid://shopify/Location/1",
+       "name": "Bengaluru warehouse"
+      },
+      "quantities": [
+       {
+        "name": "available",
+        "quantity": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/InventoryItem/112",
+   "tracked": true,
+   "variant": {
+    "id": "gid://shopify/ProductVariant/12"
+   },
+   "inventoryLevels": {
+    "nodes": [
+     {
+      "id": "gid://shopify/InventoryLevel/112?inventory_item_id=112",
+      "updatedAt": "2026-12-03T12:00:00Z",
+      "location": {
+       "id": "gid://shopify/Location/1",
+       "name": "Bengaluru warehouse"
+      },
+      "quantities": [
+       {
+        "name": "available",
+        "quantity": 300
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/InventoryItem/113",
+   "tracked": true,
+   "variant": {
+    "id": "gid://shopify/ProductVariant/13"
+   },
+   "inventoryLevels": {
+    "nodes": [
+     {
+      "id": "gid://shopify/InventoryLevel/113?inventory_item_id=113",
+      "updatedAt": "2026-12-03T12:00:00Z",
+      "location": {
+       "id": "gid://shopify/Location/1",
+       "name": "Bengaluru warehouse"
+      },
+      "quantities": [
+       {
+        "name": "available",
+        "quantity": 50
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/InventoryItem/199",
+   "tracked": false,
+   "variant": {
+    "id": "gid://shopify/ProductVariant/99"
+   },
+   "inventoryLevels": {
+    "nodes": [
+     {
+      "id": "gid://shopify/InventoryLevel/199?inventory_item_id=199",
+      "updatedAt": "2026-12-03T12:00:00Z",
+      "location": {
+       "id": "gid://shopify/Location/1",
+       "name": "Bengaluru warehouse"
+      },
+      "quantities": [
+       {
+        "name": "available",
+        "quantity": 0
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "customers": [
+  {
+   "id": "gid://shopify/Customer/21",
+   "createdAt": "2026-06-01T10:00:00Z",
+   "updatedAt": "2026-12-01T05:00:00Z",
+   "numberOfOrders": "3",
+   "amountSpent": {
+    "amount": "12894.00"
+   },
+   "defaultAddress": {
+    "city": "Bengaluru",
+    "provinceCode": "KA",
+    "countryCodeV2": "IN",
+    "zip": "560001"
+   }
+  },
+  {
+   "id": "gid://shopify/Customer/22",
+   "createdAt": "2026-11-15T10:00:00Z",
+   "updatedAt": "2026-12-03T10:00:00Z",
+   "numberOfOrders": "2",
+   "amountSpent": {
+    "amount": "2549.00"
+   },
+   "defaultAddress": {
+    "city": "Pune",
+    "provinceCode": "MH",
+    "countryCodeV2": "IN",
+    "zip": "411001"
+   }
+  }
+ ],
+ "orders": [
+  {
+   "id": "gid://shopify/Order/1001",
+   "name": "#1001",
+   "createdAt": "2026-12-01T05:00:00Z",
+   "updatedAt": "2026-12-03T09:00:00Z",
+   "closedAt": "2026-12-03T09:00:00Z",
+   "cancelledAt": null,
+   "cancelReason": null,
+   "displayFinancialStatus": "PAID",
+   "displayFulfillmentStatus": "FULFILLED",
+   "paymentGatewayNames": [
+    "razorpay"
+   ],
+   "sourceName": "web",
+   "tags": [],
+   "currencyCode": "INR",
+   "totalPriceSet": {
+    "shopMoney": {
+     "amount": "5397.00",
+     "currencyCode": "INR"
+    }
+   },
+   "subtotalPriceSet": {
+    "shopMoney": {
+     "amount": "5397.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalDiscountsSet": {
+    "shopMoney": {
+     "amount": "0.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalShippingPriceSet": {
+    "shopMoney": {
+     "amount": "0.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalTaxSet": {
+    "shopMoney": {
+     "amount": "823.27",
+     "currencyCode": "INR"
+    }
+   },
+   "totalRefundedSet": {
+    "shopMoney": {
+     "amount": "0.00",
+     "currencyCode": "INR"
+    }
+   },
+   "customer": {
+    "id": "gid://shopify/Customer/21"
+   },
+   "shippingAddress": {
+    "city": "x",
+    "provinceCode": "KA",
+    "countryCodeV2": "IN",
+    "zip": "560001"
+   },
+   "lineItems": {
+    "pageInfo": {
+     "hasNextPage": false
+    },
+    "nodes": [
+     {
+      "id": "gid://shopify/LineItem/31",
+      "sku": "WPI-1KG-CHOC",
+      "name": "Whey Protein 1kg - Chocolate",
+      "quantity": 2,
+      "variant": {
+       "id": "gid://shopify/ProductVariant/11"
+      },
+      "originalUnitPriceSet": {
+       "shopMoney": {
+        "amount": "2499.00",
+        "currencyCode": "INR"
+       }
+      },
+      "totalDiscountSet": {
+       "shopMoney": {
+        "amount": "0.00",
+        "currencyCode": "INR"
+       }
+      }
+     },
+     {
+      "id": "gid://shopify/LineItem/32",
+      "sku": "SHK-700",
+      "name": "Shaker Bottle",
+      "quantity": 1,
+      "variant": {
+       "id": "gid://shopify/ProductVariant/13"
+      },
+      "originalUnitPriceSet": {
+       "shopMoney": {
+        "amount": "399.00",
+        "currencyCode": "INR"
+       }
+      },
+      "totalDiscountSet": {
+       "shopMoney": {
+        "amount": "0.00",
+        "currencyCode": "INR"
+       }
+      }
+     }
+    ]
+   },
+   "fulfillments": [
+    {
+     "id": "gid://shopify/Fulfillment/41",
+     "status": "SUCCESS",
+     "displayStatus": "DELIVERED",
+     "createdAt": "2026-12-01T12:00:00Z",
+     "deliveredAt": "2026-12-03T09:00:00Z",
+     "inTransitAt": "2026-12-01T12:00:00Z",
+     "trackingInfo": [
+      {
+       "company": "Delhivery",
+       "number": "AWB41"
+      }
+     ]
+    }
+   ],
+   "refunds": []
+  },
+  {
+   "id": "gid://shopify/Order/1002",
+   "name": "#1002",
+   "createdAt": "2026-12-02T08:00:00Z",
+   "updatedAt": "2026-12-04T03:00:00Z",
+   "closedAt": null,
+   "cancelledAt": null,
+   "cancelReason": null,
+   "displayFinancialStatus": "PENDING",
+   "displayFulfillmentStatus": "FULFILLED",
+   "paymentGatewayNames": [
+    "Cash on Delivery (COD)"
+   ],
+   "sourceName": "web",
+   "tags": [
+    "RTO"
+   ],
+   "currencyCode": "INR",
+   "totalPriceSet": {
+    "shopMoney": {
+     "amount": "2499.00",
+     "currencyCode": "INR"
+    }
+   },
+   "subtotalPriceSet": {
+    "shopMoney": {
+     "amount": "2499.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalDiscountsSet": {
+    "shopMoney": {
+     "amount": "0.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalShippingPriceSet": {
+    "shopMoney": {
+     "amount": "0.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalTaxSet": {
+    "shopMoney": {
+     "amount": "381.20",
+     "currencyCode": "INR"
+    }
+   },
+   "totalRefundedSet": {
+    "shopMoney": {
+     "amount": "0.00",
+     "currencyCode": "INR"
+    }
+   },
+   "customer": {
+    "id": "gid://shopify/Customer/22"
+   },
+   "shippingAddress": {
+    "city": "x",
+    "provinceCode": "KA",
+    "countryCodeV2": "IN",
+    "zip": "411001"
+   },
+   "lineItems": {
+    "pageInfo": {
+     "hasNextPage": false
+    },
+    "nodes": [
+     {
+      "id": "gid://shopify/LineItem/33",
+      "sku": "WPI-1KG-CHOC",
+      "name": "Whey Protein 1kg - Chocolate",
+      "quantity": 1,
+      "variant": {
+       "id": "gid://shopify/ProductVariant/11"
+      },
+      "originalUnitPriceSet": {
+       "shopMoney": {
+        "amount": "2499.00",
+        "currencyCode": "INR"
+       }
+      },
+      "totalDiscountSet": {
+       "shopMoney": {
+        "amount": "0.00",
+        "currencyCode": "INR"
+       }
+      }
+     }
+    ]
+   },
+   "fulfillments": [
+    {
+     "id": "gid://shopify/Fulfillment/42",
+     "status": "SUCCESS",
+     "displayStatus": "FAILURE",
+     "createdAt": "2026-12-02T12:00:00Z",
+     "deliveredAt": null,
+     "inTransitAt": "2026-12-02T12:00:00Z",
+     "trackingInfo": [
+      {
+       "company": "Xpressbees",
+       "number": "AWB42"
+      }
+     ]
+    }
+   ],
+   "refunds": []
+  },
+  {
+   "id": "gid://shopify/Order/1003",
+   "name": "#1003",
+   "createdAt": "2026-12-03T10:00:00Z",
+   "updatedAt": "2026-12-04T04:00:00Z",
+   "closedAt": null,
+   "cancelledAt": null,
+   "cancelReason": null,
+   "displayFinancialStatus": "PENDING",
+   "displayFulfillmentStatus": "FULFILLED",
+   "paymentGatewayNames": [
+    "cash_on_delivery"
+   ],
+   "sourceName": "web",
+   "tags": [],
+   "currencyCode": "INR",
+   "totalPriceSet": {
+    "shopMoney": {
+     "amount": "2549.00",
+     "currencyCode": "INR"
+    }
+   },
+   "subtotalPriceSet": {
+    "shopMoney": {
+     "amount": "2499.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalDiscountsSet": {
+    "shopMoney": {
+     "amount": "0.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalShippingPriceSet": {
+    "shopMoney": {
+     "amount": "50.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalTaxSet": {
+    "shopMoney": {
+     "amount": "388.83",
+     "currencyCode": "INR"
+    }
+   },
+   "totalRefundedSet": {
+    "shopMoney": {
+     "amount": "0.00",
+     "currencyCode": "INR"
+    }
+   },
+   "customer": {
+    "id": "gid://shopify/Customer/22"
+   },
+   "shippingAddress": {
+    "city": "x",
+    "provinceCode": "KA",
+    "countryCodeV2": "IN",
+    "zip": "411001"
+   },
+   "lineItems": {
+    "pageInfo": {
+     "hasNextPage": false
+    },
+    "nodes": [
+     {
+      "id": "gid://shopify/LineItem/34",
+      "sku": "WPI-1KG-VAN",
+      "name": "Whey Protein 1kg - Vanilla",
+      "quantity": 1,
+      "variant": {
+       "id": "gid://shopify/ProductVariant/12"
+      },
+      "originalUnitPriceSet": {
+       "shopMoney": {
+        "amount": "2499.00",
+        "currencyCode": "INR"
+       }
+      },
+      "totalDiscountSet": {
+       "shopMoney": {
+        "amount": "0.00",
+        "currencyCode": "INR"
+       }
+      }
+     }
+    ]
+   },
+   "fulfillments": [
+    {
+     "id": "gid://shopify/Fulfillment/43",
+     "status": "SUCCESS",
+     "displayStatus": "ATTEMPTED_DELIVERY",
+     "createdAt": "2026-12-03T14:00:00Z",
+     "deliveredAt": null,
+     "inTransitAt": "2026-12-03T14:00:00Z",
+     "trackingInfo": [
+      {
+       "company": "Xpressbees",
+       "number": "AWB43"
+      }
+     ]
+    }
+   ],
+   "refunds": []
+  },
+  {
+   "id": "gid://shopify/Order/1004",
+   "name": "#1004",
+   "createdAt": "2026-11-20T06:00:00Z",
+   "updatedAt": "2026-11-28T10:00:00Z",
+   "closedAt": "2026-11-28T10:00:00Z",
+   "cancelledAt": null,
+   "cancelReason": null,
+   "displayFinancialStatus": "PARTIALLY_REFUNDED",
+   "displayFulfillmentStatus": "FULFILLED",
+   "paymentGatewayNames": [
+    "razorpay"
+   ],
+   "sourceName": "web",
+   "tags": [],
+   "currencyCode": "INR",
+   "totalPriceSet": {
+    "shopMoney": {
+     "amount": "4998.00",
+     "currencyCode": "INR"
+    }
+   },
+   "subtotalPriceSet": {
+    "shopMoney": {
+     "amount": "4998.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalDiscountsSet": {
+    "shopMoney": {
+     "amount": "0.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalShippingPriceSet": {
+    "shopMoney": {
+     "amount": "0.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalTaxSet": {
+    "shopMoney": {
+     "amount": "762.41",
+     "currencyCode": "INR"
+    }
+   },
+   "totalRefundedSet": {
+    "shopMoney": {
+     "amount": "2499.00",
+     "currencyCode": "INR"
+    }
+   },
+   "customer": {
+    "id": "gid://shopify/Customer/21"
+   },
+   "shippingAddress": {
+    "city": "x",
+    "provinceCode": "KA",
+    "countryCodeV2": "IN",
+    "zip": "560001"
+   },
+   "lineItems": {
+    "pageInfo": {
+     "hasNextPage": false
+    },
+    "nodes": [
+     {
+      "id": "gid://shopify/LineItem/35",
+      "sku": "WPI-1KG-CHOC",
+      "name": "Whey Protein 1kg - Chocolate",
+      "quantity": 2,
+      "variant": {
+       "id": "gid://shopify/ProductVariant/11"
+      },
+      "originalUnitPriceSet": {
+       "shopMoney": {
+        "amount": "2499.00",
+        "currencyCode": "INR"
+       }
+      },
+      "totalDiscountSet": {
+       "shopMoney": {
+        "amount": "0.00",
+        "currencyCode": "INR"
+       }
+      }
+     }
+    ]
+   },
+   "fulfillments": [
+    {
+     "id": "gid://shopify/Fulfillment/44",
+     "status": "SUCCESS",
+     "displayStatus": "DELIVERED",
+     "createdAt": "2026-11-20T12:00:00Z",
+     "deliveredAt": "2026-11-23T09:00:00Z",
+     "inTransitAt": "2026-11-20T12:00:00Z",
+     "trackingInfo": [
+      {
+       "company": "Delhivery",
+       "number": "AWB44"
+      }
+     ]
+    }
+   ],
+   "refunds": [
+    {
+     "id": "gid://shopify/Refund/51",
+     "createdAt": "2026-11-28T10:00:00Z",
+     "note": "Damaged tub",
+     "totalRefundedSet": {
+      "shopMoney": {
+       "amount": "2499.00",
+       "currencyCode": "INR"
+      }
+     },
+     "refundLineItems": {
+      "nodes": [
+       {
+        "quantity": 1,
+        "restockType": "RETURN"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "gid://shopify/Order/1005",
+   "name": "#1005",
+   "createdAt": "2026-12-03T07:00:00Z",
+   "updatedAt": "2026-12-03T08:00:00Z",
+   "closedAt": null,
+   "cancelledAt": "2026-12-03T08:00:00Z",
+   "cancelReason": "CUSTOMER",
+   "displayFinancialStatus": "REFUNDED",
+   "displayFulfillmentStatus": "UNFULFILLED",
+   "paymentGatewayNames": [
+    "razorpay"
+   ],
+   "sourceName": "web",
+   "tags": [],
+   "currencyCode": "INR",
+   "totalPriceSet": {
+    "shopMoney": {
+     "amount": "399.00",
+     "currencyCode": "INR"
+    }
+   },
+   "subtotalPriceSet": {
+    "shopMoney": {
+     "amount": "399.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalDiscountsSet": {
+    "shopMoney": {
+     "amount": "0.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalShippingPriceSet": {
+    "shopMoney": {
+     "amount": "0.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalTaxSet": {
+    "shopMoney": {
+     "amount": "60.86",
+     "currencyCode": "INR"
+    }
+   },
+   "totalRefundedSet": {
+    "shopMoney": {
+     "amount": "399.00",
+     "currencyCode": "INR"
+    }
+   },
+   "customer": {
+    "id": "gid://shopify/Customer/21"
+   },
+   "shippingAddress": {
+    "city": "x",
+    "provinceCode": "KA",
+    "countryCodeV2": "IN",
+    "zip": "560001"
+   },
+   "lineItems": {
+    "pageInfo": {
+     "hasNextPage": false
+    },
+    "nodes": [
+     {
+      "id": "gid://shopify/LineItem/36",
+      "sku": "SHK-700",
+      "name": "Shaker Bottle",
+      "quantity": 1,
+      "variant": {
+       "id": "gid://shopify/ProductVariant/13"
+      },
+      "originalUnitPriceSet": {
+       "shopMoney": {
+        "amount": "399.00",
+        "currencyCode": "INR"
+       }
+      },
+      "totalDiscountSet": {
+       "shopMoney": {
+        "amount": "0.00",
+        "currencyCode": "INR"
+       }
+      }
+     }
+    ]
+   },
+   "fulfillments": [],
+   "refunds": []
+  }
+ ],
+ "shop": {
+  "name": "Acme Nutrition",
+  "myshopifyDomain": "acme-nutrition.myshopify.com",
+  "currencyCode": "INR",
+  "ianaTimezone": "Asia/Kolkata",
+  "billingAddress": {
+   "countryCodeV2": "IN"
+  }
+ }
+}
