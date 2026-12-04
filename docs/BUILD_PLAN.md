@@ -96,13 +96,17 @@ Phase 2 from docs/BUILD_PLAN.md on branch v1/content. Define the baseunicorn/v1 
 ## Phase 3 — Free tools + store audit (1 day) · branch `v1/front-door`
 Goal: the acquisition funnel from ARCHITECTURE §1.3 and §5, cheap to run.
 
-- [ ] `core/free`: names (reuse `kit/names.ts`), domain via RDAP with a 24 h cache, trademark knockout (registry deep links + local similarity), identity-lite (curated palettes checked to 4.5:1 contrast, curated OFL font pairs, SVG wordmark + monogram, PNG/SVG export, one-page brand sheet)
-- [ ] `core/audit`: store audit from a public store URL (listing quality, price/margin estimate, pack label checks where available, returns/RTO risk signals, growth gaps) + one smart-tier summary
-- [ ] `ToolResult` and `Lead` models; shareable `/r/[slug]`; SEO pages under `/tools/*`; per-IP rate limits
-- [ ] Every result ends with the next step in the funnel (save → kit → audit → connect store)
-- [ ] PostHog events for each funnel step
+- [x] `core/free`: names (reuse `kit/names.ts`), domain via RDAP with a 24 h cache, trademark knockout (registry deep links + local similarity), identity-lite (curated palettes checked to 4.5:1 contrast, curated OFL font pairs, SVG wordmark + monogram, PNG/SVG export, one-page brand sheet)
+- [x] `core/audit`: store audit from a public store URL (listing quality, price/margin estimate, pack label checks where available, returns/RTO risk signals, growth gaps) + one smart-tier summary
+- [x] `ToolResult` and `Lead` models; shareable `/r/[slug]`; SEO pages under `/tools/*`; per-IP rate limits
+- [x] Every result ends with the next step in the funnel (save → kit → audit → connect store)
+- [x] PostHog events for each funnel step
 
 Acceptance: each tool returns in under 5 s (audit under 60 s); the cost per use is logged and the free tools stay within the budget in §5; results are shareable; tests cover RDAP parsing, contrast checks and audit rules with fixtures.
+
+Acceptance (verified 4 Dec 2026 on the dev server against a local Postgres, no API key so model calls were not exercised live): trademark and identity ~1 ms server time, names 5-7 ms (engine), domain 0.75-1.45 s uncached, audit 0.9-2.1 s on three live Shopify stores; cost per use logged in `FreeToolUse`; every result shareable at `/r/<slug>`; 52 core tests (RDAP on recorded payloads, contrast, names filter, trademark, audit rules on fixtures, scripted model cost) + 2 web tests. Live Haiku/Sonnet latency and cost still to be measured with a key (see DECISIONS).
+
+- [x] Follow-up: live latency and cost measured 4 Dec 2026 (`packages/core/scripts/measure-free-tools.ts`, 3 names + 3 audits + 2 Haiku probes). Names (Haiku, thinking off): 3.4-4.2 s, ~450 in / ~500 out tokens, ~$0.0003 per use. Audit (Sonnet, low effort): 3.7-5.1 s, 840-1,460 in / 200-300 out tokens, $0.004-0.006 per use. Both inside §5 and the < 5 s / < 60 s targets
 
 **Prompt**
 ```
