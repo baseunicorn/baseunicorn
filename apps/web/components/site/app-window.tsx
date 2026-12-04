@@ -1,6 +1,6 @@
 "use client";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Banknote, Check, ClipboardCheck, Home, Package, ShoppingBag, Sparkles } from "lucide-react";
+import { Banknote, Check, ClipboardCheck, Home, Package, Search, ShoppingBag } from "lucide-react";
 import { useState } from "react";
 import { track } from "../analytics";
 import { LogoMark } from "../logo";
@@ -16,12 +16,18 @@ const ITEMS: Item[] = [
   { id: "claim", title: "Claim back a courier overcharge", detail: "11 parcels billed for extra weight", tool: "Shiprocket", amount: "₹2,140", done: "Claim filed with Shiprocket" },
   { id: "po", title: "Reorder Cold Brew 200 g", detail: "Runs out in 9 days · supplier needs 12", tool: "Supplier", amount: "₹3.1 L", done: "Order sent, waiting for the supplier", waiting: true },
 ];
-const KPIS: { label: string; value: string; s: "ok" | "est"; note: string }[] = [
-  { label: "Orders yesterday", value: "214", s: "ok", note: "+12% vs last Tue" },
-  { label: "Profit after ads", value: "₹38,200", s: "est", note: "2 costs missing" },
-  { label: "Returns", value: "11%", s: "ok", note: "down from 14%" },
-  { label: "Payouts due", value: "₹1.9 L", s: "ok", note: "Razorpay, Thu" },
+const KPIS: { label: string; value: string; s: "ok" | "est"; note: string; line: number[] }[] = [
+  { label: "Orders yesterday", value: "214", s: "ok", note: "+12% vs last Tue", line: [9, 11, 10, 13, 12, 15, 17] },
+  { label: "Profit after ads", value: "₹38,200", s: "est", note: "2 costs missing", line: [12, 10, 13, 12, 14, 13, 16] },
+  { label: "Returns", value: "11%", s: "ok", note: "down from 14%", line: [16, 15, 15, 13, 12, 12, 10] },
+  { label: "Payouts due", value: "₹1.9 L", s: "ok", note: "Razorpay, Thu", line: [8, 9, 12, 11, 13, 14, 14] },
 ];
+
+function Spark({ pts, tone }: { pts: number[]; tone: string }) {
+  const max = Math.max(...pts), min = Math.min(...pts);
+  const d = pts.map((v, i) => `${(i / (pts.length - 1)) * 100},${22 - ((v - min) / (max - min || 1)) * 18}`).join(" ");
+  return <svg viewBox="0 0 100 24" preserveAspectRatio="none" className="mt-2 h-6 w-full" aria-hidden><polyline points={d} fill="none" stroke={tone} strokeWidth="1.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" /></svg>;
+}
 const NAV = [
   { icon: Home, label: "Today", on: true },
   { icon: ClipboardCheck, label: "Approvals", count: 3 },
@@ -47,9 +53,10 @@ export function AppWindow() {
     <div className="relative">
       <div className="ui-card overflow-hidden rounded-[16px] text-left text-fg">
         {/* window chrome */}
-        <div className="flex items-center gap-2 border-b border-hair bg-canvas px-4 py-2.5">
-          <span className="size-2.5 rounded-full bg-[#e2e5e3]" /><span className="size-2.5 rounded-full bg-[#e2e5e3]" /><span className="size-2.5 rounded-full bg-[#e2e5e3]" />
-          <span className="ml-3 text-[12px] text-fg-2">app.baseunicorn.com · Demo brand</span>
+        <div className="flex items-center gap-3 border-b border-hair bg-canvas px-4 py-2.5">
+          <span className="flex gap-1.5"><span className="size-2.5 rounded-full bg-[#e2e5e3]" /><span className="size-2.5 rounded-full bg-[#e2e5e3]" /><span className="size-2.5 rounded-full bg-[#e2e5e3]" /></span>
+          <span className="mx-auto hidden w-[320px] items-center gap-2 rounded-md border border-hair bg-white px-2.5 py-1 text-[12px] text-fg-2 sm:flex"><Search className="size-3.5" strokeWidth={2} />Search orders, payouts, products</span>
+          <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-fg-2 shadow-[0_0_0_1px_rgba(0,22,62,.06)] sm:ml-0">Sample data</span>
         </div>
         <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[200px_minmax(0,1fr)]">
           {/* sidebar */}
@@ -69,7 +76,7 @@ export function AppWindow() {
           <div className="p-4 sm:p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <p className="text-[18px] font-semibold tracking-[-0.01em]">Good morning, Priya</p>
-              <p className="text-[12px] text-fg-2">Tuesday, 8:00 am</p>
+              <p className="flex items-center gap-2 text-[12px] text-fg-2">Tuesday, 8:00 am <span className="grid size-6 place-items-center rounded-full bg-[#f1d9b8] text-[11px] font-semibold text-[#6b4a1f]">P</span></p>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
               {KPIS.map((k) => (
@@ -80,12 +87,13 @@ export function AppWindow() {
                     <span className={`text-[12px] ${k.s === "ok" ? "text-brand" : "text-amber"}`} title={k.s === "ok" ? "Checked" : "Estimated"}>{k.s === "ok" ? "✓" : "≈"}</span>
                   </p>
                   <p className="mt-0.5 text-[11.5px] text-fg-2">{k.note}</p>
+                  <Spark pts={k.line} tone={k.s === "ok" ? "#00774b" : "#a86b00"} />
                 </div>
               ))}
             </div>
 
             <div className="mt-5 flex items-center justify-between">
-              <p className="flex items-center gap-2 text-[13px] font-semibold"><Sparkles className="size-4 text-brand" strokeWidth={1.8} />Waiting for you</p>
+              <p className="flex items-center gap-2 text-[13px] font-semibold"><span className="size-1.5 rounded-full bg-brand" />Waiting for you</p>
               <p className="text-[12px] text-fg-2" aria-live="polite">{left ? `${left} to approve` : "All done ✓"}</p>
             </div>
             <ul className="mt-2.5 divide-y divide-hair rounded-xl border border-hair">
@@ -108,7 +116,7 @@ export function AppWindow() {
               })}
             </ul>
             <div className="mt-3 flex items-center justify-between text-[11.5px] text-fg-2">
-              <span>Demo brand · sample numbers · try it</span>
+              <span>Try it: approve one</span>
               {Object.keys(done).length > 0 && <button type="button" onClick={() => { setDone({}); setToast(null); }} className="font-medium text-fg underline underline-offset-2">Reset</button>}
             </div>
           </div>

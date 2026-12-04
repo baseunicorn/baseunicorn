@@ -15,7 +15,6 @@ function Shell({ title, meta, children }: { title: string; meta?: string; childr
         {meta && <p className="text-[12px] text-fg-2">{meta}</p>}
       </div>
       <div className="mt-4">{children}</div>
-      <p className="mt-4 text-[11.5px] text-fg-2">Demo brand · sample numbers</p>
     </div>
   );
 }

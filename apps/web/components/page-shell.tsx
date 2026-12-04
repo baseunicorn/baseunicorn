@@ -7,8 +7,7 @@ import { Header } from "./header";
  */
 export function HeroFrame({ children }: { seed?: number; crown?: boolean; children: React.ReactNode }) {
   return (
-    <section className="relative isolate bg-white text-fg">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px] bg-[radial-gradient(60%_70%_at_50%_0%,#e6f4ee,transparent)]" />
+    <section className="relative isolate border-b border-hair bg-paper-warm text-fg">
       <Header tone="light" />
       {children}
     </section>
