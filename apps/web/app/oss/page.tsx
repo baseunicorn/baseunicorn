@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CopyCommand } from "@/components/copy-command";
 import { Footer } from "@/components/footer";
-import { Hl, Nubs } from "@/components/highlight";
+import { Nubs } from "@/components/highlight";
 import { HeroFrame } from "@/components/page-shell";
 import { RunModes } from "@/components/run-modes";
 import { INFRA, ToolMark } from "@/components/brand-logo";
@@ -37,12 +37,12 @@ export default function OssPage() {
         <HeroFrame seed={19}>
           <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-12 pb-20 pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:pt-20">
             <div data-quiet className="flex flex-col gap-6">
-              <p className="label text-sm text-white/90">MIT · OPEN SOURCE</p>
-              <h1 className="display text-[34px] sm:text-[52px] leading-[1.05] text-white/75">Run it<br /><Hl><span className="text-white">your way</span></Hl></h1>
+              <p className="pill">MIT · Open source</p>
+              <h1 className="display text-[44px] leading-[1] text-white sm:text-[68px]">Run it<br /><em>your way</em></h1>
               <p className="max-w-md text-base leading-[1.6]">The workflow engine, the agents, skills and packs, the connectors and this web app are all open source under MIT. Run it in our Cloud or on your own server. Nothing is held back.</p>
               <a href={SITE.repoUrl} target="_blank" rel="noreferrer" className="btn btn-white self-start">View on GitHub ↗</a>
             </div>
-            <div className="flex flex-col gap-8 border border-white/20 bg-white/10 p-5 backdrop-blur-[10px]">
+            <div className="panel flex flex-col gap-8 p-6">
               <CopyCommand agents={false} label="1 · Get the code" command={SITE.cloneCommand} />
               <CopyCommand agents={false} label="2 · Add your keys" command="cd baseunicorn && cp .env.example .env" />
               <CopyCommand agents={false} label="3 · Run it with Docker" command="docker compose -f deploy/docker-compose.yml up --build" />

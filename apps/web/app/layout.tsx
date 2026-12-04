@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Instrument_Serif, Inter } from "next/font/google";
 import localFont from "next/font/local";
 import { Analytics } from "@/components/analytics";
 import { SITE } from "@/lib/site";
@@ -6,7 +7,9 @@ import "./globals.css";
 
 // Self-hosted (OFL): Geist Mono for display/labels, Manrope for body. See app/fonts/*-LICENSE.txt.
 const mono = localFont({ src: "./fonts/GeistMono-Variable.woff2", variable: "--font-mono-display", weight: "100 900", display: "swap" });
-const body = localFont({ src: "./fonts/Manrope-Variable.woff2", variable: "--font-body", weight: "200 800", display: "swap" });
+// Site v3: Instrument Serif for headlines, Inter for body (OFL, self-hosted by next/font at build).
+const head = Instrument_Serif({ subsets: ["latin"], variable: "--font-head", weight: "400", style: ["normal", "italic"], display: "swap" });
+const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 // Positioning copy (IDEA.md promise). Kept here rather than in lib/site.ts so marketing copy and
 // content generation can change independently.
@@ -26,8 +29,9 @@ export const viewport: Viewport = { themeColor: "#00774b", width: "device-width"
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${mono.variable} ${body.variable}`}>
+    <html lang="en" className={`${mono.variable} ${head.variable} ${body.variable}`}>
       <body className="min-h-dvh flex flex-col">
+        <noscript><style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style></noscript>
         <Analytics />
         {children}
       </body>

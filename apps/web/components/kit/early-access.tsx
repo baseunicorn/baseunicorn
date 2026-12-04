@@ -13,7 +13,7 @@ const COD: [NonNullable<WaitlistProfile["cod"]>, string][] = [["lt25", "Under 25
 
 function Choice({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button type="button" aria-pressed={on} onClick={onClick} className={`h-10 border px-3.5 text-sm font-medium transition-colors ${on ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-ink"}`}>
+    <button type="button" aria-pressed={on} onClick={onClick} className={`h-10 rounded-full border px-4 text-sm font-medium transition-colors ${on ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-ink"}`}>
       {children}
     </button>
   );
@@ -27,8 +27,8 @@ export function EarlyAccess({ source }: { source: string }) {
 
   if (state === "ok")
     return (
-      <div className="border border-ink bg-white p-6 sm:p-8">
-        <p className="display text-[28px] tracking-[-0.03em]">You&apos;re on the list.</p>
+      <div className="rounded-3xl bg-white p-6 text-ink sm:p-8">
+        <p className="display text-[28px]">You&apos;re on the list.</p>
         <p className="mt-2 text-base text-ink/70">We invite brands in small groups, in the order their tools are ready. We&apos;ll email you.</p>
       </div>
     );
@@ -41,7 +41,7 @@ export function EarlyAccess({ source }: { source: string }) {
 
   return (
     <form
-      className="border border-ink bg-white p-6 sm:p-8"
+      className="rounded-3xl bg-white p-6 text-left text-ink shadow-[0_40px_100px_-30px_rgba(61,220,151,.35)] sm:p-8"
       onSubmit={async (e) => {
         e.preventDefault();
         setState("busy");

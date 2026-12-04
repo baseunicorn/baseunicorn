@@ -2,6 +2,7 @@ import Link from "next/link";
 import { auth, authEnabled } from "@/lib/auth";
 import { SITE, githubStars } from "@/lib/site";
 import { Logo } from "./logo";
+import { HeaderBar } from "./header-bar";
 import { MobileMenu } from "./mobile-menu";
 
 const NAV = [
@@ -13,12 +14,12 @@ const NAV = [
 ];
 
 /** tone="blue": transparent over a blue hero (white text). tone="light": white bar with ink text. */
-export async function Header({ tone = "blue" }: { tone?: "blue" | "light"; dark?: boolean }) {
+export async function Header({ tone = "blue", floating = false }: { tone?: "blue" | "light"; dark?: boolean; floating?: boolean }) {
   const [stars, session] = await Promise.all([githubStars(), authEnabled() ? auth().catch(() => null) : Promise.resolve(null)]);
   const blue = tone === "blue";
   const cta = session?.user ? { href: "/app", label: "My brands" } : { href: "/#early-access", label: "Get early access" };
   return (
-    <header className={`relative z-20 ${blue ? "text-white" : "bg-white text-ink border-b border-line"}`}>
+    <HeaderBar floating={floating} light={!blue}>
       <div className="mx-auto flex h-[76px] max-w-[1224px] items-center justify-between px-4 sm:px-8 xl:px-0">
         <div className="flex flex-1 items-center">
           <Link href="/" title="Home" className="flex items-center"><Logo /></Link>
@@ -39,6 +40,6 @@ export async function Header({ tone = "blue" }: { tone?: "blue" | "light"; dark?
         </div>
         <MobileMenu items={NAV} cta={cta} tone={tone} />
       </div>
-    </header>
+    </HeaderBar>
   );
 }
