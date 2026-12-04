@@ -8,11 +8,14 @@ import { caps, type Capabilities } from "@baseunicorn/core/runtime";
 import { resumeRun, runTask, type EngineDeps } from "./loop";
 import { AnthropicModel } from "./model";
 import { claim, complete, enqueue, fail, type Job } from "./queue";
+import { syncConnector } from "./sync";
 import { processEvent, tick } from "./triggers";
 
 export const TICK_MS = 60_000;
 
-export async function handleJob(job: Job, deps: EngineDeps, capabilities: Pick<Capabilities, "catchUp"> = caps()) {
+type TickCaps = Pick<Capabilities, "catchUp"> & Partial<Pick<Capabilities, "pollEvery" | "webhooks">>;
+
+export async function handleJob(job: Job, deps: EngineDeps, capabilities: TickCaps = caps()) {
   const p = job.payload as Record<string, string>;
   switch (job.kind) {
     case "run_task":
@@ -24,12 +27,12 @@ export async function handleJob(job: Job, deps: EngineDeps, capabilities: Pick<C
     case "tick":
       return tick({ caps: capabilities, enqueue: deps.enqueue });
     case "sync_connector":
-      throw new Error("Connectors arrive in Phase 4");
+      return syncConnector(p.integrationId, p.kind === "full" ? "full" : "incremental", { enqueue: deps.enqueue, now: deps.now?.() });
   }
 }
 
 /** Claims and handles one job. Returns false when the queue had nothing due. */
-export async function workOnce(workerId: string, deps: EngineDeps, capabilities?: Pick<Capabilities, "catchUp">) {
+export async function workOnce(workerId: string, deps: EngineDeps, capabilities?: TickCaps) {
   const job = await claim(workerId);
   if (!job) return false;
   try {

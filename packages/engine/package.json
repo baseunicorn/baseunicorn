@@ -12,10 +12,13 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "test": "vitest run",
-    "engine": "tsx src/worker.ts"
+    "engine": "tsx src/worker.ts",
+    "seed:demo": "tsx --env-file-if-exists=../../.env scripts/seed-demo.ts",
+    "shopify:connect": "tsx --env-file-if-exists=../../.env scripts/shopify-connect.ts"
   },
   "dependencies": {
     "@baseunicorn/core": "workspace:*",
+    "@baseunicorn/connectors": "workspace:*",
     "@anthropic-ai/sdk": "^1.16.0",
     "@prisma/client": "^6.19.3",
     "croner": "^9.1.0",

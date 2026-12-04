@@ -19,7 +19,9 @@
     "engine": "pnpm --filter @baseunicorn/engine engine",
     "mcp": "pnpm --filter @baseunicorn/mcp start",
     "content:check": "tsx scripts/content.ts check",
-    "content:build": "tsx scripts/content.ts build"
+    "content:build": "tsx scripts/content.ts build",
+    "seed:demo": "pnpm --filter @baseunicorn/engine seed:demo",
+    "shopify:connect": "pnpm --filter @baseunicorn/engine shopify:connect"
   },
   "devDependencies": {
     "@eslint/js": "^9",

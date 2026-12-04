@@ -1,0 +1,206 @@
+{
+ "orders": [
+  {
+   "id": "gid://shopify/Order/1003",
+   "name": "#1003",
+   "createdAt": "2026-12-03T10:00:00Z",
+   "updatedAt": "2026-12-04T05:30:00Z",
+   "closedAt": "2026-12-04T05:30:00Z",
+   "cancelledAt": null,
+   "cancelReason": null,
+   "displayFinancialStatus": "PAID",
+   "displayFulfillmentStatus": "FULFILLED",
+   "paymentGatewayNames": [
+    "cash_on_delivery"
+   ],
+   "sourceName": "web",
+   "tags": [],
+   "currencyCode": "INR",
+   "totalPriceSet": {
+    "shopMoney": {
+     "amount": "2549.00",
+     "currencyCode": "INR"
+    }
+   },
+   "subtotalPriceSet": {
+    "shopMoney": {
+     "amount": "2499.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalDiscountsSet": {
+    "shopMoney": {
+     "amount": "0.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalShippingPriceSet": {
+    "shopMoney": {
+     "amount": "50.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalTaxSet": {
+    "shopMoney": {
+     "amount": "388.83",
+     "currencyCode": "INR"
+    }
+   },
+   "totalRefundedSet": {
+    "shopMoney": {
+     "amount": "0.00",
+     "currencyCode": "INR"
+    }
+   },
+   "customer": {
+    "id": "gid://shopify/Customer/22"
+   },
+   "shippingAddress": {
+    "city": "x",
+    "provinceCode": "KA",
+    "countryCodeV2": "IN",
+    "zip": "411001"
+   },
+   "lineItems": {
+    "pageInfo": {
+     "hasNextPage": false
+    },
+    "nodes": [
+     {
+      "id": "gid://shopify/LineItem/34",
+      "sku": "WPI-1KG-VAN",
+      "name": "Whey Protein 1kg - Vanilla",
+      "quantity": 1,
+      "variant": {
+       "id": "gid://shopify/ProductVariant/12"
+      },
+      "originalUnitPriceSet": {
+       "shopMoney": {
+        "amount": "2499.00",
+        "currencyCode": "INR"
+       }
+      },
+      "totalDiscountSet": {
+       "shopMoney": {
+        "amount": "0.00",
+        "currencyCode": "INR"
+       }
+      }
+     }
+    ]
+   },
+   "fulfillments": [
+    {
+     "id": "gid://shopify/Fulfillment/43",
+     "status": "SUCCESS",
+     "displayStatus": "DELIVERED",
+     "createdAt": "2026-12-03T14:00:00Z",
+     "deliveredAt": "2026-12-04T05:30:00Z",
+     "inTransitAt": "2026-12-03T14:00:00Z",
+     "trackingInfo": [
+      {
+       "company": "Xpressbees",
+       "number": "AWB43"
+      }
+     ]
+    }
+   ],
+   "refunds": []
+  },
+  {
+   "id": "gid://shopify/Order/1006",
+   "name": "#1006",
+   "createdAt": "2026-12-04T05:00:00Z",
+   "updatedAt": "2026-12-04T05:00:00Z",
+   "closedAt": null,
+   "cancelledAt": null,
+   "cancelReason": null,
+   "displayFinancialStatus": "PAID",
+   "displayFulfillmentStatus": "UNFULFILLED",
+   "paymentGatewayNames": [
+    "razorpay"
+   ],
+   "sourceName": "web",
+   "tags": [],
+   "currencyCode": "INR",
+   "totalPriceSet": {
+    "shopMoney": {
+     "amount": "2499.00",
+     "currencyCode": "INR"
+    }
+   },
+   "subtotalPriceSet": {
+    "shopMoney": {
+     "amount": "2499.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalDiscountsSet": {
+    "shopMoney": {
+     "amount": "0.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalShippingPriceSet": {
+    "shopMoney": {
+     "amount": "0.00",
+     "currencyCode": "INR"
+    }
+   },
+   "totalTaxSet": {
+    "shopMoney": {
+     "amount": "381.20",
+     "currencyCode": "INR"
+    }
+   },
+   "totalRefundedSet": {
+    "shopMoney": {
+     "amount": "0.00",
+     "currencyCode": "INR"
+    }
+   },
+   "customer": {
+    "id": "gid://shopify/Customer/21"
+   },
+   "shippingAddress": {
+    "city": "x",
+    "provinceCode": "KA",
+    "countryCodeV2": "IN",
+    "zip": "560001"
+   },
+   "lineItems": {
+    "pageInfo": {
+     "hasNextPage": false
+    },
+    "nodes": [
+     {
+      "id": "gid://shopify/LineItem/37",
+      "sku": "WPI-1KG-CHOC",
+      "name": "Whey Protein 1kg - Chocolate",
+      "quantity": 1,
+      "variant": {
+       "id": "gid://shopify/ProductVariant/11"
+      },
+      "originalUnitPriceSet": {
+       "shopMoney": {
+        "amount": "2499.00",
+        "currencyCode": "INR"
+       }
+      },
+      "totalDiscountSet": {
+       "shopMoney": {
+        "amount": "0.00",
+        "currencyCode": "INR"
+       }
+      }
+     }
+    ]
+   },
+   "fulfillments": [],
+   "refunds": []
+  }
+ ],
+ "inventory_changes": {
+  "gid://shopify/InventoryItem/111": 1
+ }
+}

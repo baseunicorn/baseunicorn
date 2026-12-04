@@ -20,7 +20,11 @@ export type ToolCtx = {
   now: Date;
   /** Queue hook supplied by the engine (core can't import the engine). */
   enqueue?: (job: { kind: "run_task"; payload: { taskId: string }; dedupeKey?: string }) => Promise<unknown>;
+  /** Connector actions supplied by the engine (core can't import packages/connectors), e.g. connector("shopify").act("update_price", …). */
+  connector?: (key: string) => Promise<ConnectorActions>;
 };
+
+export type ConnectorActions = { act: (action: string, input: unknown) => Promise<unknown> };
 
 export type Tool<I = unknown> = {
   name: string;

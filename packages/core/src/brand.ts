@@ -29,6 +29,11 @@ export function brandForUser(brandId: string, userId: string) {
   return db().brand.findFirst({ where: { id: brandId, ...memberOf(userId) }, include: { kit: true } });
 }
 
+/** A brand the user may connect stores to and change settings for (workspace owner or admin), or null. */
+export function brandForManager(brandId: string, userId: string) {
+  return db().brand.findFirst({ where: { id: brandId, workspace: { memberships: { some: { userId, role: { in: ["owner", "admin"] } } } } } });
+}
+
 /** Steps in the kit's 30-day launch plan that need the founder's approval (read-only until the engine lands). */
 export function launchApprovals(kit: Pick<StoredKit, "sections">) {
   const launch = kit.sections.find((s) => s.key === "launch")?.data as LaunchPlan | undefined;
