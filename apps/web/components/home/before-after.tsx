@@ -17,22 +17,21 @@ const ROWS: [string, string][] = [
 export function BeforeAfter() {
   const reduce = useReducedMotion();
   return (
-    <div className="overflow-hidden rounded-[22px] border border-white/10">
-      <div className="hidden grid-cols-2 border-b border-white/10 sm:grid">
-        <p className="px-6 py-4 label text-[12px] uppercase tracking-[.08em] text-white/60">Tonight, by hand</p>
-        <p className="border-l border-white/10 px-6 py-4 label text-[12px] uppercase tracking-[.08em] text-[#ecc880]">With BaseUnicorn</p>
+    <div className="ui-card overflow-hidden">
+      <div className="hidden grid-cols-2 border-b border-hair sm:grid">
+        <p className="px-6 py-4 text-[13px] font-semibold text-fg-2">By hand, today</p>
+        <p className="border-l border-hair px-6 py-4 text-[13px] font-semibold text-brand">With BaseUnicorn</p>
       </div>
       <ul>
         {ROWS.map(([before, after], i) => (
-          <li key={before} className="grid border-b border-white/10 last:border-b-0 sm:grid-cols-2">
-            <p className="relative px-6 pb-1 pt-5 text-[16px] text-white/60 sm:py-6">
-              <span className="relative">
+          <li key={before} className="grid border-b border-hair last:border-b-0 sm:grid-cols-2">
+            <p className="px-6 pb-1 pt-5 text-[16px] text-fg-2 sm:py-6">
+              <motion.span className="line-through decoration-[1.5px]" initial={reduce ? false : { textDecorationColor: "rgba(198,40,40,0)" }} whileInView={{ textDecorationColor: "rgba(198,40,40,.75)" }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.6, delay: 0.2 + i * 0.12 }}>
                 {before}
-                <motion.span aria-hidden className="absolute left-0 top-1/2 h-px w-full origin-left bg-leak" initial={reduce ? false : { scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true, amount: 1 }} transition={{ duration: 0.6, delay: 0.2 + i * 0.12, ease: [0.6, 0, 0.3, 1] }} />
-              </span>
+              </motion.span>
             </p>
-            <motion.p className="px-6 pb-5 pt-1 text-[16px] font-medium text-white sm:border-l sm:border-white/10 sm:py-6" initial={reduce ? false : { opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 1 }} transition={{ duration: 0.5, delay: 0.5 + i * 0.12 }}>
-              <span aria-hidden className="mr-2 text-signal">→</span>{after}
+            <motion.p className="px-6 pb-5 pt-1 text-[16px] font-medium text-fg sm:border-l sm:border-hair sm:py-6" initial={reduce ? false : { opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.5, delay: 0.4 + i * 0.12 }}>
+              <span aria-hidden className="mr-2 text-brand">→</span>{after}
             </motion.p>
           </li>
         ))}

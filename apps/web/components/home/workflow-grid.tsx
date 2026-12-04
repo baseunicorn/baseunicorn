@@ -18,8 +18,8 @@ function Glyph({ g }: { g: CardData["group"] }) {
   if (g === "orders")
     return (
       <div className="relative h-full w-full overflow-hidden">
-        <span className="absolute inset-x-0 top-1/2 h-px bg-white/20" />
-        <span className="pulse-run absolute top-1/2 size-3 -translate-y-1/2 rounded-full bg-signal" />
+        <span className="absolute inset-x-0 top-1/2 h-px bg-hair" />
+        <span className="pulse-run absolute top-1/2 size-3 -translate-y-1/2 rounded-full bg-brand" />
       </div>
     );
   if (g === "money")
@@ -27,22 +27,22 @@ function Glyph({ g }: { g: CardData["group"] }) {
       <div className="flex h-full items-center gap-1.5">
         {[14, 22, 10, 26, 18].map((h, i) => (
           <span key={i} className="flex w-2 flex-col justify-end gap-0.5" style={{ height: 28 }}>
-            <span className="w-2 rounded-sm bg-white/60 transition-colors duration-500 group-hover:bg-signal" style={{ height: h }} />
+            <span className="w-2 rounded-sm bg-fg/50 transition-colors duration-500 group-hover:bg-brand" style={{ height: h }} />
           </span>
         ))}
-        <span className="ml-2 label text-[11px] text-white/70 group-hover:text-signal">= matched</span>
+        <span className="ml-2 label text-[11px] text-fg-2 group-hover:text-brand">= matched</span>
       </div>
     );
   if (g === "profit")
     return (
       <svg viewBox="0 0 80 28" className="h-full w-auto" aria-hidden>
-        <polyline points="0,22 14,18 28,20 42,11 56,13 70,5 80,7" fill="none" stroke="currentColor" strokeWidth="1.6" className="text-white/60 transition-colors group-hover:text-signal" />
+        <polyline points="0,22 14,18 28,20 42,11 56,13 70,5 80,7" fill="none" stroke="currentColor" strokeWidth="1.6" className="text-fg-2 transition-colors group-hover:text-brand" />
       </svg>
     );
   return (
     <svg viewBox="0 0 80 28" className="h-full w-auto" aria-hidden>
       <path d="M10 26 A30 30 0 0 1 70 26" fill="none" stroke="currentColor" strokeOpacity=".25" />
-      <circle cx="40" cy="14" r="5" className="fill-white/70 transition-transform duration-700 group-hover:-translate-y-1 group-hover:fill-signal" />
+      <circle cx="40" cy="14" r="5" className="fill-fg/60 transition-transform duration-700 group-hover:-translate-y-1 group-hover:fill-brand" />
     </svg>
   );
 }
@@ -59,22 +59,22 @@ export function WorkflowGrid({ cards }: { cards: CardData[] }) {
 
   return (
     <>
-      <ul className="grid gap-px overflow-hidden rounded-[18px] border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="ui-card grid gap-px overflow-hidden bg-hair sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((c) => (
-          <li key={c.key} className="bg-night">
+          <li key={c.key} className="bg-white">
             <button
               type="button"
               onClick={() => { setOpen(c); track("funnel_next", { from: "home", to: `workflow:${c.slug}` }); }}
-              className="group flex h-full w-full flex-col p-6 text-left transition-colors hover:bg-white/[0.04] focus-visible:bg-white/[0.04]"
+              className="group flex h-full w-full flex-col p-6 text-left transition-colors hover:bg-canvas focus-visible:bg-canvas"
             >
               <div className="h-8"><Glyph g={c.group} /></div>
-              <p className="mt-5 display text-[20px] leading-tight text-white">{c.title}</p>
-              <p className="mt-2 flex-1 text-[15px] leading-snug text-white/75">{c.line}</p>
+              <p className="mt-5 display text-[20px] leading-tight text-fg">{c.title}</p>
+              <p className="mt-2 flex-1 text-[15px] leading-snug text-fg-2">{c.line}</p>
               <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
-                <span className="label text-[12px] text-white/70">{mode(c.rows)}</span>
-                <StatusTag s={c.status} tone="blue" />
+                <span className="label text-[12px] text-fg-2">{mode(c.rows)}</span>
+                <StatusTag s={c.status} />
               </div>
-              <span className="mt-4 text-sm font-semibold text-white group-hover:text-signal">See how it works →</span>
+              <span className="mt-4 text-sm font-semibold text-fg group-hover:text-brand">See how it works →</span>
             </button>
           </li>
         ))}
@@ -84,7 +84,7 @@ export function WorkflowGrid({ cards }: { cards: CardData[] }) {
         ref={dlg}
         onClose={() => setOpen(null)}
         onClick={(e) => { if (e.target === dlg.current) setOpen(null); }}
-        className="m-0 ml-auto h-dvh max-h-dvh w-full max-w-[520px] rounded-l-3xl bg-white p-0 text-ink backdrop:bg-night/70 backdrop:backdrop-blur-sm open:animate-rise"
+        className="m-0 ml-auto h-dvh max-h-dvh w-full max-w-[520px] rounded-l-3xl bg-white p-0 text-ink backdrop:bg-fg/40 backdrop:backdrop-blur-sm open:animate-rise"
         aria-labelledby="wf-title"
       >
         {open && (

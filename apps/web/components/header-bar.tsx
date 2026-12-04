@@ -16,7 +16,7 @@ export function HeaderBar({ floating, light, children }: { floating?: boolean; l
   }, [floating]);
   if (!floating) return <header className={`relative z-20 ${light ? "bg-white text-ink border-b border-line" : "text-white"}`}>{children}</header>;
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 text-white transition-[background-color,border-color,backdrop-filter] duration-300 ${scrolled ? "border-b border-white/10 bg-night/80 backdrop-blur-md" : "border-b border-transparent"}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 text-fg transition-[background-color,border-color,backdrop-filter] duration-300 ${scrolled ? "border-b border-hair bg-white/80 backdrop-blur-md" : "border-b border-transparent"}`}>
       {children}
     </header>
   );

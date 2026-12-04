@@ -24,7 +24,14 @@
   --color-amber-soft: #fdf3dc;
   --color-rose: #d32f2f;
   --color-rose-soft: #fde7e7;
-  /* Night-to-dawn story (DECISIONS, Site v3) */
+  /* Site v3 light system (docs/launch/DESIGN.md) */
+  --color-fg: #17201b;
+  --color-fg-2: #5b6661;
+  --color-hair: #e7eaE8;
+  --color-canvas: #f6f8f7;
+  --color-brand: #00774b;
+  --color-brand-soft: #e6f4ee;
+  /* Night-to-dawn story (draft, kept for the 11:47 pm scene) */
   --color-night: #03100a;
   --color-night-2: #06190f;
   --color-night-3: #0b2619;
@@ -72,8 +79,9 @@ body {
 
 @layer components {
   /* Display type: mono, tight, light */
-  .display { font-family: var(--font-head), Georgia, serif; font-weight: 400; letter-spacing: -0.015em; line-height: 1; }
-  .display em { font-style: italic; color: #ecc880; }
+  .display { font-family: var(--font-body), system-ui, sans-serif; font-variation-settings: "opsz" 32; font-weight: 600; letter-spacing: -0.025em; line-height: 1.05; }
+  .dim { color: var(--color-fg-2); }
+  .ui-card { background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px rgb(0 22 62 / .05), 0 4px 12px -1px rgb(0 22 62 / .05), 0 16px 40px -12px rgb(0 22 62 / .08); }
   .eyebrow { font-family: var(--font-mono-display), ui-monospace, monospace; font-size: 0.8125rem; font-weight: 500; letter-spacing: -0.02em; text-transform: uppercase; }
   .label { font-family: var(--font-mono-display), ui-monospace, monospace; letter-spacing: -0.02em; }
 
@@ -90,7 +98,7 @@ body {
   /* Buttons — square, 40/44px tall, Manrope semibold */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-    height: 2.75rem; padding: 0 1.4rem; border-radius: 9999px;
+    height: 2.75rem; padding: 0 1.1rem; border-radius: 10px;
     font-family: var(--font-body), system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.02em;
     white-space: nowrap; transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
   }
@@ -176,10 +184,9 @@ body {
 }
 
 @layer components {
-  /* Site v3: time stamp above a section: a gold jaali diamond and a mono label */
-  .pill { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--font-mono-display), ui-monospace, monospace;
-    font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: #ecc880; }
-  .pill::before { content: ""; width: .55rem; height: .55rem; transform: rotate(45deg); border: 1px solid currentColor; box-shadow: 0 0 12px rgb(236 200 128 / .6); }
+  /* Small tag above a section */
+  .pill { display: inline-flex; align-items: center; gap: .45rem; height: 1.75rem; padding: 0 .7rem; border-radius: 9999px;
+    font-size: .8125rem; font-weight: 500; color: var(--color-brand); background: var(--color-brand-soft); }
   .panel { border-radius: 18px; border: 1px solid rgb(255 255 255 / .1); background: linear-gradient(180deg, rgb(255 255 255 / .05), rgb(255 255 255 / .02)); }
   .panel-light { border-radius: 18px; border: 1px solid rgb(1 1 1 / .08); background: #fff; }
   .text-gradient { background: linear-gradient(92deg, #ffe7b3 0%, #ecc880 45%, #3ddc97 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -206,8 +213,8 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* Reveal on scroll: <Reveal> sets data-in once the element enters the viewport. */
-[data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
-[data-reveal][data-in] { opacity: 1; transform: none; }
+.js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+.js [data-reveal][data-in] { opacity: 1; transform: none; }
 
 /* Film grain on night sections */
 .grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
@@ -237,7 +244,7 @@ html { scroll-behavior: smooth; }
 .lift:hover { transform: translateY(-3px); }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] { opacity: 1; transform: none; }
+  .js [data-reveal] { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

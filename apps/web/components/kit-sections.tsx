@@ -280,7 +280,7 @@ export function ComplianceView({ d }: { d: ComplianceData }) {
           ))}
         </ul>
       </div>
-      <p className="text-xs text-muted italic">{d.disclaimer}</p>
+      <p className="text-xs text-muted">{d.disclaimer}</p>
     </div>
   );
 }

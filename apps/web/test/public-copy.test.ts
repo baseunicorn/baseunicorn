@@ -16,6 +16,7 @@ const BANNED: [RegExp, string][] = [
   [/\bseamless(ly)?\b/i, "\"seamless\""],
   [/AI-powered/i, "\"AI-powered\""],
   [/revolutionar/i, "\"revolutionary\""],
+  [/<em[\s>]|\bitalic\b/, "italics (docs/launch/DESIGN.md: emphasis is colour or weight only)"],
 ];
 
 function files(dir: string): string[] {
