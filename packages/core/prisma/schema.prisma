@@ -150,6 +150,8 @@ model Waitlist {
   email     String
   plan      String
   currency  String
+  /// Early-access answers (core/schemas WaitlistProfile): orders a month, tools used, COD share.
+  profile   Json?
   createdAt DateTime @default(now())
 
   @@unique([email, plan])

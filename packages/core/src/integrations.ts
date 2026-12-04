@@ -56,6 +56,7 @@ export const REGISTRY: ProviderCapability[] = [
   c({ provider: "canva", capability: "design_handoff", mode: "manual", status: "manual_handoff" }),
   c({ provider: "meta_ads", capability: "read_insights", mode: "api", status: "coming_soon", gated: true }),
   c({ provider: "google_ads", capability: "read_reporting", mode: "api", status: "coming_soon", gated: true }),
+  c({ provider: "whatsapp_cloud", capability: "send_messages", mode: "api", status: "coming_soon", docsUrl: "https://developers.facebook.com/docs/whatsapp/cloud-api", docsCheckedAt: "2026-12-04", limits: "Default MessagingProvider adapter (D-V2-6); sending is always founder-approved" }),
 ];
 
 export const capabilitiesFor = (provider: string) => REGISTRY.filter((r) => r.provider === provider);

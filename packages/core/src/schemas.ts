@@ -225,10 +225,19 @@ export const KitSection = z.object({
 
 export const KitStatus = z.enum(["queued", "generating", "complete", "failed"]);
 
+/** Optional early-access answers (three taps): they decide invite order, following the connector order (D-V2-7). */
+export const WaitlistProfile = z.object({
+  orders: z.enum(["lt1k", "1k-5k", "5k-20k", "20k+"]).optional(),
+  tools: z.array(z.enum(["shiprocket", "razorpay", "zoho_books", "meta_ads", "other"])).max(5).optional(),
+  cod: z.enum(["lt25", "25-50", "gt50"]).optional(),
+});
+export type WaitlistProfile = z.infer<typeof WaitlistProfile>;
+
 export const WaitlistInput = z.object({
   email: z.string().trim().toLowerCase().email("Enter a valid email"),
-  plan: z.enum(["starter", "growth", "scale", "updates"]),
+  plan: z.enum(["starter", "growth", "scale", "updates", "ops"]),
   currency: z.enum(["INR", "USD"]),
+  profile: WaitlistProfile.optional(),
 });
 
 export type KitPath = z.infer<typeof KitPath>;
