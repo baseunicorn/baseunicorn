@@ -26,7 +26,7 @@ jobs:
       - name: Fresh .env from the template (no secrets filled in)
         run: cp .env.example .env
 
-      - name: Build and start (postgres + web)
+      - name: Build and start (postgres, web, engine)
         run: docker compose -f deploy/docker-compose.yml up --build -d
 
       - name: Web app answers on localhost:3000
@@ -46,6 +46,14 @@ jobs:
         run: |
           c=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/api/auth/session)
           echo "/api/auth/session -> $c"; [ "$c" = "200" ]
+
+      - name: Engine worker started (queue loops + scheduler)
+        run: |
+          for i in $(seq 1 30); do
+            docker compose -f deploy/docker-compose.yml logs engine | grep -q "worker(s) running" && echo "engine up" && exit 0
+            sleep 5
+          done
+          echo "engine never started"; exit 1
 
       - name: All containers still running
         run: |
