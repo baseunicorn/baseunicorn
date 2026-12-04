@@ -6,8 +6,8 @@ country: IN
 category:
   - food
   - supplements
-version: 0.2.0
-as_of: '2026-12-03'
+version: 0.3.0
+as_of: '2026-12-04'
 maintainer: Varun S Rao
 skills:
   - coa-check
@@ -23,13 +23,13 @@ skills:
   - packaging-sourcing
 events: []
 ---
-**Status: 11 rules verified against primary text, human sign-off pending.**
+**Status: 11 rules verified against primary text and signed off by Varun S Rao on 4 Dec 2026.**
 
 Verified on 3 Dec 2026 (by Claude, line by line, with the regulation number in each rule's `citation:`):
 - FSS (Labelling and Display) Regulations, 2020 — FSSAI compendium Version VIII (09.09.2025): IN-FSSAI-LBL-001 to 008.
 - FSS (Health Supplements, Nutraceuticals, FSDU, FSMP, Prebiotic and Probiotic Food) Regulations, 2022 — FSSAI-published Annexure 1 to the direction of 30.03.2022: IN-FSSAI-NUTRA-001, NUTRA-002, NOVEL-001.
 
-Before launch, Varun or a regulatory consultant must re-read these 11 against the sources and change `verified_by` to their name.
+Signed off by Varun S Rao (maintainer) on 4 Dec 2026; recorded in each rule's `verified_by`. A regulatory consultant's review is still recommended before launch, especially for the known gaps below.
 
 Known gaps:
 - FSSAI says its compendiums are not legal documents; the Gazette notifications prevail. The L&D compendium v VIII includes amendments up to 8 Aug 2025; FSSAI lists a 5th amendment dated 24 Mar 2026 that is not yet checked here.

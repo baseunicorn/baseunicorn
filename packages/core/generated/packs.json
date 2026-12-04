@@ -83,8 +83,8 @@
    "food",
    "supplements"
   ],
-  "version": "0.2.0",
-  "as_of": "2026-12-03",
+  "version": "0.3.0",
+  "as_of": "2026-12-04",
   "maintainer": "Varun S Rao",
   "rules": [
    {
@@ -97,7 +97,7 @@
     "as_of": "2026-12-03",
     "status": "verified",
     "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(7)(a)-(c)",
-    "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
+    "verified_by": "Checked by Claude (AI) against the FSSAI-published text, 2026-12-03; signed off by Varun S Rao, 2026-12-04",
     "file": "in-food-supplements/rules/label.yaml"
    },
    {
@@ -110,7 +110,7 @@
     "as_of": "2026-12-03",
     "status": "verified",
     "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(4)(a)-(c)",
-    "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
+    "verified_by": "Checked by Claude (AI) against the FSSAI-published text, 2026-12-03; signed off by Varun S Rao, 2026-12-04",
     "file": "in-food-supplements/rules/label.yaml"
    },
    {
@@ -123,7 +123,7 @@
     "as_of": "2026-12-03",
     "status": "verified",
     "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(3)(b), 5(3)(d)",
-    "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
+    "verified_by": "Checked by Claude (AI) against the FSSAI-published text, 2026-12-03; signed off by Varun S Rao, 2026-12-04",
     "file": "in-food-supplements/rules/label.yaml"
    },
    {
@@ -136,7 +136,7 @@
     "as_of": "2026-12-03",
     "status": "verified",
     "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(2), 5(5)",
-    "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
+    "verified_by": "Checked by Claude (AI) against the FSSAI-published text, 2026-12-03; signed off by Varun S Rao, 2026-12-04",
     "file": "in-food-supplements/rules/label.yaml"
    },
    {
@@ -149,7 +149,7 @@
     "as_of": "2026-12-03",
     "status": "verified",
     "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(14)",
-    "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
+    "verified_by": "Checked by Claude (AI) against the FSSAI-published text, 2026-12-03; signed off by Varun S Rao, 2026-12-04",
     "file": "in-food-supplements/rules/label.yaml"
    },
    {
@@ -162,7 +162,7 @@
     "as_of": "2026-12-03",
     "status": "verified",
     "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(10)(a)-(c), (e)",
-    "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
+    "verified_by": "Checked by Claude (AI) against the FSSAI-published text, 2026-12-03; signed off by Varun S Rao, 2026-12-04",
     "file": "in-food-supplements/rules/label.yaml"
    },
    {
@@ -175,7 +175,7 @@
     "as_of": "2026-12-03",
     "status": "verified",
     "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(9); definition Reg. 2(1)(l)",
-    "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
+    "verified_by": "Checked by Claude (AI) against the FSSAI-published text, 2026-12-03; signed off by Varun S Rao, 2026-12-04",
     "file": "in-food-supplements/rules/label.yaml"
    },
    {
@@ -188,7 +188,7 @@
     "as_of": "2026-12-03",
     "status": "verified",
     "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(13)",
-    "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
+    "verified_by": "Checked by Claude (AI) against the FSSAI-published text, 2026-12-03; signed off by Varun S Rao, 2026-12-04",
     "file": "in-food-supplements/rules/label.yaml"
    },
    {
@@ -245,7 +245,7 @@
     "as_of": "2026-12-03",
     "status": "verified",
     "citation": "FSS (Health Supplements, Nutraceuticals, FSDU, FSMP, Prebiotic and Probiotic Food) Regulations, 2022, Reg. 5(12)(a)",
-    "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
+    "verified_by": "Checked by Claude (AI) against the FSSAI-published text, 2026-12-03; signed off by Varun S Rao, 2026-12-04",
     "file": "in-food-supplements/rules/label.yaml"
    },
    {
@@ -263,7 +263,7 @@
     "as_of": "2026-12-03",
     "status": "verified",
     "citation": "FSS (Health Supplements, Nutraceuticals, FSDU, FSMP, Prebiotic and Probiotic Food) Regulations, 2022, Reg. 5(13)(a)-(c); also Reg. 2(6)",
-    "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
+    "verified_by": "Checked by Claude (AI) against the FSSAI-published text, 2026-12-03; signed off by Varun S Rao, 2026-12-04",
     "file": "in-food-supplements/rules/label.yaml"
    },
    {
@@ -287,7 +287,7 @@
     "as_of": "2026-12-03",
     "status": "verified",
     "citation": "FSS (Health Supplements, Nutraceuticals, FSDU, FSMP, Prebiotic and Probiotic Food) Regulations, 2022, Reg. 5(2)(d), 5(3)",
-    "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
+    "verified_by": "Checked by Claude (AI) against the FSSAI-published text, 2026-12-03; signed off by Varun S Rao, 2026-12-04",
     "file": "in-food-supplements/rules/licensing.yaml"
    },
    {
