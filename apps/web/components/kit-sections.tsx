@@ -73,7 +73,7 @@ export function PositioningView({ d }: { d: Positioning }) {
   return (
     <div className="space-y-5">
       <blockquote className="display text-[22px] sm:text-[26px] leading-[1.2] border-l-4 border-blue pl-4 text-ink text-balance">{d.statement}</blockquote>
-      <div className=" bg-ink text-white px-5 py-4"><span className="label text-sm text-white/60">PITCH</span><p className="mt-1 text-xl font-semibold">{d.pitch}</p></div>
+      <div className=" bg-ink text-white px-5 py-4"><span className="label text-sm text-white/90">PITCH</span><p className="mt-1 text-xl font-semibold">{d.pitch}</p></div>
       <div className="grid sm:grid-cols-3 gap-5">
         <div><H>Pillars</H><Bullets items={d.pillars} /></div>
         <div><H>Proof points to earn</H><Bullets items={d.proofPoints} /></div>
@@ -154,12 +154,12 @@ export function CostingView({ d, input }: { d: CostModel; input: KitInput }) {
         {edited && <button onClick={() => { setMrp(String(d.mrp)); setProduct(String(d.unit.product)); setPack(String(d.unit.packaging)); setAds("25"); }} className="text-blue underline no-print">reset</button>}
       </div>
       <div className="border border-line p-4 sm:p-5">
-        <p className="label text-xs uppercase text-ink/50">Where your {f(m.mrp)} goes, by sales channel</p>
+        <p className="label text-xs uppercase text-ink/60">Where your {f(m.mrp)} goes, by sales channel</p>
         <div role="radiogroup" aria-label="Sales channel" className="mt-3 flex flex-wrap gap-2 no-print">
           {m.channels.map((c) => (
             <button key={c.key} type="button" role="radio" aria-checked={c.key === sel.key} onClick={() => setPick(c.key)} className={`flex items-center gap-2 border px-3 py-2 text-sm transition-colors ${c.key === sel.key ? "border-ink bg-ink text-white" : "border-line hover:border-ink"}`}>
               {c.channel}
-              <span className={`label text-xs ${c.key === sel.key ? "text-white/70" : c.cm2 < 0 ? "text-rose" : "text-blue"}`}>{c.cm2 < 0 ? `−${f(-c.cm2)}` : f(c.cm2)}</span>
+              <span className={`label text-xs ${c.key === sel.key ? "text-white/90" : c.cm2 < 0 ? "text-rose" : "text-blue"}`}>{c.cm2 < 0 ? `−${f(-c.cm2)}` : f(c.cm2)}</span>
             </button>
           ))}
         </div>
@@ -203,10 +203,10 @@ export function CostingView({ d, input }: { d: CostModel; input: KitInput }) {
       </details>
       <div className="grid sm:grid-cols-[1fr_1.4fr] gap-4">
         <div className=" bg-blue text-white p-4">
-          <div className="eyebrow text-white/60">First batch</div>
+          <div className="eyebrow text-white/90">First batch</div>
           <div className="display text-[34px] mt-1">~{m.firstBatch.units.toLocaleString()} units</div>
-          <div className="text-sm text-white/70 mt-1">for {f(m.firstBatch.batchSpend)}</div>
-          <p className="text-xs text-white/60 mt-2">{m.firstBatch.note}</p>
+          <div className="text-sm text-white/90 mt-1">for {f(m.firstBatch.batchSpend)}</div>
+          <p className="text-xs text-white/90 mt-2">{m.firstBatch.note}</p>
         </div>
         <div className=" bg-paper-2 p-4">
           <div className="eyebrow text-muted mb-2">Assumptions — replace with real quotes</div>
@@ -364,7 +364,7 @@ export function AuditView({ d }: { d: AuditData }) {
   return (
     <div className="grid lg:grid-cols-[14rem_1fr] gap-6">
       <div className=" bg-blue text-white p-6 text-center self-start">
-        <div className="eyebrow text-white/60">Brand health</div>
+        <div className="eyebrow text-white/90">Brand health</div>
         <div className="display text-[88px] leading-none mt-3">{d.score}</div>
         <div className="font-mono text-xs text-muted-dark">/ 100</div>
         <div className="mt-4 flex justify-center gap-3 font-mono text-xs">

@@ -66,7 +66,7 @@ export function MoneyBar({ mrp, row, fmt, taxName, legend = true }: { mrp: numbe
                     <span>{p.label}</span>
                     <span className={`label ${keep && loss ? "text-rose" : ""}`}>{keep && loss ? `−${fmt(-p.v)}` : fmt(Math.max(0, p.v))}</span>
                   </span>
-                  <span className="block text-xs text-ink/50">{keep && loss ? "You lose money on every sale here" : p.what}</span>
+                  <span className="block text-xs text-ink/60">{keep && loss ? "You lose money on every sale here" : p.what}</span>
                 </span>
               </li>
             );

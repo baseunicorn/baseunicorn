@@ -42,22 +42,6 @@ export function ToolMark({ tool, className = "", iconClass = "h-5 w-5" }: { tool
 }
 
 /** Commerce stack BaseUnicorn plugs into (ticker strips). Brands Simple Icons lacks get a neutral glyph. */
-export const STACK: Tool[] = [
-  { name: "Shopify", slug: "shopify" },
-  { name: "Razorpay", slug: "razorpay" },
-  { name: "Meta Ads", slug: "meta" },
-  { name: "Google Ads", slug: "googleads" },
-  { name: "Shiprocket", generic: "box" },
-  { name: "Amazon", generic: "bag" },
-  { name: "Flipkart", generic: "bag" },
-  { name: "Blinkit", generic: "bolt" },
-  { name: "Zepto", generic: "bolt" },
-  { name: "WhatsApp", slug: "whatsapp" },
-  { name: "PostHog", slug: "posthog" },
-  { name: "ONDC", generic: "grid" },
-  { name: "FoSCoS", generic: "shield" },
-];
-
 /** Open infrastructure BaseUnicorn runs on. */
 export const INFRA: Tool[] = [
   { name: "Docker", slug: "docker" },

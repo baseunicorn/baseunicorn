@@ -9,7 +9,7 @@ const COLS: { h: string; l: [string, string][] }[] = [
   { h: "Open source", l: [["Self-host", "/oss"], ["GitHub", SITE.repoUrl], ["Contribute", "/oss#contribute"], ["Licences", `${SITE.repoUrl}/blob/main/docs/LICENSING.md`]] },
   { h: "Legal", l: [["Disclaimer", "/oss#disclaimer"], ["Privacy", "/oss#privacy"]] },
 ];
-const link = "display text-lg leading-[1.5] text-white/80 transition-colors hover:text-white";
+const link = "display text-lg leading-[1.5] text-white/90 transition-colors hover:text-white";
 
 export function Footer() {
   return (
@@ -18,7 +18,7 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1fr_auto]">
           <div>
             <p className="display text-lg leading-[1.5]">GitHub</p>
-            <a className="mt-3 flex items-center gap-2 display text-lg leading-[1.5] hover:text-white/80" href={SITE.repoUrl} target="_blank" rel="noreferrer">
+            <a className="mt-3 flex items-center gap-2 display text-lg leading-[1.5] hover:text-white/90" href={SITE.repoUrl} target="_blank" rel="noreferrer">
               <svg viewBox="0 0 16 16" className="h-4 w-4" fill="currentColor" aria-hidden><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z" /></svg>
               {SITE.repo}
             </a>
@@ -40,10 +40,10 @@ export function Footer() {
         </div>
         <div className="mt-24"><Wordmark /></div>
         <div className="mt-16 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="display text-lg leading-[1.5] text-white/80">© {new Date().getFullYear()} BaseUnicorn contributors · MIT</p>
+          <p className="display text-lg leading-[1.5] text-white/90">© {new Date().getFullYear()} BaseUnicorn contributors · MIT</p>
           <div className="flex flex-wrap items-center gap-9">
-            <span className="display text-lg leading-[1.5] text-white/80">Built in Bangalore</span>
-            <span className="display text-lg leading-[1.5] text-white/80">Your tools stay · You decide</span>
+            <span className="display text-lg leading-[1.5] text-white/90">Built in Bangalore</span>
+            <span className="display text-lg leading-[1.5] text-white/90">Your tools stay · You decide</span>
           </div>
         </div>
       </div>

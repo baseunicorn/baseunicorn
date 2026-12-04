@@ -1,7 +1,25 @@
-import { AUDIT_CTA, type AuditOutput } from "@baseunicorn/core/audit/schemas";
+import Link from "next/link";
+import type { AuditOutput } from "@baseunicorn/core/audit/schemas";
 import type { DomainOutput, NamesOutput, TrademarkOutput } from "@baseunicorn/core/free/schemas";
 import { formatMinor } from "@baseunicorn/core/money";
+import { workflowAvailability } from "@/lib/availability";
+import { WORKFLOWS } from "@/lib/workflow-copy";
 import { FunnelLink } from "./funnel";
+
+/** Audit areas a Run Pack workflow keeps fixed. Listing and label work stays with the founder (and Shopify's own tools). */
+const AREA_WORKFLOW: Record<string, string> = { returns: "orders.cod-risk", pricing: "finance.daily-pnl" };
+
+function AreaNext({ area }: { area: string }) {
+  const w = WORKFLOWS.find((x) => x.key === AREA_WORKFLOW[area]);
+  if (!w) return null;
+  const early = workflowAvailability(w.def).status === "early";
+  return (
+    <p className="mt-3 text-sm text-ink/70">
+      Kept in check every day by <Link href={`/workflows#${w.slug}`} className="font-semibold text-ink underline underline-offset-4">{w.title}</Link>{" "}
+      <span className="label text-[13px]">({early ? "early access" : "building"})</span>
+    </p>
+  );
+}
 
 const q = (o: Record<string, string>) => new URLSearchParams(o).toString();
 
@@ -21,7 +39,7 @@ export function NamesResult({ out, input }: { out: NamesOutput; input: { country
           <li key={c.name} className="flex flex-col gap-3 bg-white p-5">
             <div className="flex items-baseline justify-between gap-3">
               <span className="display text-[24px] text-ink">{c.name}</span>
-              <span className="label text-xs text-ink/40">{String(i + 1).padStart(2, "0")}</span>
+              <span className="label text-xs text-ink/60">{String(i + 1).padStart(2, "0")}</span>
             </div>
             <p className="text-sm text-muted">{c.rationale}</p>
             <div className="mt-auto flex flex-wrap gap-1.5 text-xs">
@@ -109,7 +127,7 @@ export function AuditResult({ out }: { out: AuditOutput }) {
           <p className="display text-[22px] leading-snug text-ink">{out.summary.headline}</p>
           <p className="mt-2 text-sm text-muted">{out.summary.body}</p>
           {out.summary.firstFixes.length > 0 && (
-            <ol className="mt-4 space-y-1.5 text-sm">{out.summary.firstFixes.map((f, i) => <li key={f} className="flex gap-3"><span className="label text-ink/40">{i + 1}</span><span>{f}</span></li>)}</ol>
+            <ol className="mt-4 space-y-1.5 text-sm">{out.summary.firstFixes.map((f, i) => <li key={f} className="flex gap-3"><span className="label text-ink/60">{i + 1}</span><span>{f}</span></li>)}</ol>
           )}
         </div>
       </div>
@@ -130,7 +148,7 @@ export function AuditResult({ out }: { out: AuditOutput }) {
         if (!list.length) return null;
         return (
           <section key={key}>
-            <h2 className="display mb-3 text-[22px] text-ink">{title} <span className="text-ink/40">· {list.length}</span></h2>
+            <h2 className="display mb-3 text-[22px] text-ink">{title} <span className="text-ink/60">· {list.length}</span></h2>
             <div className="border border-line bg-white">
               {list.map((f) => (
                 <article key={f.id} className="border-b border-line p-5 last:border-b-0">
@@ -140,11 +158,10 @@ export function AuditResult({ out }: { out: AuditOutput }) {
                   </div>
                   <p className="mt-2 text-sm text-muted">{f.evidence}</p>
                   <p className="mt-2 text-sm"><strong>Fix:</strong> {f.fix}</p>
-                  {/* The current wording, not the stored one: older saved audits said agents "can" already do this. */}
-                  <p className="mt-3 label text-xs text-blue">{AUDIT_CTA}</p>
                 </article>
               ))}
             </div>
+            <AreaNext area={key} />
             {key === "compliance" && out.compliance && <p className="mt-2 text-xs text-muted">{out.compliance.note} Packs: {out.compliance.packs.join(", ")}. Automated check, not legal advice.</p>}
           </section>
         );

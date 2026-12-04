@@ -100,7 +100,7 @@ export function KitView(props: {
         <Rails />
         {props.header}
         <div className="wrap relative pt-6 pb-10">
-          <div className="flex flex-wrap items-center gap-2 label text-sm text-white/60">
+          <div className="flex flex-wrap items-center gap-2 label text-sm text-white/90">
             <span className="bg-white px-1.5 py-0.5 text-xs text-ink">{props.input.path === "idea" ? "BRAND KIT" : "AUDIT + KIT"}</span>
             <span>{category.emoji} {category.name}</span>
             <span>·</span>
@@ -130,7 +130,7 @@ export function KitView(props: {
             )}
           </div>
           <div className="mt-10 border border-white/20 bg-white/10 p-3 backdrop-blur-[6px]">
-            <div className="flex items-center justify-between label text-sm text-white/70">
+            <div className="flex items-center justify-between label text-sm text-white/90">
               <span>Departments reporting <span className="text-white">{status === "complete" ? props.order.length : done}</span>/{props.order.length}</span>
               <span>{status === "complete" ? "complete" : status === "error" ? "interrupted" : `${pct}%`}</span>
             </div>
@@ -139,7 +139,7 @@ export function KitView(props: {
             </div>
             <div className="mt-3 flex gap-1.5 overflow-x-auto no-scrollbar no-print">
               {props.order.map((m, i) => (
-                <a key={m.key} href={`#${m.key}`} className={`flex h-8 shrink-0 items-center gap-1.5 border px-2.5 label text-xs ${byKey[m.key] ? "border-white bg-white text-ink" : "border-white/20 text-white/60"}`}>
+                <a key={m.key} href={`#${m.key}`} className={`flex h-8 shrink-0 items-center gap-1.5 border px-2.5 label text-xs ${byKey[m.key] ? "border-white bg-white text-ink" : "border-white/20 text-white/90"}`}>
                   <span className="opacity-50">{String(i + 1).padStart(2, "0")}</span> {m.title}
                   {!byKey[m.key] && <span className="animate-blink">▍</span>}
                 </a>
@@ -166,7 +166,7 @@ export function KitView(props: {
             <section key={m.key} id={m.key} className="scroll-mt-6 border border-line bg-white">
               <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-paper-2 px-5 sm:px-7 h-[60px]">
                 <div className="flex items-center gap-3">
-                  <span className="label text-sm text-ink/40">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="label text-sm text-ink/60">{String(i + 1).padStart(2, "0")}</span>
                   <h2 className="display text-xl text-ink">{m.title}</h2>
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -183,7 +183,7 @@ export function KitView(props: {
                   <div className="animate-rise"><SectionBody s={s} input={props.input} /></div>
                 ) : (
                   <div className="space-y-3" aria-busy="true">
-                    <div className="label text-sm text-ink/50">{m.team} is working on it<span className="animate-blink">▍</span></div>
+                    <div className="label text-sm text-ink/60">{m.team} is working on it<span className="animate-blink">▍</span></div>
                     <div className="h-4 bg-paper-3 w-3/4 animate-pulse" />
                     <div className="h-4 bg-paper-3 w-1/2 animate-pulse" />
                     <div className="h-4 bg-paper-3 w-2/3 animate-pulse" />
@@ -203,7 +203,7 @@ export function KitView(props: {
               <div>
                 <p className="label text-sm text-white/50">NEXT</p>
                 <h2 className="display mt-2 text-[30px] sm:text-[40px] leading-[1.05]">Save {brandName} as your brand</h2>
-                <p className="mt-3 text-sm text-white/70 max-w-lg">Keep this kit in a free account. Your AI team is in early access: when it is switched on for your brand, it turns the 30-day plan into work, and you approve every step that spends money or speaks for you.</p>
+                <p className="mt-3 text-sm text-white/90 max-w-lg">Keep this kit in a free account. Your AI team is in early access: when it is switched on for your brand, it turns the 30-day plan into work, and you approve every step that spends money or speaks for you.</p>
               </div>
               <div className="flex md:justify-end">
                 <button onClick={hire} disabled={hireBusy || props.ownedByOther} className="btn btn-white btn-lg">Save as my brand →</button>
@@ -218,7 +218,7 @@ export function KitView(props: {
           <div className="w-full max-w-xl border border-ink bg-white p-6 sm:p-8 shadow-[8px_8px_0_0_#010101]" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-4">
               <h3 className="display text-[28px] text-ink">Coming soon</h3>
-              <button onClick={() => setHireOpen(false)} className="label text-sm text-ink/50 hover:text-ink" aria-label="Close">✕</button>
+              <button onClick={() => setHireOpen(false)} className="label text-sm text-ink/60 hover:text-ink" aria-label="Close">✕</button>
             </div>
             <p className="mt-3 text-muted text-sm">Your AI team is coming soon. Sign in to save this kit as your brand, and we&apos;ll switch the team on for it when it&apos;s ready. Meanwhile, keep the kit (<a href={`/api/kits/${props.id}/markdown`} className="underline">download .md</a>).</p>
             <div className="mt-6 flex gap-2">
