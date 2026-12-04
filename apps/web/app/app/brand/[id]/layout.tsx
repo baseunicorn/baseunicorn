@@ -7,13 +7,17 @@ import { Poll } from "@/components/cockpit/poll";
 import { categoryBySlug, countryByCode } from "@baseunicorn/core/catalog";
 import { db } from "@baseunicorn/core/db";
 import { pageAccess } from "@/lib/cockpit";
+import { kickEngine } from "@/lib/engine-kick";
 
 export const dynamic = "force-dynamic";
+/** Server actions and the after-response engine drain run in this segment's functions. */
+export const maxDuration = 300;
 
 /** The cockpit frame: emerald band with the brand and its tabs; every screen re-renders every 3 s while visible. */
 export default async function CockpitLayout({ children, params }: { children: React.ReactNode; params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { brand, role } = await pageAccess(id);
+  kickEngine({ minGapMs: 60_000 }); // routines and events waiting for this brand start while the founder looks
   const pending = await db().approval.count({ where: { brandId: id, status: "pending" } });
   const kit = brand.kitId ? await db().kit.findUnique({ where: { id: brand.kitId }, select: { shareSlug: true } }) : null;
   const country = countryByCode(brand.country);

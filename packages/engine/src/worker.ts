@@ -49,8 +49,10 @@ export async function workOnce(workerId: string, deps: EngineDeps, capabilities?
 /**
  * Serverless engine (no always-on worker): one call queues the scheduler tick, then works through due jobs until the
  * queue is empty or `startBudgetMs` has passed, and returns. Called every minute by an external scheduler through
- * apps/web /api/engine/run. A job started near the end may outlive the function; if the platform stops it, the job's
- * lock goes stale and the next tick re-queues it, and the run resumes from its saved transcript.
+ * apps/web /api/engine/run and on founder activity. A job started near the end may outlive the function; if the platform
+ * stops it, the job's lock goes stale and the next tick re-queues it, and the run resumes from its saved transcript.
+ * Drains come at irregular times, so the scheduler always catches up: a routine whose slot passed since the last drain
+ * runs once (the latest slot) instead of being skipped.
  */
 export async function drainQueue(opts: { deps: EngineDeps; startBudgetMs: number; workerId?: string; maxJobs?: number; now?: () => number }) {
   const now = opts.now ?? Date.now;
@@ -59,7 +61,7 @@ export async function drainQueue(opts: { deps: EngineDeps; startBudgetMs: number
   await enqueue({ kind: "tick", dedupeKey: "tick" });
   let jobs = 0;
   while (now() - t0 < opts.startBudgetMs && jobs < (opts.maxJobs ?? 200)) {
-    if (!(await workOnce(id, opts.deps))) break;
+    if (!(await workOnce(id, opts.deps, { ...caps(), catchUp: true }))) break;
     jobs++;
   }
   const drained = !(await db().job.count({ where: { status: "queued", runAt: { lte: new Date() } } }));
