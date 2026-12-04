@@ -165,3 +165,11 @@
 | PENDING | **D-V2-5** Start the Amazon SP-API developer application now | Approval takes calendar time |
 | PENDING | **D-V2-6** WhatsApp Business provider for customer messages (W02, W03, W05): pick the one Unbrand uses or will use | Needed before V2-4 |
 | PENDING | **D-V2-7** Confirm Unbrand's stack: courier aggregator, payment gateway, accounting, support inbox, ad accounts | Decides connector order; plan assumes Shiprocket, Razorpay, Zoho Books, Meta |
+
+## V2-0b — ship v1 (4 Dec 2026)
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-04 | New tools `cost_to_mrp` (read, deterministic over `kit/costing.buildCostModel`) and `send_supplier_message` (external write, hand-off until a messaging connector exists, own autonomy group `supplier_messages`). Compliance officer gets `check_label`/`check_claims`/`required_licences`; sourcing manager gets `list_suppliers`/`draft_rfq`/`update_rfq`/`send_supplier_message`; pricing analyst gets `cost_to_mrp` | Golden evals 1, 2, 5 showed these agents could not do the job they own. `cost_to_mrp` keeps money maths in code (IDEA law 5); it returns major-unit floats like the free kit because it is a planning estimate, not a ledger amount |
+| 2026-12-04 | `pnpm eval` runs the six golden evals against real models and a throwaway Postgres (`EVAL_DATABASE_URL`, name must contain eval/test); results append to `packages/engine/evals/results.md`. Never runs in CI | ARCHITECTURE §12; CI has no network or keys |
+| 2026-12-04 | Security pass (§13): URLs typed by visitors (store audit, store reader) go through `core/net.ts` — http(s) only, every DNS answer and every redirect hop must be public. Rate limits per IP per hour on label/store reading (15), brand kits (6) and the waitlist (10); `ToolKind` enum gains `extract`, `kit`, `waitlist` (additive, `db push`) | The store reader accepted names that resolve to private addresses (e.g. the `db` container on self-host) and followed redirects anywhere; three model-backed endpoints had no per-IP limit |
+| 2026-12-04 | Checked and unchanged: brandId scoping in cockpit actions and tools, owner/admin checks on every mutating action, Shopify webhook HMAC on the raw body, OAuth state + nonce + HMAC, AES-256-GCM integration tokens, ops tools return aggregates or single orders (no customer lists) | §13 items already met |

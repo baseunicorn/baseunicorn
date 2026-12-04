@@ -2,6 +2,7 @@
  * Reads a public store politely (CLAUDE.md rule 11): marketplaces are never fetched, robots.txt is obeyed for every
  * path, we identify ourselves, and we make at most five requests (robots.txt, /products.json, the home page and, on Shopify, the two standard policy pages).
  */
+import { publicFetch } from "../net";
 import { REPO_URL } from "../repo";
 import type { HomeSignals, Snapshot, SnapshotProduct } from "./schemas";
 
@@ -161,7 +162,7 @@ async function get(fetcher: Fetcher, url: string, ms: number): Promise<Response 
 const MAX_HTML = 900_000;
 
 /** Fetch the public snapshot of a store. Never throws for network problems: they become notes. */
-export async function fetchSnapshot(rawUrl: string, fetcher: Fetcher = fetch): Promise<Snapshot> {
+export async function fetchSnapshot(rawUrl: string, fetcher: Fetcher = publicFetch()): Promise<Snapshot> {
   const url = normaliseStoreUrl(rawUrl);
   const origin = url.origin;
   const notes: string[] = [];
