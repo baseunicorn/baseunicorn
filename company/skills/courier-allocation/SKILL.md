@@ -1,10 +1,13 @@
 ---
-name: "courier-allocation"
-description: "Allocate couriers by lane performance, not just price."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Courier allocation
+slug: courier-allocation
+description: Allocate couriers by lane performance, not just price.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Courier allocation

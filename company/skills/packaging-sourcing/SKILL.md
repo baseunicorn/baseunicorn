@@ -1,11 +1,16 @@
 ---
-name: "packaging-sourcing"
-description: "Source primary and secondary packaging that fits the product, the budget and the label rules, with lead times that don't block launch."
-status: "ready"
-reviewed_by: "pending — Varun to confirm thresholds"
-packs: [global-packaged-goods, in-food-supplements]
-source: "original"
-approval: "required before placing packaging orders or paying for print plates/tooling"
+name: Packaging sourcing
+slug: packaging-sourcing
+description: Source primary and secondary packaging that fits the product, the budget and the label rules, with lead times that don't block launch.
+status: ready
+packs:
+  - global-packaged-goods
+  - in-food-supplements
+tools:
+  - record_decision
+approval: required before placing packaging orders or paying for print plates/tooling
+source: original
+reviewed_by: pending — Varun to confirm thresholds
 ---
 
 # Packaging sourcing

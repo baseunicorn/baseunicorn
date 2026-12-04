@@ -39,7 +39,7 @@ Personas: aspiring founders (P1) mostly use the free tools. **Early brands with 
 |---|---|---|---|---|---|
 | Free tools, kit, store audit | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Brands | 1 (kits only) | 1 | 1 | 5+ | Unlimited |
-| Connectors | — | Shopify + 1 | All | All | All (bring your own apps/keys) |
+| Connectors | — | Shopify + 2 | All | All | All (bring your own apps/keys) |
 | Agent teams running | — | Core ops (CX, fulfilment, finance, data) | All 12 | All 12 | All |
 | Routines (scheduled work) | — | Daily | Hourly | Hourly | Any |
 | AI credits / month | Kit only | Capped | Higher cap | Highest + usage | Your own key |

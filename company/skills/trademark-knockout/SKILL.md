@@ -1,10 +1,13 @@
 ---
-name: "trademark-knockout"
-description: "Run a trademark knockout search on name options before anyone falls in love with one."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before filing"
+name: Trademark knockout
+slug: trademark-knockout
+description: Run a trademark knockout search on name options before anyone falls in love with one.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before filing
+source: original
 ---
 
 # Trademark knockout

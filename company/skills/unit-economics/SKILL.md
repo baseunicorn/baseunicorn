@@ -1,11 +1,16 @@
 ---
-name: "unit-economics"
-description: "Compute true per-order and per-customer economics from real data every week, so growth spend is decided on contribution margin and payback, not revenue."
-status: "ready"
-reviewed_by: "pending — Varun to confirm thresholds"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none to compute; required before changing budgets or prices based on it"
+name: Unit economics
+slug: unit-economics
+description: Compute true per-order and per-customer economics from real data every week, so growth spend is decided on contribution margin and payback, not revenue.
+status: ready
+packs:
+  - global-packaged-goods
+tools:
+  - record_decision
+  - record_kpis
+approval: none to compute; required before changing budgets or prices based on it
+source: original
+reviewed_by: pending — Varun to confirm thresholds
 ---
 
 # Unit economics

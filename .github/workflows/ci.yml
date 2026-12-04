@@ -35,10 +35,6 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
       - name: Install
         run: pnpm install --frozen-lockfile
 
@@ -56,15 +52,13 @@ jobs:
       - name: Test
         run: pnpm test
 
-      - name: Generated content is up to date
-        run: |
-          pnpm content:sync
-          git diff --exit-code -- packages/core/generated
+      - name: Content check (company/ against baseunicorn/v1)
+        run: pnpm content:check
 
-      - name: Lint company content
+      - name: Compiled content is up to date
         run: |
-          pip install pyyaml
-          pnpm verify
+          pnpm content:build
+          git diff --exit-code -- packages/core/generated
 
       - name: Build (Next.js standalone)
         run: pnpm build

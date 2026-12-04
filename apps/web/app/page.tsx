@@ -61,7 +61,7 @@ export default function Home() {
                     <Link href="/start/idea" className="btn btn-white btn-lg">Get my free brand kit →</Link>
                     <Link href="/start/brand" className="btn btn-glass btn-lg">I already sell</Link>
                   </div>
-                  <p className="label text-xs leading-[1.7] text-white/60">Brand kit: free, no card, about 2 minutes · Store audit and ops agents: early access · <Link href="/oss" className="underline decoration-white/40 underline-offset-2 hover:text-white">self-host instead</Link></p>
+                  <p className="label text-xs leading-[1.7] text-white/60">Free tools, brand kit and store audit: live, no card · Ops agents: early access · <Link href="/oss" className="underline decoration-white/40 underline-offset-2 hover:text-white">self-host instead</Link></p>
                 </div>
               </div>
               <div className="min-w-0 lg:pl-10 lg:pt-[78px]">
@@ -121,8 +121,8 @@ export default function Home() {
         <section id="kits" className="bg-white scroll-mt-4">
           <div className="mx-auto max-w-[1336px] border-x border-t border-line px-4 py-20 sm:px-8 lg:px-[56px] lg:py-[120px]">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-              <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">See A Kit<br />Before You Start</h2>
-              <p className="max-w-[440px] text-base leading-[1.6] text-ink/70">Try a sample kit. Pick a product, then a place to sell it, and see exactly who takes what from every pack and what you keep, before you spend a rupee.</p>
+              <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">Four Brands,<br />Start To Finish</h2>
+              <p className="max-w-[440px] text-base leading-[1.6] text-ink/70">Launch it: the real kit numbers. Run it: what its teams do on a normal day, and what waits for you.</p>
             </div>
             <div className="mt-12 lg:mt-[68px]"><SampleKits /></div>
           </div>
@@ -205,7 +205,7 @@ export default function Home() {
                 <Link href="/start/idea" className="btn btn-ink shrink-0 self-start sm:self-auto">Get Started</Link>
               </div>
             </div>
-            <p className="mt-4 text-right text-xs text-ink/70">The BaseUnicorn column is the product as designed: the brand kit is live today, the ops agents are in early access. *Agency and SaaS figures are typical ranges for an early Indian D2C brand, not quotes.</p>
+            <p className="mt-4 text-right text-xs text-ink/70">The BaseUnicorn column is the product as designed: the free tools, brand kit and store audit are live today; the ops agents are in early access. *Agency and SaaS figures are typical ranges for an early Indian D2C brand, not quotes.</p>
           </div>
         </section>
 

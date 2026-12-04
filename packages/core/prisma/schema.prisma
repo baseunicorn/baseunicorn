@@ -426,6 +426,8 @@ model Trigger {
   brandId   String
   brand     Brand       @relation(fields: [brandId], references: [id], onDelete: Cascade)
   agentSlug String
+  /// Set for triggers that come from content ("content:<agent>:on:<event>[:<when>]" or "content:<agent>:cron:<expr>"); null for founder-made ones. hire.ts upserts by it.
+  key       String?
   kind      TriggerKind
   cron      String?
   eventType String?
@@ -438,6 +440,7 @@ model Trigger {
   createdAt DateTime    @default(now())
   updatedAt DateTime    @updatedAt
 
+  @@unique([brandId, key])
   @@index([brandId, kind])
   @@index([kind, enabled, nextRunAt])
   @@index([brandId, eventType])
@@ -614,4 +617,30 @@ model Job {
   updatedAt   DateTime  @updatedAt
 
   @@index([status, runAt, priority])
+}
+
+// ───────────────────────── Front door: free-tool usage and cache (Phase 3, appended; see DECISIONS)
+
+/// One row per free-tool use: per-IP rate limit and cost log. The IP is stored only as a salted SHA-256 hash.
+model FreeToolUse {
+  id           String   @id @default(cuid())
+  kind         ToolKind
+  ipHash       String
+  ms           Int
+  modelCalls   Int      @default(0)
+  costMicroUsd Int      @default(0)
+  toolResultId String?
+  at           DateTime @default(now())
+
+  @@index([ipHash, kind, at])
+  @@index([kind, at])
+}
+
+/// Small shared key-value cache with expiry (RDAP answers and the IANA bootstrap, 24 h).
+model ToolCache {
+  key       String   @id
+  value     Json
+  expiresAt DateTime
+
+  @@index([expiresAt])
 }

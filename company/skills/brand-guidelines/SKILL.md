@@ -1,10 +1,13 @@
 ---
-name: "brand-guidelines"
-description: "Write the brand guidelines: voice, visual identity, do's and don'ts."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Brand guidelines
+slug: brand-guidelines
+description: 'Write the brand guidelines: voice, visual identity, do''s and don''ts.'
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Brand guidelines

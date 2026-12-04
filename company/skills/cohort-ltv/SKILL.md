@@ -1,10 +1,13 @@
 ---
-name: "cohort-ltv"
-description: "Build monthly cohorts and LTV curves."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Cohort ltv
+slug: cohort-ltv
+description: Build monthly cohorts and LTV curves.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Cohort ltv

@@ -1,7 +1,7 @@
 [
  {
-  "slug": "global-packaged-goods",
   "name": "global-packaged-goods",
+  "slug": "global-packaged-goods",
   "description": "Country-neutral baseline for any packaged consumer product. Common label elements, claims hygiene, marketplace basics. Always loaded.",
   "country": "global",
   "category": "all",
@@ -75,8 +75,8 @@
   ]
  },
  {
-  "slug": "in-food-supplements",
   "name": "in-food-supplements",
+  "slug": "in-food-supplements",
   "description": "India pack for food and health supplements / nutraceuticals. FSSAI licensing and labelling, Legal Metrology, EPR, trademarks, GST basics, COD/RTO, quick commerce.",
   "country": "IN",
   "category": [
@@ -94,9 +94,9 @@
     "severity": "blocker",
     "check": "label.fssai_license_number present (14 digits) with logo",
     "source": "https://fssai.gov.in/upload/uploadfiles/files/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf",
-    "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(7)(a)-(c)",
     "as_of": "2026-12-03",
     "status": "verified",
+    "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(7)(a)-(c)",
     "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
     "file": "in-food-supplements/rules/label.yaml"
    },
@@ -107,9 +107,9 @@
     "severity": "blocker",
     "check": "label.veg_symbol present",
     "source": "https://fssai.gov.in/upload/uploadfiles/files/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf",
-    "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(4)(a)-(c)",
     "as_of": "2026-12-03",
     "status": "verified",
+    "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(4)(a)-(c)",
     "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
     "file": "in-food-supplements/rules/label.yaml"
    },
@@ -120,9 +120,9 @@
     "severity": "blocker",
     "check": "label.nutrition present",
     "source": "https://fssai.gov.in/upload/uploadfiles/files/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf",
-    "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(3)(b), 5(3)(d)",
     "as_of": "2026-12-03",
     "status": "verified",
+    "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(3)(b), 5(3)(d)",
     "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
     "file": "in-food-supplements/rules/label.yaml"
    },
@@ -133,9 +133,9 @@
     "severity": "blocker",
     "check": "label.ingredients present",
     "source": "https://fssai.gov.in/upload/uploadfiles/files/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf",
-    "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(2), 5(5)",
     "as_of": "2026-12-03",
     "status": "verified",
+    "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(2), 5(5)",
     "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
     "file": "in-food-supplements/rules/label.yaml"
    },
@@ -146,9 +146,9 @@
     "severity": "blocker",
     "check": "label.allergens present",
     "source": "https://fssai.gov.in/upload/uploadfiles/files/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf",
-    "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(14)",
     "as_of": "2026-12-03",
     "status": "verified",
+    "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(14)",
     "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
     "file": "in-food-supplements/rules/label.yaml"
    },
@@ -159,9 +159,9 @@
     "severity": "blocker",
     "check": "label.mfg_date and label.expiry_date",
     "source": "https://fssai.gov.in/upload/uploadfiles/files/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf",
-    "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(10)(a)-(c), (e)",
     "as_of": "2026-12-03",
     "status": "verified",
+    "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(10)(a)-(c), (e)",
     "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
     "file": "in-food-supplements/rules/label.yaml"
    },
@@ -172,9 +172,9 @@
     "severity": "blocker",
     "check": "label.batch present",
     "source": "https://fssai.gov.in/upload/uploadfiles/files/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf",
-    "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(9); definition Reg. 2(1)(l)",
     "as_of": "2026-12-03",
     "status": "verified",
+    "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(9); definition Reg. 2(1)(l)",
     "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
     "file": "in-food-supplements/rules/label.yaml"
    },
@@ -185,9 +185,9 @@
     "severity": "minor",
     "check": "label.usage present",
     "source": "https://fssai.gov.in/upload/uploadfiles/files/Comp_Labelling%20Display_Version%20VIII_09_09_2025.pdf",
-    "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(13)",
     "as_of": "2026-12-03",
     "status": "verified",
+    "citation": "FSS (Labelling and Display) Regulations, 2020, Reg. 5(13)",
     "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
     "file": "in-food-supplements/rules/label.yaml"
    },
@@ -236,15 +236,15 @@
     "title": "Health supplements: category name on front of pack and mandatory advisories",
     "rule": "Front of pack: \"HEALTH SUPPLEMENT\" (or NUTRACEUTICAL etc., as applicable) in capital bold letters right next to the product or brand name, plus the target age/consumer group if formulated for one. Front or back: \"NOT FOR MEDICINAL USE\" in capital bold letters; recommended usage level; duration of usage where applicable; \"Not to exceed the recommended daily usage\" prominently; advisory where excess consumption is dangerous; precautions, side effects, contraindications and interactions as applicable; \"not to be used as a substitute for a varied diet\"; \"store out of reach of children\"; nutrient quantities as % of RDA. Front, back or leaflet: amount of each nutrient or substance with a nutritional or physiological effect.",
     "severity": "blocker",
+    "check": "category in [supplements, wellness-ayurveda] -> label.warnings and label.usage",
     "applies_to": [
      "supplements",
      "wellness-ayurveda"
     ],
-    "check": "category in [supplements, wellness-ayurveda] -> label.warnings and label.usage",
     "source": "https://www.fssai.gov.in/upload/advisories/2022/03/6243ef28079ceDirection_Nutra_30_03_2022.pdf",
-    "citation": "FSS (Health Supplements, Nutraceuticals, FSDU, FSMP, Prebiotic and Probiotic Food) Regulations, 2022, Reg. 5(12)(a)",
     "as_of": "2026-12-03",
     "status": "verified",
+    "citation": "FSS (Health Supplements, Nutraceuticals, FSDU, FSMP, Prebiotic and Probiotic Food) Regulations, 2022, Reg. 5(12)(a)",
     "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
     "file": "in-food-supplements/rules/label.yaml"
    },
@@ -253,16 +253,16 @@
     "title": "No claim to treat, cure, mitigate or prevent a disease",
     "rule": "Labels, presentation and advertising may not claim to treat, cure, mitigate or prevent any disease, disorder or condition unless the Food Authority specifically permits it. Structure/function and general well-being statements need generally accepted scientific support. Nutrition, health and disease-risk-reduction claims must be ones listed in the FSS (Advertising and Claims) Regulations, 2018; any other claim needs prior FSSAI approval.",
     "severity": "blocker",
+    "check": "claims-check",
     "applies_to": [
      "supplements",
      "wellness-ayurveda",
      "food-beverage"
     ],
-    "check": "claims-check",
     "source": "https://www.fssai.gov.in/upload/advisories/2022/03/6243ef28079ceDirection_Nutra_30_03_2022.pdf",
-    "citation": "FSS (Health Supplements, Nutraceuticals, FSDU, FSMP, Prebiotic and Probiotic Food) Regulations, 2022, Reg. 5(13)(a)-(c); also Reg. 2(6)",
     "as_of": "2026-12-03",
     "status": "verified",
+    "citation": "FSS (Health Supplements, Nutraceuticals, FSDU, FSMP, Prebiotic and Probiotic Food) Regulations, 2022, Reg. 5(13)(a)-(c); also Reg. 2(6)",
     "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
     "file": "in-food-supplements/rules/label.yaml"
    },
@@ -284,9 +284,9 @@
     "severity": "blocker",
     "check": "licence",
     "source": "https://www.fssai.gov.in/upload/advisories/2022/03/6243ef28079ceDirection_Nutra_30_03_2022.pdf",
-    "citation": "FSS (Health Supplements, Nutraceuticals, FSDU, FSMP, Prebiotic and Probiotic Food) Regulations, 2022, Reg. 5(2)(d), 5(3)",
     "as_of": "2026-12-03",
     "status": "verified",
+    "citation": "FSS (Health Supplements, Nutraceuticals, FSDU, FSMP, Prebiotic and Probiotic Food) Regulations, 2022, Reg. 5(2)(d), 5(3)",
     "verified_by": "Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off",
     "file": "in-food-supplements/rules/licensing.yaml"
    },

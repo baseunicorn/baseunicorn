@@ -1,10 +1,13 @@
 ---
-name: "creative-testing-loop"
-description: "Test new ad creatives weekly and graduate winners."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "publishing needs approval"
+name: Creative testing loop
+slug: creative-testing-loop
+description: Test new ad creatives weekly and graduate winners.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: publishing needs approval
+source: original
 ---
 
 # Creative testing loop

@@ -1,11 +1,15 @@
 ---
-name: "sample-evaluation"
-description: "Run a structured, blind evaluation of manufacturer samples against the brief so the CM decision is made on evidence, not on the nicest sales rep."
-status: "ready"
-reviewed_by: "pending — Varun to confirm thresholds"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before choosing a manufacturer or paying any sample/development fee"
+name: Sample evaluation
+slug: sample-evaluation
+description: Run a structured, blind evaluation of manufacturer samples against the brief so the CM decision is made on evidence, not on the nicest sales rep.
+status: ready
+packs:
+  - global-packaged-goods
+tools:
+  - record_decision
+approval: required before choosing a manufacturer or paying any sample/development fee
+source: original
+reviewed_by: pending — Varun to confirm thresholds
 ---
 
 # Sample evaluation

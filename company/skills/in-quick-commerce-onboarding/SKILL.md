@@ -1,11 +1,15 @@
 ---
-name: "in-quick-commerce-onboarding"
-description: "Get a product listed and selling profitably on Indian quick-commerce apps (Blinkit, Zepto, Swiggy Instamart, BB Now) without burning margin on visibility."
-status: "ready"
-reviewed_by: "pending — Varun to confirm thresholds"
-packs: [in-food-supplements]
-source: "original"
-approval: "required before signing terms, committing inventory or spending on platform ads"
+name: Quick commerce onboarding (India)
+slug: in-quick-commerce-onboarding
+description: Get a product listed and selling profitably on Indian quick-commerce apps (Blinkit, Zepto, Swiggy Instamart, BB Now) without burning margin on visibility.
+status: ready
+packs:
+  - in-food-supplements
+tools:
+  - record_decision
+approval: required before signing terms, committing inventory or spending on platform ads
+source: original
+reviewed_by: pending — Varun to confirm thresholds
 ---
 
 # Quick commerce onboarding (India)

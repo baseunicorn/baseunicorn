@@ -1,10 +1,14 @@
 ---
-name: "in-gst-compliance"
-description: "Prepare Indian GST returns and e-invoicing for a human to file."
-status: "draft"
-packs: [in-food-supplements, global-packaged-goods]
-source: "original"
-approval: "filing is done by a human/CA"
+name: Gst compliance (India)
+slug: in-gst-compliance
+description: Prepare Indian GST returns and e-invoicing for a human to file.
+status: draft
+packs:
+  - in-food-supplements
+  - global-packaged-goods
+tools: []
+approval: filing is done by a human/CA
+source: original
 ---
 
 # Gst compliance (India)

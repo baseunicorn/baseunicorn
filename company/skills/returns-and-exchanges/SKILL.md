@@ -1,10 +1,13 @@
 ---
-name: "returns-and-exchanges"
-description: "Handle returns and exchanges within policy."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "refunds above threshold need approval"
+name: Returns and exchanges
+slug: returns-and-exchanges
+description: Handle returns and exchanges within policy.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: refunds above threshold need approval
+source: original
 ---
 
 # Returns and exchanges

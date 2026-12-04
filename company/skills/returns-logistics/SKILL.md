@@ -1,10 +1,13 @@
 ---
-name: "returns-logistics"
-description: "Run reverse logistics and restock or write off returned goods."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Returns logistics
+slug: returns-logistics
+description: Run reverse logistics and restock or write off returned goods.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Returns logistics

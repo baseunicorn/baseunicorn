@@ -1,10 +1,13 @@
 ---
-name: "affiliate-program"
-description: "Run an affiliate/referral program for creators and partners."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "commission changes need approval"
+name: Affiliate program
+slug: affiliate-program
+description: Run an affiliate/referral program for creators and partners.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: commission changes need approval
+source: original
 ---
 
 # Affiliate program

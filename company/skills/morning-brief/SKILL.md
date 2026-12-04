@@ -1,10 +1,13 @@
 ---
-name: "morning-brief"
-description: "Publish a 60-second morning brief: yesterday's numbers, what broke, what needs the founder today."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Morning brief
+slug: morning-brief
+description: 'Publish a 60-second morning brief: yesterday''s numbers, what broke, what needs the founder today.'
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Morning brief

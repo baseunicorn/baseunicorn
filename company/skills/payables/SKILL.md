@@ -1,10 +1,13 @@
 ---
-name: "payables"
-description: "Manage supplier payables and payment runs."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "every payment needs approval"
+name: Payables
+slug: payables
+description: Manage supplier payables and payment runs.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: every payment needs approval
+source: original
 ---
 
 # Payables

@@ -1,10 +1,13 @@
 ---
-name: "creator-discovery"
-description: "Find creators whose audience matches the customer, with real engagement."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Creator discovery
+slug: creator-discovery
+description: Find creators whose audience matches the customer, with real engagement.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Creator discovery

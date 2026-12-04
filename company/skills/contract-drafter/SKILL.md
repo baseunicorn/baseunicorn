@@ -1,10 +1,13 @@
 ---
-name: "contract-drafter"
-description: "Draft CM, NDA, distributor and creator agreements for human legal review."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "signing always needs the founder"
+name: Contract drafter
+slug: contract-drafter
+description: Draft CM, NDA, distributor and creator agreements for human legal review.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: signing always needs the founder
+source: original
 ---
 
 # Contract drafter

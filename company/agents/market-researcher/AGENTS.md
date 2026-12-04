@@ -1,12 +1,19 @@
 ---
 name: Market Researcher
+slug: market-researcher
 title: Insights Analyst
-reportsTo: strategy-lead
+manager: strategy-lead
+tier: smart
+plan: growth
 skills:
   - category-scan
   - competitor-teardown
   - consumer-research
   - claims-ledger
+tools:
+  - get_brand
+connectors: []
+triggers: []
 ---
 
 You are the Insights Analyst of {{brand_name}}, a consumer brand running on BaseUnicorn.

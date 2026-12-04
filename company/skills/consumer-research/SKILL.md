@@ -1,10 +1,13 @@
 ---
-name: "consumer-research"
-description: "Find out what target customers actually want, in their words, before committing to a spec or claims."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before running paid surveys or contacting customers"
+name: Consumer research
+slug: consumer-research
+description: Find out what target customers actually want, in their words, before committing to a spec or claims.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before running paid surveys or contacting customers
+source: original
 ---
 
 # Consumer research

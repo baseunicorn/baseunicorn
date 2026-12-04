@@ -1,10 +1,13 @@
 ---
-name: "ugc-brief"
-description: "Brief creators for user-generated content that sounds real and stays compliant."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before contacting creators"
+name: Ugc brief
+slug: ugc-brief
+description: Brief creators for user-generated content that sounds real and stays compliant.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before contacting creators
+source: original
 ---
 
 # Ugc brief

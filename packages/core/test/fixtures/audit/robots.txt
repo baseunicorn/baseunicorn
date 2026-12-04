@@ -1,0 +1,13 @@
+# Shopify default-style robots.txt (shape recorded from a live store, Dec 2026)
+User-agent: *
+Disallow: /admin
+Disallow: /cart
+Disallow: /orders
+Disallow: /checkouts/
+Disallow: /checkout
+Disallow: /recommendations/products
+Allow: /products/
+Disallow: /search
+
+User-agent: AhrefsBot
+Disallow: /

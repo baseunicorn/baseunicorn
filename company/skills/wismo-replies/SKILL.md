@@ -1,10 +1,13 @@
 ---
-name: "wismo-replies"
-description: "Answer 'where is my order' tickets with live tracking and proactive updates."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Wismo replies
+slug: wismo-replies
+description: Answer 'where is my order' tickets with live tracking and proactive updates.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Wismo replies

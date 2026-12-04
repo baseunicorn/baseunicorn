@@ -1,10 +1,13 @@
 ---
-name: "video-script"
-description: "Write short-form video scripts (15–45 s) with a hook in the first 2 seconds."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before publishing"
+name: Video script
+slug: video-script
+description: Write short-form video scripts (15–45 s) with a hook in the first 2 seconds.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before publishing
+source: original
 ---
 
 # Video script

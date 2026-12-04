@@ -1,10 +1,13 @@
 ---
-name: "kpi-dashboard"
-description: "Maintain the KPI dashboard and weekly review."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "none"
+name: Kpi dashboard
+slug: kpi-dashboard
+description: Maintain the KPI dashboard and weekly review.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: none
+source: original
 ---
 
 # Kpi dashboard

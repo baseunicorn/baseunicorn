@@ -1,10 +1,13 @@
 ---
-name: "contribution-margin-guardrails"
-description: "Set and enforce margin guardrails on ads, discounts and channels."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "changing guardrails needs approval"
+name: Contribution margguardrails
+slug: contribution-margin-guardrails
+description: Set and enforce margin guardrails on ads, discounts and channels.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: changing guardrails needs approval
+source: original
 ---
 
 # Contribution margguardrails

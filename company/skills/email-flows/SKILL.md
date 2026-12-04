@@ -1,10 +1,13 @@
 ---
-name: "email-flows"
-description: "Build lifecycle email flows: welcome, abandoned cart, post-purchase, replenishment, win-back."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "publishing flows needs approval"
+name: Email flows
+slug: email-flows
+description: 'Build lifecycle email flows: welcome, abandoned cart, post-purchase, replenishment, win-back.'
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: publishing flows needs approval
+source: original
 ---
 
 # Email flows

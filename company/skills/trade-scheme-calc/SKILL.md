@@ -1,10 +1,13 @@
 ---
-name: "trade-scheme-calc"
-description: "Design and cost trade schemes for retail and distributors."
-status: "draft"
-packs: [global-packaged-goods]
-source: "original"
-approval: "required before launching a scheme"
+name: Trade scheme calc
+slug: trade-scheme-calc
+description: Design and cost trade schemes for retail and distributors.
+status: draft
+packs:
+  - global-packaged-goods
+tools: []
+approval: required before launching a scheme
+source: original
 ---
 
 # Trade scheme calc

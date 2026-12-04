@@ -1,11 +1,27 @@
 ---
 name: in-food-supplements
+slug: in-food-supplements
 description: India pack for food and health supplements / nutraceuticals. FSSAI licensing and labelling, Legal Metrology, EPR, trademarks, GST basics, COD/RTO, quick commerce.
 country: IN
-category: [food, supplements]
+category:
+  - food
+  - supplements
 version: 0.2.0
-as_of: 2026-12-03
+as_of: '2026-12-03'
 maintainer: Varun S Rao
+skills:
+  - coa-check
+  - find-contract-manufacturer
+  - in-cod-to-prepaid
+  - in-fssai-licensing
+  - in-gst-compliance
+  - in-legal-metrology-label
+  - in-ndr-rto-recovery
+  - in-quick-commerce-onboarding
+  - in-quick-commerce-po-recon
+  - label-check
+  - packaging-sourcing
+events: []
 ---
 **Status: 11 rules verified against primary text, human sign-off pending.**
 
