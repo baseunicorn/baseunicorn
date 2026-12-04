@@ -27,7 +27,7 @@ Rule: the code is free, **running it well is the product.** Nothing in the open 
 
 ### 1.3 Funnel (designed into the product)
 1. **Free tool** (no login): name ideas → domain + trademark knockout → basic identity → brand kit. Each result is a shareable page with "Save this — free account".
-2. **Store audit** (no login, the hook for paying users): paste a Shopify/Amazon URL → audit of listing quality, pricing and margin, label compliance (where a pack exists), RTO/returns risk, growth gaps. Each finding ends with "BaseUnicorn agents can fix and watch this."
+2. **Store audit** (no login, the hook for paying users): paste a Shopify/Amazon URL → audit of listing quality, pricing and margin, label compliance and claim wording (where a pack exists; claims are matched by cited pack patterns, no model call), RTO/returns risk, growth gaps. Each finding ends with "In early access: BaseUnicorn agents will fix and watch this."
 3. **Connect store** (account + 14-day trial): Shopify connect → agents sync data → first morning brief next morning.
 4. **Convert**: the trial ends showing what the agents did (tasks completed, money saved, approvals handled) → pick a plan.
 5. **Expand**: more connectors → more teams turned on → more brands (agencies).

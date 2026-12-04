@@ -155,8 +155,38 @@ function evaluate(toks: Tok[], ctx: Ctx): Eval {
 /** Is this a rule that check_label should evaluate (vs licensing, marketing or finance rules)? */
 export function isLabelRule(rule: PackRule): boolean {
   const c = rule.check ?? "";
-  return /\b(label|listing)\.\w+/.test(c) || c.trim() === "claims-check" || /claims? ledger/.test(c);
+  return /\b(label|listing)\.\w+/.test(c) || c.trim() === "claims-check" || isClaimsScan(rule) || /claims? ledger/.test(c);
 }
+
+/** A claims rule that scans text for wording (pack field `patterns`), e.g. IN-FSSAI-CLM-002 "boosts immunity". */
+export const isClaimsScan = (rule: PackRule) => (rule.check ?? "").trim() === "claims-scan";
+
+const patternCache = new Map<string, RegExp>();
+/**
+ * Deterministic claims scan: every distinct phrase in `text` that matches one of the rule's patterns, in order of
+ * appearance, whitespace-collapsed. No model call. A match is a finding to review; no match proves nothing.
+ */
+export function matchClaims(rule: PackRule, text: string): string[] {
+  const found = new Map<string, { phrase: string; at: number }>();
+  for (const p of rule.patterns ?? []) {
+    let re = patternCache.get(p);
+    if (!re) patternCache.set(p, (re = new RegExp(p, "gi")));
+    for (const m of text.matchAll(re)) {
+      const phrase = m[0].replace(/\s+/g, " ").trim();
+      const key = phrase.toLowerCase();
+      if (phrase && !found.has(key)) found.set(key, { phrase, at: m.index ?? 0 });
+    }
+  }
+  // "cure" inside "cure fatigue" is the same claim: keep the longer phrase.
+  const all = [...found.keys()];
+  return [...found.entries()]
+    .filter(([k]) => !all.some((o) => o !== k && o.includes(k)))
+    .sort((a, b) => a[1].at - b[1].at)
+    .map(([, v]) => v.phrase);
+}
+
+/** The rule's fix with `{match}` filled in. */
+export const claimFix = (rule: PackRule, match: string) => (rule.fix ?? "Remove or substantiate \"{match}\".").replace(/\{match\}/g, match);
 
 const DISEASE = /\b(cure[sd]?|treat(s|ment)?|prevent(s|ion)?|heal(s)?|diabet|cancer|covid|hypertension|arthritis|disease|immunity booster)\b/i;
 
@@ -172,6 +202,14 @@ export function evaluateRule(rule: PackRule, pack: string, ctx: Ctx): Finding {
     pack,
   };
   let check = (rule.check ?? "").split(";")[0];
+
+  // Claims wording rules: scan the declared claims for the rule's phrase patterns.
+  if (isClaimsScan(rule)) {
+    const claims = ctx.label.claims ?? [];
+    const hits = matchClaims(rule, claims.join(". "));
+    if (!hits.length) return { ...base, status: "pass", evidence: claims.length ? "No matching claim wording found." : "No claims declared on the label.", fix: "None." };
+    return { ...base, status: "fail", evidence: `Claim wording found: ${hits.map((h) => `"${h}"`).join(", ")}`, fix: claimFix(rule, hits[0]) };
+  }
 
   // Claims rules: deterministic screen for disease words; otherwise unknown (needs claims-check skill).
   if (check.trim() === "claims-check" || /claims? ledger/.test(check)) {
