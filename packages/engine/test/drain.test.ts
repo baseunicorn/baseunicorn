@@ -30,4 +30,14 @@ describe.skipIf(!hasTestDb)("serverless engine: drainQueue", () => {
     expect(r).toMatchObject({ jobs: 0, drained: false });
     expect(await db().job.count({ where: { status: "queued" } })).toBe(2); // the task + the tick
   });
+
+  it("catches up a routine whose slot passed between drains (irregular wake-ups never skip the morning brief)", async () => {
+    const { brand } = await makeBrand({ timezone: "Asia/Kolkata" });
+    const missed = new Date(Date.now() - 3 * 3_600_000); // three hours ago: far outside the on-time grace
+    await db().trigger.create({ data: { brandId: brand.id, agentSlug: "brand-ceo", kind: "cron", cron: "*/30 * * * *", title: "Half-hourly check", nextRunAt: missed } });
+    const { d } = deps(new ScriptedModel([say("Checked.")]));
+    await drainQueue({ deps: { ...d, enqueue }, startBudgetMs: 30_000 });
+    const tasks = await db().task.findMany({ where: { brandId: brand.id, title: "Half-hourly check" } });
+    expect(tasks).toHaveLength(1); // the latest missed slot runs once, not every missed slot
+  });
 });

@@ -14,12 +14,15 @@ import { Level, setAutonomy } from "@baseunicorn/engine/policy";
 import { enqueue } from "@baseunicorn/engine/queue";
 import { syncJob } from "@baseunicorn/engine/sync";
 import { actionAccess, webContent } from "@/lib/cockpit";
+import { kickEngine } from "@/lib/engine-kick";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const base = (brandId: string) => `/app/brand/${brandId}`;
 
 /** Runs `fn`; a CockpitError goes back to the page as ?msg=…, anything else is thrown. */
 async function act(brandId: string, path: string, fn: () => Promise<unknown>, ok?: string) {
+  // Whatever the action queued (a task, a resumed run, a sync) starts right after this response.
+  kickEngine();
   let msg = ok;
   try {
     await fn();
