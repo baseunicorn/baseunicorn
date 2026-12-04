@@ -53,7 +53,8 @@ const config: NextAuthConfig = {
   providers: providers(),
   pages: { signIn: "/login", verifyRequest: "/login?check=1" },
   trustHost: true,
-  secret: process.env.AUTH_SECRET ?? (process.env.NODE_ENV !== "production" ? "dev-only-baseunicorn-secret" : undefined),
+  // `||`, not `??`: a blank AUTH_SECRET= line from .env.example must count as unset.
+  secret: process.env.AUTH_SECRET || (process.env.NODE_ENV !== "production" ? "dev-only-baseunicorn-secret" : undefined),
   callbacks: {
     jwt({ token, user }) {
       if (user?.id) token.uid = user.id;

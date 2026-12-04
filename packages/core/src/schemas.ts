@@ -122,6 +122,8 @@ export const PackRule = z.object({
   as_of: z.string().optional(),
   status: RuleStatus,
   superseded_by: z.string().optional(),
+  citation: z.string().optional(),
+  verified_by: z.string().optional(),
   file: z.string().optional(),
 });
 

@@ -199,6 +199,7 @@ Phase 7 from docs/BUILD_PLAN.md on branch v1/ship. Implement golden evals 1–6 
 1. Billing: Stripe + Razorpay subscriptions, usage metering from `UsageLedger`, credit caps enforced
 2. Connectors: Razorpay/Stripe payouts → Shiprocket/ShipStation → Meta Ads → Google Ads → Amazon
 3. Packs: verify the top rules of in-food-supplements; add in-beauty, us-supplements, us-beauty
+   - Progress (3 Dec 2026): in-food-supplements has 11 FSSAI rules `verified` against the primary regulation texts, each with a regulation `citation:`; Varun/consultant sign-off still pending (see the pack's PACK.md). Legal Metrology, GST, EPR, trademark and ASCI rules stay `unverified`
 4. Hero skills reviewed with real numbers (Varun's playbook brain dump)
 5. "Move to Cloud" export/import bundle between desktop and Cloud
 6. Partner network (designers, CMs, labs) for the work agents can't do

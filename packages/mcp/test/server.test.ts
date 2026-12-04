@@ -32,7 +32,8 @@ describe("baseunicorn MCP server", () => {
     const c = await connect();
     const check = (label_json: Record<string, unknown>) => c.callTool({ name: "check_label", arguments: { country: "IN", category: "supplements", label_json, listing: { country_of_origin: "India" } } }).then(parse);
     expect((await check(base)).verdict).toBe("PASS");
-    expect((await check({ ...base, veg_symbol: undefined })).verdict).toBe("FIX REQUIRED");
+    expect((await check({ ...base, customer_care: undefined })).verdict).toBe("FIX REQUIRED"); // fails only unverified rules
+    expect((await check({ ...base, veg_symbol: undefined })).verdict).toBe("BLOCKED"); // IN-FSSAI-LBL-002 is verified
     const blocked = await check({ ...base, product_name: undefined });
     expect(blocked.verdict).toBe("BLOCKED");
     for (const f of blocked.findings) expect(f).toHaveProperty("as_of");

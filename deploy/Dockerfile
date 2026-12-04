@@ -18,4 +18,6 @@ COPY --from=build /app/apps/web/.next/static ./apps/web/.next/static
 COPY --from=build /app/packages/core/prisma ./packages/core/prisma
 RUN npm i -g prisma@6.19.3 >/dev/null
 EXPOSE 3000
-CMD ["sh", "-c", "prisma db push --skip-generate --schema packages/core/prisma/schema.prisma && node apps/web/server.js"]
+# A blank AUTH_SECRET (fresh `cp .env.example .env`) gets a random one per container start, so sign-in works
+# out of the box; set AUTH_SECRET in .env to keep sessions across restarts.
+CMD ["sh", "-c", "export AUTH_SECRET=\"${AUTH_SECRET:-$(openssl rand -base64 32)}\" && prisma db push --skip-generate --schema packages/core/prisma/schema.prisma && node apps/web/server.js"]

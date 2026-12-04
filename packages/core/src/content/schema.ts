@@ -114,6 +114,10 @@ export const RuleFile = z.array(
       as_of: IsoDate.optional(),
       status: PackRule.shape.status,
       superseded_by: z.string().optional(),
+      /** Exact regulation reference behind `source`, e.g. "FSS (Labelling and Display) Regulations, 2020, Reg. 5(7)". */
+      citation: PackRule.shape.citation,
+      /** Who checked the rule against the primary text, and when. */
+      verified_by: PackRule.shape.verified_by,
     })
     .strict(),
 );

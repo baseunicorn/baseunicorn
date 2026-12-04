@@ -20,7 +20,7 @@ Primary texts:
 - [ ] **FSSAI logo + 14-digit licence number** of the brand owner; manufacturer's licence if different
 - [ ] **Name and full address** of manufacturer / packer / marketer (and importer if imported)
 - [ ] **Batch / lot number**
-- [ ] **Date of manufacture or packing** and **Use by / Expiry** (or Best before)
+- [ ] **Date of manufacture or packing** and **Use by / Expiry**, grouped together (Best before is optional extra only — Reg. 5(10))
 - [ ] **MRP ₹ (incl. of all taxes)** — one MRP only, no "local taxes extra"
 - [ ] **Consumer care**: phone and/or email, plus address
 - [ ] **Country of origin** for imports
