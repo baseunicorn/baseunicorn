@@ -27,7 +27,7 @@ export const PLANS: Plan[] = [
 
 /** Rows of the comparison table, one value per plan in PLANS order. "—" means not included. */
 export const PLAN_ROWS: { label: string; values: [string, string, string, string, string]; note?: string }[] = [
-  { label: "Free tools, brand kit, store audit", values: ["✓", "✓", "✓", "✓", "✓"], note: "Brand kit is live today; the other free tools and the store audit are coming." },
+  { label: "Free tools, brand kit, store audit", values: ["✓", "✓", "✓", "✓", "✓"], note: "All live today, no account needed." },
   { label: "Brands", values: ["1 (kits only)", "1", "1", "5+", "Unlimited"] },
   { label: "Connectors", values: ["—", "Shopify + 2", "All", "All", "All (your own app keys)"] },
   { label: "Agent teams running", values: ["—", "Core ops: support, shipping, finance, data", "All 12", "All 12", "All"] },

@@ -67,8 +67,8 @@ export function NextStep({ kind, name }: { kind: Kind; name?: string }) {
     return (
       <Banner
         title="Let agents fix and watch this"
-        sub="Connect your Shopify store. Agents sync your orders, stock and returns, fix what this audit found, and send a morning brief. You approve anything that spends money. 14-day free trial."
-        action={<FunnelLink from="audit" to="connect_store" href="/signup?intent=connect-store" className="btn btn-lg btn-white shrink-0">Connect my store</FunnelLink>}
+        sub="Early access: connect your Shopify store and agents sync your orders, stock and returns, fix what this audit found, and send a morning brief. You approve anything that spends money. We're inviting live brands in small groups."
+        action={<FunnelLink from="audit" to="connect_store" href="/start/brand" className="btn btn-lg btn-white shrink-0">Get early access</FunnelLink>}
       />
     );
   return (

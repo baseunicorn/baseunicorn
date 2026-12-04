@@ -80,7 +80,7 @@ function ApproveIllustration({ on }: { on: boolean }) {
 }
 
 const STEPS = [
-  { n: 1, tag: "LIVE TODAY", t: "Start free", d: "A free brand kit for your idea in about two minutes. A store audit for brands already selling comes next.", ill: KitIllustration },
+  { n: 1, tag: "LIVE TODAY", t: "Start free", d: "Free tools and a brand kit for your idea, or a free audit of the store you already run. No card, no login.", ill: KitIllustration },
   { n: 2, tag: "EARLY ACCESS", t: "Turn on your teams", d: "Connect your store and switch on the departments you need. Agents work from a synced copy of your orders, stock and payouts.", ill: TeamIllustration },
   { n: 3, tag: "EARLY ACCESS", t: "Approve and run", d: "Spending, price changes and messages to customers wait for your yes. As trust builds, you let routine work run on its own.", ill: ApproveIllustration },
 ];
