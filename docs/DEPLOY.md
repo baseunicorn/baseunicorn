@@ -27,6 +27,17 @@ engine reads them, so it must match), `ANTHROPIC_API_KEY`, `AUTH_SECRET`, `AUTH_
    Settings → Domains → add `baseunicorn.com` and `www.baseunicorn.com` and set the DNS records Vercel shows at your
    registrar. Set `NEXT_PUBLIC_SITE_URL=https://baseunicorn.com`. Shopify app URLs and webhooks then use that origin.
 
+## No always-on server: run the engine inside the web app (free)
+The engine can also run without its own machine. `GET /api/engine/run` (with `Authorization: Bearer <CRON_SECRET>`)
+queues the scheduler tick and works through due jobs for up to 200 seconds, then returns.
+1. Vercel → Settings → Environment Variables: `CRON_SECRET` (at least 32 characters, e.g. `openssl rand -hex 32`), Production. Redeploy.
+2. A free scheduler calls it every minute. On cron-job.org: URL `https://baseunicorn.com/api/engine/run`, every 1 minute,
+   Advanced → Headers → `Authorization: Bearer <CRON_SECRET>`, any timeout: the endpoint answers 202 at once and keeps working in the background. `?wait=1` waits and returns the counts, for a manual check.
+   Vercel's own cron needs the Pro plan for every-minute runs; on Pro, add it to `apps/web/vercel.json` instead.
+
+Agent work starts within a minute instead of at once. A run longer than the function limit resumes on a later call from
+its saved transcript. An always-on worker (Fly, Docker) can be added later; both share the queue safely.
+
 ## Before calling a release done
 - `pnpm eval` against a throwaway database passes 6/6 (results in `packages/engine/evals/results.md`).
 - Production smoke of the demo path: sign up → new brand → load demo data → hire the team → the morning brief

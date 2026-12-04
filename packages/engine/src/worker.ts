@@ -4,6 +4,7 @@
  */
 import os from "node:os";
 import { pathToFileURL } from "node:url";
+import { db } from "@baseunicorn/core/db";
 import { caps, type Capabilities } from "@baseunicorn/core/runtime";
 import { resumeRun, runTask, type EngineDeps } from "./loop";
 import { AnthropicModel } from "./model";
@@ -43,6 +44,26 @@ export async function workOnce(workerId: string, deps: EngineDeps, capabilities?
     console.error(`[engine] job ${job.kind} ${job.id} ${r === "failed" ? "failed for good" : "will retry"}:`, e instanceof Error ? e.message : e);
   }
   return true;
+}
+
+/**
+ * Serverless engine (no always-on worker): one call queues the scheduler tick, then works through due jobs until the
+ * queue is empty or `startBudgetMs` has passed, and returns. Called every minute by an external scheduler through
+ * apps/web /api/engine/run. A job started near the end may outlive the function; if the platform stops it, the job's
+ * lock goes stale and the next tick re-queues it, and the run resumes from its saved transcript.
+ */
+export async function drainQueue(opts: { deps: EngineDeps; startBudgetMs: number; workerId?: string; maxJobs?: number; now?: () => number }) {
+  const now = opts.now ?? Date.now;
+  const t0 = now();
+  const id = opts.workerId ?? `drain:${os.hostname()}:${process.pid}:${t0}`;
+  await enqueue({ kind: "tick", dedupeKey: "tick" });
+  let jobs = 0;
+  while (now() - t0 < opts.startBudgetMs && jobs < (opts.maxJobs ?? 200)) {
+    if (!(await workOnce(id, opts.deps))) break;
+    jobs++;
+  }
+  const drained = !(await db().job.count({ where: { status: "queued", runAt: { lte: new Date() } } }));
+  return { jobs, ms: now() - t0, drained };
 }
 
 export function startWorkers(opts: { deps: EngineDeps; concurrency?: number; pollMs?: number }) {
