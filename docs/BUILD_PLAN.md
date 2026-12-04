@@ -140,11 +140,12 @@ Phase 4 from docs/BUILD_PLAN.md on branch v1/shopify. Build the Shopify connecto
 ## Phase 5 — The cockpit (1 day) · branch `v1/cockpit`
 Goal: a founder can run a brand from one screen.
 
-- [ ] Workspaces and brands, membership roles, plan entitlements from `core/plans.ts` (trial = Growth for 14 days)
-- [ ] Hire flow: create brand → connect Shopify (or use demo data) → hire (Phase 2) → kickoff task for the Brand CEO
-- [ ] Screens from §11: Today (brief, approvals, questions), Tasks, Team (org chart, status, spend, autonomy controls), Runs (transcript viewer), Data (orders, inventory, P&L, RTO), Connections, Settings
-- [ ] Approval card: what, why, exact payload, amount, approve/reject with a note; email digest via Resend
-- [ ] The v1 ops routines from §7.4 running end to end on the demo brand
+- [x] Workspaces and brands, membership roles, plan entitlements from `core/plans.ts` (trial = Growth for 14 days)
+- [x] Hire flow: create brand → connect Shopify (or use demo data) → hire (Phase 2) → kickoff task for the Brand CEO
+- [x] Screens from §11: Today (brief, approvals, questions), Tasks, Team (org chart, status, spend, autonomy controls), Runs (transcript viewer), Data (orders, inventory, P&L, RTO), Connections, Settings
+- [x] Approval card: what, why, exact payload, amount, approve/reject with a note; email digest via Resend
+- [x] The v1 ops routines from §7.4 running end to end on the demo brand (tested with a scripted model; screen-recording script in `docs/DEMO_SCRIPT.md`)
+- [ ] Follow-up for Varun's checkpoint: record the demo with a real `ANTHROPIC_API_KEY` and `pnpm engine` running (DEMO_SCRIPT.md). Not yet run with the live model
 
 Acceptance (the v1 demo): new user → demo brand → hire → next tick produces a morning brief with correct numbers → a low-stock event produces a reorder proposal and a PO approval → approve → the run resumes and completes → everything is visible in Runs.
 
