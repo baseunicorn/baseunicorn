@@ -15,7 +15,7 @@
   citation: "FSS (Health Supplements, Nutraceuticals, FSDU, FSMP, Prebiotic and Probiotic Food) Regulations, 2022, Reg. 5(2)(d), 5(3)"
   as_of: 2026-12-03
   status: verified
-  verified_by: Claude (AI) against the FSSAI-published text, 2026-12-03 — pending human sign-off
+  verified_by: "Checked by Claude (AI) against the FSSAI-published text, 2026-12-03; signed off by Varun S Rao, 2026-12-04"
 - id: IN-EPR-001
   title: EPR registration for plastic packaging (brand owners)
   rule: Brand owners using plastic packaging register on the CPCB EPR portal and meet recycling targets; micro and small brand owners with a Udyam certificate may be exempt. FY25-26 annual returns deferred to 31 Dec 2026.
