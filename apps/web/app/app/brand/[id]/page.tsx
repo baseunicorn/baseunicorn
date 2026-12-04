@@ -1,86 +1,155 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
-import { HeroFrame, Shell } from "@/components/page-shell";
-import { currentUserId } from "@/lib/auth";
-import { categoryBySlug, countryByCode, formatMoney } from "@baseunicorn/core/catalog";
-import { brandForUser, launchApprovals } from "@baseunicorn/core/brand";
-import type { CostModel } from "@baseunicorn/core/kit/costing";
-import type { KitSection } from "@baseunicorn/core/schemas";
+import { db } from "@baseunicorn/core/db";
+import { inventory, localDay } from "@baseunicorn/core/ops";
+import { ApprovalCard } from "@/components/cockpit/approval-card";
+import { ago, Empty, money, Prose, Section, Status, Tile, Tiles } from "@/components/cockpit/ui";
+import { pendingApprovals } from "@/lib/approvals";
+import { canManage, pageAccess } from "@/lib/cockpit";
+import { demoData, hireAction } from "./actions";
 
-export const metadata: Metadata = { title: "Brand" };
+export const metadata: Metadata = { title: "Today" };
 export const dynamic = "force-dynamic";
 
-export default async function BrandHome({ params }: { params: Promise<{ id: string }> }) {
-  const userId = await currentUserId();
-  if (!userId) redirect("/login");
-  const { id } = await params;
-  const brand = await brandForUser(id, userId);
-  if (!brand) notFound();
-  const country = countryByCode(brand.country);
-  const sections = (brand.kit?.sections ?? []) as unknown as KitSection[];
-  const cost = sections.find((s) => s.key === "costing")?.data as CostModel | undefined;
-  const d2c = cost?.channels.find((c) => c.key === "d2c");
-  const steps = launchApprovals({ sections });
+type Kpis = { revenue?: number; orders?: number; aov?: number; cm2?: number; cm3?: number; ad_spend?: number; rto_pct?: number | null; cod_share_pct?: number | null };
 
-  const brief = [
-    ["Steps you approve", String(steps.length)],
-    ["Modelled D2C CM2", d2c ? `${d2c.cm2Pct}% · ${formatMoney(d2c.cm2, country)}/unit` : "—"],
-    ["Landed cost", cost ? formatMoney(cost.unit.landed, country) : "—"],
-    ["First batch", cost ? `~${cost.firstBatch.units.toLocaleString()} units` : "—"],
-  ];
+export default async function Today({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const { brand, role } = await pageAccess(id);
+  const manage = canManage(role);
+  const [agents, orders, integrations] = await Promise.all([
+    db().agent.count({ where: { brandId: id, enabled: true } }),
+    db().order.count({ where: { brandId: id } }),
+    db().integration.count({ where: { brandId: id, status: "connected" } }),
+  ]);
+
+  if (!agents || !orders) return <Setup brandId={id} hasData={orders > 0} connected={integrations > 0} hired={agents > 0} manage={manage} />;
+
+  const yesterday = localDay(new Date(Date.now() - 86_400_000), brand.timezone);
+  const since30 = new Date(Date.now() - 30 * 86_400_000);
+  const [snap, brief, approvals, recent, stock, rto30, closed30] = await Promise.all([
+    db().kpiSnapshot.findUnique({ where: { brandId_period: { brandId: id, period: yesterday } } }),
+    db().task.findFirst({ where: { brandId: id, title: "Morning brief", status: "done" }, orderBy: { updatedAt: "desc" } }),
+    pendingApprovals(id),
+    db().task.findMany({ where: { brandId: id }, orderBy: { updatedAt: "desc" }, take: 8, include: { agent: { select: { slug: true } } } }),
+    inventory(id, new Date(), { lowOnly: true }),
+    db().shipment.count({ where: { brandId: id, rto: true, order: { placedAt: { gte: since30 } } } }),
+    db().shipment.count({ where: { brandId: id, OR: [{ rto: true }, { status: "delivered" }], order: { placedAt: { gte: since30 } } } }),
+  ]);
+  // Yesterday's orders haven't been delivered or returned yet, so RTO is shown over 30 days.
+  const rtoPct30 = closed30 ? Math.round((1000 * rto30) / closed30) / 10 : null;
+  const k = (snap?.data ?? {}) as Kpis;
+  const cur = brand.currency;
+  const questions = approvals.filter((a) => a.tool === "ask_founder");
+  const decisions = approvals.filter((a) => a.tool !== "ask_founder");
 
   return (
-    <Shell>
-      <HeroFrame seed={6}>
-        <div className="wrap pb-10 pt-10 sm:pt-14">
-          <Link href="/app" className="label text-sm text-white/60 hover:text-white">← my brands</Link>
-          <div className="mt-6 flex flex-wrap items-end justify-between gap-4">
-            <div data-quiet>
-              <p className="label text-sm text-white/60">{country.flag} {country.name} · {categoryBySlug(brand.category).name} · {brand.currency}</p>
-              <h1 className="display mt-3 text-[40px] sm:text-[56px] leading-none text-white">{brand.name}</h1>
-            </div>
-            {brand.kit && <Link href={`/kit/${brand.kit.shareSlug}`} className="btn btn-white">Open brand kit</Link>}
-          </div>
-        </div>
-      </HeroFrame>
-      <div className="wrap pb-24">
-        <section>
-          <h2 className="display text-[28px] text-ink">Morning brief</h2>
-          <div className="mt-5 grid grid-cols-2 border-l border-t border-line lg:grid-cols-4">
-            {brief.map(([k, v]) => (
-              <div key={k} className="border-b border-r border-line bg-white p-5">
-                <div className="label text-xs uppercase text-ink/45">{k}</div>
-                <div className="display mt-3 text-[26px] sm:text-[32px] leading-none text-ink">{v}</div>
-              </div>
+    <div>
+      <Section title={`Yesterday · ${yesterday}`} aside={<Link href={`/app/brand/${id}/data`} className="label text-xs text-ink/60 hover:text-ink">All numbers →</Link>}>
+        {snap ? (
+          <Tiles>
+            <Tile label="Net revenue" value={money(k.revenue, cur)} hint={`${k.orders ?? 0} orders · AOV ${money(k.aov, cur)}`} />
+            <Tile label="CM2" value={money(k.cm2, cur)} hint={k.revenue ? `${Math.round(((k.cm2 ?? 0) / k.revenue) * 100)}% of revenue` : undefined} />
+            <Tile label="Ad spend · CM3" value={money(k.ad_spend, cur)} hint={`CM3 ${money(k.cm3, cur)}`} />
+            <Tile label="RTO · last 30 days" value={rtoPct30 == null ? "—" : `${rtoPct30}%`} hint={`${rto30} returned of ${closed30} closed${k.cod_share_pct == null ? "" : ` · COD ${k.cod_share_pct}% yesterday`}`} />
+          </Tiles>
+        ) : (
+          <Empty>No snapshot for yesterday yet. It is written after every store sync.</Empty>
+        )}
+      </Section>
+
+      <Section title={`Waiting for you (${approvals.length})`}>
+        {approvals.length === 0 ? (
+          <Empty>Nothing to decide. Anything that spends money, messages someone outside the company or changes the store will show up here first.</Empty>
+        ) : (
+          <div className="grid gap-4">
+            {[...questions, ...decisions].map((a) => (
+              <ApprovalCard key={a.id} a={a} currency={cur} canDecide={manage} />
             ))}
           </div>
-          <p className="mt-3 text-xs text-ink/60">Live revenue, RTO, cash and stock cover appear here once Shopify, Razorpay and your shipping aggregator are connected (Shopify first).</p>
-        </section>
-        <div className="mt-14 grid items-start gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-          <section>
-            <div className="flex items-baseline justify-between gap-3">
-              <h2 className="display text-[28px] text-ink">Steps that need your approval</h2>
-              <span className="label text-xs text-ink/50">from your launch plan</span>
-            </div>
-            <ul className="mt-5 border border-line">
-              {steps.length === 0 && <li className="p-5 text-sm text-ink/60">No approval steps in this kit&apos;s launch plan.</li>}
-              {steps.map((st, i) => (
-                <li key={i} className="flex items-start justify-between gap-4 border-b border-line bg-white p-5 last:border-b-0">
-                  <span className="min-w-0"><span className="block text-ink">{st.task}</span><span className="label mt-1 block text-xs text-ink/50">Week {st.week} · {st.theme}</span></span>
-                  <span className="chip shrink-0">{st.team}</span>
+        )}
+      </Section>
+
+      <div className="mt-12 grid items-start gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <Section title="Morning brief" aside={brief && <span className="label text-xs text-ink/50">{ago(brief.updatedAt)} · chief of staff</span>}>
+          <div className="border border-line bg-white p-6">{brief?.result ? <Prose text={brief.result} /> : <p className="text-sm text-ink/60">The Chief of Staff writes it at 08:00 ({brand.timezone}). To see one now: Team → Morning brief → Run now.</p>}</div>
+        </Section>
+        <div>
+          <Section title="Stock alerts">
+            {stock.rows.length === 0 ? (
+              <Empty>Every SKU has more than {stock.lowCoverDays} days of cover.</Empty>
+            ) : (
+              <ul className="border border-line bg-white">
+                {stock.rows.map((r) => (
+                  <li key={r.variantId} className="flex justify-between gap-3 border-b border-line px-4 py-3 text-sm last:border-b-0">
+                    <span className="min-w-0 truncate">{r.sku || r.name}</span>
+                    <span className="label shrink-0 text-rose">{r.daysOfCover} days · {r.available} left</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Section>
+          <Section title="Latest work" aside={<Link href={`/app/brand/${id}/tasks`} className="label text-xs text-ink/60 hover:text-ink">All tasks →</Link>}>
+            <ul className="border border-line bg-white">
+              {recent.map((t) => (
+                <li key={t.id} className="border-b border-line last:border-b-0">
+                  <Link href={`/app/brand/${id}/tasks/${t.id}`} className="flex items-center justify-between gap-3 px-4 py-3 text-sm hover:bg-paper-2">
+                    <span className="min-w-0">
+                      <span className="block truncate text-ink">{t.title}</span>
+                      <span className="label text-xs text-ink/50">{t.agent?.slug ?? "—"} · {ago(t.updatedAt)}</span>
+                    </span>
+                    <Status s={t.status} />
+                  </Link>
                 </li>
               ))}
             </ul>
-          </section>
-          <aside className="min-w-0 border border-line bg-white p-6 lg:sticky lg:top-6">
-            <p className="label text-xs uppercase text-ink/45">Your AI team</p>
-            <h3 className="display mt-3 text-[24px] text-ink">Coming soon</h3>
-            <p className="mt-3 text-sm text-ink/70">12 departments and 34 agents will run {brand.name} on our own engine. Anything irreversible (spending, messages to suppliers or customers, price changes) waits here for your approval.</p>
-            <Link href="/pricing" className="btn btn-ink mt-5">Join the waitlist</Link>
-          </aside>
+          </Section>
         </div>
       </div>
-    </Shell>
+    </div>
+  );
+}
+
+function Setup({ brandId, hasData, connected, hired, manage }: { brandId: string; hasData: boolean; connected: boolean; hired: boolean; manage: boolean }) {
+  const step = (n: number, done: boolean, title: string, body: React.ReactNode) => (
+    <li className="flex gap-5 border-b border-line bg-white p-6 last:border-b-0">
+      <span className={`display flex size-9 shrink-0 items-center justify-center text-sm ${done ? "bg-mint text-white" : "border border-ink text-ink"}`}>{done ? "✓" : n}</span>
+      <div className="min-w-0 flex-1">
+        <h3 className="text-[17px] font-semibold text-ink">{title}</h3>
+        <div className="mt-2 text-sm text-ink/70">{body}</div>
+      </div>
+    </li>
+  );
+  return (
+    <Section title="Set up your brand">
+      <ol className="border border-line">
+        {step(1, hasData, "Bring in your store's data", hasData ? (connected ? "Shopify is connected and synced." : "Demo data is loaded (90 days).") : (
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href={`/app/brand/${brandId}/connections`} className="btn btn-ink btn-sm">Connect Shopify</Link>
+            {manage && (
+              <form action={demoData}>
+                <input type="hidden" name="brandId" value={brandId} />
+                <button className="btn btn-ghost btn-sm">Use demo data instead</button>
+              </form>
+            )}
+          </div>
+        ))}
+        {step(2, hired, "Hire your team", hired ? "Your agents are on the job. The Brand CEO has a kickoff task." : (
+          <>
+            <p>Creates the agents your plan includes, their daily routines and the Brand CEO&apos;s kickoff task. Nothing irreversible happens without your approval.</p>
+            {manage ? (
+              <form action={hireAction} className="mt-3">
+                <input type="hidden" name="brandId" value={brandId} />
+                <button className="btn btn-blue btn-sm" disabled={!hasData}>Hire the team</button>
+                {!hasData && <span className="ml-3 text-xs text-ink/50">Bring in data first.</span>}
+              </form>
+            ) : (
+              <p className="mt-2">Ask the brand&apos;s owner to hire the team.</p>
+            )}
+          </>
+        ))}
+        {step(3, false, "Run it from here", "Your morning brief, approvals and questions land on this page. Approvals also reach you by email.")}
+      </ol>
+    </Section>
   );
 }
