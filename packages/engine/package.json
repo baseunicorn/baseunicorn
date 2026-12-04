@@ -12,7 +12,9 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
     "test": "vitest run",
-    "engine": "tsx src/worker.ts"
+    "engine": "tsx src/worker.ts",
+    "seed:demo": "tsx --env-file-if-exists=../../.env scripts/seed-demo.ts",
+    "shopify:connect": "tsx --env-file-if-exists=../../.env scripts/shopify-connect.ts"
   },
   "dependencies": {
     "@baseunicorn/core": "workspace:*",
