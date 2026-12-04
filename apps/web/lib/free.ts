@@ -7,11 +7,14 @@
 import { createHash, randomBytes } from "node:crypto";
 import { db, hasDb } from "@baseunicorn/core/db";
 import { memoryCache, type Cache } from "@baseunicorn/core/free/rdap";
-import type { FreeToolKind, ToolMeta } from "@baseunicorn/core/free/schemas";
+import { FreeToolKind, type ToolMeta } from "@baseunicorn/core/free/schemas";
 import type { Prisma } from "@prisma/client";
 
-/** Uses per IP per hour. The audit makes a Sonnet call, so it is the tightest. */
-export const HOURLY_LIMIT: Record<FreeToolKind, number> = { names: 20, domain: 40, trademark: 40, identity: 40, audit: 6 };
+/** Rate-limited endpoints that are not shareable free tools: they only count uses (FreeToolUse). */
+export type RateKind = FreeToolKind | "extract" | "kit" | "waitlist";
+
+/** Uses per IP per hour. The audit makes a Sonnet call, so it is the tightest; extract and kit also call the model. */
+export const HOURLY_LIMIT: Record<RateKind, number> = { names: 20, domain: 40, trademark: 40, identity: 40, audit: 6, extract: 15, kit: 6, waitlist: 10 };
 /** Platform-wide daily ceiling on model-backed uses, so a burst can't run up the bill (≈ $3/day for audits). */
 export const DAILY_MODEL_CAP: Partial<Record<FreeToolKind, number>> = { names: 5000, audit: 500 };
 
@@ -24,7 +27,7 @@ export const hashIp = (ip: string) => createHash("sha256").update(`${process.env
 const memHits = new Map<string, number[]>();
 const HOUR = 60 * 60 * 1000;
 
-export async function checkRate(kind: FreeToolKind, ipHash: string): Promise<{ ok: true } | { ok: false; retryAfter: number }> {
+export async function checkRate(kind: RateKind, ipHash: string): Promise<{ ok: true } | { ok: false; retryAfter: number }> {
   const since = new Date(Date.now() - HOUR);
   const limit = HOURLY_LIMIT[kind];
   if (hasDb()) {
@@ -47,8 +50,20 @@ export async function modelAllowed(kind: FreeToolKind): Promise<boolean> {
   return n < cap;
 }
 
+/** Counts a use of a rate-limited endpoint that has no cost meta of its own. Never fails the request. */
+export const countUse = (kind: RateKind, ipHash: string, ms = 0) => logUse(kind, ipHash, { ms, modelCalls: 0, inputTokens: 0, outputTokens: 0, costMicroUsd: 0, source: "engine" });
+
+/** Checks the hourly limit and counts the use; returns a 429 message, or null when the caller may go on. */
+export async function rateGate(kind: RateKind, req: Request, what: string): Promise<{ message: string; retryAfter: number } | null> {
+  const ipHash = hashIp(clientIp(req));
+  const rate = await checkRate(kind, ipHash);
+  if (!rate.ok) return { message: `You've ${what} a lot in the last hour. Try again in ${Math.ceil(rate.retryAfter / 60)} min.`, retryAfter: rate.retryAfter };
+  await countUse(kind, ipHash);
+  return null;
+}
+
 /** Records the use (rate limit + cost log). Never fails the request. */
-export async function logUse(kind: FreeToolKind, ipHash: string, meta: ToolMeta, toolResultId?: string) {
+export async function logUse(kind: RateKind, ipHash: string, meta: ToolMeta, toolResultId?: string) {
   console.info(`[free] ${kind} ${meta.ms}ms calls=${meta.modelCalls} in=${meta.inputTokens} out=${meta.outputTokens} cost=$${(meta.costMicroUsd / 1e6).toFixed(5)}`);
   if (hasDb()) {
     await db()
@@ -104,5 +119,6 @@ export async function loadResult(slug: string): Promise<StoredResult | { kind: F
   }
   if (!hasDb() || !/^[a-z0-9]{6,16}$/.test(slug)) return null;
   const row = await db().toolResult.findUnique({ where: { slug } });
-  return row ? { kind: row.kind, input: row.input, output: row.output, createdAt: row.createdAt, stateless: false, id: row.id } : null;
+  const kind = row && FreeToolKind.safeParse(row.kind);
+  return row && kind?.success ? { kind: kind.data, input: row.input, output: row.output, createdAt: row.createdAt, stateless: false, id: row.id } : null;
 }

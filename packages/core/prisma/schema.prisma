@@ -186,6 +186,10 @@ enum ToolKind {
   trademark
   identity
   audit
+  /// Rate-limit only (FreeToolUse): label-photo and store reading, brand-kit generation, waitlist sign-ups
+  extract
+  kit
+  waitlist
 }
 
 /// Shareable free-tool results at /r/<slug>.

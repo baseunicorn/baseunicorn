@@ -1,5 +1,7 @@
 import { extractStoreFacts, hasAI } from "@baseunicorn/core/kit/ai";
+import { assertPublicUrl, BlockedUrlError, publicFetch } from "@baseunicorn/core/net";
 import { REPO_URL } from "@baseunicorn/core/repo";
+import { rateGate } from "@/lib/free";
 import { fail, json } from "@/lib/http";
 import { z } from "zod";
 
@@ -7,6 +9,7 @@ export const runtime = "nodejs";
 export const maxDuration = 45;
 
 const Body = z.object({ url: z.string().trim().url() });
+const safeFetch = publicFetch();
 const BLOCKED = /(^|\.)(amazon|flipkart|myntra|nykaa|meesho|blinkit|zeptonow|swiggy|bigbasket|walmart|ebay|etsy|noon)\./i;
 
 const strip = (html: string) =>
@@ -17,15 +20,22 @@ export async function POST(req: Request) {
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return fail("Paste a full URL, e.g. https://yourbrand.com/products/your-product");
   const url = new URL(parsed.data.url);
-  if (!/^https?:$/.test(url.protocol) || /^(localhost|127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(url.hostname)) return fail("That URL can't be read");
+  try {
+    await assertPublicUrl(url);
+  } catch (e) {
+    if (e instanceof BlockedUrlError) return fail("That URL can't be read");
+    throw e;
+  }
   if (BLOCKED.test(url.hostname))
     return fail("We don't read marketplace pages automatically (their terms don't allow it). Fill in the product details below instead.", 422, { marketplace: true });
+  const limited = await rateGate("extract", req, "read store pages");
+  if (limited) return fail(limited.message, 429, { retryAfter: limited.retryAfter });
 
   const get = async (u: string) => {
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), 8000);
     try {
-      return await fetch(u, { signal: ctrl.signal, headers: { "user-agent": `BaseUnicorn-BrandAudit/0.1 (+${REPO_URL})` }, redirect: "follow" });
+      return await safeFetch(u, { signal: ctrl.signal, headers: { "user-agent": `BaseUnicorn-BrandAudit/0.1 (+${REPO_URL})` } });
     } finally {
       clearTimeout(t);
     }

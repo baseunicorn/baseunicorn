@@ -24,10 +24,13 @@ Files changed · schema changes · provider scopes used · checks run (typecheck
 
 ## V2-0b — Ship v1 publicly · branch `v1/ship`
 Do old BUILD_PLAN Phase 7 **without the desktop items** (pending decision D-V2-1).
-- [ ] Golden evals from ARCHITECTURE §12 (`pnpm eval`)
-- [ ] Security pass ARCHITECTURE §13
-- [ ] Engine worker deployed (Railway/Fly) on Neon; web on Vercel at baseunicorn.com
-- [ ] README rewrite for founders and contributors; tag v1.0.0; good-first-issues
+- [x] Golden evals from ARCHITECTURE §12: `pnpm eval` built (6 evals, real models, results to `packages/engine/evals/results.md`)
+- [x] Full `pnpm eval` at 6/6 twice in a row ($0.37 and $0.27 per run, Sonnet + Haiku), history in `packages/engine/evals/results.md`
+- [x] Security pass ARCHITECTURE §13 (SSRF guard, per-IP limits on model-backed endpoints; rest verified, see DECISIONS)
+- [x] One image runs `web` or `engine`; engine in self-host Compose; Fly config + `docs/DEPLOY.md`
+- [ ] Engine worker deployed on Fly against Neon; web on Vercel at baseunicorn.com (Varun's accounts)
+- [x] README rewrite for founders and contributors
+- [ ] Tag v1.0.0, release notes, good-first-issues from `docs/launch/GOOD_FIRST_ISSUES.md` (publish on Varun's go)
 
 Acceptance: evals pass at a recorded cost; clean-machine self-host works from README only; production smoke of the demo path.
 ```

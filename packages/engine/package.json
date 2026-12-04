@@ -10,9 +10,10 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src",
+    "lint": "eslint src evals",
     "test": "vitest run",
     "engine": "tsx src/worker.ts",
+    "eval": "tsx --env-file-if-exists=../../.env evals/run.ts",
     "seed:demo": "tsx --env-file-if-exists=../../.env scripts/seed-demo.ts",
     "shopify:connect": "tsx --env-file-if-exists=../../.env scripts/shopify-connect.ts"
   },

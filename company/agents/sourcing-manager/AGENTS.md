@@ -17,6 +17,10 @@ tools:
   - search_suppliers
   - verify_gstin
   - verify_licence
+  - list_suppliers
+  - draft_rfq
+  - update_rfq
+  - send_supplier_message
 connectors: []
 triggers: []
 ---

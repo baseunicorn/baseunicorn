@@ -39,6 +39,14 @@ const PRODUCTS = [
   { sku: "MV-60", product: "Daily Multivitamin 60 tabs", variant: "Default Title", price: 59900, cost: 16000, stock: 900, weight: 0.14 },
   { sku: "SHK-700", product: "Steel Shaker 700ml", variant: "Default Title", price: 39900, cost: 9500, stock: 250, weight: 0.08 },
 ];
+export const DEMO_SUPPLIER = {
+  name: "Example Nutrition Pvt Ltd (demo)",
+  type: "contract_manufacturer",
+  status: "approved" as const,
+  moq: "200 units per flavour, case pack 12",
+  leadTime: "21 days from PO",
+  notes: "Makes every powder SKU (whey, creatine, EAA). Unit prices match the catalogue cost. Shelf life 18 months; channels accept ≥ 12 months remaining. 50% advance, 50% on dispatch.",
+};
 const PLACES = [
   { city: "Bengaluru", region: "KA", postcode: "560034", w: 0.18 },
   { city: "Mumbai", region: "MH", postcode: "400053", w: 0.15 },
@@ -108,6 +116,10 @@ export async function seedDemo(opts: { now?: Date; ownerEmail?: string; brandId?
   }
   const b = brand.id;
   const pre = b === DEMO_BRAND_ID ? "demo" : `demo_${b}`;
+
+  // The contract manufacturer behind the catalogue, so a reorder can be drafted to someone real in the demo.
+  await db().supplier.deleteMany({ where: { brandId: b, name: DEMO_SUPPLIER.name } });
+  await db().supplier.create({ data: { brandId: b, ...DEMO_SUPPLIER } });
 
   // Catalogue and stock
   const variants: { id: string; sku: string; price: number; weight: number }[] = [];

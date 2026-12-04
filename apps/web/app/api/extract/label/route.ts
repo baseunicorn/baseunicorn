@@ -1,4 +1,5 @@
 import { extractLabelFromImage, hasAI } from "@baseunicorn/core/kit/ai";
+import { rateGate } from "@/lib/free";
 import { fail, json } from "@/lib/http";
 
 export const runtime = "nodejs";
@@ -8,6 +9,8 @@ const TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"] as const;
 
 export async function POST(req: Request) {
   if (!hasAI()) return fail("Label photo reading needs an Anthropic API key on this deployment. Type the label fields instead.", 501);
+  const limited = await rateGate("extract", req, "read labels");
+  if (limited) return fail(limited.message, 429, { retryAfter: limited.retryAfter });
   const form = await req.formData().catch(() => null);
   const file = form?.get("file");
   if (!(file instanceof File)) return fail("Attach a label photo");
