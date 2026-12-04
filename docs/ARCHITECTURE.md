@@ -1,7 +1,7 @@
 # BaseUnicorn — Product & System Architecture (v1)
 
 Status: approved for build · Date: 3 Dec 2026 · Owner: Varun
-This is the source of truth. Where PRD.md or any older doc disagrees, this file wins.
+This describes how the **current system** works. Product direction now lives in `IDEA.md` and `docs/BUILD_PLAN_V2.md` (4 Dec 2026); where they disagree with this file on *what to build next*, they win. This file still wins on *how existing parts work*.
 
 ---
 
@@ -109,7 +109,7 @@ baseunicorn/
 │  └─ mcp/            one MCP server exporting core tools for Claude Code and other agents
 ├─ company/           content: COMPANY.md, teams/, agents/, skills/, packs/
 ├─ deploy/            Dockerfile (one image), docker-compose.yml (postgres, web, engine)
-├─ docs/              ARCHITECTURE.md (this), BUILD_PLAN.md, DECISIONS.md, PRD.md, specs
+├─ docs/              ARCHITECTURE.md (this), BUILD_PLAN_V2.md, DECISIONS.md, STRATEGY_REVIEW.md, TECH_STACK.md, spec/, archive/
 └─ scripts/           content compiler, seed, archive/
 ```
 Dependency direction: `web → core, engine(enqueue only)`, `engine → core, connectors`, `connectors → core`, `mcp → core`, `desktop → (bundles) web standalone build + engine`. Nothing imports from `web` or `desktop`.

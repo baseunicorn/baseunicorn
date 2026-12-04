@@ -1,3 +1,5 @@
+> **v1 plan, Phases 0–5 done.** Remaining work moved to `docs/BUILD_PLAN_V2.md` (Phase 7 → V2-0b; Phase 6 desktop deferred pending decision D-V2-1).
+
 # BaseUnicorn — Build Plan v1 (with Claude Code prompts)
 
 Read `docs/ARCHITECTURE.md` first. That file is the design; this file is the order of work.

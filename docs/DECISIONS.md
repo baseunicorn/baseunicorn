@@ -143,3 +143,25 @@
 | 2026-12-04 | Audit severity for claims: pack blocker or major → high, minor → medium; an unverified claims rule is capped at medium, titled "Unverified rule:" and says to confirm with a consultant. Claims findings are listed first within their severity | A claim found in the founder's own words is concrete, unlike a declaration we may have missed in a theme tab. Unverified rules are never presented as fact (rule 9) |
 | 2026-12-04 | The audit no longer reports IN-FSSAI-NUTRA-002 (claims-check) as a label finding; disease wording is reported once by IN-FSSAI-CLM-001. The kit label checker still runs NUTRA-002 and now also runs the claims-scan rules on declared claims | Avoids reporting the same claim twice in one audit |
 | 2026-12-04 | Audit call to action reworded to "In early access: BaseUnicorn agents will fix and watch this." The results page renders the current constant, not the `cta` stored with each saved result | Agents are in early access, so "can fix" overpromised; shared results saved before the change get the honest wording too |
+
+## v2 direction (4 Dec 2026, from `docs/STRATEGY_REVIEW.md`)
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-04 | `IDEA.md` holds the north star, problem and product laws; `docs/BUILD_PLAN_V2.md` is the active plan; `docs/spec/SPEC_v2.md` is the product target, read only by line range via `docs/spec/INDEX.md`. ARCHITECTURE.md stays authoritative for how existing parts work | One short always-loaded context file; the 4k-line spec stays cheap to consult |
+| 2026-12-04 | Workflows are the product unit; agents are execution machinery and not the first-run experience | SPEC_v2 §13.1; resolves the conflict with ARCHITECTURE §1 wording |
+| 2026-12-04 | No new risk enum. SPEC risk classes map onto existing `Risk` + `external` + `moneyOrLegal` via `core/workflow.ts` `toToolRisk` | One enforced risk model (CLAUDE rule 18) |
+| 2026-12-04 | New core contracts: `provenance.ts`, `data-policy.ts`, `channels.ts`, `integrations.ts`, `lifecycle.ts`, `workflow.ts` (Zod + tests, no schema change yet) | Contracts before tables and UI |
+| 2026-12-04 | Re-sequence: ship v1 publicly (V2-0b) → truth layer → channels + report import (q-com) → replenishment → payments → shipping → lifecycle UX → Zoho → launch journey → scale | Truth before automation; India q-com advantage needs no API approval |
+| 2026-12-04 | Cut/deferred from SPEC_v2: company formation (→ pack checklist), export, retail/GT, social commerce, ONDC, email intake, command bar, Tally bridge (→ CSV export), Delhivery direct, Canva Autofill (→ manual handoff), ad write actions, Flipkart API (→ report import), full ProviderConnection binding (→ `externalAccountId` only) | Focus on the wedge ICP; avoid approval-gated and low-frequency work |
+| 2026-12-04 | Superseded docs (PRD, RESEARCH, BLUEPRINT, WEB_APP_SPEC, MCP_SPECS) moved to `docs/archive/`; `.claude/settings.json` denies reads of archives, lockfile, generated JSON and `.env` | Token discipline for Claude Code sessions |
+| 2026-12-04 | **Product = workflow catalogue** (`docs/WORKFLOWS.md`, `core/workflow-catalog.ts`). Run Pack v1 = W01 brief, W02 COD risk, W03 NDR, W04 stuck orders, W05 WISMO, W07 weight disputes, W08 gateway recon, W09 COD remittance, W10 daily P&L, W14 replenishment, W17 spend vs margin, W12 month-end | Varun: run D2C efficiently without changing tools; research shows the losses sit between tools |
+| 2026-12-04 | D2C first; q-com/marketplace recovery moves to Wave 2 (W21). Build order re-sequenced around workflows (BUILD_PLAN_V2 V2-2…V2-10) | Supersedes the channels-first order earlier today |
+| 2026-12-04 | Don't build in-Shopify features Sidekick covers (descriptions, theme, Flow automations, Shopify-only analytics). Work across tools instead | Avoid competing with the platform |
+| 2026-12-04 | Customer zero = Unbrand; release gate for Run Pack v1 = one full week of Unbrand ops on BaseUnicorn with hours and ₹ outcomes recorded | Proof before launch |
+| PENDING | **D-V2-1** Desktop app: defer until paying ops users (recommended) or keep for launch? | Sleeping laptops can't run 24/7 webhooks; signing costs money and days. Varun to decide |
+| PENDING | **D-V2-2** Wedge ICP: India Shopify D2C, ₹50L–₹20Cr, also on Amazon or q-com | Varun to confirm |
+| PENDING | **D-V2-3** CM definitions: CM1 = net revenue − landed COGS; CM2 = CM1 − shipping, packaging, payment/marketplace/platform fees, RTO cost; CM3 = CM2 − ad spend | Varun to confirm before V2-1 metrics |
+| PENDING | **D-V2-4** First q-com parser (Wave 2): Blinkit, then Zepto. Varun supplies anonymised report exports as fixtures | Needed before V2-8 |
+| PENDING | **D-V2-5** Start the Amazon SP-API developer application now | Approval takes calendar time |
+| PENDING | **D-V2-6** WhatsApp Business provider for customer messages (W02, W03, W05): pick the one Unbrand uses or will use | Needed before V2-4 |
+| PENDING | **D-V2-7** Confirm Unbrand's stack: courier aggregator, payment gateway, accounting, support inbox, ad accounts | Decides connector order; plan assumes Shiprocket, Razorpay, Zoho Books, Meta |

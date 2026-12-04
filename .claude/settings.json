@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./pnpm-lock.yaml)",
+      "Read(./packages/core/generated/**)",
+      "Read(./docs/archive/**)",
+      "Read(./scripts/archive/**)",
+      "Read(./**/node_modules/**)",
+      "Read(./apps/web/.next/**)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}
