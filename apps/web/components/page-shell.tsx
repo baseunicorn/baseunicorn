@@ -27,13 +27,13 @@ export function PageHero({ lead, hl, tail, sub, eyebrow, align = "center", seed,
     <HeroFrame seed={seed}>
       <div className={`wrap pb-10 pt-12 sm:pb-14 sm:pt-20 ${center ? "text-center" : ""}`}>
         <div data-quiet className={center ? "mx-auto max-w-3xl" : "max-w-3xl"}>
-          {eyebrow && <p className="label mb-5 text-sm uppercase text-white/60">{eyebrow}</p>}
-          <h1 className="display text-[34px] sm:text-[52px] leading-[1.05] text-white/60 text-balance">
+          {eyebrow && <p className="label mb-5 text-sm uppercase text-white/90">{eyebrow}</p>}
+          <h1 className="display text-[34px] sm:text-[52px] leading-[1.05] tracking-[-0.03em] text-white/75 text-balance">
             {lead && <>{lead} </>}
             {hl && <Hl><span className="text-white">{hl}</span></Hl>}
             {tail && <> {tail}</>}
           </h1>
-          {sub && <div className={`mt-5 text-base leading-[1.6] text-white/85 ${center ? "mx-auto max-w-xl" : "max-w-xl"}`}>{sub}</div>}
+          {sub && <div className={`mt-5 text-base leading-[1.6] text-white/95 sm:text-lg ${center ? "mx-auto max-w-xl" : "max-w-xl"}`}>{sub}</div>}
           {children}
         </div>
       </div>
@@ -66,7 +66,7 @@ export function Banner({ title, sub, action }: { title: string; sub?: string; ac
       <div className="relative flex flex-col gap-6 px-6 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-10">
         <div data-quiet>
           <h3 className="display text-[26px] sm:text-[32px] leading-[1.1]">{title}</h3>
-          {sub && <p className="mt-2 text-sm text-white/70">{sub}</p>}
+          {sub && <p className="mt-2 text-sm text-white/90">{sub}</p>}
         </div>
         {action}
       </div>

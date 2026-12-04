@@ -11,10 +11,11 @@ export async function POST(req: Request) {
   if (!hasDb()) return fail("The waitlist opens as soon as this deployment is connected to its database.", 503);
   const limited = await rateGate("waitlist", req, "joined the waitlist");
   if (limited) return fail(limited.message, 429, { retryAfter: limited.retryAfter });
+  const { email, plan, currency, profile } = parsed.data;
   await db().waitlist.upsert({
-    where: { email_plan: { email: parsed.data.email, plan: parsed.data.plan } },
-    update: { currency: parsed.data.currency },
-    create: parsed.data,
+    where: { email_plan: { email, plan } },
+    update: { currency, ...(profile ? { profile } : {}) },
+    create: { email, plan, currency, ...(profile ? { profile } : {}) },
   });
   return json({ ok: true });
 }

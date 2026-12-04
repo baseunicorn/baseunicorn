@@ -1,21 +1,17 @@
 import { RUN_MODES } from "@/lib/run-modes";
 import { Nubs } from "./highlight";
 import { StatusTag } from "./status";
-import { WaitlistForm } from "./waitlist";
 
-/**
- * Three ways to run it (ARCHITECTURE §10.1). `detail` adds the facts table and the desktop
- * early-access form (used on /oss); the compact version links out instead.
- */
+/** Two ways to run it: Cloud or self-host. `detail` adds the facts table (used on /oss). */
 export function RunModes({ detail = false }: { detail?: boolean }) {
   return (
-    <ul className="grid gap-4 lg:grid-cols-3">
+    <ul className="grid gap-4 md:grid-cols-2">
       {RUN_MODES.map((m) => (
-        <li key={m.id} id={m.id === "desktop" ? "desktop" : undefined} className="hatch-card scroll-mt-6">
+        <li key={m.id} id={m.id} className="hatch-card scroll-mt-6">
           <div className="hatch-face relative flex h-full flex-col border border-line bg-white p-5">
             <Nubs />
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="label text-sm text-blue">{m.id === "cloud" ? "01" : m.id === "desktop" ? "02" : "03"}</p>
+              <p className="label text-sm text-blue">{m.id === "cloud" ? "01" : "02"}</p>
               <StatusTag s={m.status} />
             </div>
             <h3 className="mt-4 display text-[24px] leading-[1.15] tracking-[-0.03em] text-ink">{m.name}</h3>
@@ -32,11 +28,6 @@ export function RunModes({ detail = false }: { detail?: boolean }) {
               </dl>
             )}
             <p className="mt-5 flex-1 text-xs leading-[1.5] text-ink/60">{m.statusNote}</p>
-            {detail && m.id === "desktop" && (
-              <div className="mt-4">
-                <WaitlistForm plan="updates" currency="INR" autoFocus={false} cta="Notify me" done="Thanks. We'll email you when the first build is out." source="oss-desktop" />
-              </div>
-            )}
           </div>
         </li>
       ))}

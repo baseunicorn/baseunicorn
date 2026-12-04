@@ -32,7 +32,7 @@ export function PricingTable() {
       <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {PLANS.map((p) => (
           <div key={p.id} className={`flex flex-col border bg-white p-5 ${p.highlight ? "border-ink shadow-[6px_6px_0_0_#010101]" : "border-line"} ${p.id === "local" ? "bg-paper-2" : ""}`}>
-            <p className="label text-xs uppercase text-ink/50">{p.name}</p>
+            <p className="label text-xs uppercase text-ink/60">{p.name}</p>
             <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
               <span className="display text-[32px] leading-none text-ink">{cur === "INR" ? p.inr : p.usd}</span>
               <span className="text-xs text-ink/60">{p.per ? `/ ${p.per}` : p.id === "local" ? "MIT licence" : "forever"}</span>
@@ -51,13 +51,13 @@ export function PricingTable() {
         ))}
       </div>
 
-      <p className="mt-10 label text-xs text-ink/50 lg:hidden">Swipe to compare →</p>
+      <p className="mt-10 label text-xs text-ink/60 lg:hidden">Swipe to compare →</p>
       <div className="mt-4 overflow-x-auto pb-3 lg:mt-10">
         <table className="w-full min-w-[880px] table-fixed border-collapse border border-line text-left text-sm">
           <caption className="sr-only">What each plan includes</caption>
           <thead>
             <tr className="bg-paper-2">
-              <th scope="col" className="w-[200px] border-b border-line px-4 py-3 label text-xs font-normal text-ink/50">Compare plans</th>
+              <th scope="col" className="w-[200px] border-b border-line px-4 py-3 label text-xs font-normal text-ink/60">Compare plans</th>
               {PLANS.map((p) => (
                 <th key={p.id} scope="col" className={`border-b border-l border-line px-4 py-3 display text-[15px] font-normal ${p.highlight ? "bg-ink text-white" : "text-ink"}`}>{p.name}</th>
               ))}
@@ -68,7 +68,7 @@ export function PricingTable() {
               <tr key={r.label} className="border-b border-line last:border-b-0">
                 <th scope="row" className="px-4 py-3 align-top font-normal">
                   <span className="display text-[15px] text-ink">{r.label}</span>
-                  {r.note && <span className="mt-1 block text-xs leading-[1.4] text-ink/50">{r.note}</span>}
+                  {r.note && <span className="mt-1 block text-xs leading-[1.4] text-ink/60">{r.note}</span>}
                 </th>
                 {r.values.map((v, i) => (
                   <td key={PLANS[i].id} className="border-l border-line px-4 py-3 align-top text-ink/80"><Cell v={v} /></td>

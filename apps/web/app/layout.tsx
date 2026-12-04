@@ -8,11 +8,11 @@ import "./globals.css";
 const mono = localFont({ src: "./fonts/GeistMono-Variable.woff2", variable: "--font-mono-display", weight: "100 900", display: "swap" });
 const body = localFont({ src: "./fonts/Manrope-Variable.woff2", variable: "--font-body", weight: "200 800", display: "swap" });
 
-// Positioning copy (ARCHITECTURE §1). Kept here rather than in lib/site.ts so marketing copy and
+// Positioning copy (IDEA.md promise). Kept here rather than in lib/site.ts so marketing copy and
 // content generation can change independently.
-const TITLE = `${SITE.name}: the operating system your consumer brand runs on`;
+const TITLE = `${SITE.name}: keep your tools, we run the work between them`;
 const DESCRIPTION =
-  "Open-source operating system for consumer brands. Each department is a team of AI agents; you approve anything that matters and the rest runs on its own. Start with a free brand kit. MIT licensed.";
+  "For Indian D2C brands on Shopify, Shiprocket, Razorpay, Zoho and Meta. BaseUnicorn does the daily work between your tools (COD risk, failed deliveries, payouts, true profit) and asks before anything that matters. Open source.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

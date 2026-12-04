@@ -3,6 +3,7 @@ import { Banner, PageHero, Shell } from "../page-shell";
 import { FunnelLink } from "./funnel";
 
 export const TOOLS = [
+  { href: "/leak-check", kind: "leak", title: "Leak check", blurb: "Five numbers. See what COD returns and slow COD payouts cost your store each month." },
   { href: "/tools/brand-name-generator", kind: "names", title: "Brand name generator", blurb: "12 original names for your product, screened for claim words, length and clashes with known brands." },
   { href: "/tools/domain-name-checker", kind: "domain", title: "Domain name checker", blurb: "Live .com, country and alternate domain checks from the registries' own data." },
   { href: "/tools/trademark-check-india", kind: "trademark", title: "Trademark check (India)", blurb: "Knockout search: similarity to known brands plus direct links to IP India, USPTO, EUIPO and WIPO." },
@@ -24,7 +25,7 @@ export function ToolPage({ hero, form, how, faq, current, children }: { hero: { 
           <ol>
             {how.map((x, i) => (
               <li key={x} className="flex gap-3 border-b border-line px-5 py-3 text-sm last:border-b-0">
-                <span className="label w-5 shrink-0 text-xs text-ink/40">{String(i + 1).padStart(2, "0")}</span>
+                <span className="label w-5 shrink-0 text-xs text-ink/60">{String(i + 1).padStart(2, "0")}</span>
                 <span>{x}</span>
               </li>
             ))}
@@ -66,9 +67,14 @@ export function NextStep({ kind, name }: { kind: Kind; name?: string }) {
   if (kind === "audit")
     return (
       <Banner
-        title="Let agents fix and watch this"
-        sub="Early access: connect your Shopify store and agents sync your orders, stock and returns, fix what this audit found, and send a morning brief. You approve anything that spends money. We're inviting live brands in small groups."
-        action={<FunnelLink from="audit" to="connect_store" href="/start/brand" className="btn btn-lg btn-white shrink-0">Get early access</FunnelLink>}
+        title="Now see what COD returns cost you"
+        sub="The audit read your public store. The leak check uses your own numbers. Thirty seconds, nothing saved."
+        action={
+          <div className="flex shrink-0 flex-col gap-2 sm:items-end">
+            <FunnelLink from="audit" to="leak_check" href="/leak-check" className="btn btn-lg btn-white">Check my leaks</FunnelLink>
+            <FunnelLink from="audit" to="connect_store" href="/start/brand" className="text-sm text-white/90 underline">Get early access</FunnelLink>
+          </div>
+        }
       />
     );
   return (
@@ -78,7 +84,7 @@ export function NextStep({ kind, name }: { kind: Kind; name?: string }) {
       action={
         <div className="flex shrink-0 flex-col gap-2 sm:items-end">
           <FunnelLink from={kind} to="kit" href={`/start/idea${name ? `?name=${encodeURIComponent(name)}` : ""}`} className="btn btn-lg btn-white">Get my free brand kit</FunnelLink>
-          <FunnelLink from={kind} to="audit" href="/audit" className="text-sm text-white/80 underline">Already selling? Audit your store</FunnelLink>
+          <FunnelLink from={kind} to="audit" href="/audit" className="text-sm text-white/90 underline">Already selling? Audit your store</FunnelLink>
         </div>
       }
     />

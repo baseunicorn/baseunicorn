@@ -27,7 +27,7 @@ export function Subscribe() {
           <svg viewBox="0 0 20 20" className="h-5 w-5" fill="currentColor" aria-hidden><path d="M2.5 9.2 17 3l-4.7 14.4-3.1-5.6-6.7-2.6Zm6.8 2.4 1.9 3.4 3-9.3-4.9 5.9Zm-.9-1L13.6 5 5.6 8.4l2.8 1.2Z" /></svg>
         </button>
       </div>
-      {state === "err" && <p className="mt-2 text-xs text-white/70" role="alert">{msg}</p>}
+      {state === "err" && <p className="mt-2 text-xs text-white/90" role="alert">{msg}</p>}
     </form>
   );
 }

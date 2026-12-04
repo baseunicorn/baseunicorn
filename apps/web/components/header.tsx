@@ -5,9 +5,9 @@ import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 
 const NAV = [
-  { href: "/#steps", label: "How it works" },
+  { href: "/workflows", label: "Workflows" },
+  { href: "/leak-check", label: "Leak check" },
   { href: "/tools", label: "Free tools" },
-  { href: "/#kits", label: "Examples" },
   { href: "/pricing", label: "Pricing" },
   { href: "/oss", label: "Open source" },
 ];
@@ -16,7 +16,7 @@ const NAV = [
 export async function Header({ tone = "blue" }: { tone?: "blue" | "light"; dark?: boolean }) {
   const [stars, session] = await Promise.all([githubStars(), authEnabled() ? auth().catch(() => null) : Promise.resolve(null)]);
   const blue = tone === "blue";
-  const cta = session?.user ? { href: "/app", label: "My brands" } : { href: "/start", label: "Get Started" };
+  const cta = session?.user ? { href: "/app", label: "My brands" } : { href: "/#early-access", label: "Get early access" };
   return (
     <header className={`relative z-20 ${blue ? "text-white" : "bg-white text-ink border-b border-line"}`}>
       <div className="mx-auto flex h-[76px] max-w-[1224px] items-center justify-between px-4 sm:px-8 xl:px-0">
