@@ -9,12 +9,14 @@
 import { after } from "next/server";
 import { AnthropicModel } from "@baseunicorn/engine/model";
 import { drainQueue } from "@baseunicorn/engine/worker";
+import { webContent } from "@/lib/cockpit";
 
 /** Stop starting new jobs after this; the function limit (maxDuration 300) leaves room for the last one. */
 export const START_BUDGET_MS = 200_000;
 
 export function drainNow() {
-  return drainQueue({ deps: { model: new AnthropicModel() }, startBudgetMs: START_BUDGET_MS });
+  // company/ is not on disk in a Vercel function: agents read the compiled copy bundled into the build.
+  return drainQueue({ deps: { model: new AnthropicModel(), content: webContent() }, startBudgetMs: START_BUDGET_MS });
 }
 
 async function drainLogged() {
