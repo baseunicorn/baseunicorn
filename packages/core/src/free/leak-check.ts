@@ -55,10 +55,12 @@ export type LeakCheckResult = {
 };
 
 const bps = (p: number) => BigInt(Math.round(p * 100)); // 37.51% → 3751
-const TEN_K = 10_000n;
+// BigInt() calls rather than `n` literals: the web app compiles this file for an ES2017 target.
+const TEN_K = BigInt(10_000);
+const TWO = BigInt(2);
 /** Round-half-up integer division for non-negative BigInts. Input limits keep every result a safe integer. */
 const div = (n: bigint, d: bigint) => {
-  const q = (n * 2n + d) / (2n * d);
+  const q = (n * TWO + d) / (TWO * d);
   if (q > BigInt(Number.MAX_SAFE_INTEGER)) throw new Error("leak check result out of range");
   return Number(q);
 };
@@ -76,9 +78,9 @@ export function leakCheck(raw: LeakCheckInput): LeakCheckResult {
     currency: "INR",
     codOrders: div(orders * cod, TEN_K),
     rtoOrders: div(orders * cod * rto, TEN_K * TEN_K),
-    returnsCostMinor: div(orders * cod * rto * 2n * ship, TEN_K * TEN_K),
-    perRtoPointMinor: div(orders * cod * 100n * 2n * ship, TEN_K * TEN_K),
-    codWaitingMinor: div(orders * cod * (TEN_K - rto) * aov * days, TEN_K * TEN_K * 30n),
+    returnsCostMinor: div(orders * cod * rto * TWO * ship, TEN_K * TEN_K),
+    perRtoPointMinor: div(orders * cod * BigInt(100) * TWO * ship, TEN_K * TEN_K),
+    codWaitingMinor: div(orders * cod * (TEN_K - rto) * aov * days, TEN_K * TEN_K * BigInt(30)),
     formulas: {
       returnsCost: "COD orders × RTO rate × (shipping out + shipping back)",
       perRtoPoint: "COD orders × 1% × (shipping out + shipping back)",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { RUN_PACK_V1 } from "@baseunicorn/core/workflow-catalog";
-import { WORKFLOW_COPY, WORKFLOWS } from "../lib/workflow-copy";
+import { RUN_PACK_V1, WAVE_2 } from "@baseunicorn/core/workflow-catalog";
+import { WAVE_2_TITLES, WORKFLOW_COPY, WORKFLOWS } from "../lib/workflow-copy";
 import { traceOf, workflowAvailability } from "../lib/availability";
 
 describe("workflow copy", () => {
@@ -11,6 +11,9 @@ describe("workflow copy", () => {
   });
   it("labels every step, and no step that doesn't exist", () => {
     for (const w of WORKFLOWS) expect(Object.keys(w.steps).sort(), w.key).toEqual(w.def.steps.map((s) => s.key).sort());
+  });
+  it("titles every Wave 2 workflow and nothing else", () => {
+    expect(Object.keys(WAVE_2_TITLES).sort()).toEqual([...WAVE_2].sort());
   });
   it("keeps titles short (≤ 4 words)", () => {
     for (const w of WORKFLOWS) expect(w.title.split(/\s+/).length, w.title).toBeLessThanOrEqual(4);

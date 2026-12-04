@@ -4,7 +4,7 @@ import { track } from "./analytics";
 
 /**
  * Email capture over /api/waitlist. `plan` is the waitlist bucket the API accepts: a paid plan, or
- * "updates" for general early access (desktop app). `source` only goes to analytics.
+ * "updates" for build notes, "ops" for workflow early access. `source` only goes to analytics.
  */
 export function WaitlistForm({ plan, currency, onDone, autoFocus = true, cta = "Join", done = "You\u2019re on the list. We\u2019ll email you.", source }: { plan: "starter" | "growth" | "scale" | "updates"; currency: "INR" | "USD"; onDone?: () => void; autoFocus?: boolean; cta?: string; done?: string; source?: string }) {
   const [email, setEmail] = useState("");

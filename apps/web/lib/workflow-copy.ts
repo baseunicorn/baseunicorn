@@ -98,3 +98,19 @@ export const WORKFLOWS: PublicWorkflow[] = GROUPS.flatMap((g) =>
       return { ...c, key, def };
     }),
 );
+
+/** Wave 2 titles (docs/WORKFLOWS.md), keyed by core WAVE_2 keys. Shown as a list, labelled Wave 2. */
+export const WAVE_2_TITLES: Record<string, string> = {
+  "returns.rto-restock": "Returns back on the shelf",
+  "finance.zoho-daily-drafts": "Daily drafts in Zoho Books",
+  "finance.cash-forecast": "13-week cash forecast",
+  "inventory.ageing-expiry": "Ageing and expiring stock",
+  "supply.supplier-followup": "Supplier follow-up",
+  "pricing.discount-guardrail": "Discount guardrail",
+  "retention.flows": "Repeat-purchase reminders",
+  "customer.review-mining": "What reviews are telling you",
+  "channels.qcom-recovery": "Quick-commerce and marketplace recovery",
+  "channels.stock-health": "Stock across channels",
+  "compliance.calendar": "Compliance calendar",
+  "brief.weekly-review": "Weekly business review",
+};
