@@ -20,6 +20,7 @@
     "mcp": "pnpm --filter @baseunicorn/mcp start",
     "content:check": "tsx scripts/content.ts check",
     "content:build": "tsx scripts/content.ts build",
+    "eval": "pnpm --filter @baseunicorn/engine eval",
     "seed:demo": "pnpm --filter @baseunicorn/engine seed:demo",
     "shopify:connect": "pnpm --filter @baseunicorn/engine shopify:connect"
   },
