@@ -1,9 +1,10 @@
 /**
  * Store audit rules. Pure functions over a Snapshot: same snapshot → same findings. Thresholds are written as
  * constants so an operator can read and argue with them. Every finding ends with the same call to action.
+ * Claim wording is checked by pack rules with `check: claims-scan` (cited phrase patterns, no model call).
  */
 import { categoryBySlug, countryByCode } from "../catalog";
-import { evaluateRule, isLabelRule, PACKS } from "../compliance";
+import { claimFix, evaluateRule, isClaimsScan, isLabelRule, matchClaims, PACKS } from "../compliance";
 import { buildCostModel } from "../kit/costing";
 import { toMinor } from "../money";
 import type { LabelJson, ListingJson } from "../schemas";
@@ -132,17 +133,56 @@ export function labelFromText(p: SnapshotProduct): { label: LabelJson; listing: 
   return { label, listing: { country_of_origin: origin, mrp: label.mrp, net_quantity: qty ? `${qty[1]} ${qty[2]}` : undefined } };
 }
 
-function complianceRules(s: Snapshot, country: string, category: string): { drafts: Draft[]; compliance: AuditOutput["compliance"] } {
+/** global-packaged-goods plus the country × category pack, or null when no pack covers this country and category. */
+function auditPacks(country: string, category: string): string[] | null {
   const packSlug = categoryBySlug(category).packs[country as keyof ReturnType<typeof categoryBySlug>["packs"]];
-  const pack = packSlug ? PACKS.find((p) => p.slug === packSlug) : undefined;
-  if (!pack || !s.products.length) return { drafts: [], compliance: null };
-  const packs = ["global-packaged-goods", pack.slug];
+  return packSlug && PACKS.some((p) => p.slug === packSlug) ? ["global-packaged-goods", packSlug] : null;
+}
+
+// ── Claims wording (pack rules with `check: claims-scan`), on everything the listing says
+const CLAIM_SEVERITY = { blocker: "high", major: "high", minor: "medium" } as const;
+
+function claimsRules(s: Snapshot, country: string, category: string): { drafts: Draft[]; failing: number } {
+  const packs = auditPacks(country, category);
+  if (!packs || !s.products.length) return { drafts: [], failing: 0 };
+  const rules = PACKS.filter((p) => packs.includes(p.slug)).flatMap((p) => p.rules.filter((r) => r.status !== "superseded" && isClaimsScan(r)));
+  const where = s.platform === "amazon" ? "the listing you pasted" : `${s.products.length} product page${s.products.length === 1 ? "" : "s"}`;
+  const drafts: Draft[] = [];
+  for (const rule of rules) {
+    const phrases: string[] = [];
+    let products = 0;
+    for (const p of s.products) {
+      const hits = matchClaims(rule, `${p.title}. ${p.text}`);
+      if (!hits.length) continue;
+      products++;
+      for (const h of hits) if (!phrases.some((x) => x.toLowerCase() === h.toLowerCase())) phrases.push(h);
+    }
+    if (!products) continue;
+    const verified = rule.status === "verified" || rule.status === "baseline";
+    const shown = phrases.slice(0, 3);
+    const count = s.platform === "amazon" ? where : `${products} of ${where}`;
+    drafts.push({
+      id: `claim-${rule.id}`,
+      area: "compliance",
+      // An unverified rule is never presented as fact: it is capped at medium and says so.
+      severity: verified ? CLAIM_SEVERITY[rule.severity] : "medium",
+      title: `${verified ? "" : "Unverified rule: "}${rule.title} (${rule.id})`,
+      evidence: `Found ${shown.map((x) => `"${x}"`).join(", ")}${phrases.length > shown.length ? ` and ${phrases.length - shown.length} more` : ""} in ${count}. ${rule.citation ?? ""}${rule.citation ? "." : ""}${verified ? "" : " This rule is unverified in our pack: confirm it with a regulatory consultant before acting on it."}`.replace(/\s+/g, " ").trim(),
+      fix: `${claimFix(rule, shown[0])}${rule.source ? ` Source: ${rule.source}${rule.as_of ? ` (checked ${rule.as_of})` : ""}` : ""}`,
+    });
+  }
+  return { drafts, failing: drafts.length };
+}
+
+function complianceRules(s: Snapshot, country: string, category: string): { drafts: Draft[]; compliance: AuditOutput["compliance"] } {
+  const packs = auditPacks(country, category);
+  if (!packs || !s.products.length) return { drafts: [], compliance: null };
   const rules = PACKS.filter((p) => packs.includes(p.slug)).flatMap((p) =>
     p.rules
-      .filter((r) => r.status !== "superseded" && isLabelRule(r))
+      // Claim wording is scanned by claimsRules over the full text; here only the declarations a listing must show.
+      .filter((r) => r.status !== "superseded" && isLabelRule(r) && !isClaimsScan(r))
       .filter((r) => {
         const c = r.check ?? "";
-        if (c.trim() === "claims-check") return true;
         const refs = [...c.matchAll(/(label|listing)\.(\w+)/g)].map((m) => m[2]);
         return refs.length > 0 && refs.every((f) => LISTING_FIELDS.has(f));
       })
@@ -167,9 +207,8 @@ function complianceRules(s: Snapshot, country: string, category: string): { draf
     .map(([id, t]) => ({
       id: `label-${id}`,
       area: "compliance",
-      // Read from description text only (themes often show maker details in tabs we can't see), so at most medium;
-      // a disease claim found in the text is high everywhere.
-      severity: id.includes("NUTRA-002") ? "high" : t.severity === "minor" ? "low" : "medium",
+      // Read from description text only (themes often show maker details in tabs we can't see), so at most medium.
+      severity: t.severity === "minor" ? "low" : "medium",
       title: `${t.title} (${id})`,
       evidence: `${t.count} of ${sample.length} product descriptions: ${t.evidence.replace(/^Missing or invalid:/, "Not found in the description text:")}${t.verified ? "" : " This rule is unverified in our pack: confirm it with a regulatory consultant."}`,
       fix: `${t.fix}${t.source ? ` Source: ${t.source}` : ""}`,
@@ -180,7 +219,7 @@ function complianceRules(s: Snapshot, country: string, category: string): { draf
       packs,
       checked: sample.length,
       failing: tally.size,
-      note: "Checked from the product page text only, for the declarations an online listing must show. Your printed label needs its own check (batch, dates, nutrition): use the label checker in your brand kit.",
+      note: "Checked from the product page text only: the declarations an online listing must show, and claim wording the regulator restricts (a clean claims scan does not prove your copy is compliant). Your printed label needs its own check (batch, dates, nutrition): use the label checker in your brand kit.",
     },
   };
 }
@@ -221,8 +260,11 @@ const ORDER = { high: 0, medium: 1, low: 2 } as const;
 
 export function runRules(s: Snapshot, ctx: { country: string; category: string }) {
   const pricing = pricingRules(s, ctx.country, ctx.category);
+  const claims = claimsRules(s, ctx.country, ctx.category);
   const compliance = complianceRules(s, ctx.country, ctx.category);
-  const findings = [...listingRules(s), ...pricing.drafts, ...compliance.drafts, ...returnsRules(s, ctx.country, ctx.category), ...growthRules(s, ctx.country)]
+  if (compliance.compliance) compliance.compliance.failing += claims.failing;
+  // Claims first: within a severity the order is stable, so a risky claim leads the summary.
+  const findings = [...claims.drafts, ...listingRules(s), ...pricing.drafts, ...compliance.drafts, ...returnsRules(s, ctx.country, ctx.category), ...growthRules(s, ctx.country)]
     .map(f)
     .sort((a, b) => ORDER[a.severity] - ORDER[b.severity]);
   // Smooth decay: one high issue ≈ 92, five ≈ 67, a store with everything missing lands around 25-35.

@@ -118,6 +118,10 @@ export const RuleFile = z.array(
       citation: PackRule.shape.citation,
       /** Who checked the rule against the primary text, and when. */
       verified_by: PackRule.shape.verified_by,
+      /** Claims rules (`check: claims-scan`): regex phrase patterns, matched case-insensitively. */
+      patterns: PackRule.shape.patterns,
+      /** Claims rules: plain-language fix; `{match}` becomes the matched phrase. */
+      fix: PackRule.shape.fix,
     })
     .strict(),
 );

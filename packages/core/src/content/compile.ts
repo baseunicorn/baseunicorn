@@ -235,6 +235,16 @@ export function checkContent(c: CompiledContent, o: CheckOptions): CheckReport {
       if (ids.has(r.id)) err(rf, `duplicate rule id ${r.id}`);
       ids.add(r.id);
       if (r.status === "verified" && !(r.source && r.as_of)) err(rf, `rule ${r.id} is verified but has no ${!r.source ? "source" : "as_of"}; cite it or mark it unverified`);
+      if (r.check?.trim() === "claims-scan") {
+        if (!r.patterns?.length || !r.fix) err(rf, `claims rule ${r.id} needs patterns and fix`);
+        for (const pat of r.patterns ?? []) {
+          try {
+            new RegExp(pat, "i");
+          } catch {
+            err(rf, `claims rule ${r.id} has an invalid pattern: ${pat}`);
+          }
+        }
+      }
     }
   }
 
