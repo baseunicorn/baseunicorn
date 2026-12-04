@@ -19,7 +19,8 @@ import { processEvent, tick } from "../src/triggers";
 const content = fileContent();
 const NOW = new Date("2026-12-04T02:30:00Z"); // 08:00 IST
 const toolResults = (model: ScriptedModel) =>
-  model.requests.flatMap((r) => (r.messages as Message[]).flatMap((m) => (Array.isArray(m.content) ? m.content : []))).filter((b) => (b as { type: string }).type === "tool_result") as { content: string }[];
+  // The last request carries the whole conversation, so every tool result appears exactly once.
+  (model.requests.at(-1)!.messages as Message[]).flatMap((m) => (Array.isArray(m.content) ? m.content : [])).filter((b) => (b as { type: string }).type === "tool_result") as { content: string; is_error?: boolean }[];
 
 describe.skipIf(!hasTestDb)("cockpit: the v1 demo path", () => {
   beforeEach(resetDb);
@@ -107,5 +108,75 @@ describe.skipIf(!hasTestDb)("cockpit: the v1 demo path", () => {
     const b = await runTriggerNow(brand.id, cron.id, "o@example.test", { now, enqueue: async () => {} });
     expect(b.id).toBe(a.id); // a double click is one task
     expect(a.title).toBe("Morning brief");
+  });
+});
+
+describe.skipIf(!hasTestDb)("the six v1 ops routines (ARCHITECTURE §7.4) on the demo brand", () => {
+  beforeEach(resetDb);
+
+  it("every routine fires from its event or schedule, every tool it names works on demo data, and actions wait for approval", async () => {
+    const ws = await db().workspace.create({ data: { name: "W", plan: "starter" } });
+    const brand = await createBrand(ws.id, { name: "Vitalo", country: "IN", category: "supplements" }, { caps: { billing: false } });
+    const noq = async () => {};
+    await useDemoData(brand.id, { now: NOW, enqueue: noq });
+    await hireTeam(brand.id, "founder", { content, caps: { billing: true }, enqueue: noq, now: NOW }); // Starter team
+    const deps = (model: ScriptedModel): EngineDeps => ({ model, tools: registry, content, enqueue: noq, now: () => NOW, notify: async () => {} });
+
+    const fire = async (type: string) => {
+      const ev = await db().event.findFirstOrThrow({ where: { brandId: brand.id, type } });
+      return processEvent(ev.id, noq);
+    };
+    const cronTask = async (agent: string) => {
+      const t = await db().trigger.findFirstOrThrow({ where: { brandId: brand.id, agentSlug: agent, kind: "cron" }, orderBy: { cron: "asc" } });
+      return runTriggerNow(brand.id, t.id, "founder", { now: NOW, enqueue: noq });
+    };
+    const run = async (taskId: string, steps: ReturnType<typeof call>[]) => {
+      const model = new ScriptedModel([...steps, say("Done.")]);
+      const out = await runTask(taskId, deps(model));
+      const errors = toolResults(model).filter((r) => r.is_error);
+      return { out, errors, results: toolResults(model).map((r) => r.content) };
+    };
+
+    // 1. Data analyst 07:30 + Chief of Staff 08:00 morning brief
+    const analyst = await run((await cronTask("data-analyst")).id, [call("query_pnl", { days: 1 }), call("query_sales", { group_by: "sku", days: 7 }), call("record_kpis", { period: "2026-12-03", kpis: { revenue: 1, notes: "CHOC low" } })]);
+    expect(analyst).toMatchObject({ out: { status: "done" }, errors: [] });
+    expect(analyst.results[2]).toContain("kept_from_store_data"); // the agent can't overwrite store numbers
+    const brief = await run((await cronTask("chief-of-staff")).id, [call("get_kpis", {}), call("list_approvals", {}), call("query_inventory", { low_only: true })]);
+    expect(brief).toMatchObject({ out: { status: "done" }, errors: [] });
+    expect(brief.results[2]).toContain("WPI-1KG-CHOC");
+
+    // 2. Inventory planner on inventory.low_cover → PO approval
+    const [reorder] = await fire("inventory.low_cover");
+    const ip = await run(reorder.id, [call("query_inventory", { low_only: true }), call("query_sales", { group_by: "sku", days: 28 }), call("draft_po", { supplier: "Acme", lines: [{ sku: "WPI-1KG-CHOC", quantity: 400, unit_cost_minor: 115000 }] })]);
+    expect(ip.out.status).toBe("waiting_approval");
+
+    // 3. Logistics coordinator on order.ndr_raised (customer message waits) and orders.rto_spike
+    const [ndr] = await fire("order.ndr_raised");
+    const ndrOrder = ((await db().event.findFirstOrThrow({ where: { brandId: brand.id, type: "order.ndr_raised" } })).payload as { order: string }).order;
+    const lc = await run(ndr.id, [call("query_orders", { number: ndrOrder }), call("send_customer_message", { channel: "whatsapp", text: "Hi! Our courier couldn't reach you. Reply with a good time to deliver." })]);
+    expect(lc).toMatchObject({ out: { status: "waiting_approval" }, errors: [] });
+    const [spike] = await fire("orders.rto_spike");
+    const rto = await run(spike.id, [call("query_shipments", { days: 7, only: "rto" })]);
+    expect(rto).toMatchObject({ out: { status: "done" }, errors: [] });
+    expect(rto.results[0]).toContain("Xpressbees");
+
+    // 4. Support agent on ticket.created (reply waits)
+    const [ticket] = await fire("ticket.created");
+    const sa = await run(ticket.id, [call("query_tickets", { status: "open", days: 2 }), call("send_customer_message", { channel: "email", text: "Your order ships today; tracking to follow." })]);
+    expect(sa).toMatchObject({ out: { status: "waiting_approval" }, errors: [] });
+
+    // 5. Accountant: daily reconciliation + payout.mismatch
+    const acct = await run((await cronTask("accountant")).id, [call("query_payouts", { days: 30 }), call("query_pnl", { days: 7 })]);
+    expect(acct).toMatchObject({ out: { status: "done" }, errors: [] });
+    expect(acct.results[0]).toContain('"gapMinor":124000');
+    expect(await fire("payout.mismatch")).toHaveLength(1);
+
+    // 6. Performance marketer on ads.spend_spike / ads.roas_drop (budget change waits)
+    const [adSpike] = await fire("ads.spend_spike");
+    const pm = await run(adSpike.id, [call("query_ads", { days: 8 }), call("ads_update_budget", { platform: "meta", campaign_id: "meta-prospecting-whey", daily_budget_minor: 900000, reason: "Back to the usual ₹9,000/day" })]);
+    expect(pm).toMatchObject({ out: { status: "waiting_approval" }, errors: [] });
+    expect(await fire("ads.roas_drop")).toHaveLength(1);
+
+    expect(await db().approval.count({ where: { brandId: brand.id, status: "pending" } })).toBe(4);
   });
 });
