@@ -27,8 +27,8 @@ export default function WorkflowsPage() {
         grey="Each one checked."
         sub="They run between your tools, ask you before anything that matters, and confirm the result in the tool where it happened."
       >
-        <p className="mt-8 max-w-[640px] text-[15px] leading-[1.9] text-fg-2">
-          <span className="font-semibold text-fg">Where we are:</span> we&apos;re building these with our first brands. A job shows <StatusTag s="early" /> once every tool it needs is ready, and <StatusTag s="building" /> until then, with what it&apos;s waiting for.
+        <p className="mt-8 max-w-[640px] text-[15px] leading-[1.9] text-white/70">
+          <span className="font-semibold text-white">Where we are:</span> we&apos;re building these with our first brands. A job shows <StatusTag s="early" /> once every tool it needs is ready, and <StatusTag s="building" /> until then, with what it&apos;s waiting for.
         </p>
       </PageHero>
 

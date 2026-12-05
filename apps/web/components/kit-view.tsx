@@ -95,19 +95,19 @@ export function KitView(props: {
   return (
     <div className="bg-white pb-24">
       {/* Title block: warm paper, like every page header */}
-      <section className="border-b border-hair bg-paper-warm text-fg">
+      <section className="forest text-white">
         {props.header}
         <div className="wrap pb-10 pt-8 sm:pb-14 sm:pt-14">
-          <p className="kicker flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="text-brand">{props.input.path === "idea" ? "Brand kit" : "Audit + kit"}</span>
+          <p className="fig flex flex-wrap items-center gap-x-2 gap-y-1 text-white/60">
+            <span className="text-signal">{props.input.path === "idea" ? "Brand kit" : "Audit + kit"}</span>
             <span aria-hidden>·</span>
             <span>{category.emoji} {category.name}</span>
             <span aria-hidden>·</span>
             <span>{country.flag} {country.name}</span>
           </p>
-          <h1 className="display mt-5 max-w-4xl text-balance text-[34px] leading-[1.04] text-fg sm:text-[56px]">{props.title}</h1>
+          <h1 className="display mt-5 max-w-4xl text-balance text-[36px] text-white sm:text-[60px]">{props.title}</h1>
           <div className="no-print mt-8 flex flex-wrap gap-2">
-            <button onClick={hire} disabled={status !== "complete" || hireBusy || props.ownedByOther} className="btn btn-primary">
+            <button onClick={hire} disabled={status !== "complete" || hireBusy || props.ownedByOther} className="btn btn-signal">
               {hireBusy ? "Saving…" : <>Save as my brand <ArrowRight aria-hidden className="size-4" /></>}
             </button>
             <button

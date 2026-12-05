@@ -26,7 +26,7 @@ export default async function KitPage({ params }: { params: Promise<{ id: string
   return (
     <SiteShell>
         <KitView
-          header={<Header tone="light" />}
+          header={<Header tone="blue" />}
           id={kit.stateless ? kit.id : kit.shareSlug}
           title={kit.title}
           input={kit.input}

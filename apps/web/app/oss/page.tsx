@@ -48,7 +48,7 @@ export default function OssPage() {
           </div>
         }
       >
-        <a href={SITE.repoUrl} target="_blank" rel="noreferrer" className="btn btn-lg btn-dark mt-8 inline-flex">
+        <a href={SITE.repoUrl} target="_blank" rel="noreferrer" className="btn btn-lg btn-signal mt-8 inline-flex">
           <BrandIcon slug="github" className="size-4" /> View on GitHub <ArrowUpRight aria-hidden className="size-4" />
         </a>
       </PageHero>

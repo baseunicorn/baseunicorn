@@ -7,8 +7,8 @@ import { Header } from "./header";
  */
 export function HeroFrame({ children }: { children: React.ReactNode }) {
   return (
-    <section className="relative border-b border-hair bg-paper-warm text-fg">
-      <Header tone="light" />
+    <section className="forest relative text-white">
+      <Header tone="blue" />
       {children}
     </section>
   );
@@ -27,15 +27,15 @@ export function PageHero(props: { kicker?: string; title?: string; grey?: string
   const title = props.title ?? [props.lead, props.hl, props.tail].filter(Boolean).join(" ");
   return (
     <HeroFrame>
-      <div className="wrap pb-14 pt-10 sm:pb-20 sm:pt-20">
+      <div className="wrap pb-16 pt-10 sm:pb-24 sm:pt-20">
         <div className={aside ? "grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-12 lg:items-end" : ""}>
           <div className={`animate-rise ${aside ? "lg:col-span-7" : "max-w-[860px]"}`}>
-            {kicker && <p className="kicker mb-5 sm:mb-7">{kicker}</p>}
-            <h1 className="display text-balance text-[38px] leading-[1.04] text-fg sm:text-[56px] lg:text-[64px]">
+            {kicker && <p className="fig mb-5 flex items-center gap-2 text-white/55 sm:mb-7"><span className="size-1.5 rounded-full bg-signal" />{kicker}</p>}
+            <h1 className="display text-balance text-[40px] text-white sm:text-[60px] lg:text-[72px]">
               {title}
-              {grey && <span className="text-fg-2"> {grey}</span>}
+              {grey && <span className="text-white/45"> {grey}</span>}
             </h1>
-            {sub && <div className="mt-5 max-w-[620px] text-pretty text-[17px] leading-relaxed text-fg-2 sm:mt-6 sm:text-[18px]">{sub}</div>}
+            {sub && <div className="mt-5 max-w-[620px] text-pretty text-[17px] leading-relaxed text-white/70 sm:mt-6 sm:text-[18px]">{sub}</div>}
             {children}
           </div>
           {aside && <div className="animate-rise min-w-0 lg:col-span-5" style={{ animationDelay: "120ms" }}>{aside}</div>}
