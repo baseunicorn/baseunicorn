@@ -81,20 +81,20 @@ export function BrandForm() {
         router.push(`/kit/${r.id}`);
       }}
     >
-      <fieldset className="border border-line bg-paper-2 p-5 space-y-3">
-        <legend className="eyebrow text-muted px-1">Fast lane (optional)</legend>
+      <fieldset className="space-y-3 rounded-[14px] border border-hair bg-canvas p-5">
+        <legend className="px-1 text-[13px] font-medium text-fg-2">Fast lane (optional)</legend>
         <label className="label-text" htmlFor="url">Your product page URL</label>
         <div className="flex flex-col sm:flex-row gap-2">
           <input id="url" className="field" type="url" placeholder="https://yourbrand.com/products/hero-product" value={f.storeUrl} onChange={(e) => set("storeUrl")(e.target.value)} />
-          <button type="button" onClick={readStore} className="btn btn-ink shrink-0" disabled={!f.storeUrl || fetching !== ""}>{fetching === "url" ? "Reading…" : "Read my page"}</button>
+          <button type="button" onClick={readStore} className="btn btn-dark shrink-0" disabled={!f.storeUrl || fetching !== ""}>{fetching === "url" ? "Reading…" : "Read my page"}</button>
         </div>
         <p className="hint">Works best with Shopify product pages. We don&apos;t read Amazon or other marketplace pages — their terms don&apos;t allow it.</p>
         <div className="pt-2">
           <label className="label-text" htmlFor="photo">…or upload a label photo</label>
-          <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" className="block w-full text-sm file:mr-3 file:h-10 file:border-0 file:bg-ink file:px-4 file:text-white file:font-semibold file:cursor-pointer" onChange={(e) => e.target.files?.[0] && readPhoto(e.target.files[0])} disabled={fetching !== ""} />
+          <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" className="block w-full text-sm text-fg-2 file:mr-3 file:h-10 file:cursor-pointer file:rounded-[10px] file:border file:border-hair file:bg-white file:px-4 file:font-semibold file:text-fg hover:file:bg-canvas" onChange={(e) => e.target.files?.[0] && readPhoto(e.target.files[0])} disabled={fetching !== ""} />
           {fetching === "photo" && <p className="hint">Reading your label…</p>}
         </div>
-        {note && <p className="text-sm bg-amber-soft px-3 py-2">{note}</p>}
+        {note && <p className="rounded-[10px] bg-amber-soft px-3 py-2 text-sm text-fg">{note}</p>}
       </fieldset>
 
       <div className="grid sm:grid-cols-2 gap-4">
@@ -160,10 +160,10 @@ export function BrandForm() {
         </div>
       </fieldset>
 
-      <div className="border border-line">
-        <button type="button" onClick={() => setShowLabel((x) => !x)} className="w-full flex items-center justify-between px-5 py-4 text-left">
+      <div className="overflow-hidden rounded-[14px] border border-hair">
+        <button type="button" onClick={() => setShowLabel((x) => !x)} aria-expanded={showLabel} className="flex w-full items-center justify-between px-5 py-4 text-left transition-colors hover:bg-canvas">
           <span><span className="font-semibold">Label fields</span> <span className="text-sm text-muted">— fill these to run a cited label check</span></span>
-          <span className="font-mono text-sm">{showLabel ? "−" : "+"}</span>
+          <span aria-hidden className="text-lg text-brand">{showLabel ? "−" : "+"}</span>
         </button>
         {showLabel && (
           <div className="px-5 pb-5 grid sm:grid-cols-2 gap-3 border-t border-line pt-4">
@@ -201,7 +201,7 @@ export function BrandForm() {
 
       <FormError error={error} />
       <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-        <button className="btn btn-ink btn-lg" disabled={busy}>{busy ? "Calling the auditors…" : "Audit my brand →"}</button>
+        <button className="btn btn-lg btn-primary" disabled={busy}>{busy ? "Checking your brand…" : "Audit my brand"}</button>
         <span className="text-xs text-muted">Free. Your data stays in this kit.</span>
       </div>
     </form>

@@ -14,7 +14,7 @@ export default async function Page(props: SP) {
   return (
     <ToolPage
       current="/audit"
-      hero={{ eyebrow: "Free · for brands already selling", lead: "Audit My", hl: "Store", sub: "Listing quality, margin, label rules, returns risk and growth gaps. One minute, a fix for every finding." }}
+      hero={{ kicker: "Free · For brands already selling", title: "Audit your store in a minute.", grey: "A fix for every gap.", sub: "Listing quality, margin, label rules, returns risk and growth gaps. One minute, a fix for every finding." }}
       form={<AuditForm initial={p} />}
       how={["Shopify: we read your public product feed and home page, only where your robots.txt allows.", "Amazon: paste your listing details. We never fetch Amazon pages.", "We run fixed rules for listings, margin (with your category's cost assumptions), label declarations, returns/RTO and growth.", "An AI operator summarises the three fixes worth doing first."]}
       faq={[

@@ -40,7 +40,7 @@ export function MoneyBar({ mrp, row, fmt, taxName, legend = true }: { mrp: numbe
   const loss = row.cm2 < 0;
   return (
     <div>
-      <div className="flex h-11 w-full overflow-hidden border border-ink" role="img" aria-label={`Of ${fmt(mrp)}: ${parts.map((p) => `${p.label} ${fmt(Math.max(0, p.v))}`).join(", ")}`}>
+      <div className="flex h-11 w-full overflow-hidden rounded-[10px]" role="img" aria-label={`Of ${fmt(mrp)}: ${parts.map((p) => `${p.label} ${fmt(Math.max(0, p.v))}`).join(", ")}`}>
         {parts.map((p) =>
           p.v > 0 ? (
             <div
@@ -49,7 +49,7 @@ export function MoneyBar({ mrp, row, fmt, taxName, legend = true }: { mrp: numbe
               className="relative flex h-full items-center justify-center overflow-hidden border-r border-white/70 last:border-r-0 transition-[width] duration-500 ease-out"
               style={{ width: `${(p.v / total) * 100}%`, background: p.c }}
             >
-              {p.k === "keep" && p.v / total > 0.12 && <span className="label text-[11px] text-white">{fmt(p.v)}</span>}
+              {p.k === "keep" && p.v / total > 0.12 && <span className="font-mono text-[11px] text-white">{fmt(p.v)}</span>}
             </div>
           ) : null,
         )}
@@ -60,7 +60,7 @@ export function MoneyBar({ mrp, row, fmt, taxName, legend = true }: { mrp: numbe
             const keep = p.k === "keep";
             return (
               <li key={p.k} className={`flex items-start gap-2.5 text-sm ${keep ? "sm:col-span-2 border-t border-line pt-3" : ""}`}>
-                <span aria-hidden className="mt-1 h-3 w-3 shrink-0 border border-ink/20" style={{ background: p.c }} />
+                <span aria-hidden className="mt-1 h-3 w-3 shrink-0 rounded-[3px]" style={{ background: p.c }} />
                 <span className="min-w-0 flex-1">
                   <span className={`flex justify-between gap-3 ${keep ? "font-semibold text-ink" : "text-ink"}`}>
                     <span>{p.label}</span>

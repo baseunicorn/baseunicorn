@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
+import { ArrowUpRight } from "lucide-react";
+import { BrandIcon, INFRA, ToolMark } from "@/components/brand-logo";
 import { CopyCommand } from "@/components/copy-command";
-import { Footer } from "@/components/footer";
-import { Nubs } from "@/components/highlight";
-import { HeroFrame } from "@/components/page-shell";
+import { PageHero, SectionHead, SiteShell } from "@/components/page-shell";
 import { RunModes } from "@/components/run-modes";
-import { INFRA, ToolMark } from "@/components/brand-logo";
 import { COUNTS, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -30,82 +29,82 @@ const CONTRIB: [string, string, string][] = [
   ["04", "Build a connector", "Payments, shipping, ads or marketplaces, on the same contract as Shopify. Every action that spends money or speaks for the brand is marked for founder approval."],
 ];
 
+const A = "font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand";
+
 export default function OssPage() {
   return (
-    <>
-      <main className="flex-1">
-        <HeroFrame seed={19}>
-          <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-12 pb-20 pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:pt-20">
-            <div data-quiet className="flex flex-col gap-6">
-              <p className="pill">MIT · Open source</p>
-              <h1 className="display text-[40px] text-fg sm:text-[60px]">Run it <span className="text-brand">your way</span></h1>
-              <p className="max-w-md text-base leading-[1.6]">The workflow engine, the agents, skills and packs, the connectors and this web app are all open source under MIT. Run it in our Cloud or on your own server. Nothing is held back.</p>
-              <a href={SITE.repoUrl} target="_blank" rel="noreferrer" className="btn btn-ink self-start">View on GitHub ↗</a>
-            </div>
-            <div className="ui-card flex flex-col gap-8 p-6">
-              <CopyCommand tone="light" agents={false} label="1 · Get the code" command={SITE.cloneCommand} />
-              <CopyCommand tone="light" agents={false} label="2 · Add your keys" command="cd baseunicorn && cp .env.example .env" />
-              <CopyCommand tone="light" agents={false} label="3 · Run it with Docker" command="docker compose -f deploy/docker-compose.yml up --build" />
-              <p className="text-xs leading-[1.5] text-fg-2">Starts Postgres and the web app with Docker. Put your Anthropic API key and an <code>AUTH_SECRET</code> in <code>.env</code> first.</p>
-            </div>
+    <SiteShell>
+      <PageHero
+        kicker="Open source · MIT"
+        title="Run it your way."
+        grey="Nothing is held back."
+        sub="The workflow engine, the agents, skills and packs, the connectors and this web app are all open source under MIT. Run it in our Cloud or on your own server."
+        aside={
+          <div className="ui-card flex flex-col gap-6 p-5 sm:p-6">
+            <CopyCommand tone="light" agents={false} label="1 · Get the code" command={SITE.cloneCommand} />
+            <CopyCommand tone="light" agents={false} label="2 · Add your keys" command="cd baseunicorn && cp .env.example .env" />
+            <CopyCommand tone="light" agents={false} label="3 · Run it with Docker" command="docker compose -f deploy/docker-compose.yml up --build" />
+            <p className="text-xs leading-relaxed text-fg-2">Starts Postgres and the web app with Docker. Put your Anthropic API key and an <code className="font-mono">AUTH_SECRET</code> in <code className="font-mono">.env</code> first.</p>
           </div>
-        </HeroFrame>
+        }
+      >
+        <a href={SITE.repoUrl} target="_blank" rel="noreferrer" className="btn btn-lg btn-dark mt-8 inline-flex">
+          <BrandIcon slug="github" className="size-4" /> View on GitHub <ArrowUpRight aria-hidden className="size-4" />
+        </a>
+      </PageHero>
 
-        <section id="ways" className="wrap scroll-mt-6 pt-20 lg:pt-28">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">Two Ways<br />To Run It</h2>
-            <p className="max-w-[440px] text-base leading-[1.6] text-ink/70">One codebase. The screens are the same in both; only where your data lives and who runs it changes.</p>
+      <section id="ways" className="scroll-mt-16 py-16 sm:py-24">
+        <div className="wrap">
+          <SectionHead n="01" name="Ways to run" title="Two ways to run it" sub="One codebase. The screens are the same in both; only where your data lives and who runs it changes." />
+          <div className="mt-10"><RunModes detail /></div>
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <p className="text-[14px] text-fg-2">Built on</p>
+            {INFRA.map((t) => <ToolMark key={t.name} tool={t} iconClass="h-[18px] w-[18px]" className="text-[15px] font-semibold text-fg/60 transition-colors hover:text-fg" />)}
           </div>
-          <div className="mt-12"><RunModes detail /></div>
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <p className="label text-sm text-ink/70">Built on</p>
-            {INFRA.map((t) => <ToolMark key={t.name} tool={t} iconClass="h-[18px] w-[18px]" className="label text-sm text-ink/80" />)}
-          </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="wrap grid gap-12 py-20 lg:grid-cols-[1fr_1fr] lg:py-28">
+      <section className="bg-canvas py-16 sm:py-24">
+        <div className="wrap grid gap-14 lg:grid-cols-2 lg:gap-12">
           <div>
-            <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">What&apos;s Inside</h2>
-            <div className="mt-10 border border-line">
+            <SectionHead n="02" name="Inside" title="What's inside" />
+            <div className="ui-card mt-10 divide-y divide-hair overflow-hidden">
               {TREE.map(([p, d]) => (
-                <div key={p} className="grid grid-cols-1 border-b border-line last:border-b-0 sm:grid-cols-[180px_1fr]">
-                  <div className="flex items-center border-b border-line bg-paper-2 px-3 py-2 label text-xs text-blue sm:border-b-0 sm:border-r sm:py-4">{p}</div>
-                  <div className="px-3 py-3 text-sm text-ink/70 sm:px-4 sm:py-4">{d}</div>
+                <div key={p} className="grid grid-cols-1 gap-1 px-5 py-4 sm:grid-cols-[170px_1fr] sm:gap-4">
+                  <div className="font-mono text-[13px] text-brand">{p}</div>
+                  <div className="text-sm leading-relaxed text-fg-2">{d}</div>
                 </div>
               ))}
             </div>
             <dl className="mt-10 flex gap-10">
               {([["Teams", COUNTS.teams], ["Agents", COUNTS.agents], ["Skills", COUNTS.skills]] as const).map(([l, n]) => (
-                <div key={l}><dd className="display text-[48px] leading-none text-ink">{n}</dd><dt className="mt-4 text-base text-muted">{l}</dt></div>
+                <div key={l} className="flex flex-col-reverse border-t border-fg pt-4"><dt className="mt-2 text-[15px] text-fg-2">{l}</dt><dd className="display text-[48px] leading-none text-fg">{n}</dd></div>
               ))}
             </dl>
           </div>
-          <div id="contribute" className="scroll-mt-6">
-            <h2 className="display text-[35px] sm:text-[48px] leading-none text-ink">Contribute</h2>
+          <div id="contribute" className="scroll-mt-24">
+            <SectionHead n="03" name="Contribute" title="Help build it" />
             <ul className="mt-10 grid gap-4">
               {CONTRIB.map(([n, t, d]) => (
-                <li key={t} className="hatch-card">
-                  <div className="hatch-face flex gap-4 border border-line bg-white p-5">
-                    <span className="relative flex size-[52px] shrink-0 items-center justify-center border border-ink/60 bg-white label text-sm text-blue"><Nubs />{n}</span>
-                    <div>
-                      <p className="display text-xl text-ink">{t}</p>
-                      <p className="mt-2 text-sm text-ink/70">{d}</p>
-                    </div>
+                <li key={t} className="ui-card flex gap-5 p-5 sm:p-6">
+                  <span className="kicker shrink-0 pt-1 text-brand">{n}</span>
+                  <div>
+                    <p className="display text-[20px] text-fg">{t}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-fg-2">{d}</p>
                   </div>
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-sm text-ink/70">Start with <a href={`${SITE.repoUrl}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-ink">CONTRIBUTING.md</a>. Code is MIT; playbook prose is CC BY-SA 4.0 (see <a href={`${SITE.repoUrl}/blob/main/docs/LICENSING.md`} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-ink">licensing</a>).</p>
-            <div id="disclaimer" className="mt-10 scroll-mt-6 border-l-2 border-blue pl-4 text-sm text-ink/70">
-              <b className="text-ink">Disclaimer.</b> BaseUnicorn is not legal, tax or regulatory advice. Agents prepare the work; humans decide. Every compliance finding shows its source and date, and unverified rules are labelled.
+            <p className="mt-6 text-sm leading-relaxed text-fg-2">Start with <a href={`${SITE.repoUrl}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noreferrer" className={A}>CONTRIBUTING.md</a>. Code is MIT; playbook prose is CC BY-SA 4.0 (see <a href={`${SITE.repoUrl}/blob/main/docs/LICENSING.md`} target="_blank" rel="noreferrer" className={A}>licensing</a>).</p>
+            <div id="disclaimer" className="mt-10 scroll-mt-24 rounded-[12px] border border-hair bg-white p-5 text-sm leading-relaxed text-fg-2">
+              <b className="text-fg">Disclaimer.</b> BaseUnicorn is not legal, tax or regulatory advice. It prepares the work; people decide. Every compliance finding shows its source and date, and unverified rules are labelled.
             </div>
-            <div id="privacy" className="mt-6 scroll-mt-6 border-l-2 border-line pl-4 text-sm text-ink/70">
-              <b className="text-ink">Privacy.</b> Self-hosted, your brand data stays on your own server. On this site, kits are stored only to show them back to you; we use privacy-friendly analytics when enabled and never sell data.
+            <div id="privacy" className="mt-4 scroll-mt-24 rounded-[12px] border border-hair bg-white p-5 text-sm leading-relaxed text-fg-2">
+              <b className="text-fg">Privacy.</b> Self-hosted, your brand data stays on your own server. On this site, kits are stored only to show them back to you; we use privacy-friendly analytics when enabled and never sell data.
             </div>
           </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+        </div>
+      </section>
+    </SiteShell>
   );
 }

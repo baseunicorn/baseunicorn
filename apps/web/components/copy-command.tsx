@@ -16,9 +16,9 @@ export function CopyCommand({ command, tone = "blue", label, agents = true, dark
   const blue = t === "blue";
   return (
     <div className="flex w-full min-w-0 flex-col items-start gap-4">
-      {label && <p className={`text-sm font-medium tracking-[0.02em] ${blue ? "text-white" : "text-ink"}`}>{label}</p>}
-      <div className={`flex w-fit max-w-full items-stretch border ${blue ? "border-white/20" : "border-line"}`}>
-        <div className={`flex min-w-0 h-11 items-center gap-2 px-4 label text-sm ${blue ? "bg-white/10 text-white backdrop-blur-[1px]" : "bg-paper-2 text-ink"}`}>
+      {label && <p className={`text-sm font-semibold ${blue ? "text-white" : "text-fg"}`}>{label}</p>}
+      <div className={`flex w-full max-w-full items-stretch overflow-hidden rounded-[10px] border ${blue ? "border-white/20" : "border-hair"}`}>
+        <div className={`flex h-11 min-w-0 flex-1 items-center gap-2 px-4 font-mono text-[13px] ${blue ? "bg-white/10 text-white backdrop-blur-[1px]" : "bg-canvas text-fg"}`}>
           <span className="opacity-50">$</span>
           <span className="truncate font-medium">{command}</span>
         </div>
@@ -32,7 +32,7 @@ export function CopyCommand({ command, tone = "blue", label, agents = true, dark
               setTimeout(() => setCopied(false), 1500);
             } catch {}
           }}
-          className={`flex h-11 w-11 shrink-0 items-center justify-center transition-colors ${blue ? "bg-white text-ink hover:bg-white/90" : "bg-ink text-white hover:bg-ink-3"}`}
+          className={`flex h-11 w-11 shrink-0 items-center justify-center transition-colors ${blue ? "bg-white text-ink hover:bg-white/90" : "border-l border-hair bg-white text-fg hover:bg-canvas hover:text-brand"}`}
         >
           <CopyIcon done={copied} />
         </button>

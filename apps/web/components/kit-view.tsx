@@ -1,4 +1,5 @@
 "use client";
+import { ArrowRight, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -6,7 +7,6 @@ import { categoryBySlug, countryByCode } from "@baseunicorn/core/catalog";
 import type { KitInput, KitSection } from "@baseunicorn/core/schemas";
 import { track } from "./analytics";
 import { SectionBody } from "./kit-sections";
-import { PixelBand, PixelField, Rails } from "./pixels";
 
 type Meta = { key: KitSection["key"]; title: string; team: string };
 
@@ -93,23 +93,22 @@ export function KitView(props: {
   }
 
   return (
-    <div className="pb-24 bg-white">
-      {/* Title block */}
-      <section className="relative isolate overflow-hidden bg-blue text-white">
-        <PixelField seed={3} />
-        <Rails />
+    <div className="bg-white pb-24">
+      {/* Title block: warm paper, like every page header */}
+      <section className="border-b border-hair bg-paper-warm text-fg">
         {props.header}
-        <div className="wrap relative pt-6 pb-10">
-          <div className="flex flex-wrap items-center gap-2 label text-sm text-white/90">
-            <span className="bg-white px-1.5 py-0.5 text-xs text-ink">{props.input.path === "idea" ? "BRAND KIT" : "AUDIT + KIT"}</span>
+        <div className="wrap pb-10 pt-8 sm:pb-14 sm:pt-14">
+          <p className="kicker flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="text-brand">{props.input.path === "idea" ? "Brand kit" : "Audit + kit"}</span>
+            <span aria-hidden>·</span>
             <span>{category.emoji} {category.name}</span>
-            <span>·</span>
+            <span aria-hidden>·</span>
             <span>{country.flag} {country.name}</span>
-          </div>
-          <h1 className="display mt-5 text-[32px] sm:text-[52px] leading-[1.02] text-white text-balance max-w-4xl">{props.title}</h1>
-          <div className="mt-8 flex flex-wrap gap-2 no-print">
-            <button onClick={hire} disabled={status !== "complete" || hireBusy || props.ownedByOther} className="btn btn-white">
-              {hireBusy ? "Saving…" : "Save as my brand →"}
+          </p>
+          <h1 className="display mt-5 max-w-4xl text-balance text-[34px] leading-[1.04] text-fg sm:text-[56px]">{props.title}</h1>
+          <div className="no-print mt-8 flex flex-wrap gap-2">
+            <button onClick={hire} disabled={status !== "complete" || hireBusy || props.ownedByOther} className="btn btn-primary">
+              {hireBusy ? "Saving…" : <>Save as my brand <ArrowRight aria-hidden className="size-4" /></>}
             </button>
             <button
               onClick={async () => {
@@ -119,74 +118,73 @@ export function KitView(props: {
                   setTimeout(() => setCopied(false), 1500);
                 } catch {}
               }}
-              className="btn btn-glass"
+              className="btn btn-secondary"
             >
               {copied ? "Link copied ✓" : "Share link"}
             </button>
-            <a href={`/api/kits/${props.id}/markdown`} className="btn btn-glass">Download .md</a>
-            <button onClick={() => window.print()} className="btn btn-glass">Save PDF</button>
+            <a href={`/api/kits/${props.id}/markdown`} className="btn btn-secondary">Download .md</a>
+            <button onClick={() => window.print()} className="btn btn-secondary">Save PDF</button>
             {props.authEnabled && !props.signedIn && !props.stateless && (
-              <Link href={`/signup?kit=${encodeURIComponent(props.id)}`} className="btn btn-glass">Save to my account</Link>
+              <Link href={`/signup?kit=${encodeURIComponent(props.id)}`} className="btn btn-secondary">Save to my account</Link>
             )}
           </div>
-          <div className="mt-10 border border-white/20 bg-white/10 p-3 backdrop-blur-[6px]">
-            <div className="flex items-center justify-between label text-sm text-white/90">
-              <span>Departments reporting <span className="text-white">{status === "complete" ? props.order.length : done}</span>/{props.order.length}</span>
-              <span>{status === "complete" ? "complete" : status === "error" ? "interrupted" : `${pct}%`}</span>
+          <div className="ui-card mt-10 p-4 sm:p-5">
+            <div className="flex items-center justify-between text-sm text-fg-2">
+              <span>Sections ready <span className="font-semibold text-fg">{status === "complete" ? props.order.length : done}</span> of {props.order.length}</span>
+              <span className="font-mono text-[13px]">{status === "complete" ? "Complete" : status === "error" ? "Interrupted" : `${pct}%`}</span>
             </div>
-            <div className="mt-3 h-1.5 bg-white/15">
-              <div className="h-full bg-white transition-all duration-500" style={{ width: `${status === "complete" ? 100 : pct}%` }} />
+            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-canvas">
+              <div className="h-full rounded-full bg-brand transition-all duration-500" style={{ width: `${status === "complete" ? 100 : pct}%` }} />
             </div>
-            <div className="mt-3 flex gap-1.5 overflow-x-auto no-scrollbar no-print">
+            <div className="no-scrollbar no-print mt-4 flex gap-1.5 overflow-x-auto">
               {props.order.map((m, i) => (
-                <a key={m.key} href={`#${m.key}`} className={`flex h-8 shrink-0 items-center gap-1.5 border px-2.5 label text-xs ${byKey[m.key] ? "border-white bg-white text-ink" : "border-white/20 text-white/90"}`}>
-                  <span className="opacity-50">{String(i + 1).padStart(2, "0")}</span> {m.title}
-                  {!byKey[m.key] && <span className="animate-blink">▍</span>}
+                <a key={m.key} href={`#${m.key}`} className={`flex h-8 shrink-0 items-center gap-1.5 rounded-[8px] border px-2.5 text-xs font-medium transition-colors ${byKey[m.key] ? "border-hair bg-white text-fg hover:border-fg/25" : "border-transparent bg-canvas text-fg-2"}`}>
+                  <span className="font-mono text-fg-2">{String(i + 1).padStart(2, "0")}</span> {m.title}
+                  {!byKey[m.key] && <span className="animate-pulse text-brand" aria-hidden>●</span>}
                 </a>
               ))}
             </div>
           </div>
         </div>
-        <PixelBand top="#00774b" bottom="#ffffff" seed={12} />
       </section>
 
       {props.stateless && (
         <div className="wrap mt-6">
-          <p className="border border-amber/30 bg-amber-soft px-4 py-3 text-sm">
+          <p className="rounded-[12px] bg-amber-soft px-4 py-3 text-sm text-fg">
             <b>Preview mode.</b> This deployment has no database yet, so the kit lives in its link and is generated by the BaseUnicorn engine{props.aiEnabled ? "" : " (no AI)"}. Bookmark or share the link to keep it.
           </p>
         </div>
       )}
-      {error && <div className="wrap mt-6"><p className="bg-rose-soft text-rose px-4 py-3 text-sm" role="alert">{error}</p></div>}
+      {error && <div className="wrap mt-6"><p className="rounded-[12px] bg-rose-soft px-4 py-3 text-sm text-rose" role="alert">{error}</p></div>}
 
-      <div className="wrap mt-2 space-y-4">
+      <div className="wrap mt-8 space-y-5 sm:mt-12">
         {props.order.map((m, i) => {
           const s = byKey[m.key];
           return (
-            <section key={m.key} id={m.key} className="scroll-mt-6 border border-line bg-white">
-              <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-paper-2 px-5 sm:px-7 h-[60px]">
+            <section key={m.key} id={m.key} className="ui-card scroll-mt-24 overflow-hidden">
+              <header className="flex flex-wrap items-center justify-between gap-2 border-b border-hair px-5 py-4 sm:px-7">
                 <div className="flex items-center gap-3">
-                  <span className="label text-sm text-ink/60">{String(i + 1).padStart(2, "0")}</span>
-                  <h2 className="display text-xl text-ink">{m.title}</h2>
+                  <span className="kicker text-brand">{String(i + 1).padStart(2, "0")}</span>
+                  <h2 className="display text-[20px] text-fg sm:text-[22px]">{m.title}</h2>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  {s && <span className="chip">{s.source === "ai" ? "drafted by Claude" : "BaseUnicorn engine"}</span>}
-                  <span className="chip !bg-ink !text-white">{m.team}</span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {s && <span className="tag bg-canvas text-fg-2">{s.source === "ai" ? "Drafted by Claude" : "BaseUnicorn engine"}</span>}
+                  <span className="tag border border-hair text-fg-2">{m.team}</span>
                 </div>
               </header>
-              <p className="flex gap-2 border-b border-line px-5 py-3 text-sm text-ink/70 sm:px-7">
-                <span className="label shrink-0 text-xs uppercase leading-5 text-blue">What this is</span>
+              <p className="flex flex-col gap-1 border-b border-hair bg-canvas px-5 py-3 text-sm text-fg-2 sm:flex-row sm:gap-3 sm:px-7">
+                <span className="shrink-0 font-semibold text-fg">What this is</span>
                 <span className="text-pretty">{HELP[m.key]}</span>
               </p>
-              <div className="px-5 sm:px-7 py-6">
+              <div className="px-5 py-6 sm:px-7">
                 {s ? (
                   <div className="animate-rise"><SectionBody s={s} input={props.input} /></div>
                 ) : (
                   <div className="space-y-3" aria-busy="true">
-                    <div className="label text-sm text-ink/60">{m.team} is working on it<span className="animate-blink">▍</span></div>
-                    <div className="h-4 bg-paper-3 w-3/4 animate-pulse" />
-                    <div className="h-4 bg-paper-3 w-1/2 animate-pulse" />
-                    <div className="h-4 bg-paper-3 w-2/3 animate-pulse" />
+                    <div className="text-sm text-fg-2">{m.team} is working on it<span className="animate-pulse text-brand"> ●</span></div>
+                    <div className="h-4 w-3/4 animate-pulse rounded-full bg-canvas" />
+                    <div className="h-4 w-1/2 animate-pulse rounded-full bg-canvas" />
+                    <div className="h-4 w-2/3 animate-pulse rounded-full bg-canvas" />
                   </div>
                 )}
               </div>
@@ -196,34 +194,31 @@ export function KitView(props: {
       </div>
 
       {status === "complete" && (
-        <div className="wrap mt-10 no-print">
-          <div className="relative isolate overflow-hidden bg-blue text-white">
-            <PixelField seed={15} crown={false} />
-            <div className="relative grid gap-6 px-6 py-10 sm:px-10 md:grid-cols-[1.4fr_1fr] md:items-center">
-              <div>
-                <p className="label text-sm text-white/50">NEXT</p>
-                <h2 className="display mt-2 text-[30px] sm:text-[40px] leading-[1.05]">Save {brandName} as your brand</h2>
-                <p className="mt-3 text-sm text-white/90 max-w-lg">Keep this kit in a free account. Your AI team is in early access: when it is switched on for your brand, it turns the 30-day plan into work, and you approve every step that spends money or speaks for you.</p>
-              </div>
-              <div className="flex md:justify-end">
-                <button onClick={hire} disabled={hireBusy || props.ownedByOther} className="btn btn-white btn-lg">Save as my brand →</button>
-              </div>
+        <div className="wrap no-print mt-10">
+          <div className="grid gap-6 rounded-[16px] bg-brand px-6 py-10 text-white sm:px-10 md:grid-cols-[1.4fr_1fr] md:items-center">
+            <div>
+              <p className="kicker !text-white/80">Next</p>
+              <h2 className="display mt-3 text-[30px] leading-[1.05] sm:text-[40px]">Save {brandName} as your brand</h2>
+              <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-white/90">Keep this kit in a free account. The daily jobs are in early access: when they are switched on for your brand, the 30-day plan turns into work, and you approve every step that spends money or speaks for you.</p>
+            </div>
+            <div className="flex md:justify-end">
+              <button onClick={hire} disabled={hireBusy || props.ownedByOther} className="btn btn-lg btn-onbrand">Save as my brand <ArrowRight aria-hidden className="size-4" /></button>
             </div>
           </div>
         </div>
       )}
 
       {hireOpen && (
-        <div className="fixed inset-0 z-50 bg-ink/60 backdrop-blur-[2px] grid place-items-center p-4" onClick={() => setHireOpen(false)} role="dialog" aria-modal="true" aria-label="Save as my brand">
-          <div className="w-full max-w-xl border border-ink bg-white p-6 sm:p-8 shadow-[8px_8px_0_0_#010101]" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 grid place-items-center bg-fg/50 p-4 backdrop-blur-[2px]" onClick={() => setHireOpen(false)} role="dialog" aria-modal="true" aria-label="Save as my brand">
+          <div className="ui-card w-full max-w-xl p-6 sm:p-8" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-4">
-              <h3 className="display text-[28px] text-ink">Coming soon</h3>
-              <button onClick={() => setHireOpen(false)} className="label text-sm text-ink/60 hover:text-ink" aria-label="Close">✕</button>
+              <h3 className="display text-[28px] text-fg">Coming soon</h3>
+              <button onClick={() => setHireOpen(false)} className="ui-btn-ghost !px-2" aria-label="Close"><X aria-hidden className="size-4" /></button>
             </div>
-            <p className="mt-3 text-muted text-sm">Your AI team is coming soon. Sign in to save this kit as your brand, and we&apos;ll switch the team on for it when it&apos;s ready. Meanwhile, keep the kit (<a href={`/api/kits/${props.id}/markdown`} className="underline">download .md</a>).</p>
-            <div className="mt-6 flex gap-2">
-              <Link href="/pricing" className="btn btn-ink">Join the hosted waitlist</Link>
-              <Link href="/oss" className="btn btn-ghost">Self-host guide</Link>
+            <p className="mt-3 text-sm leading-relaxed text-fg-2">Saving kits as a brand is coming soon. Sign in to save this kit as your brand, and we&apos;ll switch the daily jobs on for it when they&apos;re ready. Meanwhile, keep the kit (<a href={`/api/kits/${props.id}/markdown`} className="font-medium text-brand underline underline-offset-4">download .md</a>).</p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <Link href="/pricing" className="btn btn-primary">Join the hosted waitlist</Link>
+              <Link href="/oss" className="btn btn-secondary">Self-host guide</Link>
             </div>
           </div>
         </div>

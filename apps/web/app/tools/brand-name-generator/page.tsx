@@ -14,7 +14,7 @@ export default async function Page(props: SP) {
   return (
     <ToolPage
       current="/tools/brand-name-generator"
-      hero={{ eyebrow: "Free tool", lead: "Brand Name", hl: "Generator", sub: "Describe your product in a line. Get 12 names you can say out loud, with no claim words and no obvious clashes." }}
+      hero={{ kicker: "Free tool · Brand names", title: "Twelve names for your product,", grey: "screened before you fall for one.", sub: "Describe your product in a line. Get 12 names you can say out loud, with no claim words and no obvious clashes." }}
       form={<NamesForm initial={p} />}
       how={["We pull the key words from your product line and category.", "We make coined, compound and two-word names (plus AI ideas when available).", "Every name is screened: 4-14 letters, easy to say, no health or 'best' claims, not too close to a known brand.", "Pick one and check its domain, trademark and colours in one click."]}
       faq={[

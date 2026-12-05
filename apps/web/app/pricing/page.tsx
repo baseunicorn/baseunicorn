@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Faq } from "@/components/faq";
-import { Banner, PageHero, Shell } from "@/components/page-shell";
+import { Banner, PageHero, SectionHead, SiteShell } from "@/components/page-shell";
 import { PricingTable } from "@/components/pricing-table";
 import { COUNTS } from "@/lib/site";
 
@@ -33,41 +33,44 @@ const FAQ: [string, string][] = [
   ["Is the compliance output legal advice?", "No. Every finding cites its source and date, unverified rules are labelled, and a human expert signs off before you print or file."],
 ];
 
+const Dot = ({ tone = "brand" }: { tone?: "brand" | "fg" }) => <span aria-hidden className={`mt-[8px] size-1.5 shrink-0 rounded-full ${tone === "brand" ? "bg-brand" : "bg-fg"}`} />;
+
 export default function PricingPage() {
   return (
-    <Shell>
-      <PageHero lead="Free To Own," hl="Paid To Run" sub="The code is open source and free. Cloud plans run it for you 24/7. Prices exclude GST." />
-      <div className="wrap pb-6">
+    <SiteShell>
+      <PageHero kicker="Pricing" title="Free to own." grey="Pay only when we run it for you." sub="The code is open source and free. Cloud plans run it for you around the clock. Prices exclude GST." />
+      <div className="wrap py-12 sm:py-16">
         <PricingTable />
-        <p className="mt-4 text-xs text-ink/60">Rupee prices for India, US dollars elsewhere. Prices are early and may change before billing opens. Checkout is waitlist-only for now.</p>
-
-        <section className="mt-16 grid gap-4 lg:mt-24 lg:grid-cols-2" aria-labelledby="open-core">
-          <div className="lg:col-span-2">
-            <h2 id="open-core" className="display text-[35px] sm:text-[48px] leading-none text-ink">Why The Code Is Free</h2>
-            <p className="mt-6 max-w-2xl text-base leading-[1.6] text-ink/70">BaseUnicorn is open core: everything you need is in the open code under the MIT licence. You pay us only when you want us to run it for you.</p>
-          </div>
-          <div className="border border-line bg-white p-5 sm:p-8">
-            <p className="label text-sm text-ink/70">FREE FOR EVERYONE · MIT</p>
-            <ul className="mt-5 space-y-3 text-sm text-ink">
-              {FREE.map((x) => <li key={x} className="flex gap-3"><span aria-hidden className="mt-[7px] size-1.5 shrink-0 bg-blue" />{x}</li>)}
-            </ul>
-            <Link href="/oss" className="btn mt-8 border border-line hover:border-ink">How to run it yourself</Link>
-          </div>
-          <div className="border border-ink bg-white p-5 shadow-[6px_6px_0_0_#010101] sm:p-8">
-            <p className="label text-sm text-ink/70">WHAT CLOUD ADDS</p>
-            <ul className="mt-5 space-y-3 text-sm text-ink">
-              {CLOUD.map((x) => <li key={x} className="flex gap-3"><span aria-hidden className="mt-[7px] size-1.5 shrink-0 bg-ink" />{x}</li>)}
-            </ul>
-          </div>
-        </section>
-
-        <div className="mt-16">
-          <Banner title="Running 5+ brands?" sub="Agencies and operators: multi-brand, partner network and custom packs." action={<Link href="mailto:hello@baseunicorn.com" className="btn btn-ink shrink-0 self-start sm:self-auto">Let&apos;s Talk</Link>} />
-        </div>
+        <p className="mt-6 text-[13px] text-fg-2">Rupee prices for India, US dollars elsewhere. Prices are early and may change before billing opens. Checkout is waitlist-only for now.</p>
       </div>
-      <section className="wrap py-20 lg:py-28">
-        <Faq title={<>Frequently Asked<br />Questions</>} items={FAQ} />
+
+      <section className="bg-canvas py-16 sm:py-24" aria-labelledby="open-core">
+        <div className="wrap">
+          <SectionHead id="open-core" title="Why the code is free" sub="BaseUnicorn is open core: everything you need is in the open code under the MIT licence. You pay us only when you want us to run it for you." />
+          <div className="mt-10 grid gap-4 lg:grid-cols-2">
+            <div className="ui-card flex flex-col p-6 sm:p-8">
+              <p className="kicker">Free for everyone · MIT</p>
+              <ul className="mt-5 flex-1 space-y-3 text-[15px] text-fg">
+                {FREE.map((x) => <li key={x} className="flex gap-3"><Dot />{x}</li>)}
+              </ul>
+              <Link href="/oss" className="btn btn-secondary mt-8 self-start">How to run it yourself</Link>
+            </div>
+            <div className="ui-card p-6 ring-1 ring-brand/30 sm:p-8">
+              <p className="kicker text-brand">What Cloud adds</p>
+              <ul className="mt-5 space-y-3 text-[15px] text-fg">
+                {CLOUD.map((x) => <li key={x} className="flex gap-3"><Dot tone="fg" />{x}</li>)}
+              </ul>
+            </div>
+          </div>
+          <div className="mt-10">
+            <Banner title="Running five or more brands?" sub="Agencies and operators: more than one brand, a partner network and custom packs." action={<a href="mailto:hello@baseunicorn.com" className="btn btn-lg btn-onbrand shrink-0 self-start lg:self-auto">Let&apos;s talk</a>} />
+          </div>
+        </div>
       </section>
-    </Shell>
+
+      <section className="py-16 sm:py-24">
+        <div className="wrap"><Faq items={FAQ} /></div>
+      </section>
+    </SiteShell>
   );
 }

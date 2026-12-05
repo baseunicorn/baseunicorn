@@ -22,7 +22,7 @@ export function CountryCategory({ country, category, onCountry, onCategory }: { 
 
 export function FormError({ error }: { error: string | null }) {
   if (!error) return null;
-  return <p role="alert" className="bg-rose-soft text-rose px-4 py-3 text-sm">{error}</p>;
+  return <p role="alert" className="rounded-[10px] bg-rose-soft px-4 py-3 text-sm text-rose">{error}</p>;
 }
 
 export async function submitKit(body: unknown): Promise<{ id?: string; error?: string }> {
