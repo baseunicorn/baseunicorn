@@ -34,8 +34,8 @@ export function Org({ teams }: { teams: OrgTeam[] }) {
         <div aria-hidden className="mx-auto h-5 w-px bg-white/20" />
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
           {rest.map((x) => (
-            <button key={x.slug} onClick={() => setOpen(x.slug)} aria-pressed={open === x.slug} className={`rounded-[12px] border p-3 text-left transition-colors ${open === x.slug ? "border-signal bg-white/[.08]" : "border-white/12 bg-white/[.03] hover:bg-white/[.06]"}`}>
-              <span aria-hidden className="block h-1 w-6 rounded-full" style={{ background: COLOR[x.slug] ?? "#fff" }} />
+            <button key={x.slug} onClick={() => setOpen(x.slug)} aria-pressed={open === x.slug} className={`spot spot-dark rounded-[12px] border p-3 text-left transition-[background-color,border-color,transform] duration-200 hover:-translate-y-0.5 ${open === x.slug ? "border-signal bg-white/[.08]" : "border-white/12 bg-white/[.03] hover:bg-white/[.06]"}`}>
+              <span aria-hidden className={`block h-1 rounded-full transition-[width] duration-300 ${open === x.slug ? "w-12" : "w-6"}`} style={{ background: COLOR[x.slug] ?? "#fff" }} />
               <span className="mt-2.5 block text-[14px] font-semibold leading-tight text-white">{x.name}</span>
               <span className="mt-1 block font-mono text-[11px] text-white/45">{x.agents.length} {x.agents.length === 1 ? "agent" : "agents"}</span>
             </button>

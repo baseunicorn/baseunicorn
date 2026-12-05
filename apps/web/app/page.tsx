@@ -14,6 +14,7 @@ import { Integrations } from "@/components/v4/integrations";
 import { OpsConsole } from "@/components/v4/ops-console";
 import { Org, type OrgTeam } from "@/components/v4/org";
 import { Scenario } from "@/components/v4/scenario";
+import { HeroWords, ScrollProgress, ScrollRise, ScrollTilt, Spotlight, Words } from "@/components/v4/fx";
 import { workflowAvailability } from "@/lib/availability";
 import { RUN_MODES } from "@/lib/run-modes";
 import { COUNTS } from "@/lib/site";
@@ -45,7 +46,7 @@ function SectionTitle({ kicker, title, grey, dark = false, id }: { kicker: strin
     <div className="max-w-[820px]">
       <p className={`fig ${dark ? "text-white/50" : "text-fg-2"}`}>{kicker}</p>
       <h2 id={id} className={`headline mt-4 text-balance text-[36px] sm:text-[56px] ${dark ? "text-white" : "text-fg"}`}>
-        {title}{grey && <span className={dark ? "text-white/45" : "text-fg-2/70"}> {grey}</span>}
+        <Words text={title} />{grey && <> <Words text={grey} start={title.split(" ").length} className={dark ? "text-white/45" : "text-fg-2/70"} /></>}
       </h2>
     </div>
   );
@@ -57,16 +58,18 @@ export default function Home() {
 
   return (
     <div className="site flex flex-1 flex-col bg-white text-fg">
+      <ScrollProgress />
+      <Spotlight />
       <Header tone="blue" floating />
       <main className="flex-1">
         {/* 1 · Hero: the operations floor */}
         <section className="forest relative overflow-hidden pb-16 pt-32 sm:pb-24 sm:pt-40">
           <div className="wrap">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-              <div className="animate-rise lg:col-span-8">
+              <div className="lg:col-span-8">
                 <p className="fig flex items-center gap-2 text-white/60"><span className="size-1.5 rounded-full bg-signal" /> AI teams for consumer brands · Early access</p>
                 <h1 className="headline mt-6 text-[46px] text-white sm:text-[80px] lg:text-[96px]">
-                  Your brand.<br /><span className="text-white/45">Run by AI teams.</span>
+                  <HeroWords text="Your brand." /><br /><span className="text-white/45"><HeroWords text="Run by AI teams." start={2} /></span>
                 </h1>
               </div>
               <div className="animate-rise lg:col-span-4 lg:pb-4" style={{ animationDelay: "120ms" }}>
@@ -82,7 +85,7 @@ export default function Home() {
             </div>
             <div className="animate-rise mt-14 sm:mt-20" style={{ animationDelay: "220ms" }}>
               <p className="fig mb-3 flex justify-between text-white/45"><span>FIG 01 · Operations floor</span><span className="hidden sm:inline">Hover to pause · tap Approve</span></p>
-              <OpsConsole />
+              <ScrollTilt><OpsConsole /></ScrollTilt>
             </div>
           </div>
         </section>
@@ -129,7 +132,7 @@ export default function Home() {
             </div>
             <Reveal delay={150} className="mt-12">
               <p className="fig mb-3 flex justify-between text-white/45"><span>FIG 04 · BaseUnicorn app</span><span>Click around</span></p>
-              <AppWindow />
+              <ScrollRise><AppWindow /></ScrollRise>
             </Reveal>
           </div>
         </section>
@@ -173,7 +176,7 @@ export default function Home() {
             </Reveal>
             <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
               {RUN_MODES.map((m) => (
-                <Reveal key={m.id} className="ui-card flex h-full flex-col p-6">
+                <Reveal key={m.id} className="ui-card spot card-link flex h-full flex-col p-6">
                   <div className="flex items-center justify-between gap-3"><p className="text-[17px] font-semibold text-fg">{m.name}</p><StatusTag s={m.status} /></div>
                   <p className="mt-2 text-[14.5px] leading-relaxed text-fg-2">{m.who}</p>
                   <p className="mt-auto pt-5 text-[14px] font-semibold text-fg">{m.price}</p>
@@ -186,7 +189,7 @@ export default function Home() {
         {/* Questions */}
         <section className="py-20 sm:py-28">
           <div className="wrap grid gap-10 lg:grid-cols-12">
-            <Reveal className="lg:col-span-4"><h2 className="headline text-[36px] text-fg sm:text-[52px]">Questions</h2></Reveal>
+            <Reveal className="lg:col-span-4"><h2 className="headline text-[36px] text-fg sm:text-[52px]"><Words text="Questions" /></h2></Reveal>
             <Reveal delay={120} className="lg:col-span-8"><Faq items={FAQ} /></Reveal>
           </div>
         </section>
@@ -195,7 +198,7 @@ export default function Home() {
         <section id="early-access" className="forest scroll-mt-16 py-20 sm:py-28">
           <div className="wrap grid gap-10 lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-7">
-              <h2 className="headline text-[46px] text-white sm:text-[80px]">Give your brand<br /><span className="text-white/45">an AI team.</span></h2>
+              <h2 className="headline text-[46px] text-white sm:text-[80px]"><Words text="Give your brand" /><br /><Words text="an AI team." start={3} className="text-white/45" /></h2>
               <p className="mt-6 max-w-[460px] text-[18px] leading-relaxed text-white/75">We&apos;re inviting Shopify brands in small groups. Leave your email and we&apos;ll be in touch.</p>
             </Reveal>
             <Reveal delay={120} className="lg:col-span-5">

@@ -1,5 +1,6 @@
 import { Footer } from "./footer";
 import { Header } from "./header";
+import { HeroWords, ScrollProgress, Spotlight } from "./v4/fx";
 
 /**
  * Inner page header band (docs/launch/DESIGN.md): warm paper, the shared light header, then the page's
@@ -29,11 +30,11 @@ export function PageHero(props: { kicker?: string; title?: string; grey?: string
     <HeroFrame>
       <div className="wrap pb-16 pt-10 sm:pb-24 sm:pt-20">
         <div className={aside ? "grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-12 lg:items-end" : ""}>
-          <div className={`animate-rise ${aside ? "lg:col-span-7" : "max-w-[860px]"}`}>
+          <div className={aside ? "lg:col-span-7" : "max-w-[860px]"}>
             {kicker && <p className="fig mb-5 flex items-center gap-2 text-white/55 sm:mb-7"><span className="size-1.5 rounded-full bg-signal" />{kicker}</p>}
             <h1 className="display text-balance text-[40px] text-white sm:text-[60px] lg:text-[72px]">
-              {title}
-              {grey && <span className="text-white/45"> {grey}</span>}
+              <HeroWords text={title} />
+              {grey && <span className="text-white/45"> <HeroWords text={grey} start={title.split(" ").length} /></span>}
             </h1>
             {sub && <div className="mt-5 max-w-[620px] text-pretty text-[17px] leading-relaxed text-white/70 sm:mt-6 sm:text-[18px]">{sub}</div>}
             {children}
@@ -49,6 +50,8 @@ export function PageHero(props: { kicker?: string; title?: string; grey?: string
 export function SiteShell({ children, footer = true }: { children: React.ReactNode; footer?: boolean }) {
   return (
     <div className="site flex flex-1 flex-col bg-white">
+      <ScrollProgress />
+      <Spotlight />
       <main className="flex-1">{children}</main>
       {footer && <Footer />}
     </div>

@@ -24,7 +24,7 @@ export function Control() {
   return (
     <div>
       <p className="fig mb-3 flex justify-between text-fg-2"><span>FIG 05 · Permissions</span><span>Demo brand</span></p>
-      <div className="ui-card overflow-hidden">
+      <div className="ui-card spot overflow-hidden">
         <div className="hidden grid-cols-[minmax(0,1fr)_120px_200px] gap-4 border-b border-hair bg-mist/70 px-5 py-2.5 text-[12px] font-medium text-fg-2 sm:grid">
           <span>What the teams can do</span><span>Can see</span><span>How it happens</span>
         </div>

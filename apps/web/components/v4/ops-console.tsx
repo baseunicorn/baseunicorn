@@ -135,7 +135,7 @@ export function OpsConsole() {
   const waiting = cards.filter((c) => c.stage === 2).length;
 
   return (
-    <div ref={ref} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)} className="panel-dark overflow-hidden text-white">
+    <div ref={ref} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)} className="panel-dark spot spot-dark overflow-hidden text-white">
       {/* Title bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
         <div className="flex items-center gap-3">
@@ -154,8 +154,9 @@ export function OpsConsole() {
       <div className="flex flex-wrap items-center gap-2 border-b border-white/10 px-4 py-3 sm:px-5" role="tablist" aria-label="Replay a scenario">
         <span className="fig mr-1 text-white/45">Replay</span>
         {SCENARIOS.map(([k, label]) => (
-          <button key={k} role="tab" aria-selected={scenario === k} onClick={() => pick(k)} className={`h-7 rounded-full px-3 text-[12px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${scenario === k ? "bg-white text-forest" : "bg-white/[.06] text-white/75 hover:bg-white/[.12] hover:text-white"}`}>
-            {label}
+          <button key={k} role="tab" aria-selected={scenario === k} onClick={() => pick(k)} className={`relative h-7 rounded-full px-3 text-[12px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal ${scenario === k ? "text-forest" : "bg-white/[.06] text-white/75 hover:bg-white/[.12] hover:text-white"}`}>
+            {scenario === k && <motion.span layoutId="ops-chip" transition={{ type: "spring", stiffness: 420, damping: 34 }} className="absolute inset-0 rounded-full bg-white" />}
+            <span className="relative">{label}</span>
           </button>
         ))}
       </div>
