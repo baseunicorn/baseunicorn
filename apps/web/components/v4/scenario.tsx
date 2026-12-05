@@ -91,7 +91,7 @@ export function Scenario() {
             <p className="mt-1 text-[15px] leading-relaxed text-fg-2">{STEPS[step].d}</p>
           </div>
           <p className="fig mb-3 flex items-center justify-between text-fg-2"><span>FIG 02 · Low stock, start to finish</span><span>Demo brand</span></p>
-          <div className="ui-card overflow-hidden">
+          <div className="ui-card spot overflow-hidden">
             <div className="flex items-center justify-between border-b border-hair px-5 py-3">
               <p className="flex items-center gap-2 text-[13px] font-semibold text-fg"><TeamDot team="inventory" /> Inventory team</p>
               <p className="fig text-fg-2">Step {step + 1} of 7</p>

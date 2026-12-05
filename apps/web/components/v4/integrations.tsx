@@ -35,7 +35,7 @@ export function Integrations() {
     <div>
       <div className="grid gap-px overflow-hidden rounded-[16px] border border-hair bg-hair sm:grid-cols-2 lg:grid-cols-3">
         {GROUPS.map((g) => (
-          <div key={g.name} className="bg-white p-5">
+          <div key={g.name} className="spot bg-white p-5 transition-colors hover:bg-mist/40">
             <p className="fig text-fg-2">{g.name}</p>
             <ul className="mt-3 space-y-2.5">
               {g.tools.map((t) => {

@@ -32,8 +32,9 @@ export function Automate({ jobs }: { jobs: JobStatus[] }) {
     <div>
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Teams">
         {DEPTS.map((x) => (
-          <button key={x.id} role="tab" aria-selected={id === x.id} onClick={() => setId(x.id)} className={`flex h-10 items-center gap-2 rounded-full border px-4 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${id === x.id ? "border-fg bg-fg text-white" : "border-hair bg-white text-fg hover:border-fg/30"}`}>
-            <TeamDot team={x.id} /> {TEAM[x.id].name}
+          <button key={x.id} role="tab" aria-selected={id === x.id} onClick={() => setId(x.id)} className={`relative flex h-10 items-center gap-2 rounded-full border px-4 text-[14px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${id === x.id ? "border-fg text-white" : "border-hair bg-white text-fg hover:-translate-y-px hover:border-fg/30"}`}>
+            {id === x.id && <motion.span layoutId="team-pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} className="absolute inset-0 rounded-full bg-fg" />}
+            <span className="relative flex items-center gap-2"><TeamDot team={x.id} /> {TEAM[x.id].name}</span>
           </button>
         ))}
       </div>
@@ -41,7 +42,7 @@ export function Automate({ jobs }: { jobs: JobStatus[] }) {
       <AnimatePresence mode="wait">
         <motion.div key={id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduce ? 0 : 0.25 }} className="mt-8">
           <p className="fig mb-3 text-fg-2">FIG 03 · {TEAM[id].name} team · Demo brand</p>
-          <div className="ui-card overflow-hidden">
+          <div className="ui-card spot overflow-hidden">
             <div className="flex flex-col gap-2 border-b border-hair p-5 sm:flex-row sm:items-end sm:justify-between sm:p-7">
               <h3 className="headline text-[28px] text-fg sm:text-[34px]">{d.line}</h3>
               <p className="flex items-center gap-1.5 text-[13px] text-fg-2"><span className="size-1.5 rounded-full bg-[#A86B00]" />{d.ask}</p>
