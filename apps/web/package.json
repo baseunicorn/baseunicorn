@@ -15,7 +15,7 @@
     "@baseunicorn/connectors": "workspace:*",
     "@baseunicorn/core": "workspace:*",
     "@baseunicorn/engine": "workspace:*",
-    "@prisma/client": "^6.19.3",
+    "@prisma/client": "^7.10.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.87.0",
     "motion": "^12.43.0",
