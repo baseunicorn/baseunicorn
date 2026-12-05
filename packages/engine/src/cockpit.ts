@@ -4,6 +4,7 @@
  * run a routine now, switch agents on/off, change settings. Plus the approvals digest the scheduler sends.
  */
 import type { Prisma } from "@prisma/client";
+import { assertCanAddBrand, PlanLimitError } from "@baseunicorn/core/brand";
 import { countryByCode } from "@baseunicorn/core/catalog";
 import type { ContentSource } from "@baseunicorn/core/content";
 import { db } from "@baseunicorn/core/db";
@@ -22,9 +23,12 @@ type Opts = { enqueue?: Enqueue; now?: Date; caps?: Pick<Capabilities, "billing"
 export class CockpitError extends Error {}
 
 export async function createBrand(workspaceId: string, b: { name: string; country: string; category: string; timezone?: string }, opts: Opts = {}) {
-  const ws = await db().workspace.findUniqueOrThrow({ where: { id: workspaceId }, include: { _count: { select: { brands: true } } } });
-  const ent = entitlements(ws, { billing: (opts.caps ?? caps()).billing, now: opts.now });
-  if (ent.brands != null && ws._count.brands >= ent.brands) throw new CockpitError(`Your ${ent.plan} plan runs ${ent.brands} brand${ent.brands === 1 ? "" : "s"}. Upgrade to add another.`);
+  try {
+    await assertCanAddBrand(workspaceId, { billing: (opts.caps ?? caps()).billing, now: opts.now });
+  } catch (e) {
+    if (e instanceof PlanLimitError) throw new CockpitError(e.message);
+    throw e;
+  }
   const country = countryByCode(b.country);
   return db().brand.create({ data: { workspaceId, name: b.name.trim().slice(0, 80), country: b.country, category: b.category, currency: country.currency, timezone: b.timezone ?? (b.country === "IN" ? "Asia/Kolkata" : "UTC") } });
 }
@@ -128,12 +132,19 @@ export async function updateBrandSettings(brandId: string, s: { name?: string; t
   if (s.timezone && s.timezone !== brand.timezone) await db().trigger.updateMany({ where: { brandId, kind: "cron" }, data: { nextRunAt: null } });
 }
 
-/** Adds a member by email (seat limit applies). */
+/**
+ * Adds a member by email, or changes an existing member's role (seat limit applies to new members only).
+ * The workspace owner's role is never changed here, so an admin can't demote the owner.
+ */
 export async function addMember(workspaceId: string, email: string, role: "admin" | "member", opts: Opts = {}) {
-  const ws = await db().workspace.findUniqueOrThrow({ where: { id: workspaceId }, include: { _count: { select: { memberships: true } } } });
-  const ent = entitlements(ws, { billing: (opts.caps ?? caps()).billing, now: opts.now });
-  if (ent.seats != null && ws._count.memberships >= ent.seats) throw new CockpitError(`Your ${ent.plan} plan has ${ent.seats} seat${ent.seats === 1 ? "" : "s"}.`);
   const user = await db().user.upsert({ where: { email: email.toLowerCase() }, create: { email: email.toLowerCase() }, update: {} });
+  const existing = await db().membership.findUnique({ where: { workspaceId_userId: { workspaceId, userId: user.id } } });
+  if (existing?.role === "owner") throw new CockpitError("That person owns this workspace; their role can't be changed here.");
+  if (!existing) {
+    const ws = await db().workspace.findUniqueOrThrow({ where: { id: workspaceId }, include: { _count: { select: { memberships: true } } } });
+    const ent = entitlements(ws, { billing: (opts.caps ?? caps()).billing, now: opts.now });
+    if (ent.seats != null && ws._count.memberships >= ent.seats) throw new CockpitError(`Your ${ent.plan} plan has ${ent.seats} seat${ent.seats === 1 ? "" : "s"}.`);
+  }
   await db().membership.upsert({ where: { workspaceId_userId: { workspaceId, userId: user.id } }, create: { workspaceId, userId: user.id, role }, update: { role } });
   return user;
 }
