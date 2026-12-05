@@ -2,6 +2,7 @@
  * What makes a brand "run itself" (ARCHITECTURE §6.4): events and cron schedules become tasks for agents.
  *   emitEvent → process_event job → matching event triggers → tasks (deduped per event × trigger) → run_task jobs
  *   tick (every 60 s) → due cron triggers → tasks (deduped per trigger × slot) → run_task jobs
+ *   tick also re-queues tasks stranded after their run_task job failed for good (recover.ts)
  */
 import { Cron } from "croner";
 import type { Prisma } from "@prisma/client";
@@ -12,6 +13,7 @@ import { matches, render } from "./condition";
 import { enqueue as queueEnqueue, releaseStale, type EnqueueInput } from "./queue";
 import { scheduleSyncs } from "./sync";
 import { sendDigests } from "./cockpit";
+import { recoverStrandedTasks } from "./recover";
 
 type Enqueue = (j: EnqueueInput) => Promise<unknown>;
 /** How late a cron slot may fire when catch-up is off (one missed tick plus slack). */
@@ -75,6 +77,7 @@ export async function tick(opts: { now?: Date; caps: Pick<Capabilities, "catchUp
   const now = opts.now ?? new Date();
   const enqueue = opts.enqueue ?? queueEnqueue;
   const released = await releaseStale(now);
+  const recovered = await recoverStrandedTasks(now, enqueue).catch((e) => (console.error("[engine] task recovery failed", e), null));
   const syncs = await scheduleSyncs(now, opts.caps, enqueue);
   const digests = await sendDigests({ now, notify: opts.notify }).catch((e) => (console.error("[engine] digests failed", e), null));
 
@@ -96,5 +99,5 @@ export async function tick(opts: { now?: Date; caps: Pick<Capabilities, "catchUp
       if (await createTriggeredTask(t, `trigger:${t.id}:cron:${slot.toISOString()}`, { slot: slot.toISOString() }, undefined, enqueue)) fired++;
     } else skipped++;
   }
-  return { fired, skipped, released, syncs, digests };
+  return { fired, skipped, released, recovered, syncs, digests };
 }
