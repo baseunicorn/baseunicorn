@@ -13,7 +13,7 @@ const COD: [NonNullable<WaitlistProfile["cod"]>, string][] = [["lt25", "Under 25
 
 function Choice({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
-    <button type="button" aria-pressed={on} onClick={onClick} className={`h-10 border px-3.5 text-sm font-medium transition-colors ${on ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-ink"}`}>
+    <button type="button" aria-pressed={on} onClick={onClick} className={`h-10 rounded-[10px] border px-3.5 text-sm font-medium transition-colors ${on ? "border-brand bg-brand-soft text-brand" : "border-hair bg-white text-fg hover:border-fg-2"}`}>
       {children}
     </button>
   );
@@ -27,8 +27,8 @@ export function EarlyAccess({ source }: { source: string }) {
 
   if (state === "ok")
     return (
-      <div className="border border-ink bg-white p-6 sm:p-8">
-        <p className="display text-[28px] tracking-[-0.03em]">You&apos;re on the list.</p>
+      <div className="ui-card p-6 text-fg sm:p-8">
+        <p className="display text-[28px]">You&apos;re on the list.</p>
         <p className="mt-2 text-base text-ink/70">We invite brands in small groups, in the order their tools are ready. We&apos;ll email you.</p>
       </div>
     );
@@ -41,7 +41,7 @@ export function EarlyAccess({ source }: { source: string }) {
 
   return (
     <form
-      className="border border-ink bg-white p-6 sm:p-8"
+      className="ui-card p-6 text-left text-fg sm:p-8"
       onSubmit={async (e) => {
         e.preventDefault();
         setState("busy");
@@ -71,7 +71,7 @@ export function EarlyAccess({ source }: { source: string }) {
       </fieldset>
       <label className="mt-8 block text-base font-semibold" htmlFor={`ea-${source}`}>Work email</label>
       <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-        <input id={`ea-${source}`} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@yourbrand.com" className="field h-12 flex-1" />
+        <input id={`ea-${source}`} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@yourbrand.com" className="field h-12 w-full sm:flex-1" />
         <button type="submit" disabled={state === "busy"} className="btn btn-lg bg-blue text-white hover:bg-blue-deep">{state === "busy" ? "Sending…" : "Get early access"}</button>
       </div>
       {state === "err" && <p role="alert" className="mt-3 text-sm text-rose">{msg}</p>}

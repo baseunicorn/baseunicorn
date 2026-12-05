@@ -15,7 +15,7 @@ export function Trace({ rows }: { rows: TraceRow[] }) {
             <span className={`text-[15px] leading-snug ${strong ? "font-semibold text-ink" : "text-ink/80"}`}>
               {r.kind === "approve" ? "approve" : r.text}
               {r.where && r.kind === "acts" && !r.text.includes(r.where) && <span className="text-ink/60"> · {r.where}</span>}
-              {r.verified && <span className="mt-0.5 block label text-[12.5px] text-blue">Checked: {r.verified}</span>}
+              {r.verified && <span className="mt-0.5 block label text-[12.5px] text-blue">✓ Checked in the tool afterwards</span>}
             </span>
           </li>
         );

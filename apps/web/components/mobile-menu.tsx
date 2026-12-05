@@ -14,7 +14,7 @@ export function MobileMenu({ items, cta, tone }: { items: { href: string; label:
         </span>
       </button>
       {open && (
-        <div className="fixed inset-x-0 top-[76px] bottom-0 z-50 bg-blue text-white lg:hidden">
+        <div className="fixed inset-x-0 top-[76px] bottom-0 z-50 bg-night text-white lg:hidden">
           <nav className="wrap flex flex-col gap-1 pt-6">
             {items.map((i) => (
               <Link key={i.href} href={i.href} onClick={() => setOpen(false)} className="display text-3xl py-3 border-b border-white/20">
