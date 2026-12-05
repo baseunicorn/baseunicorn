@@ -76,7 +76,9 @@ export function OpsConsole() {
     let list = [...cardsRef.current];
     let finished = 0;
     // Move one card per beat: a worked card goes to your inbox (or straight to done), else a seen card gets picked up.
-    const w = list.findIndex((c) => c.stage === 1);
+    const waitingNow = list.filter((c) => c.stage === 2).length;
+    // Never more than two waiting for you: an approval-needing card holds in "A team on it" until you act.
+    const w = list.findIndex((c) => c.stage === 1 && !(c.ask && waitingNow >= 2));
     if (w >= 0) {
       const c = list[w];
       list[w] = { ...c, stage: c.ask ? 2 : 3 };
