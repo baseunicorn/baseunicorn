@@ -22,7 +22,8 @@ export function useInView(ref: React.RefObject<Element | null>, threshold = 0.3)
     const el = ref.current;
     if (!el || seen) return;
     if (typeof IntersectionObserver === "undefined") return setSeen(true);
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold });
+    // Tall blocks on phones can never reach a % threshold, so fire as soon as any part is 8% into the screen.
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0, rootMargin: `0px 0px -${Math.round(threshold * 50)}% 0px` });
     io.observe(el);
     return () => io.disconnect();
   }, [ref, seen, threshold]);
