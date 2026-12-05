@@ -104,13 +104,26 @@ body {
     white-space: nowrap; transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
   }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  /* Site v3 button feel: lift on hover, press on click, a clear focus ring */
+  .btn:not(:disabled):active { transform: scale(.97); }
+  .btn:focus-visible, .ui-btn-dark:focus-visible, .ui-btn-ghost:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  .ui-btn-dark { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; height: 2rem; padding: 0 .8rem; border-radius: 8px;
+    background: var(--color-fg); color: #fff; font-size: .78rem; font-weight: 600; white-space: nowrap;
+    box-shadow: 0 1px 2px rgb(0 22 62 / .2), inset 0 1px 0 rgb(255 255 255 / .08); transition: background-color .15s, transform .15s, box-shadow .15s; }
+  .ui-btn-dark:hover:not(:disabled) { background: var(--color-brand); box-shadow: 0 4px 12px -4px rgb(0 119 75 / .5); }
+  .ui-btn-dark:active:not(:disabled) { transform: scale(.96); }
+  .ui-btn-dark:disabled { opacity: .85; cursor: progress; }
+  .ui-btn-ghost { display: inline-flex; align-items: center; height: 2rem; padding: 0 .7rem; border-radius: 8px; border: 1px solid var(--color-hair);
+    color: var(--color-fg); font-size: .78rem; font-weight: 500; white-space: nowrap; transition: border-color .15s, background-color .15s, transform .15s; }
+  .ui-btn-ghost:hover { border-color: rgb(23 32 27 / .25); background: var(--color-canvas); }
+  .ui-btn-ghost:active { transform: scale(.96); }
   .btn-sm { height: 2.5rem; padding: 0 1rem; }
   .btn-lg { height: 3rem; padding: 0 1.5rem; font-size: 0.9375rem; }
-  .btn-ink { background: var(--color-ink); color: #fff; }
+  .btn-ink { background: var(--color-ink); color: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .2), inset 0 1px 0 rgb(255 255 255 / .08); }
   .btn-ink:hover { background: #2b2b2b; }
   .btn-white { background: #fff; color: var(--color-ink); }
   .btn-white:hover { background: rgb(255 255 255 / 0.9); }
-  .btn-blue { background: var(--color-blue); color: #fff; }
+  .btn-blue { background: var(--color-blue); color: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .15), inset 0 1px 0 rgb(255 255 255 / .12); }
   .btn-blue:hover { background: var(--color-blue-deep); }
   .btn-ghost { border: 1px solid currentColor; }
   .btn-ghost:hover { background: rgb(127 127 127 / 0.12); }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { BrandIcon } from "@/components/brand-logo";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { BeforeAfter } from "@/components/home/before-after";
@@ -12,6 +13,7 @@ import { PayoutsCard, ReturnsCard, StockCard, Thread } from "@/components/site/f
 import { HeroEmail } from "@/components/site/hero-email";
 import { Tilt } from "@/components/site/tilt";
 import { traceOf, workflowAvailability } from "@/lib/availability";
+import { BRAND_ICONS, type BrandSlug } from "@/lib/brand-icons";
 import { STATS } from "@/lib/stats";
 import { WORKFLOWS } from "@/lib/workflow-copy";
 
@@ -20,7 +22,15 @@ import { WORKFLOWS } from "@/lib/workflow-copy";
  * (the product, settling into place), and footnoted sources for every number, because showing where a
  * number comes from is the product.
  */
-const TOOLS = ["Shopify", "Shiprocket", "Razorpay", "Zoho Books", "Meta Ads", "WhatsApp"];
+/** Official marks (Simple Icons, CC0) shown only to say we work with these tools; Shiprocket has no public mark there, so it is a wordmark. */
+const TOOLS: { name: string; slug?: BrandSlug }[] = [
+  { name: "Shopify", slug: "shopify" },
+  { name: "Shiprocket" },
+  { name: "Razorpay", slug: "razorpay" },
+  { name: "Zoho Books", slug: "zoho" },
+  { name: "Meta", slug: "meta" },
+  { name: "WhatsApp", slug: "whatsapp" },
+];
 
 const FOOTNOTES = [STATS.codRto, STATS.remit, STATS.manual];
 const PROOF: { big: string; text: string; n: number }[] = [
@@ -97,8 +107,13 @@ export default function Home() {
         <section className="pb-16 pt-36 sm:pt-52">
           <div className="wrap flex flex-col items-start gap-6 border-b border-hair pb-14 lg:flex-row lg:items-center lg:justify-between">
             <p className="text-[14px] text-fg-2">Works with the tools you already run on</p>
-            <ul className="flex flex-wrap gap-x-10 gap-y-3">
-              {TOOLS.map((t) => <li key={t} className="text-[19px] font-semibold tracking-[-0.02em] text-fg/50">{t}</li>)}
+            <ul className="flex flex-wrap items-center gap-x-10 gap-y-5">
+              {TOOLS.map((t) => (
+                <li key={t.name} className="group flex items-center gap-2.5 text-fg/55 transition-colors duration-300 hover:text-fg" style={t.slug ? ({ ["--brand" as string]: BRAND_ICONS[t.slug].hex }) : undefined}>
+                  {t.slug && <BrandIcon slug={t.slug} className="h-6 w-6 transition-colors duration-300 group-hover:text-[var(--brand)]" />}
+                  <span className={`tracking-[-0.02em] ${t.slug ? "text-[19px] font-semibold" : "text-[21px] font-bold"}`}>{t.name}</span>
+                </li>
+              ))}
             </ul>
           </div>
         </section>

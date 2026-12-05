@@ -30,7 +30,7 @@ export function HeroEmail({ source, align = "center", tone = "light" }: { source
     >
       <label htmlFor={`he-${source}`} className="sr-only">Work email</label>
       <input id={`he-${source}`} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="What's your work email?" className={`h-12 w-full rounded-[10px] border bg-white px-4 text-[15px] text-fg outline-none transition-colors placeholder:text-fg-2/80 focus:border-fg sm:flex-1 ${onBrand ? "border-transparent" : "border-hair"}`} />
-      <button type="submit" disabled={state === "busy"} className={`btn btn-arrow h-12 px-5 text-[15px] ${onBrand ? "bg-fg text-white hover:bg-black" : "bg-brand text-white hover:bg-blue-deep"}`}>{state === "busy" ? "Sending…" : <>Get early access <ArrowRight aria-hidden className="size-4" /></>}</button>
+      <button type="submit" disabled={state === "busy"} className={`btn btn-arrow h-12 px-5 text-[15px] ${onBrand ? "bg-fg text-white hover:bg-black" : "bg-brand text-white shadow-[0_1px_2px_rgba(0,0,0,.15),inset_0_1px_0_rgba(255,255,255,.12)] hover:bg-blue-deep hover:shadow-[0_8px_20px_-8px_rgba(0,119,75,.7)]"}`}>{state === "busy" ? "Sending…" : <>Get early access <ArrowRight aria-hidden className="size-4" /></>}</button>
       {state === "err" && <p role="alert" className={`text-sm sm:basis-full ${onBrand ? "text-white" : "text-rose"}`}>{msg}</p>}
     </form>
   );
