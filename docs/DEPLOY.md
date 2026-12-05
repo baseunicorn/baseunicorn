@@ -27,6 +27,18 @@ engine reads them, so it must match), `ANTHROPIC_API_KEY`, `AUTH_SECRET`, `AUTH_
    Settings → Domains → add `baseunicorn.com` and `www.baseunicorn.com` and set the DNS records Vercel shows at your
    registrar. Set `NEXT_PUBLIC_SITE_URL=https://baseunicorn.com`. Shopify app URLs and webhooks then use that origin.
 
+**Schema on each production deploy.** The web app's `build` script runs `apps/web/scripts/schema-push.mjs` before
+`next build`. On a Vercel **production** build (`VERCEL_ENV=production`, i.e. a merge to `main`) it runs
+`prisma db push` against the production database, using the direct connection `DATABASE_URL_UNPOOLED` when set, else
+`DATABASE_URL`, so the new code never serves traffic against an old schema. Preview and Development builds, local
+builds and CI skip it and print `[schema-push] skipped` (Preview shares the production database, so a branch must never
+push its schema). It is **additive only**: it never passes `--accept-data-loss`. If a change would drop or alter data
+(dropping a column or table, narrowing a type, a new required column on a table with rows), the push refuses, the build
+fails with `[schema-push] FAILED: this schema change would drop or alter existing data`, and Vercel keeps serving the
+previous deployment. Do that change by hand: preview the SQL read-only with
+`prisma migrate diff --from-url "$DATABASE_URL_UNPOOLED" --to-schema-datamodel packages/core/prisma/schema.prisma --script`,
+back up or migrate the affected data, apply it, then redeploy. Missing database URL in production also fails the build.
+
 ## No always-on server: run the engine inside the web app (free)
 The engine can also run without its own machine. `GET /api/engine/run` (with `Authorization: Bearer <CRON_SECRET>`)
 queues the scheduler tick and works through due jobs for up to 200 seconds, then returns.
