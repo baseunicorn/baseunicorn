@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { IdeaForm } from "@/components/idea-form";
-import { PageHero, Shell } from "@/components/page-shell";
+import { PageHero, SiteShell } from "@/components/page-shell";
 
 export const metadata: Metadata = { title: "Brand kit for your idea" };
 
@@ -8,22 +8,22 @@ const GETS = ["Who buys it and why", "3 names · web address + trademark check",
 
 export default function IdeaPage() {
   return (
-    <Shell>
-      <PageHero lead="Tell Us The" hl="Idea" sub="One line is enough, like “protein coffee for gym-goers”. We turn it into a brand kit you can share, in about two minutes." />
-      <div className="wrap grid gap-8 pb-24 pt-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="border border-line bg-white p-5 sm:p-8"><IdeaForm /></div>
-        <aside className="lg:sticky lg:top-6 self-start border border-line bg-paper-2">
-          <div className="border-b border-line bg-ink px-5 py-3 label text-sm text-white">What you&apos;ll get</div>
-          <ol>
+    <SiteShell>
+      <PageHero kicker="Starting a brand" title="Tell us the idea." grey="We'll build the kit." sub="One line is enough, like “protein coffee for gym-goers”. We turn it into a brand kit you can share, in about two minutes." />
+      <div className="wrap grid gap-6 py-12 sm:py-16 lg:grid-cols-12 lg:gap-10">
+        <div className="ui-card p-5 sm:p-8 lg:col-span-8"><IdeaForm /></div>
+        <aside className="self-start lg:sticky lg:top-24 lg:col-span-4">
+          <p className="kicker">What you&apos;ll get</p>
+          <ol className="mt-4 divide-y divide-hair border-y border-hair">
             {GETS.map((x, i) => (
-              <li key={x} className="flex h-12 items-center gap-3 border-b border-line px-5 text-sm last:border-b-0">
-                <span className="label text-xs text-ink/60 w-5">{String(i + 1).padStart(2, "0")}</span>
-                <span className="display text-[15px] text-ink">{x}</span>
+              <li key={x} className="flex items-center gap-4 py-3 text-[15px] text-fg">
+                <span className="kicker w-5 shrink-0 text-brand">{String(i + 1).padStart(2, "0")}</span>
+                <span>{x}</span>
               </li>
             ))}
           </ol>
         </aside>
       </div>
-    </Shell>
+    </SiteShell>
   );
 }

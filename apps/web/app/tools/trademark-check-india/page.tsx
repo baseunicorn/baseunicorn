@@ -14,7 +14,7 @@ export default async function Page(props: SP) {
   return (
     <ToolPage
       current="/tools/trademark-check-india"
-      hero={{ eyebrow: "Free tool · India", lead: "Trademark Check", hl: "India", sub: "A quick knockout search before you spend on packaging: clashes with known brands, the classes to search, and where to search them." }}
+      hero={{ kicker: "Free tool · India", title: "Check your brand name", grey: "before you print the pack.", sub: "A quick knockout search before you spend on packaging: clashes with known brands, the classes to search, and where to search them." }}
       form={<NameToolForm kind="trademark" initial={p} fixedCountry="IN" />}
       how={["We compare your name with well-known brands in your category: spelling, sound and containment.", "We tell you which Nice classes to search for your category.", "We link the IP India public search (and USPTO, EUIPO, WIPO) with exactly what to type.", "Knockout search, not legal clearance: a trademark attorney does the full search before you file."]}
       faq={[

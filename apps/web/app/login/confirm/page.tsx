@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
-import { PageHero, Shell } from "@/components/page-shell";
+import { PageHero, SiteShell } from "@/components/page-shell";
 import { requestOrigin, safeCallback } from "@/lib/signin-link";
 
 export const metadata: Metadata = { title: "Sign in", robots: { index: false, follow: false } };
@@ -12,24 +12,23 @@ export default async function ConfirmSignIn({ searchParams }: { searchParams: Pr
   const { link } = await searchParams;
   const callback = safeCallback(link, requestOrigin(await headers()));
   return (
-    <Shell footer={false}>
-      <PageHero lead="Back To The" hl="Board Room" sub="One click and you're in." />
-      <div className="wrap max-w-[440px] pb-24 pt-6">
-        <div className="border border-line bg-white p-6 sm:p-8 shadow-[6px_6px_0_0_#010101]">
+    <SiteShell footer={false}>
+      <PageHero kicker="Log in" title="Welcome back." sub="One click and you're in." aside={
+        <div className="ui-card mx-auto w-full max-w-[440px] p-6 sm:p-8 lg:mr-0">
           {callback ? (
             <form method="post" action="/login/confirm/go" className="space-y-4 text-center">
               <input type="hidden" name="link" value={callback} />
-              <button type="submit" className="btn btn-ink w-full">Sign in</button>
-              <p className="text-sm text-ink/60">This link works once and expires in 24 hours.</p>
+              <button type="submit" className="btn btn-primary w-full">Sign in</button>
+              <p className="text-sm text-fg-2">This link works once and expires in 24 hours.</p>
             </form>
           ) : (
             <div className="space-y-3 text-center text-sm">
               <p>This sign-in link isn&apos;t complete. Ask for a new one.</p>
-              <Link href="/login" className="btn btn-ink">Email me a new link</Link>
+              <Link href="/login" className="btn btn-dark">Email me a new link</Link>
             </div>
           )}
-        </div>
-      </div>
-    </Shell>
+        </div>} />
+      <div className="h-16 sm:h-24" />
+    </SiteShell>
   );
 }

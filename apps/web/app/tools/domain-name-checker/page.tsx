@@ -14,7 +14,7 @@ export default async function Page(props: SP) {
   return (
     <ToolPage
       current="/tools/domain-name-checker"
-      hero={{ eyebrow: "Free tool", lead: "Domain Name", hl: "Checker", sub: "Is your .com free? Your country domain? We ask the registries directly and show you in a few seconds." }}
+      hero={{ kicker: "Free tool · Domains", title: "Is your .com free?", grey: "Ask the registries directly.", sub: "Is your .com free? Your country domain? We ask the registries directly and show you in a few seconds." }}
       form={<NameToolForm kind="domain" initial={p} />}
       how={["We turn the brand name into a domain (spaces and symbols removed).", "We check .com, your country's domain and two alternates (get<name>.com and .shop).", "Each lookup goes to the registry over RDAP, the official replacement for WHOIS.", "Registries without RDAP (like .de) show \"check by hand\" with a link."]}
       faq={[

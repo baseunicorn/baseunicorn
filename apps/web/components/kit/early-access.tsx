@@ -29,7 +29,7 @@ export function EarlyAccess({ source }: { source: string }) {
     return (
       <div className="ui-card p-6 text-fg sm:p-8">
         <p className="display text-[28px]">You&apos;re on the list.</p>
-        <p className="mt-2 text-base text-ink/70">We invite brands in small groups, in the order their tools are ready. We&apos;ll email you.</p>
+        <p className="mt-2 text-base text-fg-2">We invite brands in small groups, in the order their tools are ready. We&apos;ll email you.</p>
       </div>
     );
 
@@ -72,10 +72,10 @@ export function EarlyAccess({ source }: { source: string }) {
       <label className="mt-8 block text-base font-semibold" htmlFor={`ea-${source}`}>Work email</label>
       <div className="mt-3 flex flex-col gap-2 sm:flex-row">
         <input id={`ea-${source}`} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@yourbrand.com" className="field h-12 w-full sm:flex-1" />
-        <button type="submit" disabled={state === "busy"} className="btn btn-lg bg-blue text-white hover:bg-blue-deep">{state === "busy" ? "Sending…" : "Get early access"}</button>
+        <button type="submit" disabled={state === "busy"} className="btn btn-lg btn-primary">{state === "busy" ? "Sending…" : "Get early access"}</button>
       </div>
       {state === "err" && <p role="alert" className="mt-3 text-sm text-rose">{msg}</p>}
-      <p className="mt-4 text-sm text-ink/70">The questions are optional. No card. We only email you about early access.</p>
+      <p className="mt-4 text-sm text-fg-2">The questions are optional. No card. We only email you about early access.</p>
     </form>
   );
 }

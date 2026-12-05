@@ -14,7 +14,7 @@ export default async function Page(props: SP) {
   return (
     <ToolPage
       current="/tools/brand-identity-generator"
-      hero={{ eyebrow: "Free tool", lead: "Brand Identity", hl: "Generator", sub: "Colours that pass accessibility checks, fonts you can use commercially for free, and a wordmark you can download today." }}
+      hero={{ kicker: "Free tool · Brand identity", title: "Colours, fonts and a wordmark", grey: "you can use today.", sub: "Colours that pass accessibility checks, fonts you can use commercially for free, and a wordmark you can download today." }}
       form={<NameToolForm kind="identity" initial={p} />}
       how={["Your category sets a mood (fresh and clinical, warm and appetising, soft and premium…).", "We pick three palettes for that mood, each checked to 4.5:1 contrast for text and buttons.", "We pair three free fonts (SIL Open Font Licence) that suit the mood.", "Switch palette and font, then download the wordmark, monogram and brand sheet."]}
       faq={[

@@ -8,7 +8,7 @@ import { SaveResult, ShareBar, TrackView } from "@/components/free/funnel";
 import { IdentityResult } from "@/components/free/identity-result";
 import { AuditResult, DomainResult, NamesResult, TrademarkResult } from "@/components/free/results";
 import { NextStep } from "@/components/free/tool-page";
-import { PageHero, Shell } from "@/components/page-shell";
+import { PageHero, SiteShell } from "@/components/page-shell";
 import { loadResult, toolCache } from "@/lib/free";
 
 export const dynamic = "force-dynamic";
@@ -32,9 +32,9 @@ async function resolve(slug: string) {
 const TITLE = { names: "Brand name ideas", domain: "Domain check", trademark: "Trademark knockout", identity: "Brand identity", audit: "Store audit" } as const;
 
 function heading(kind: keyof typeof TITLE, input: In, output: unknown) {
-  if (kind === "names") return { lead: "Names For", hl: input.idea ?? "your product" };
-  if (kind === "audit") return { lead: "Audit Of", hl: (output as AuditOutput).store.name };
-  return { lead: `${TITLE[kind]}:`, hl: input.name ?? "" };
+  if (kind === "names") return `Names for ${input.idea ?? "your product"}`;
+  if (kind === "audit") return `Audit of ${(output as AuditOutput).store.name}`;
+  return input.name ?? TITLE[kind];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const r = await resolve(slug);
   if (!r) return { title: "Result not found", robots: { index: false } };
   const h = heading(r.kind, r.input, r.output);
-  return { title: `${h.lead} ${h.hl} · ${TITLE[r.kind]}`, description: "Made with BaseUnicorn's free tools for consumer brands.", robots: { index: false } };
+  return { title: `${h} · ${TITLE[r.kind]}`, description: "Made with BaseUnicorn's free tools for consumer brands.", robots: { index: false } };
 }
 
 export default async function ResultPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -52,12 +52,12 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
   const h = heading(r.kind, r.input, r.output);
   const name = r.kind === "names" ? undefined : r.kind === "audit" ? undefined : r.input.name;
   return (
-    <Shell>
+    <SiteShell>
       <TrackView kind={r.kind} slug={slug} />
-      <PageHero eyebrow={`${TITLE[r.kind]} · free tool`} lead={h.lead} hl={h.hl} align="left" />
-      <div className="wrap space-y-8 pb-24 pt-6">
+      <PageHero kicker={`${TITLE[r.kind]} · Free tool`} title={h} />
+      <div className="wrap space-y-8 py-12 sm:py-16">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-muted">Anyone with this link can see this result.</p>
+          <p className="text-sm text-fg-2">Anyone with this link can see this result.</p>
           <ShareBar path={`/r/${slug}`} kind={r.kind} />
         </div>
         {r.kind === "names" && <NamesResult out={r.output as NamesOutput} input={r.input} />}
@@ -68,6 +68,6 @@ export default async function ResultPage({ params }: { params: Promise<{ slug: s
         <SaveResult slug={slug} kind={r.kind} />
         <NextStep kind={r.kind} name={name} />
       </div>
-    </Shell>
+    </SiteShell>
   );
 }

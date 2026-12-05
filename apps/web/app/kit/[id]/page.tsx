@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { KitView } from "@/components/kit-view";
+import { SiteShell } from "@/components/page-shell";
 import { authEnabled, currentUserId } from "@/lib/auth";
 import { hasAI } from "@baseunicorn/core/kit/ai";
 import { SECTION_META, sectionOrder } from "@baseunicorn/core/kit/generate";
@@ -24,8 +24,7 @@ export default async function KitPage({ params }: { params: Promise<{ id: string
   const userId = await currentUserId();
   const order = sectionOrder(kit.input).map((key) => ({ key, ...SECTION_META[key] }));
   return (
-    <>
-      <main className="flex-1">
+    <SiteShell>
         <KitView
           header={<Header tone="blue" />}
           id={kit.stateless ? kit.id : kit.shareSlug}
@@ -40,8 +39,6 @@ export default async function KitPage({ params }: { params: Promise<{ id: string
           ownedByOther={Boolean(kit.userId && userId && kit.userId !== userId)}
           aiEnabled={hasAI()}
         />
-      </main>
-      <Footer />
-    </>
+    </SiteShell>
   );
 }

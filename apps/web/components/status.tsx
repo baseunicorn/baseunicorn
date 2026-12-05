@@ -9,11 +9,13 @@ const TEXT: Record<Availability, string> = { live: "Live today", early: "Early a
 export function StatusTag({ s, tone = "light", className = "" }: { s: Availability; tone?: "light" | "blue"; className?: string }) {
   const style =
     s === "live"
-      ? tone === "blue" ? "border-white bg-white text-ink" : "border-blue bg-blue text-white"
-      : tone === "blue" ? "border-white/60 text-white" : "border-ink/30 text-ink/70";
+      ? tone === "blue" ? "bg-white text-brand" : "bg-brand-soft text-brand"
+      : s === "early"
+        ? tone === "blue" ? "bg-white/15 text-white" : "bg-[#FDF3DC] text-[#7a4e00]"
+        : tone === "blue" ? "border border-white/50 text-white" : "border border-hair bg-white text-fg-2";
   return (
-    <span className={`inline-flex h-6 shrink-0 items-center gap-1.5 border px-2 label text-[11px] uppercase tracking-[0.04em] ${style} ${className}`}>
-      <span aria-hidden className={`size-1.5 ${s === "live" ? (tone === "blue" ? "bg-blue" : "bg-white") : "border border-current"}`} />
+    <span className={`tag shrink-0 ${style} ${className}`}>
+      <span aria-hidden className={`size-1.5 rounded-full ${s === "live" ? "bg-current" : s === "early" ? "bg-[#A86B00]" : "border border-current"}`} />
       {TEXT[s]}
     </span>
   );
