@@ -28,7 +28,7 @@ export function ShareBar({ path, kind }: { path: string; kind: Kind }) {
   return (
     <button
       type="button"
-      className="btn btn-sm btn-ghost"
+      className="btn btn-sm btn-secondary"
       onClick={async () => {
         const url = `${window.location.origin}${path}`;
         try {
@@ -54,13 +54,13 @@ export function SaveResult({ slug, kind }: { slug: string; kind: Kind }) {
   const [error, setError] = useState<string | null>(null);
   if (state === "done")
     return (
-      <div className="border border-line bg-mint-soft px-5 py-4 text-sm">
+      <div className="rounded-[14px] bg-brand-soft px-5 py-4 text-sm text-fg">
         <span className="stamp text-mint">Saved</span> We&apos;ll email you this result and a link to your free account. No spam.
       </div>
     );
   return (
     <form
-      className="border border-line bg-white p-5"
+      className="ui-card p-5 sm:p-6"
       onSubmit={async (e) => {
         e.preventDefault();
         setState("busy");
@@ -82,7 +82,7 @@ export function SaveResult({ slug, kind }: { slug: string; kind: Kind }) {
       <div className="mt-4 flex flex-col gap-2 sm:flex-row">
         <label className="sr-only" htmlFor={`save-${slug.slice(0, 8)}`}>Email</label>
         <input id={`save-${slug.slice(0, 8)}`} type="email" required className="field" placeholder="you@brand.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-        <button className="btn btn-ink shrink-0" disabled={state === "busy"}>{state === "busy" ? "Saving…" : "Save free"}</button>
+        <button className="btn btn-primary shrink-0" disabled={state === "busy"}>{state === "busy" ? "Saving…" : "Save free"}</button>
       </div>
       {error && <p role="alert" className="mt-2 text-sm text-rose">{error}</p>}
     </form>

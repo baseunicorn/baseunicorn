@@ -11,7 +11,7 @@ export function WaitlistForm({ plan, currency, onDone, autoFocus = true, cta = "
   const [state, setState] = useState<"idle" | "busy" | "ok" | "err">("idle");
   const [msg, setMsg] = useState("");
   if (state === "ok")
-    return <div className="flex h-11 items-center justify-center gap-2 border border-line bg-paper-2 text-sm font-semibold"><span className="text-mint">✓</span>{done}</div>;
+    return <div className="flex min-h-11 items-center justify-center gap-2 rounded-[10px] bg-brand-soft px-3 text-center text-sm font-semibold text-fg"><span className="text-brand">✓</span>{done}</div>;
   return (
     <form
       className="flex flex-col gap-2"
@@ -30,9 +30,9 @@ export function WaitlistForm({ plan, currency, onDone, autoFocus = true, cta = "
         }
       }}
     >
-      <div className="flex">
+      <div className="flex gap-2">
         <input type="email" required autoFocus={autoFocus} placeholder="you@brand.com" value={email} onChange={(e) => setEmail(e.target.value)} className="field min-w-0 flex-1" aria-label="Email" />
-        <button className="btn btn-ink shrink-0 !px-4" disabled={state === "busy"}>{state === "busy" ? "…" : cta}</button>
+        <button className="btn btn-primary shrink-0 !px-4" disabled={state === "busy"}>{state === "busy" ? "…" : cta}</button>
       </div>
       {state === "err" && <p className="text-xs text-rose" role="alert">{msg}</p>}
     </form>

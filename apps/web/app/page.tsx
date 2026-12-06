@@ -1,210 +1,212 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { BrandIcon } from "@/components/brand-logo";
+import { ArrowRight, Check } from "lucide-react";
+import company from "@baseunicorn/core/generated/company.json";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { BeforeAfter } from "@/components/home/before-after";
-import { EstimateDemo } from "@/components/home/estimate-demo";
 import { FaqDark as Faq } from "@/components/home/faq-dark";
-import { WorkflowGrid, type CardData } from "@/components/home/workflow-grid";
 import { Reveal } from "@/components/motion/reveal";
 import { AppWindow } from "@/components/site/app-window";
-import { PayoutsCard, ReturnsCard, StockCard, Thread } from "@/components/site/feature-cards";
 import { HeroEmail } from "@/components/site/hero-email";
-import { Tilt } from "@/components/site/tilt";
-import { traceOf, workflowAvailability } from "@/lib/availability";
-import { BRAND_ICONS, type BrandSlug } from "@/lib/brand-icons";
-import { STATS } from "@/lib/stats";
+import { StatusTag } from "@/components/status";
+import { Automate, type JobStatus } from "@/components/v4/automate";
+import { Control } from "@/components/v4/control";
+import { Integrations } from "@/components/v4/integrations";
+import { OpsConsole } from "@/components/v4/ops-console";
+import { Org, type OrgTeam } from "@/components/v4/org";
+import { Scenario } from "@/components/v4/scenario";
+import { HeroWords, ScrollProgress, ScrollRise, ScrollTilt, Spotlight, Words } from "@/components/v4/fx";
+import { workflowAvailability } from "@/lib/availability";
+import { RUN_MODES } from "@/lib/run-modes";
+import { COUNTS } from "@/lib/site";
 import { WORKFLOWS } from "@/lib/workflow-copy";
 
 /**
- * Home (docs/launch/DESIGN.md + the YC lesson): warm paper, editorial restraint, one signature moment
- * (the product, settling into place), and footnoted sources for every number, because showing where a
- * number comes from is the product.
+ * Home, site v4 (design/landing-page-architecture.md): sell the automation first, show the mechanism
+ * second, the teams third. The forest field carries the product moments; white sections are for reading.
+ * Every number in a product panel is sample data for a demo brand, and says so.
  */
-/** Official marks (Simple Icons, CC0) shown only to say we work with these tools; Shiprocket has no public mark there, so it is a wordmark. */
-const TOOLS: { name: string; slug?: BrandSlug }[] = [
-  { name: "Shopify", slug: "shopify" },
-  { name: "Shiprocket" },
-  { name: "Razorpay", slug: "razorpay" },
-  { name: "Zoho Books", slug: "zoho" },
-  { name: "Meta", slug: "meta" },
-  { name: "WhatsApp", slug: "whatsapp" },
-];
-
-const FOOTNOTES = [STATS.codRto, STATS.remit, STATS.manual];
-const PROOF: { big: string; text: string; n: number }[] = [
-  { big: "37.5%", text: "of cash-on-delivery orders come back, against 5.3% of prepaid ones.", n: 1 },
-  { big: "7–15 days", text: "until your courier pays you for cash-on-delivery orders, sometimes short.", n: 2 },
-  { big: "37%", text: "of operators say copying data between tools by hand is their biggest problem.", n: 3 },
-];
-
 const FAQ = [
-  { q: "Do I have to change my tools?", a: "No. Shopify, Shiprocket, Razorpay, Zoho and Meta stay exactly as they are. BaseUnicorn works in between them." },
-  { q: "Will it do things without asking me?", a: "Not for anything that matters. Spending money, changing a price, ordering stock or messaging a customer always waits for your yes. Routine checks run on their own." },
-  { q: "Is it ready today?", a: <>The <Link href="/leak-check" className="font-medium text-brand underline underline-offset-4">leak check</Link> and <Link href="/audit" className="font-medium text-brand underline underline-offset-4">store audit</Link> are free and work today. The daily jobs are in early access: we&apos;re building them with our first brands and inviting more in small groups.</> },
-  { q: "Who is it for?", a: "Indian brands selling online on Shopify, from about ₹50 lakh to ₹20 crore a year, with a small team and a founder who's still doing the busywork." },
-  { q: "Is my data safe?", a: <>Your access keys are encrypted, each brand&apos;s data is kept apart, and you can run it on your own server if you prefer. <Link href="/trust" className="font-medium text-brand underline underline-offset-4">What we read, and what we never do</Link>.</> },
-  { q: "What does it cost?", a: <>Free to start. Paid plans from ₹999 a month open when billing does. <Link href="/pricing" className="font-medium text-brand underline underline-offset-4">See plans</Link>.</> },
+  { q: "What does BaseUnicorn actually do?", a: "It watches your stock, orders, deliveries, payouts and ads, does the routine work between your tools, and prepares everything else for one tap from you: a purchase order, a courier dispute, a reply to a customer, a paused ad." },
+  { q: "Do I have to change my tools?", a: "No. Shopify, your courier, your payment gateway, your accounts and your ads stay exactly as they are. BaseUnicorn works in between them." },
+  { q: "Will it do things without asking me?", a: "Only routine work like reading data, matching payouts and writing your brief. Spending money, changing a price, ordering stock or messaging a customer always waits for your yes. That rule is in the code, not a setting." },
+  { q: "Is it ready today?", a: <>We&apos;re building the daily jobs with our first brands and inviting more in small groups. Shopify is in beta; the other tools are being built, and each one shows its status on this page. The <Link href="/leak-check" className="font-medium text-brand underline underline-offset-4">leak check</Link> and <Link href="/audit" className="font-medium text-brand underline underline-offset-4">store audit</Link> are free and work today.</> },
+  { q: "Who is it for?", a: "Consumer brands already selling online in India, on Shopify first, with a small team and a founder who still does the busywork." },
+  { q: "Is my data safe?", a: <>Your access keys are encrypted, each brand&apos;s data is kept apart, and you can run it on your own server. <Link href="/trust" className="font-medium text-brand underline underline-offset-4">What we read, and what we never do</Link>.</> },
 ];
 
-const Sup = ({ n }: { n: number }) => <a href={`#fn-${n}`} aria-label={`Source ${n}`} className="ml-1 align-super text-[0.36em] font-medium text-fg-2 hover:text-brand">[{n}]</a>;
+const STEPS = [
+  { n: "01", t: "Connect your tools", d: "Shopify first. Your courier, payments, accounts and ads as each connection ships." },
+  { n: "02", t: "Teams start watching", d: "Inventory, fulfilment, finance, support, growth and commerce each watch their part of the business." },
+  { n: "03", t: "Routine work just happens", d: "Reading, matching, forecasting, chasing and reporting run on their own." },
+  { n: "04", t: "You decide what matters", d: "Money, prices, orders and customer messages come to you as one card. Approve, and it's done and checked." },
+];
 
-/** A numbered chapter: small mono number + name, a single-tone headline, one paragraph, the product. */
-function Chapter({ n, name, title, line, children, flip = false }: { n: string; name: string; title: string; line: string; children: React.ReactNode; flip?: boolean }) {
+function SectionTitle({ kicker, title, grey, dark = false, id }: { kicker: string; title: string; grey?: string; dark?: boolean; id?: string }) {
   return (
-    <div className="grid items-center gap-10 border-t border-hair pt-14 lg:grid-cols-12 lg:gap-12 lg:pt-20">
-      <Reveal className={`lg:col-span-5 ${flip ? "lg:order-2 lg:col-start-8" : ""}`}>
-        <p className="font-mono text-[13px] text-fg-2"><span className="text-brand">{n}</span>&nbsp;&nbsp;{name}</p>
-        <h3 className="display mt-5 text-[32px] text-fg sm:text-[42px]">{title}</h3>
-        <p className="mt-5 max-w-[440px] text-[17px] leading-relaxed text-fg-2">{line}</p>
-      </Reveal>
-      <Reveal delay={120} className={`lg:col-span-7 ${flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-6"}`}>{children}</Reveal>
+    <div className="max-w-[820px]">
+      <p className={`fig ${dark ? "text-white/50" : "text-fg-2"}`}>{kicker}</p>
+      <h2 id={id} className={`headline mt-4 text-balance text-[36px] sm:text-[56px] ${dark ? "text-white" : "text-fg"}`}>
+        <Words text={title} />{grey && <> <Words text={grey} start={title.split(" ").length} className={dark ? "text-white/45" : "text-fg-2/70"} /></>}
+      </h2>
     </div>
   );
 }
 
 export default function Home() {
-  const cards: CardData[] = WORKFLOWS.map((w) => {
-    const a = workflowAvailability(w.def);
-    return { key: w.key, slug: w.slug, title: w.title, line: w.line, when: w.when, group: w.group, status: a.status, needs: a.needs.map((n) => ({ name: n.name, label: n.label })), rows: traceOf(w.def.steps, w.steps) };
-  });
+  const jobs: JobStatus[] = WORKFLOWS.map((w) => ({ slug: w.slug, title: w.title, status: workflowAvailability(w.def).status }));
+  const teams = (company.teams as unknown as OrgTeam[]).map((t) => ({ slug: t.slug, name: t.name, description: t.description, agents: t.agents.map((a) => ({ slug: a.slug, name: a.name, title: a.title, mission: a.mission })) }));
 
   return (
-    <div className="bg-white text-fg">
-      <Header tone="light" floating />
+    <div className="site flex flex-1 flex-col bg-white text-fg">
+      <ScrollProgress />
+      <Spotlight />
+      <Header tone="blue" floating />
       <main className="flex-1">
-        {/* Hero: warm paper, left-aligned, the product settling into place */}
-        <section className="bg-paper-warm pt-36 sm:pt-44">
+        {/* 1 · Hero: the operations floor */}
+        <section className="forest relative overflow-hidden pb-16 pt-32 sm:pb-24 sm:pt-40">
           <div className="wrap">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-              <div className="animate-rise lg:col-span-8">
-                <h1 className="display text-[46px] leading-[1] text-fg sm:text-[76px] lg:text-[92px]">
-                  Your back office,<br />on autopilot.
+              <div className="lg:col-span-8">
+                <p className="fig flex items-center gap-2 text-white/60"><span className="size-1.5 rounded-full bg-signal" /> AI teams for consumer brands · Early access</p>
+                <h1 className="headline mt-6 text-[46px] text-white sm:text-[80px] lg:text-[96px]">
+                  <HeroWords text="Your brand." /><br /><span className="text-white/45"><HeroWords text="Run by AI teams." start={2} /></span>
                 </h1>
               </div>
-              <div className="animate-rise lg:col-span-4 lg:pb-3" style={{ animationDelay: "120ms" }}>
-                <p className="text-[18px] leading-relaxed text-fg-2">
-                  BaseUnicorn does the daily work between Shopify, your courier, your payments and your books. You approve anything that matters.
+              <div className="animate-rise lg:col-span-4 lg:pb-4" style={{ animationDelay: "120ms" }}>
+                <p className="text-[17px] leading-relaxed text-white/75 sm:text-[18px]">
+                  Connect the tools behind your brand. AI teams watch stock, orders, deliveries, payouts and ads, do the routine work, and bring you only the decisions that matter.
                 </p>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <a href="#how" className="btn btn-lg btn-signal">See it work <ArrowRight aria-hidden className="size-4" /></a>
+                  <a href="#early-access" className="btn btn-lg btn-ghost-dark">Get early access</a>
+                </div>
+                <p className="mt-4 text-[13.5px] text-white/55">Starting a brand? <Link href="/start/idea" className="text-white/85 underline underline-offset-4 hover:text-white">Get a free brand kit</Link></p>
               </div>
             </div>
-            <div className="animate-rise mt-10 max-w-[560px]" style={{ animationDelay: "200ms" }}>
-              <HeroEmail source="home-hero" align="left" />
-              <p className="mt-4 text-[14px] text-fg-2">
-                In early access for Shopify brands in India · <Link href="/leak-check" className="font-medium text-fg underline underline-offset-4 hover:text-brand">See what you&apos;re losing, free</Link>
-              </p>
-            </div>
-          </div>
-          <div className="wrap mt-16 max-w-[1180px] sm:mt-20">
-            <div className="animate-rise relative -mb-24 sm:-mb-40" style={{ animationDelay: "280ms" }}>
-              <Tilt><AppWindow /></Tilt>
+            <div className="animate-rise mt-14 sm:mt-20" style={{ animationDelay: "220ms" }}>
+              <p className="fig mb-3 flex justify-between text-white/45"><span>FIG 01 · Operations floor</span><span className="hidden sm:inline">Hover to pause · tap Approve</span></p>
+              <ScrollTilt><OpsConsole /></ScrollTilt>
             </div>
           </div>
         </section>
 
-        {/* Works with */}
-        <section className="pb-16 pt-36 sm:pt-52">
-          <div className="wrap flex flex-col items-start gap-6 border-b border-hair pb-14 lg:flex-row lg:items-center lg:justify-between">
-            <p className="text-[14px] text-fg-2">Works with the tools you already run on</p>
-            <ul className="flex flex-wrap items-center gap-x-10 gap-y-5">
-              {TOOLS.map((t) => (
-                <li key={t.name} className="group flex items-center gap-2.5 text-fg/55 transition-colors duration-300 hover:text-fg" style={t.slug ? ({ ["--brand" as string]: BRAND_ICONS[t.slug].hex }) : undefined}>
-                  {t.slug && <BrandIcon slug={t.slug} className="h-6 w-6 transition-colors duration-300 group-hover:text-[var(--brand)]" />}
-                  <span className={`tracking-[-0.02em] ${t.slug ? "text-[19px] font-semibold" : "text-[21px] font-bold"}`}>{t.name}</span>
-                </li>
-              ))}
-            </ul>
+        {/* How it works, in four lines */}
+        <section className="border-b border-hair py-16 sm:py-20">
+          <div className="wrap grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map((s, i) => (
+              <Reveal key={s.n} delay={i * 80}>
+                <p className="fig text-brand">{s.n}</p>
+                <p className="mt-3 text-[18px] font-semibold text-fg">{s.t}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-fg-2">{s.d}</p>
+              </Reveal>
+            ))}
           </div>
         </section>
 
-        {/* Proof, footnoted */}
-        <section className="pb-24 lg:pb-32">
+        {/* 2 · See it work */}
+        <section id="how" className="scroll-mt-20 py-20 sm:py-28">
           <div className="wrap">
-            <Reveal><h2 className="display max-w-[820px] text-[36px] text-fg sm:text-[52px]">The money leaks between your tools. Every day.</h2></Reveal>
-            <div className="mt-14 grid gap-10 sm:grid-cols-3 lg:mt-20">
-              {PROOF.map((p, i) => (
-                <Reveal key={p.big} delay={i * 100} className="border-t border-fg pt-6">
-                  <p className="display text-[52px] text-fg sm:text-[60px]">{p.big}<Sup n={p.n} /></p>
-                  <p className="mt-4 max-w-[300px] text-[16px] leading-relaxed text-fg-2">{p.text}</p>
+            <Reveal><SectionTitle kicker="02 · See it work" title="Stock runs low." grey="Here's what happens next." /></Reveal>
+            <Reveal delay={120} className="mt-12 sm:mt-16"><Scenario /></Reveal>
+          </div>
+        </section>
+
+        {/* 3 · What comes off your plate */}
+        <section className="bg-mist py-20 sm:py-28">
+          <div className="wrap">
+            <Reveal><SectionTitle kicker="03 · The work" title="What comes off your plate." grey="Team by team." /></Reveal>
+            <Reveal delay={120} className="mt-10 sm:mt-14"><Automate jobs={jobs} /></Reveal>
+          </div>
+        </section>
+
+        {/* 4 · One command centre */}
+        <section className="forest py-20 sm:py-28">
+          <div className="wrap">
+            <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+              <Reveal className="lg:col-span-7"><SectionTitle dark kicker="04 · Command centre" title="Run the whole brand" grey="from one screen." /></Reveal>
+              <Reveal delay={100} className="lg:col-span-5">
+                <ul className="space-y-2 text-[15px] text-white/75">
+                  {["A morning brief at 8, in plain words", "Every team's work, as it happens", "Decisions waiting for you, one tap each", "A log of everything that was done"].map((x) => <li key={x} className="flex gap-2.5"><Check aria-hidden className="mt-1 size-4 shrink-0 text-signal" strokeWidth={2.5} />{x}</li>)}
+                </ul>
+              </Reveal>
+            </div>
+            <Reveal delay={150} className="mt-12">
+              <p className="fig mb-3 flex justify-between text-white/45"><span>FIG 04 · BaseUnicorn app</span><span>Click around</span></p>
+              <ScrollRise><AppWindow /></ScrollRise>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* 5 · You stay in control */}
+        <section className="py-20 sm:py-28">
+          <div className="wrap grid gap-12 lg:grid-cols-12">
+            <Reveal className="lg:col-span-5">
+              <SectionTitle kicker="05 · Control" title="AI does the work." grey="You keep the say." />
+              <p className="mt-6 max-w-[440px] text-[17px] leading-relaxed text-fg-2">Decide what each team can do on its own. Anything that spends money, changes a price, orders stock or speaks to a customer waits for you, every time, and is checked in the tool before it counts as done.</p>
+              <Link href="/trust" className="mt-8 inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand hover:underline hover:underline-offset-4">What we read, and what we never do <ArrowRight aria-hidden className="size-4" /></Link>
+            </Reveal>
+            <Reveal delay={120} className="lg:col-span-7"><Control /></Reveal>
+          </div>
+        </section>
+
+        {/* 6 · Meet the teams */}
+        <section id="teams" className="forest scroll-mt-20 py-20 sm:py-28">
+          <div className="wrap">
+            <Reveal><SectionTitle dark kicker="06 · The teams" title="A whole company behind your brand." grey="Pick a team." /></Reveal>
+            <Reveal delay={120} className="mt-12"><Org teams={teams} /></Reveal>
+            <p className="mt-8 text-[13px] text-white/45">{COUNTS.teams} teams, {COUNTS.agents} agents and {COUNTS.skills} skills, all open source. Each team works through the jobs below; the agents are how the work gets done, not something you manage.</p>
+          </div>
+        </section>
+
+        {/* 7 · Works with your tools */}
+        <section className="py-20 sm:py-28">
+          <div className="wrap">
+            <Reveal><SectionTitle kicker="07 · Your tools" title="Keep your tools." grey="We work between them." /></Reveal>
+            <Reveal delay={120} className="mt-12"><Integrations /></Reveal>
+          </div>
+        </section>
+
+        {/* 8 · Open by default */}
+        <section className="bg-mist py-20 sm:py-24">
+          <div className="wrap grid gap-10 lg:grid-cols-12 lg:items-start">
+            <Reveal className="lg:col-span-5">
+              <SectionTitle kicker="08 · Open" title="Open source." grey="Yours to run." />
+              <p className="mt-6 max-w-[420px] text-[17px] leading-relaxed text-fg-2">Every team, job and connection is MIT-licensed code you can read. Let us run it, or run it on your own server.</p>
+              <Link href="/oss" className="mt-8 inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand hover:underline hover:underline-offset-4">How to run it yourself <ArrowRight aria-hidden className="size-4" /></Link>
+            </Reveal>
+            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+              {RUN_MODES.map((m) => (
+                <Reveal key={m.id} className="ui-card spot card-link flex h-full flex-col p-6">
+                  <div className="flex items-center justify-between gap-3"><p className="text-[17px] font-semibold text-fg">{m.name}</p><StatusTag s={m.status} /></div>
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-fg-2">{m.who}</p>
+                  <p className="mt-auto pt-5 text-[14px] font-semibold text-fg">{m.price}</p>
                 </Reveal>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Chapters */}
-        <section className="pb-24 lg:pb-36">
-          <div className="wrap space-y-24 lg:space-y-32">
-            <Chapter n="01" name="Returns" title="Risky orders, confirmed before they ship." line="Cash-on-delivery orders that are likely to come back are spotted the moment they arrive, and failed deliveries are tried again before the parcel returns to you."><ReturnsCard /></Chapter>
-            <Chapter flip n="02" name="Payouts" title="Every rupee matched to an order." line="Every payout from Razorpay and your courier is checked against your orders. You only hear about the ones that don't add up."><PayoutsCard /></Chapter>
-            <Chapter n="03" name="Stock" title="A reorder ready before you run out." line="Stock is watched against how fast you sell and how long your supplier takes. The order is drafted; you just say yes."><StockCard /></Chapter>
-            <Chapter flip n="04" name="Profit" title="Real profit, every morning." line="Profit per product after shipping, fees and ads. If a cost is missing, the number says so, and tells you what to add."><div className="ui-card px-5 py-10 sm:px-10"><EstimateDemo /></div></Chapter>
-          </div>
-        </section>
-
-        {/* In charge */}
-        <section className="bg-paper-warm py-24 lg:py-32">
-          <div className="wrap grid items-center gap-12 lg:grid-cols-12">
-            <Reveal className="lg:col-span-5">
-              <h2 className="display text-[36px] text-fg sm:text-[52px]">Nothing happens without your yes.</h2>
-              <p className="mt-6 max-w-[440px] text-[17px] leading-relaxed text-fg-2">Anything that spends money, changes a price or messages a customer waits for you. Then it&apos;s checked in the tool before it counts as done.</p>
-              <Link href="/trust" className="mt-8 inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand hover:underline hover:underline-offset-4">What we read, and what we never do <ArrowRight className="size-4" /></Link>
-            </Reveal>
-            <Reveal delay={150} className="lg:col-span-6 lg:col-start-7"><Thread /></Reveal>
-          </div>
-        </section>
-
-        {/* What you stop doing */}
-        <section className="py-24 lg:py-32">
-          <div className="wrap">
-            <Reveal><h2 className="display max-w-[760px] text-[36px] text-fg sm:text-[52px]">What you stop doing.</h2></Reveal>
-            <Reveal delay={120} className="mt-12"><BeforeAfter /></Reveal>
-          </div>
-        </section>
-
-        {/* Twelve jobs */}
-        <section id="workflows" className="border-t border-hair py-24 lg:py-32">
-          <div className="wrap">
-            <Reveal className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-              <h2 className="display max-w-[700px] text-[36px] text-fg sm:text-[52px]">Twelve jobs, done every day.</h2>
-              <Link href="/workflows" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand hover:underline hover:underline-offset-4">All the details <ArrowRight className="size-4" /></Link>
-            </Reveal>
-            <Reveal delay={120} className="mt-12"><WorkflowGrid cards={cards} /></Reveal>
-          </div>
-        </section>
-
         {/* Questions */}
-        <section className="border-t border-hair py-24 lg:py-32">
+        <section className="py-20 sm:py-28">
           <div className="wrap grid gap-10 lg:grid-cols-12">
-            <Reveal className="lg:col-span-4"><h2 className="display text-[36px] text-fg sm:text-[52px]">Questions</h2></Reveal>
+            <Reveal className="lg:col-span-4"><h2 className="headline text-[36px] text-fg sm:text-[52px]"><Words text="Questions" /></h2></Reveal>
             <Reveal delay={120} className="lg:col-span-8"><Faq items={FAQ} /></Reveal>
           </div>
         </section>
 
-        {/* Close */}
-        <section id="early-access" className="scroll-mt-16 bg-brand py-24 text-white lg:py-32">
+        {/* 9 · Close */}
+        <section id="early-access" className="forest scroll-mt-16 py-20 sm:py-28">
           <div className="wrap grid gap-10 lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-7">
-              <h2 className="display text-[44px] leading-[1] sm:text-[72px]">Get your evenings back.</h2>
-              <p className="mt-6 max-w-[460px] text-[18px] leading-relaxed text-white/90">We&apos;re inviting Shopify brands in small groups. Leave your email and we&apos;ll be in touch.</p>
+              <h2 className="headline text-[46px] text-white sm:text-[80px]"><Words text="Give your brand" /><br /><Words text="an AI team." start={3} className="text-white/45" /></h2>
+              <p className="mt-6 max-w-[460px] text-[18px] leading-relaxed text-white/75">We&apos;re inviting Shopify brands in small groups. Leave your email and we&apos;ll be in touch.</p>
             </Reveal>
             <Reveal delay={120} className="lg:col-span-5">
-              <HeroEmail source="home-close" align="left" tone="brand" />
-              <p className="mt-4 text-[14px] text-white/90"><Link href="/start/brand" className="underline underline-offset-4">Tell us about your store</Link> to be invited sooner.</p>
+              <HeroEmail source="home-close" align="left" tone="forest" />
+              <p className="mt-4 text-[14px] text-white/65">
+                <Link href="/start/brand" className="text-white underline underline-offset-4">Tell us about your store</Link> to be invited sooner · Free now: <Link href="/audit" className="text-white underline underline-offset-4">store audit</Link>, <Link href="/start/idea" className="text-white underline underline-offset-4">brand kit</Link>
+              </p>
             </Reveal>
-          </div>
-        </section>
-
-        {/* Footnotes, YC-style: every number above has its source here */}
-        <section className="bg-paper-warm py-12">
-          <div className="wrap text-[13px] leading-relaxed text-fg-2">
-            <ol className="space-y-1.5">
-              {FOOTNOTES.map((f, i) => (
-                <li key={f.id} id={`fn-${i + 1}`} className="scroll-mt-24">[{i + 1}] {f.claim}. <a href={f.url} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-fg">{f.source}</a>, checked {f.asOf}.</li>
-              ))}
-            </ol>
-            <p className="mt-4">Industry figures, not your numbers. The product is shown with sample data.</p>
           </div>
         </section>
       </main>

@@ -32,11 +32,22 @@
   --color-paper-warm: #f5f4ee;
   --color-brand: #00774b;
   --color-brand-soft: #e6f4ee;
+  /* Site v4 (design/design-system.md) */
+  --color-forest: #0d2a22;
+  --color-forest-2: #133a2f;
+  --color-forest-3: #1a4a3c;
+  --color-mist: #f3f5f2;
+  --color-signal: #3ddc97;
+  --color-t-inventory: #e8a93b;
+  --color-t-support: #5aaee8;
+  --color-t-fulfilment: #ee7a5b;
+  --color-t-finance: #3ddc97;
+  --color-t-growth: #a993f0;
+  --color-t-commerce: #d9c27a;
   /* Night-to-dawn story (draft, kept for the 11:47 pm scene) */
   --color-night: #03100a;
   --color-night-2: #06190f;
   --color-night-3: #0b2619;
-  --color-signal: #3ddc97;
   --color-dawn: #fbefd9;
   --color-leak: #ff5a4e;
 
@@ -221,6 +232,89 @@ body {
 .tw-hl { transform-origin: left; transform: scaleX(0); animation: hl-in 0.35s cubic-bezier(0.33, 1, 0.68, 1) forwards; animation-delay: calc(var(--d, 0) * 45ms + 150ms); }
 @keyframes hl-in { to { transform: scaleX(1); } }
 .tw-caret::after { content: ""; display: inline-block; width: 0.08em; height: 0.9em; margin-left: 0.06em; background: currentColor; vertical-align: -0.08em; animation: blink 1s steps(2, start) infinite; }
+
+
+/* ---------- Site v3 inner pages (docs/launch/DESIGN.md) ----------
+   Public pages wrap their content in `.site`. Legacy token names (ink, line, muted, blue, paper-2) are
+   remapped to the light system there, so older utilities render in the new palette without touching
+   the signed-in app, which keeps the original tokens. */
+.site {
+  --color-ink: #17201b; --color-ink-2: #17201b; --color-muted: #5b6661; --color-line: #e7eae8;
+  --color-paper-2: #f6f8f7; --color-paper-3: #eef1ef; --color-blue: #00774b; --color-blue-deep: #005c3a;
+  --color-mint: #00774b; --color-mint-soft: #e6f4ee; --color-rose: #c62828;
+  color: var(--color-fg);
+}
+@layer components {
+  .kicker { font-family: var(--font-mono-display), ui-monospace, monospace; font-size: 13px; letter-spacing: -0.01em; color: var(--color-fg-2); }
+  .btn-primary { background: var(--color-brand); color: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .15), inset 0 1px 0 rgb(255 255 255 / .12); transition: background-color .15s, box-shadow .2s, transform .15s; }
+  .btn-primary:hover:not(:disabled) { background: #005c3a; box-shadow: 0 8px 20px -8px rgb(0 119 75 / .7); }
+  .btn-dark { background: var(--color-fg); color: #fff; box-shadow: 0 1px 2px rgb(0 22 62 / .2), inset 0 1px 0 rgb(255 255 255 / .08); }
+  .btn-dark:hover:not(:disabled) { background: #000; }
+  .btn-secondary { background: #fff; color: var(--color-fg); border: 1px solid var(--color-hair); box-shadow: 0 1px 2px rgb(0 22 62 / .05); }
+  .btn-secondary:hover:not(:disabled) { border-color: rgb(23 32 27 / .3); background: var(--color-canvas); }
+  .btn-onbrand { background: #fff; color: var(--color-fg); }
+  .btn-onbrand:hover:not(:disabled) { background: rgb(255 255 255 / .9); box-shadow: 0 8px 20px -8px rgb(0 0 0 / .35); }
+  .card-link { transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s; }
+  .card-link:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgb(0 22 62 / .08), 0 8px 20px -4px rgb(0 22 62 / .08), 0 24px 48px -16px rgb(0 22 62 / .14); }
+  .card-link:focus-visible, .site a:focus-visible, .site summary:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
+  .tag { display: inline-flex; align-items: center; gap: .35rem; height: 1.5rem; padding: 0 .55rem; border-radius: 9999px; font-size: .75rem; font-weight: 500; white-space: nowrap; }
+
+  /* Legacy form and chip classes, restyled for public pages only */
+  .site .field { font-family: var(--font-body), system-ui, sans-serif; font-size: .9375rem; letter-spacing: -0.01em; color: var(--color-fg); border-color: var(--color-hair); box-shadow: 0 1px 2px rgb(0 22 62 / .04); transition: border-color .15s, box-shadow .15s; }
+  .site .field:hover { border-color: rgb(23 32 27 / .25); }
+  .site .field:focus { border-color: var(--color-brand); box-shadow: 0 0 0 3px rgb(0 119 75 / .15); }
+  .site .field::placeholder { color: rgb(91 102 97 / .7); }
+  .site .label-text { color: var(--color-fg); font-weight: 600; }
+  .site .hint { color: var(--color-fg-2); }
+  .site .tab { height: 2.25rem; border-radius: 10px; border-color: var(--color-hair); color: var(--color-fg-2); background: #fff; transition: color .15s, border-color .15s, background-color .15s, transform .15s; }
+  .site .tab:hover { color: var(--color-fg); border-color: rgb(23 32 27 / .25); }
+  .site .tab:active { transform: scale(.97); }
+  .site .tab[aria-pressed="true"], .site .tab[aria-selected="true"] { border-color: var(--color-brand); background: var(--color-brand-soft); color: var(--color-brand); }
+  .site .tab:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; }
+  .site .chip { border-radius: 6px; font-family: var(--font-body), system-ui, sans-serif; font-size: .75rem; font-weight: 500; letter-spacing: 0; padding: .125rem .5rem; color: var(--color-fg); }
+  .site .btn-ink { background: var(--color-fg); }
+  .site .btn-ink:hover:not(:disabled) { background: #000; }
+  .site .table-x th { font-family: var(--font-body), system-ui, sans-serif; font-weight: 600; color: var(--color-fg-2); }
+}
+
+
+/* ---------- Site v4: operations floor (design/design-system.md) ---------- */
+.site .display, .headline { font-family: var(--font-headline), var(--font-body), system-ui, sans-serif; font-variation-settings: normal; font-weight: 650; letter-spacing: -0.035em; line-height: 1.02; }
+/* Forest field: depth from a soft top light (not a blob) and fine dots that fade out, no hard grid. */
+.forest { position: relative; isolation: isolate; color: #fff; background-color: var(--color-forest);
+  background-image: linear-gradient(180deg, #123b2f 0%, var(--color-forest) 55%, #0b241d 100%); }
+.forest::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgb(255 255 255 / .09) 1px, transparent 1.2px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 0%, transparent 75%); mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 0%, transparent 75%); }
+.forest::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 1px; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(61 220 151 / .35), transparent); }
+
+/* Cursor spotlight: <Spotlight> sets --mx/--my on the hovered .spot element. */
+.spot, .card-link { position: relative; }
+.spot::after, .card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(61 220 151 / .10), transparent 45%); }
+.spot:hover::after, .card-link:hover::after { opacity: 1; }
+.spot-dark::after { background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .07), transparent 45%); }
+
+/* Words rise into place. Hidden only once JS is on (.js), so no-JS readers always see text. */
+.w { display: inline-block; transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1), filter .7s; transition-delay: calc(var(--i) * 45ms); }
+.js [data-words]:not([data-in]) .w { opacity: 0; transform: translateY(.35em); filter: blur(6px); }
+.w-hero { animation: w-hero .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 70ms + 80ms); }
+@keyframes w-hero { from { opacity: 0; transform: translateY(.3em); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* Button shine on the primary forest button */
+.btn-signal { position: relative; overflow: hidden; }
+.btn-signal::after { content: ""; position: absolute; inset: 0; transform: translateX(-120%); background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .55) 50%, transparent 70%); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.btn-signal:hover::after { transform: translateX(120%); }
+@media (prefers-reduced-motion: reduce) { .js [data-words]:not([data-in]) .w { opacity: 1; transform: none; filter: none; } }
+.fig { font-family: var(--font-mono-display), ui-monospace, monospace; font-size: 11.5px; letter-spacing: .02em; }
+@layer components {
+  .btn-signal { background: #3ddc97; color: #06261b; box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 1px 2px rgb(0 0 0 / .2); }
+  .btn-signal:hover:not(:disabled) { background: #5fe6ab; box-shadow: 0 10px 28px -10px rgb(61 220 151 / .6); }
+  .btn-ghost-dark { color: #fff; border: 1px solid rgb(255 255 255 / .22); background: rgb(255 255 255 / .04); }
+  .btn-ghost-dark:hover:not(:disabled) { background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .4); }
+  .panel-dark { background: var(--color-forest-2); border: 1px solid rgb(255 255 255 / .09); border-radius: 16px; box-shadow: 0 30px 80px -30px rgb(0 0 0 / .55), inset 0 1px 0 rgb(255 255 255 / .05); }
+}
 
 /* ---------- Site v3 motion ---------- */
 html { scroll-behavior: smooth; }

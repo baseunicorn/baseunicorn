@@ -63,7 +63,7 @@ export function IdeaForm() {
       </div>
       <FormError error={error} />
       <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-2">
-        <button className="btn btn-ink btn-lg" disabled={busy}>{busy ? "Briefing your departments…" : "Generate my brand kit →"}</button>
+        <button className="btn btn-lg btn-primary" disabled={busy}>{busy ? "Building your kit…" : "Build my brand kit"}</button>
         <span className="text-xs text-muted">Free. No signup until you want to save it.</span>
       </div>
     </form>

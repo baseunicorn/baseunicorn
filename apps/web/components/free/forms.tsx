@@ -43,7 +43,7 @@ export function NamesForm({ initial }: { initial?: { idea?: string; country?: st
       </div>
       <CountryCategory country={f.country} category={f.category} onCountry={(country) => setF({ ...f, country })} onCategory={(category) => setF({ ...f, category })} />
       <FormError error={error} />
-      <button className="btn btn-lg btn-ink w-full sm:w-auto" disabled={busy}>{busy ? "Thinking of names…" : "Get 12 name ideas"}</button>
+      <button className="btn btn-lg btn-primary w-full sm:w-auto" disabled={busy}>{busy ? "Thinking of names…" : "Get 12 name ideas"}</button>
     </form>
   );
 }
@@ -84,7 +84,7 @@ export function NameToolForm({ kind, initial, fixedCountry }: { kind: "domain" |
         </div>
       )}
       <FormError error={error} />
-      <button className="btn btn-lg btn-ink w-full sm:w-auto" disabled={busy}>{busy ? CTA[kind][1] : CTA[kind][0]}</button>
+      <button className="btn btn-lg btn-primary w-full sm:w-auto" disabled={busy}>{busy ? CTA[kind][1] : CTA[kind][0]}</button>
     </form>
   );
 }
@@ -158,7 +158,7 @@ export function AuditForm({ initial }: { initial?: { url?: string; country?: str
       )}
       <CountryCategory country={f.country} category={f.category} onCountry={(country) => setF({ ...f, country })} onCategory={(category) => setF({ ...f, category })} />
       <FormError error={error} />
-      <button className="btn btn-lg btn-ink w-full sm:w-auto" disabled={busy}>{busy ? "Auditing (up to a minute)…" : "Audit my store"}</button>
+      <button className="btn btn-lg btn-primary w-full sm:w-auto" disabled={busy}>{busy ? "Auditing (up to a minute)…" : "Audit my store"}</button>
     </form>
   );
 }

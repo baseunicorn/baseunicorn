@@ -14,7 +14,7 @@ export default async function Page(props: SP) {
   return (
     <ToolPage
       current="/tools/trademark-check"
-      hero={{ eyebrow: "Free tool", lead: "Trademark", hl: "Knockout Search", sub: "Clashes with known brands, the classes to search, and the registries to search them in, for the country you sell in." }}
+      hero={{ kicker: "Free tool · Trademarks", title: "Spot an obvious trademark clash", grey: "before you spend on the name.", sub: "Clashes with known brands, the classes to search, and the registries to search them in, for the country you sell in." }}
       form={<NameToolForm kind="trademark" initial={p} />}
       how={["We compare your name with well-known brands in your category: spelling, sound and containment.", "We list the Nice classes for your category.", "We link your home registry first, then IP India, USPTO, EUIPO and WIPO.", "Knockout search, not legal clearance: get a full search from a trademark attorney before you file."]}
       faq={[

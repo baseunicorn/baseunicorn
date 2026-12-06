@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { Faq } from "@/components/faq";
 import { LeakForm } from "@/components/kit/leak-form";
-import { PageHero, Shell } from "@/components/page-shell";
+import { PageHero, SiteShell } from "@/components/page-shell";
 
 export const metadata: Metadata = {
   title: "Free leak check: what COD returns and slow COD payouts cost you",
@@ -17,23 +18,17 @@ const FAQ: { q: string; a: string }[] = [
 
 export default function LeakCheckPage() {
   return (
-    <Shell>
-      <PageHero eyebrow="Free · 30 seconds · nothing saved" lead="What Are You" hl="Leaking?" sub="Five numbers about your store. See what COD returns and slow COD payouts cost you." />
-      <div className="wrap max-w-[960px] pb-20 pt-8">
+    <SiteShell>
+      <PageHero kicker="Free · 30 seconds · Nothing saved" title="What is your store leaking?" grey="Find out in five numbers." sub="See what cash-on-delivery returns and slow courier payouts cost you each month." />
+      <div className="wrap max-w-[960px] py-12 sm:py-16">
         <LeakForm />
       </div>
-      <section className="wrap max-w-[960px] pb-24">
-        <h2 className="display mb-4 text-[26px] tracking-[-0.03em]">Questions</h2>
-        <div className="border border-line bg-white">
-          {FAQ.map((f) => (
-            <details key={f.q} className="border-b border-line px-5 py-4 last:border-b-0">
-              <summary className="cursor-pointer font-semibold">{f.q}</summary>
-              <p className="mt-2 text-sm text-ink/70">{f.a}</p>
-            </details>
-          ))}
+      <section className="border-t border-hair py-16 sm:py-24">
+        <div className="wrap">
+          <Faq items={FAQ} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }) }} />
         </div>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }) }} />
       </section>
-    </Shell>
+    </SiteShell>
   );
 }
