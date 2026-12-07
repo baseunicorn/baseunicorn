@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { costOverview } from "@baseunicorn/core/costs";
 import { db } from "@baseunicorn/core/db";
 import { inventory, localDay } from "@baseunicorn/core/ops";
 import { ApprovalCard } from "@/components/cockpit/approval-card";
@@ -23,7 +24,10 @@ export default async function Today({ params }: { params: Promise<{ id: string }
     db().integration.count({ where: { brandId: id, status: "connected" } }),
   ]);
 
-  if (!agents || !orders) return <Setup brandId={id} hasData={orders > 0} connected={integrations > 0} hired={agents > 0} manage={manage} />;
+  if (!agents || !orders) {
+    const costs = orders ? (await costOverview(id)) : null;
+    return <Setup brandId={id} hasData={orders > 0} connected={integrations > 0} hired={agents > 0} manage={manage} missingCosts={costs?.missing ?? null} />;
+  }
 
   const yesterday = localDay(new Date(Date.now() - 86_400_000), brand.timezone);
   const since30 = new Date(Date.now() - 30 * 86_400_000);
@@ -110,7 +114,7 @@ export default async function Today({ params }: { params: Promise<{ id: string }
   );
 }
 
-function Setup({ brandId, hasData, connected, hired, manage }: { brandId: string; hasData: boolean; connected: boolean; hired: boolean; manage: boolean }) {
+function Setup({ brandId, hasData, connected, hired, manage, missingCosts }: { brandId: string; hasData: boolean; connected: boolean; hired: boolean; manage: boolean; missingCosts: number | null }) {
   const step = (n: number, done: boolean, title: string, body: React.ReactNode) => (
     <li className="flex gap-5 border-b border-line bg-white p-6 last:border-b-0">
       <span className={`display flex size-9 shrink-0 items-center justify-center text-sm ${done ? "bg-mint text-white" : "border border-ink text-ink"}`}>{done ? "✓" : n}</span>
@@ -134,7 +138,13 @@ function Setup({ brandId, hasData, connected, hired, manage }: { brandId: string
             )}
           </div>
         ))}
-        {step(2, hired, "Hire your team", hired ? "Your agents are on the job. The Brand CEO has a kickoff task." : (
+        {step(2, missingCosts === 0, "Tell us what each product costs", missingCosts === 0 ? "Every product has a unit cost, so margins are real." : (
+          <>
+            <p>Your margins are only as true as your costs. Add what one unit costs you (product, packaging, freight), or import a sheet.{missingCosts ? ` ${missingCosts} product${missingCosts === 1 ? " has" : "s have"} no cost yet.` : ""}</p>
+            <Link href={`/app/brand/${brandId}/costs`} className="btn btn-ghost btn-sm mt-3">Add costs</Link>
+          </>
+        ))}
+        {step(3, hired, "Hire your team", hired ? "Your agents are on the job. The Brand CEO has a kickoff task." : (
           <>
             <p>Creates the agents your plan includes, their daily routines and the Brand CEO&apos;s kickoff task. Nothing irreversible happens without your approval.</p>
             {manage ? (
@@ -148,7 +158,7 @@ function Setup({ brandId, hasData, connected, hired, manage }: { brandId: string
             )}
           </>
         ))}
-        {step(3, false, "Run it from here", "Your morning brief, approvals and questions land on this page. Approvals also reach you by email.")}
+        {step(4, false, "Run it from here", "Your morning brief, approvals and questions land on this page. Approvals also reach you by email.")}
       </ol>
     </Section>
   );

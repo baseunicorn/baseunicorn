@@ -3,6 +3,7 @@
  * Tools return aggregates or single orders, never customer lists (§13).
  */
 import type { Prisma } from "@prisma/client";
+import { loadCostBook, unitCostFrom, type CostBook } from "../costs";
 import { db } from "../db";
 import { allocateMarketing, daysOfCover, opsAssumptions, orderMargin, payoutGap, round1, round2, rtoPct, salesVelocity, type Margin, type OpsAssumptions } from "./metrics";
 import { addDays, dayRange, localDay } from "./time";
@@ -29,23 +30,24 @@ async function adSpendByDay(brandId: string, fromDay: string, toDayExcl: string)
   return new Map(rows.map((r) => [r.date.toISOString().slice(0, 10), r._sum.spendMinor ?? 0]));
 }
 
-const toMarginOrder = (o: LoadedOrder) => ({
+/** Unit cost per line at the order date: the cost book first, then the store's cost field (core/costs.ts). */
+const toMarginOrder = (o: LoadedOrder, book: CostBook) => ({
   status: o.status,
   paymentMethod: o.paymentMethod,
   totalMinor: o.totalMinor,
   taxMinor: o.taxMinor,
   refundedMinor: o.refundedMinor,
-  lines: o.lines.map((l) => ({ quantity: l.quantity, priceMinor: l.priceMinor, unitCostMinor: l.variant?.costMinor ?? null })),
+  lines: o.lines.map((l) => ({ quantity: l.quantity, priceMinor: l.priceMinor, unitCostMinor: unitCostFrom(book, l.sku || l.variant?.sku, o.placedAt, l.variant?.costMinor ?? null).unitCostMinor })),
   shipments: o.shipments,
 });
 
 /** Margins for every order placed in [from, to), with that period's ad spend allocated per day. */
 async function marginsFor(brand: BrandRef, from: Date, to: Date, a: OpsAssumptions, where?: Prisma.OrderWhereInput) {
-  const orders = await ordersIn(brand.id, from, to, where);
+  const [orders, book] = await Promise.all([ordersIn(brand.id, from, to, where), loadCostBook(brand.id)]);
   const days = orders.map((o) => ({ id: o.id, day: localDay(o.placedAt, brand.timezone), cancelled: o.status === "cancelled" }));
   const spend = await adSpendByDay(brand.id, localDay(from, brand.timezone), addDays(localDay(new Date(to.getTime() - 1), brand.timezone), 1));
   const alloc = allocateMarketing(spend, days);
-  return { orders, spend, margins: new Map(orders.map((o) => [o.id, orderMargin(toMarginOrder(o), a, alloc.get(o.id) ?? 0)])) };
+  return { orders, spend, margins: new Map(orders.map((o) => [o.id, orderMargin(toMarginOrder(o, book), a, alloc.get(o.id) ?? 0)])) };
 }
 
 const SUM_KEYS = ["netRevenue", "cogs", "cm1", "shipping", "packaging", "paymentFee", "cm2", "marketing", "cm3", "missingCostLines"] as const;
@@ -89,7 +91,7 @@ export async function pnl(brandId: string, from: Date, to: Date) {
     rtoPct: rtoPct(orders.flatMap((o) => o.shipments)),
     rtoOrders: [...margins.values()].filter((m) => m.rto).length,
     missingCostLines: t.missingCostLines,
-    notes: t.missingCostLines ? [`${t.missingCostLines} order line(s) have no unit cost, so COGS is understated. Add costs in Shopify or set profile.ops.defaultCogsBps.`] : [],
+    notes: t.missingCostLines ? [`${t.missingCostLines} order line(s) have no unit cost, so COGS is understated. Add them on the Costs page (or in Shopify).`] : [],
   };
 }
 
@@ -120,10 +122,13 @@ export async function inventory(brandId: string, now = new Date(), opts: { lowOn
   const brand = await loadBrand(brandId);
   const a = opsAssumptions(brand.profile);
   const since = new Date(now.getTime() - a.velocityDays * 86_400_000);
-  const variants = await db().variant.findMany({
-    where: { brandId, ...(opts.sku ? { sku: opts.sku } : {}), product: { status: { not: "archived" } } },
-    include: { inventory: { select: { available: true } }, product: { select: { title: true } } },
-  });
+  const [variants, book] = await Promise.all([
+    db().variant.findMany({
+      where: { brandId, ...(opts.sku ? { sku: opts.sku } : {}), product: { status: { not: "archived" } } },
+      include: { inventory: { select: { available: true } }, product: { select: { title: true } } },
+    }),
+    loadCostBook(brandId),
+  ]);
   const sold = await db().orderLine.groupBy({
     by: ["variantId"],
     where: { brandId, variantId: { not: null }, order: { placedAt: { gte: since, lt: now }, status: { not: "cancelled" } } },
@@ -145,7 +150,7 @@ export async function inventory(brandId: string, now = new Date(), opts: { lowOn
         velocityPerDay: round2(velocity),
         daysOfCover: cover,
         low: cover != null && cover < a.lowCoverDays,
-        unitCostMinor: v.costMinor,
+        unitCostMinor: unitCostFrom(book, v.sku, now, v.costMinor).unitCostMinor,
       };
     })
     .filter((r) => !opts.lowOnly || r.low)

@@ -276,6 +276,7 @@ model Brand {
   reviews                Review[]
   tickets                Ticket[]
   purchaseOrders         PurchaseOrder[]
+  costComponents         CostComponent[]
 
   @@index([workspaceId])
 }
@@ -1019,4 +1020,39 @@ model PurchaseOrder {
   updatedAt    DateTime            @updatedAt
 
   @@index([brandId, status])
+}
+
+// ───────────────────────── Truth layer (V2-1)
+
+enum CostKind {
+  cogs
+  packaging
+  inbound_freight
+  other
+}
+
+/// One per-unit cost of a SKU, effective over [effectiveFrom, effectiveTo). The founder's (or the books')
+/// figure; it wins over the store's unit-cost field (SPEC_v2 §6.2). Landed unit cost = sum of the active kinds.
+model CostComponent {
+  id            String    @id @default(cuid())
+  brandId       String
+  brand         Brand     @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  /// Variant SKU code, matched to Variant.sku and OrderLine.sku.
+  sku           String
+  kind          CostKind  @default(cogs)
+  amountMinor   Int
+  currency      String
+  effectiveFrom DateTime
+  effectiveTo   DateTime?
+  /// manual | csv | zoho_books | …
+  source        String
+  /// verified | estimated (core/costs.ts CostConfidence)
+  confidence    String    @default("verified")
+  note          String    @default("")
+  createdBy     String    @default("")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@unique([brandId, sku, kind, effectiveFrom])
+  @@index([brandId, sku])
 }
