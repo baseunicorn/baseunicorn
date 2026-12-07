@@ -1,1 +1,0 @@
-ANTHROPIC_API_KEY=printf 'ANTHROPIC_API_KEY=%s\n' "$(pbpaste)" >> /Users/varunrao/Desktop/mogulos/.claude/worktrees/v1-desktop-f9aa58/.env
