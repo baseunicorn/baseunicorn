@@ -13,7 +13,7 @@ Rule: **boring, few pieces, one of each.** The stack below already runs in `main
 | Validation and types | Zod 4; TS types inferred from Zod | One definition per shared type |
 | Agent engine | Our own loop in `packages/engine` (Anthropic SDK; Sonnet smart tier, Haiku fast tier, IDs from env) | Decided; no agent framework |
 | Queue and scheduler | Postgres `Job` table, `FOR UPDATE SKIP LOCKED`, cron via `croner` | No Redis; jobs commit in the same transaction as the data that caused them |
-| Workers | `pnpm engine` on Railway or Fly (long-running); web on Vercel | Vercel functions can't hold long agent runs |
+| Workers | Hosted: queue drain inside Vercel functions (`/api/engine/run`, up to 200 s; long runs resume from their saved transcript). Self-host: `pnpm engine` (long-running) | Free hosting with no machine to babysit (DECISIONS 2026-12-04); the queue is safe across both |
 | Files | `core/storage.ts`: local disk or S3-compatible (Cloudflare R2) | Report uploads, exported assets, evidence |
 | Email | Resend (`core/notify.ts`) | Approvals digest, morning brief |
 | Product analytics | PostHog | Funnel and workflow events |

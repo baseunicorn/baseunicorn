@@ -43,7 +43,7 @@ git clone https://github.com/baseunicorn/baseunicorn && cd baseunicorn
 cp .env.example .env        # add ANTHROPIC_API_KEY; set AUTH_SECRET to keep sign-ins across restarts
 docker compose -f deploy/docker-compose.yml up --build -d
 ```
-Open http://localhost:3000, sign in, create a brand, open **Connections** and click **Use demo data instead**, then **Hire the team**. Hosting on Vercel + Fly + Neon: [`docs/DEPLOY.md`](docs/DEPLOY.md).
+Open http://localhost:3000, sign in, create a brand, open **Connections** and click **Use demo data instead**, then **Hire the team**. Hosting on Vercel + Neon: [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 **Develop locally:**
 ```bash

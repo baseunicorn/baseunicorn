@@ -28,7 +28,7 @@ Do old BUILD_PLAN Phase 7 **without the desktop items** (pending decision D-V2-1
 - [x] Full `pnpm eval` at 6/6 twice in a row ($0.37 and $0.27 per run, Sonnet + Haiku), history in `packages/engine/evals/results.md`
 - [x] Security pass ARCHITECTURE §13 (SSRF guard, per-IP limits on model-backed endpoints; rest verified, see DECISIONS)
 - [x] One image runs `web` or `engine`; engine in self-host Compose; Fly config + `docs/DEPLOY.md`
-- [ ] Engine worker deployed on Fly against Neon; web on Vercel at baseunicorn.com (Varun's accounts)
+- [x] Web on Vercel at baseunicorn.com, Neon Postgres, engine as a queue drain inside Vercel (no Fly; DECISIONS 2026-12-04/05); schema applied on every production build; live smoke of the demo path passed 2026-12-05
 - [x] README rewrite for founders and contributors
 - [ ] Tag v1.0.0, release notes, good-first-issues from `docs/launch/GOOD_FIRST_ISSUES.md` (publish on Varun's go)
 
