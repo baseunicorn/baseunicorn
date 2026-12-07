@@ -302,6 +302,10 @@ body {
 .w-hero { animation: w-hero .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 70ms + 80ms); }
 @keyframes w-hero { from { opacity: 0; transform: translateY(.3em); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
 
+/* Scenario: the Approve button breathes while it waits for a yes. */
+.approve-pulse { animation: approve-pulse 1.8s ease-out infinite; }
+@keyframes approve-pulse { 0% { box-shadow: 0 0 0 0 rgb(0 119 75 / .45); } 70%, 100% { box-shadow: 0 0 0 10px rgb(0 119 75 / 0); } }
+
 /* Button shine on the primary forest button */
 .btn-signal { position: relative; overflow: hidden; }
 .btn-signal::after { content: ""; position: absolute; inset: 0; transform: translateX(-120%); background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .55) 50%, transparent 70%); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
