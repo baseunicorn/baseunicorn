@@ -272,7 +272,7 @@ export const shopifyUpdatePriceTool = defineTool({
   group: "pricing",
   mcp: false,
   summarize: (i) => `Change the Shopify price of ${i.variant} to ${i.price}${i.compare_at_price ? ` (compare at ${i.compare_at_price})` : ""}`,
-  run: async (i, ctx) => (await shopify(ctx)).act("update_price", i),
+  run: async (i, ctx) => (await shopify(ctx)).act("update_price", i, { idempotencyKey: ctx.idempotencyKey }),
 });
 
 export const shopifyCreateDiscountTool = defineTool({
@@ -285,7 +285,7 @@ export const shopifyCreateDiscountTool = defineTool({
   group: "pricing",
   mcp: false,
   summarize: (i) => `Create Shopify discount ${i.code}: ${i.percent != null ? `${i.percent}% off` : `${i.amount} off`}${i.ends_at ? ` until ${i.ends_at.slice(0, 10)}` : ""}`,
-  run: async (i, ctx) => (await shopify(ctx)).act("create_discount", i),
+  run: async (i, ctx) => (await shopify(ctx)).act("create_discount", i, { idempotencyKey: ctx.idempotencyKey }),
 });
 
 export const OPS_TOOLS = [querySalesTool, queryPayoutsTool, queryAdsTool, queryShipmentsTool, queryTicketsTool, listApprovalsTool, sendCustomerMessageTool, adsUpdateBudgetTool, queryOrdersTool, queryInventoryTool, queryPnlTool, draftPoTool, shopifyUpdatePriceTool, shopifyCreateDiscountTool];

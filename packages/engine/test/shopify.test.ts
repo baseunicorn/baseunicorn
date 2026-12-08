@@ -199,6 +199,9 @@ describe.skipIf(!hasTestDb)("Shopify sync, ops metrics and derived events", () =
     expect((await resumeRun(approval.runId, d)).status).toBe("done");
     expect(fake.calls.find((c) => c.op === "UpdatePrice")?.variables).toEqual({ productId: "gid://shopify/Product/1", variants: [{ id: "gid://shopify/ProductVariant/11", price: "2599.00" }] });
     expect((await db().variant.findFirstOrThrow({ where: { brandId: brand.id, sku: "WPI-1KG-CHOC" } })).priceMinor).toBe(259900);
+    expect(fake.calls.find((c) => c.op === "VariantPrice")?.variables).toEqual({ id: "gid://shopify/ProductVariant/11" }); // read back
+    expect(await db().actionLog.findFirstOrThrow({ where: { runId: approval.runId } })).toMatchObject({ tool: "shopify_update_price", status: "ok" });
+    expect((await db().actionLog.findFirstOrThrow({ where: { runId: approval.runId } })).verifiedAt).not.toBeNull();
 
     // 100 × ₹1,100 = ₹1,10,000 > ₹10,000 threshold → parks; 5 × ₹1,100 = ₹5,500 → drafted (notify)
     const po = await makeTask(brand.id, agents["ops-lead"].id, "Reorder chocolate");
@@ -208,5 +211,29 @@ describe.skipIf(!hasTestDb)("Shopify sync, ops metrics and derived events", () =
     const m3 = new ScriptedModel([call("draft_po", { supplier: "Acme CM", lines: [{ sku: "WPI-1KG-CHOC", quantity: 5, unit_cost_minor: 110000 }] }), say("Drafted.")]);
     expect((await runTask(small.id, deps(m3, { tools: registry }).d)).status).toBe("done");
     expect(await db().purchaseOrder.findFirstOrThrow({ where: { brandId: brand.id } })).toMatchObject({ status: "draft", totalMinor: 550000, supplierName: "Acme CM" });
+  });
+
+  it("a price change Shopify accepts but doesn't read back is unknown_outcome: local price kept, never retried", async () => {
+    const state = { current: storeState() };
+    const { brand, agents, integration } = await connected("acme-nutrition.myshopify.com", state);
+    const lossy = fakeShopify(() => state.current, 2, { ignoreWrites: true });
+    await syncConnector(integration.id, "full", { fetch: lossy.fetch, now: T1, enqueue: async () => {} });
+    await db().agent.update({ where: { id: agents["ops-lead"].id }, data: { tools: ["shopify_update_price"] } });
+    const before = (await db().variant.findFirstOrThrow({ where: { brandId: brand.id, sku: "WPI-1KG-CHOC" } })).priceMinor;
+
+    const task = await makeTask(brand.id, agents["ops-lead"].id, "Raise the price");
+    const model = new ScriptedModel([call("shopify_update_price", { variant: "WPI-1KG-CHOC", price: 2599 }), say("Couldn't confirm.")]);
+    const { d } = deps(model, { tools: registry, connector: (brandId) => async (key) => (await import("@baseunicorn/connectors")).connectorFor(brandId, { fetch: lossy.fetch })(key) });
+    await runTask(task.id, d);
+    const approval = await db().approval.findFirstOrThrow({ where: { taskId: task.id } });
+    await decideApproval(approval.id, { decision: "approved", by: "founder" }, d);
+    const { resumeRun } = await import("../src/loop");
+    await resumeRun(approval.runId, d);
+
+    expect(await db().actionLog.findFirstOrThrow({ where: { runId: approval.runId } })).toMatchObject({ status: "unknown_outcome", verifiedAt: null });
+    expect((await db().variant.findFirstOrThrow({ where: { brandId: brand.id, sku: "WPI-1KG-CHOC" } })).priceMinor).toBe(before);
+    expect(lossy.calls.filter((c) => c.op === "UpdatePrice")).toHaveLength(1);
+    const comments = await db().taskComment.findMany({ where: { taskId: task.id } });
+    expect(comments.some((c) => /Outcome unknown.*reads back 0.00/.test(c.body))).toBe(true);
   });
 });

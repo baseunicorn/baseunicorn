@@ -153,7 +153,9 @@ async function driveLeased(runId: string, env: Env): Promise<RunOutcome> {
 
   for (;;) {
     if (pending) {
-      const r = await processCalls(pending, { byName, brand, ctxBase, env, runId, taskId: task.id });
+      // Saved after each call, so a crash mid-turn never repeats the calls that already ran.
+      const checkpoint = (p: Pending) => db().run.update({ where: { id: runId }, data: { pending: p as unknown as Prisma.InputJsonValue, leaseUntil: new Date(env.now().getTime() + RUN_LEASE_MS) } });
+      const r = await processCalls(pending, { byName, brand, ctxBase, env, runId, taskId: task.id, checkpoint });
       if (r.parked) {
         await save({ pending: r.pending as unknown as Prisma.InputJsonValue, status: "waiting_approval" });
         await db().task.update({ where: { id: task.id }, data: { status: "waiting_approval" } });
@@ -187,12 +189,21 @@ async function driveLeased(runId: string, env: Env): Promise<RunOutcome> {
   }
 }
 
-type CallEnv = { byName: Map<string, AnyTool>; brand: { autonomy: unknown; approvalThresholdMinor: number; workspaceId: string; name: string }; ctxBase: ToolCtx; env: Env; runId: string; taskId: string };
+type CallEnv = {
+  byName: Map<string, AnyTool>;
+  brand: { autonomy: unknown; approvalThresholdMinor: number; workspaceId: string; name: string };
+  ctxBase: ToolCtx;
+  env: Env;
+  runId: string;
+  taskId: string;
+  checkpoint: (p: Pending) => Promise<unknown>;
+};
 
 /** Works through a turn's tool calls in order. Stops (parks) at the first call that still waits for the founder. */
 async function processCalls(p: Pending, c: CallEnv): Promise<{ parked: false; results: ToolResult[] } | { parked: true; pending: Pending; approvalId: string }> {
   const results = [...p.results];
   for (let i = p.index; i < p.calls.length; i++) {
+    if (i > p.index) await c.checkpoint({ calls: p.calls, index: i, results });
     const call = p.calls[i];
     const tool = c.byName.get(call.name);
     const parsed = tool?.input.safeParse(call.input);
@@ -235,6 +246,7 @@ async function processCalls(p: Pending, c: CallEnv): Promise<{ parked: false; re
 /**
  * Runs a tool. The hard gate (ARCHITECTURE §2.6): an irreversible tool runs only with an approved Approval row,
  * re-read from the database here, whatever the caller passed.
+ * External writes in a run go through the action log first (CLAUDE.md rule 12): see `executeLogged`.
  */
 export async function execute(tool: AnyTool, input: unknown, ctx: ToolCtx, toolUseId: string): Promise<ToolResult> {
   if (tool.risk === "irreversible" || tool.askFounder) {
@@ -242,17 +254,73 @@ export async function execute(tool: AnyTool, input: unknown, ctx: ToolCtx, toolU
     if (!row || row.status !== "approved" || row.runId !== ctx.runId || row.toolUseId !== toolUseId || row.brandId !== ctx.brandId)
       return errorResult(toolUseId, `Refused: ${tool.name} needs an approved founder approval`);
   }
+  if (tool.external && tool.risk !== "read" && ctx.runId) return executeLogged(tool, input, { ...ctx, runId: ctx.runId }, toolUseId);
   try {
-    const out = await tool.run(input, ctx);
-    let text = typeof out === "string" ? out : JSON.stringify(out, bigintSafe);
-    if (text.length > MAX_RESULT_CHARS) text = `${text.slice(0, MAX_RESULT_CHARS)}\n…[truncated ${text.length - MAX_RESULT_CHARS} chars]`;
-    if (tool.untrusted) text = `<untrusted_data tool="${tool.name}">\n${text.replaceAll("</untrusted_data>", "")}\n</untrusted_data>`;
-    return { type: "tool_result", tool_use_id: toolUseId, content: text };
+    return { type: "tool_result", tool_use_id: toolUseId, content: formatResult(tool, await tool.run(input, ctx)) };
   } catch (e) {
     if (e instanceof ToolError) return errorResult(toolUseId, e.message);
     console.error(`[engine] tool ${tool.name} failed`, e);
     return errorResult(toolUseId, `Tool failed: ${e instanceof Error ? e.message : String(e)}`);
   }
+}
+
+function formatResult(tool: AnyTool, out: unknown) {
+  let text = typeof out === "string" ? out : JSON.stringify(out, bigintSafe);
+  if (text.length > MAX_RESULT_CHARS) text = `${text.slice(0, MAX_RESULT_CHARS)}\n…[truncated ${text.length - MAX_RESULT_CHARS} chars]`;
+  if (tool.untrusted) text = `<untrusted_data tool="${tool.name}">\n${text.replaceAll("</untrusted_data>", "")}\n</untrusted_data>`;
+  return text;
+}
+
+const UNKNOWN_OUTCOME = (tool: string) =>
+  `Outcome unknown: ${tool} was sent to the provider but we never got a clear answer. It will not be repeated automatically. Check the provider before trying again.`;
+
+/**
+ * An external write, at most once per tool call. The ActionLog row (keyed by run + tool call, with an idempotency key
+ * providers can use) is written before the provider call:
+ *   row ok → return the stored result, no second call; row pending → the process stopped mid-call: unknown_outcome;
+ *   ToolError → failed (the provider refused, nothing changed); any other error → unknown_outcome. Never retried here.
+ */
+async function executeLogged(tool: AnyTool, input: unknown, ctx: ToolCtx & { runId: string }, toolUseId: string): Promise<ToolResult> {
+  const where = { runId_toolUseId: { runId: ctx.runId, toolUseId } };
+  const idempotencyKey = `act:${ctx.runId}:${toolUseId}`;
+  let prior = await db().actionLog.findUnique({ where });
+  if (!prior) {
+    try {
+      await db().actionLog.create({ data: { brandId: ctx.brandId, runId: ctx.runId, toolUseId, tool: tool.name, idempotencyKey, input: input as Prisma.InputJsonValue } });
+    } catch (e) {
+      if (!(e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002")) throw e;
+      prior = await db().actionLog.findUniqueOrThrow({ where });
+    }
+  }
+  if (prior) {
+    if (prior.status === "ok") return { type: "tool_result", tool_use_id: toolUseId, content: String(prior.result ?? "") };
+    if (prior.status === "failed") return errorResult(toolUseId, prior.error ?? "Tool failed");
+    if (prior.status === "pending") await markUnknown(prior.id, ctx, tool.name, "The process stopped while this call was in flight.");
+    return errorResult(toolUseId, UNKNOWN_OUTCOME(tool.name));
+  }
+  let out: unknown;
+  try {
+    out = await tool.run(input, { ...ctx, idempotencyKey });
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e);
+    if (e instanceof ToolError) {
+      await db().actionLog.update({ where, data: { status: "failed", error: message.slice(0, 2000) } });
+      return errorResult(toolUseId, message);
+    }
+    console.error(`[engine] external tool ${tool.name} outcome unknown`, e);
+    const row = await db().actionLog.findUniqueOrThrow({ where, select: { id: true } });
+    await markUnknown(row.id, ctx, tool.name, message);
+    return errorResult(toolUseId, `${UNKNOWN_OUTCOME(tool.name)} (${message})`);
+  }
+  const text = formatResult(tool, out);
+  const verified = typeof out === "object" && out !== null && (out as { verified?: unknown }).verified === true;
+  await db().actionLog.update({ where, data: { status: "ok", result: text, verifiedAt: verified ? new Date() : null } });
+  return { type: "tool_result", tool_use_id: toolUseId, content: text };
+}
+
+async function markUnknown(id: string, ctx: ToolCtx, tool: string, why: string) {
+  await db().actionLog.update({ where: { id }, data: { status: "unknown_outcome", error: why.slice(0, 2000) } });
+  if (ctx.taskId) await systemComment(ctx.taskId, `${UNKNOWN_OUTCOME(tool)} Reason: ${why}`);
 }
 
 const bigintSafe = (_k: string, v: unknown) => (typeof v === "bigint" ? Number(v) : v);

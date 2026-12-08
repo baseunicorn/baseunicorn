@@ -15,7 +15,8 @@ export type SyncCtx = {
   count: (what: string, n?: number) => void;
 };
 
-export type ActionCtx = Omit<SyncCtx, "count">;
+/** idempotencyKey: set by the engine for each external write; send it where the provider supports one. */
+export type ActionCtx = Omit<SyncCtx, "count"> & { idempotencyKey?: string };
 
 export type Connector = {
   key: string;

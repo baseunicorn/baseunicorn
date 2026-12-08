@@ -73,10 +73,10 @@ export function connectorFor(brandId: string, opts: { fetch?: typeof fetch; now?
     const connector = getConnector(key);
     const ctx = { brandId, integrationId: i.id, meta: (i.meta ?? {}) as Record<string, unknown>, token: decryptSecret(i.ciphertext), fetch: opts.fetch ?? fetch, now: opts.now?.() ?? new Date() };
     return {
-      act: async (action, input) => {
+      act: async (action, input, o) => {
         const fn = connector.actions[action];
         if (!fn) throw new Error(`${key} has no action "${action}"`);
-        return fn(ctx, input);
+        return fn({ ...ctx, idempotencyKey: o?.idempotencyKey }, input);
       },
     };
   };

@@ -22,9 +22,11 @@ export type ToolCtx = {
   enqueue?: (job: { kind: "run_task"; payload: { taskId: string }; dedupeKey?: string }) => Promise<unknown>;
   /** Connector actions supplied by the engine (core can't import packages/connectors), e.g. connector("shopify").act("update_price", …). */
   connector?: (key: string) => Promise<ConnectorActions>;
+  /** Set by the engine for an external write in a run: stable across retries; pass it to providers that accept one. */
+  idempotencyKey?: string;
 };
 
-export type ConnectorActions = { act: (action: string, input: unknown) => Promise<unknown> };
+export type ConnectorActions = { act: (action: string, input: unknown, opts?: { idempotencyKey?: string }) => Promise<unknown> };
 
 export type Tool<I = unknown> = {
   name: string;

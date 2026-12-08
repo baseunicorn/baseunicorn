@@ -262,6 +262,7 @@ model Brand {
   triggers               Trigger[]
   tasks                  Task[]
   approvals              Approval[]
+  actionLogs             ActionLog[]
   events                 Event[]
   integrations           Integration[]
   syncLogs               SyncLog[]
@@ -559,6 +560,7 @@ model Run {
   startedAt       DateTime   @default(now())
   endedAt         DateTime?
   approvals       Approval[]
+  actionLogs      ActionLog[]
 
   @@index([taskId, startedAt])
 }
@@ -591,6 +593,40 @@ model Approval {
   /// Set when this approval went out in a founder digest (email or OS notification), so it is sent once.
   notifiedAt  DateTime?
   createdAt   DateTime       @default(now())
+
+  @@unique([runId, toolUseId])
+  @@index([brandId, status])
+}
+
+enum ActionStatus {
+  pending
+  ok
+  failed
+  unknown_outcome
+}
+
+/// One row per external write a run makes (CLAUDE.md rule 12), written before the provider call. A replayed call finds
+/// its row: `ok` returns the stored result without calling again; `pending` means the process stopped mid-call, so the
+/// outcome is unknown and the call is never repeated (the founder checks the provider).
+model ActionLog {
+  id             String       @id @default(cuid())
+  brandId        String
+  brand          Brand        @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  runId          String
+  run            Run          @relation(fields: [runId], references: [id], onDelete: Cascade)
+  toolUseId      String
+  tool           String
+  /// Sent to providers that accept one; stable for this call across retries.
+  idempotencyKey String       @unique
+  input          Json
+  status         ActionStatus @default(pending)
+  /// The tool's output (what the model was told), set when status is ok.
+  result         Json?
+  error          String?
+  /// When the provider's own read-back confirmed the change.
+  verifiedAt     DateTime?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
 
   @@unique([runId, toolUseId])
   @@index([brandId, status])
