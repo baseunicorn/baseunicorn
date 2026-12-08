@@ -6,6 +6,7 @@ import os from "node:os";
 import { pathToFileURL } from "node:url";
 import { db } from "@baseunicorn/core/db";
 import { caps, type Capabilities } from "@baseunicorn/core/runtime";
+import { processWebhook } from "./inbox";
 import { resumeRun, runTask, type EngineDeps } from "./loop";
 import { AnthropicModel } from "./model";
 import { claim, complete, enqueue, fail, type Job } from "./queue";
@@ -27,6 +28,8 @@ export async function handleJob(job: Job, deps: EngineDeps, capabilities: TickCa
       return processEvent(p.eventId, deps.enqueue);
     case "tick":
       return tick({ caps: capabilities, enqueue: deps.enqueue, notify: deps.notify });
+    case "process_webhook":
+      return processWebhook(p.receiptId, { enqueue: deps.enqueue, now: deps.now?.() });
     case "sync_connector":
       return syncConnector(p.integrationId, p.kind === "full" ? "full" : "incremental", { enqueue: deps.enqueue, now: deps.now?.() });
   }

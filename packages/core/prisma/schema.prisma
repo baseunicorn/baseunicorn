@@ -617,6 +617,7 @@ enum JobKind {
   sync_connector
   process_event
   tick
+  process_webhook
 }
 
 enum JobStatus {
@@ -1057,4 +1058,37 @@ model CostComponent {
 
   @@unique([brandId, sku, kind, effectiveFrom])
   @@index([brandId, sku])
+}
+
+// ───────────────────────── Launch S1: webhook inbox (verify → persist + enqueue in one transaction → ack)
+
+enum WebhookStatus {
+  received
+  processed
+  ignored
+  failed
+}
+
+/// Every verified provider webhook, stored before it is acknowledged and processed later by the queue
+/// (process_webhook job). The provider's delivery id is unique, so a retried or duplicated delivery is a no-op.
+/// brandId is resolved when processed (null for an unknown account). Privacy topics have their payload cleared once handled.
+model WebhookReceipt {
+  id          String        @id @default(cuid())
+  provider    String // "shopify", "whatsapp", "razorpay", …
+  deliveryId  String // provider's delivery id (X-Shopify-Webhook-Id), else a hash of topic + body
+  topic       String
+  account     String // shop domain / account the provider names
+  brandId     String?
+  payload     Json
+  /// When the provider says the event happened (X-Shopify-Triggered-At); used to spot out-of-order deliveries.
+  triggeredAt DateTime?
+  receivedAt  DateTime      @default(now())
+  status      WebhookStatus @default(received)
+  outcome     String?
+  error       String?
+  processedAt DateTime?
+
+  @@unique([provider, deliveryId])
+  @@index([status, receivedAt])
+  @@index([brandId, receivedAt])
 }
