@@ -3,7 +3,7 @@ import Link from "next/link";
 import { costOverview } from "@baseunicorn/core/costs";
 import { db } from "@baseunicorn/core/db";
 import { inventory, localDay, OPS_FRESH_MS } from "@baseunicorn/core/ops";
-import { completenessLabel, currentStatus, type MetricValue } from "@baseunicorn/core/provenance";
+import { currentStatus, type MetricValue } from "@baseunicorn/core/provenance";
 import { ApprovalCard } from "@/components/cockpit/approval-card";
 import { ago, DataChip, Empty, money, Prose, Section, Status, Tile, Tiles } from "@/components/cockpit/ui";
 import { pendingApprovals } from "@/lib/approvals";
@@ -50,7 +50,11 @@ export default async function Today({ params }: { params: Promise<{ id: string }
     const m = k.metrics?.[key];
     if (!m) return <DataChip status="missing" why="Snapshot written before numbers carried their sources; the next sync adds them." href={`/app/brand/${id}/data`} />;
     const status = currentStatus(m, OPS_FRESH_MS);
-    return <DataChip status={status} why={`${completenessLabel({ status, inputs: m.inputs })} · formula ${m.formulaVersion}`} href={status === "verified" ? `/app/brand/${id}/data` : `/app/brand/${id}/costs`} />;
+    const weak = m.inputs.filter((i) => i.kind !== "actual_provider_value" && i.kind !== "actual_manual_verified");
+    const why = status === "verified" ? `Verified from your connected data · formula ${m.formulaVersion}` : status === "stale" ? `Stale: no sync in over a day · formula ${m.formulaVersion}` : `${weak.map((i) => i.note ?? i.key).join("; ")} · formula ${m.formulaVersion}`;
+    // Send the founder to where the weakest input gets fixed.
+    const fix = weak.some((i) => i.key === "unit_cost") ? "costs" : weak.some((i) => i.key === "ad_spend") || status === "stale" ? "connections" : weak.length ? "settings" : "data";
+    return <DataChip status={status} why={why} href={`/app/brand/${id}/${fix}`} />;
   };
   const questions = approvals.filter((a) => a.tool === "ask_founder");
   const decisions = approvals.filter((a) => a.tool !== "ask_founder");
