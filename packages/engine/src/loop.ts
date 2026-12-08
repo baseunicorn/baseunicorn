@@ -14,6 +14,7 @@ import { registry as defaultRegistry, toolSchema, toolsFor, ToolError, type AnyT
 import type Anthropic from "@anthropic-ai/sdk";
 import { costMicroUsd, finalText, toolUses, type Message, type ModelClient, type ModelResponse, type ToolUse } from "./model";
 import { ledgeredConnector } from "./actions";
+import { reportError } from "./errors";
 import { assertBudget, BudgetExceeded, levelFor, needsApproval } from "./policy";
 import { buildSystemPrompt, buildTaskContext } from "./prompt";
 import { connectorFor } from "@baseunicorn/connectors";
@@ -254,6 +255,7 @@ export async function execute(tool: AnyTool, input: unknown, ctx: ToolCtx, toolU
   } catch (e) {
     if (e instanceof ToolError) return errorResult(toolUseId, e.message);
     console.error(`[engine] tool ${tool.name} failed`, e);
+    reportError(e, { tool: tool.name, brandId: ctx.brandId, runId: ctx.runId, toolUseId });
     return errorResult(toolUseId, `Tool failed: ${e instanceof Error ? e.message : String(e)}`);
   }
 }
@@ -268,7 +270,7 @@ async function recordUsage(runId: string, brand: { id: string; workspaceId: stri
       where: { id: runId },
       data: { inputTokens: { increment: res.usage.inputTokens }, outputTokens: { increment: res.usage.outputTokens }, cacheReadTokens: { increment: res.usage.cacheReadTokens }, costMicroUsd: { increment: BigInt(cost) } },
     }),
-    db().usageLedger.create({ data: { workspaceId: brand.workspaceId, brandId: brand.id, kind: "ai", units: res.usage.inputTokens + res.usage.outputTokens + res.usage.cacheReadTokens + res.usage.cacheWriteTokens, costMicroUsd: BigInt(cost), at } }),
+    db().usageLedger.create({ data: { workspaceId: brand.workspaceId, brandId: brand.id, kind: "ai", ref: runId, model: res.model, units: res.usage.inputTokens + res.usage.outputTokens + res.usage.cacheReadTokens + res.usage.cacheWriteTokens, costMicroUsd: BigInt(cost), at } }),
   ]);
 }
 

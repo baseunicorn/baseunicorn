@@ -6,6 +6,7 @@ import os from "node:os";
 import { pathToFileURL } from "node:url";
 import { db } from "@baseunicorn/core/db";
 import { caps, type Capabilities } from "@baseunicorn/core/runtime";
+import { reportError, setErrorReporter } from "./errors";
 import { processWebhook } from "./inbox";
 import { resumeRun, runTask, type EngineDeps } from "./loop";
 import { AnthropicModel } from "./model";
@@ -44,6 +45,7 @@ export async function workOnce(workerId: string, deps: EngineDeps, capabilities?
     await complete(job.id);
   } catch (e) {
     const r = await fail(job, e);
+    reportError(e, { job: job.kind, jobId: job.id, attempts: job.attempts, outcome: r });
     console.error(`[engine] job ${job.kind} ${job.id} ${r === "failed" ? "failed for good" : "will retry"}:`, e instanceof Error ? e.message : e);
   }
   return true;
@@ -97,6 +99,11 @@ export function startWorkers(opts: { deps: EngineDeps; concurrency?: number; pol
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (process.env.SENTRY_DSN) {
+    const Sentry = await import("@sentry/node");
+    Sentry.init({ dsn: process.env.SENTRY_DSN, sendDefaultPii: false, tracesSampleRate: Number(process.env.SENTRY_TRACES_SAMPLE_RATE ?? 0), environment: process.env.SENTRY_ENVIRONMENT ?? process.env.NODE_ENV });
+    setErrorReporter((e, extra) => void Sentry.captureException(e, { extra }));
+  }
   const w = startWorkers({ deps: { model: new AnthropicModel() } });
   for (const sig of ["SIGINT", "SIGTERM"] as const)
     process.once(sig, async () => {

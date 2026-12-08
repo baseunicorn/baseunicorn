@@ -51,12 +51,14 @@ export async function runSync(integrationId: string, kind: "full" | "incremental
     const msg = e instanceof Error ? e.message : String(e);
     await db().syncLog.update({ where: { id: log.id }, data: { status: "failed", error: msg.slice(0, 2000), counts, endedAt: new Date() } });
     if ((e as { status?: number }).status === 401 || (e as { status?: number }).status === 403) await db().integration.update({ where: { id: i.id }, data: { status: "error" } });
+    // A failed sync still used provider calls and compute: it is metered too.
+    await db().usageLedger.create({ data: { workspaceId: i.brand.workspaceId, brandId: i.brandId, kind: "sync", units: 1, ref: log.id } });
     throw e;
   }
   const ended = new Date();
   await db().syncLog.update({ where: { id: log.id }, data: { status: "ok", counts, endedAt: ended } });
   await db().integration.update({ where: { id: i.id }, data: { lastSyncAt: started, status: "connected" } });
-  await db().usageLedger.create({ data: { workspaceId: i.brand.workspaceId, brandId: i.brandId, kind: "sync", units: 1 } });
+  await db().usageLedger.create({ data: { workspaceId: i.brand.workspaceId, brandId: i.brandId, kind: "sync", units: 1, ref: log.id } });
   return { syncLogId: log.id, kind: effective, counts, ms: ended.getTime() - started.getTime() };
 }
 

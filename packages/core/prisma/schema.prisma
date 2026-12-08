@@ -138,6 +138,10 @@ model UsageLedger {
   kind         UsageKind
   units        Int
   costMicroUsd BigInt    @default(0)
+  /// What the row paid for: the Run id (ai) or SyncLog id (sync).
+  ref          String?
+  /// Model id that answered (ai rows).
+  model        String?
   at           DateTime  @default(now())
   workspace    Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
 
