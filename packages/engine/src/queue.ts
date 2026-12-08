@@ -5,7 +5,7 @@
 import { db } from "@baseunicorn/core/db";
 import type { Prisma } from "@prisma/client";
 
-export type JobKind = "run_task" | "resume_run" | "sync_connector" | "process_event" | "tick" | "whatsapp_inbound";
+export type JobKind = "run_task" | "resume_run" | "sync_connector" | "process_event" | "tick" | "process_webhook";
 export type Job = { id: string; kind: JobKind; payload: Record<string, unknown>; attempts: number; maxAttempts: number; dedupeKey: string | null };
 
 export const STALE_LOCK_MS = 10 * 60_000;
@@ -14,9 +14,9 @@ const BACKOFF_MAX_MS = 10 * 60_000;
 
 export type EnqueueInput = { kind: JobKind; payload?: Record<string, unknown>; dedupeKey?: string; runAt?: Date; priority?: number; maxAttempts?: number };
 
-/** Adds a job. With a dedupeKey that is already queued/running, does nothing and returns false. */
-export async function enqueue(job: EnqueueInput): Promise<boolean> {
-  const r = await db().job.createMany({
+/** Adds a job. With a dedupeKey that is already queued/running, does nothing and returns false. Pass `tx` to enqueue inside a transaction. */
+export async function enqueue(job: EnqueueInput, tx: Prisma.TransactionClient = db()): Promise<boolean> {
+  const r = await tx.job.createMany({
     data: [{ kind: job.kind, payload: (job.payload ?? {}) as Prisma.InputJsonValue, dedupeKey: job.dedupeKey, runAt: job.runAt ?? new Date(), priority: job.priority ?? 0, maxAttempts: job.maxAttempts ?? 5 }],
     skipDuplicates: true,
   });

@@ -173,18 +173,18 @@ Read IDEA.md, CLAUDE.md, the session block named below in docs/LAUNCH_SPRINT.md,
 ```
 
 **S1 · Truth-min** · branch `launch/truth-min`
-- [ ] Ops metrics return `{ value, status, inputs[], formulaVersion, asOf }` via `core/provenance.ts`; status chip in Today
-- [ ] `WebhookReceipt` inbox (verify → persist + enqueue in one transaction → ack); Shopify webhooks moved onto it
-- [ ] `ConnectorActionExecution` ledger (idempotency key, payload hash, `unknown_outcome` → reconcile before retry); Shopify actions go through it with read-back
-- [ ] Brand-level "pause all external writes" switch enforced in the engine
-- [ ] `UsageLedger` rows for every model call and sync; Sentry in web + engine
+- [x] Ops metrics return `{ value, status, inputs[], formulaVersion, asOf }` via `core/provenance.ts`; status chip in Today
+- [x] `WebhookReceipt` inbox (verify → persist + enqueue in one transaction → ack); Shopify webhooks moved onto it
+- [x] `ConnectorActionExecution` ledger (idempotency key, payload hash, `unknown_outcome` → reconcile before retry); Shopify actions go through it with read-back
+- [x] Brand-level "pause all external writes" switch enforced in the engine
+- [x] `UsageLedger` rows for every model call and sync; Sentry in web + engine
 - Deferred to after launch (note in DECISIONS): trust score, Integration multi-account fields beyond `externalAccountId`, RLS.
 - Acceptance: duplicate/out-of-order webhook fixtures safe; a timed-out write is reconciled, not retried blind; paused brand → no external write.
 
 **S2 · WhatsApp channel** · branch `launch/whatsapp`
 - [x] `packages/connectors/whatsapp`: Cloud API client (templates, text, interactive buttons), `X-Hub-Signature-256` check, delivery/read statuses, verify-token GET handshake; fixtures from Meta's sample payloads
 - [x] `FounderChannel` model + `wa.me` START-code opt-in; `notify.ts` whatsapp transport with email fallback; `FounderMessage` type (channel-agnostic)
-- [x] Template registry in code (names, params, category=utility) matching §4.2; send only through the action ledger with the provider message id as receipt (behind `SendLedger` until S1 lands)
+- [x] Template registry in code (names, params, category=utility) matching §4.2; send only through the action ledger with the provider message id as receipt
 - [x] Quiet hours, the 6/day cap, mute 24h
 - Acceptance: opt-in fixture binds a phone; unsigned webhook rejected; send to a non-opted-in number impossible; cap and quiet hours tested.
 

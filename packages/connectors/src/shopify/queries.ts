@@ -76,3 +76,12 @@ export const WEBHOOK_CREATE_MUTATION = `mutation Hook($topic: WebhookSubscriptio
     userErrors { field message }
   }
 }`;
+
+/** Read-backs for the write actions (verify after write; reconcile an unknown outcome). */
+export const VARIANT_PRICE_QUERY = `query VariantPrice($id: ID!) {
+  productVariant(id: $id) { id price compareAtPrice }
+}`;
+
+export const DISCOUNT_BY_CODE_QUERY = `query DiscountByCode($code: String!) {
+  codeDiscountNodeByCode(code: $code) { id }
+}`;

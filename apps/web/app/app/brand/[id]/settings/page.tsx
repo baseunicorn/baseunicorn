@@ -7,7 +7,7 @@ import { entitlements } from "@baseunicorn/core/plans";
 import { caps } from "@baseunicorn/core/runtime";
 import { Section, Table } from "@/components/cockpit/ui";
 import { canManage, pageAccess } from "@/lib/cockpit";
-import { invite, saveDataPolicyAction, saveSettings } from "../actions";
+import { invite, saveDataPolicyAction, saveSettings, setWritesPausedAction } from "../actions";
 
 const WRITE_BACK: Record<string, string> = { none: "Read only", draft_only: "Drafts only", approved: "With your approval" };
 
@@ -44,6 +44,23 @@ export default async function Settings({ params }: { params: Promise<{ id: strin
                 : `Brands: ${ent.brands ?? "unlimited"} · seats: ${ent.seats ?? "unlimited"} · connectors: ${ent.connectors ?? "unlimited"}.`
               : "Running on your own machine or server: every team and connector is on, with your own AI key."}
           </p>
+        </div>
+      </Section>
+
+      <Section title="External writes" aside={<span className="text-xs text-ink/50">One switch for every change we make in your tools</span>}>
+        <div className="flex flex-wrap items-center justify-between gap-4 border border-line bg-white p-6 text-sm text-ink/80">
+          <p className="max-w-2xl">
+            {brand.writesPausedAt
+              ? <><strong className="text-rose">Paused since {brand.writesPausedAt.toISOString().slice(0, 16).replace("T", " ")} UTC.</strong> Nothing is changed in Shopify or any other tool, even if you approve it. Reading data, briefs and drafts carry on.</>
+              : "Live. Approved changes (prices, discounts, and later orders and messages) are sent to your tools and read back to confirm. Pause to stop every change at once; reading data, briefs and drafts carry on."}
+          </p>
+          {manage && (
+            <form action={setWritesPausedAction}>
+              <input type="hidden" name="brandId" value={id} />
+              <input type="hidden" name="paused" value={brand.writesPausedAt ? "0" : "1"} />
+              <button className={`btn btn-sm ${brand.writesPausedAt ? "btn-ink" : "btn-ghost"}`}>{brand.writesPausedAt ? "Resume writes" : "Pause all writes"}</button>
+            </form>
+          )}
         </div>
       </Section>
 

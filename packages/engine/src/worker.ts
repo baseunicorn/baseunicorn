@@ -6,12 +6,13 @@ import os from "node:os";
 import { pathToFileURL } from "node:url";
 import { db } from "@baseunicorn/core/db";
 import { caps, type Capabilities } from "@baseunicorn/core/runtime";
+import { reportError, setErrorReporter } from "./errors";
+import { processWebhook } from "./inbox";
 import { resumeRun, runTask, type EngineDeps } from "./loop";
 import { AnthropicModel } from "./model";
 import { claim, complete, enqueue, fail, type Job } from "./queue";
 import { syncConnector } from "./sync";
 import { processEvent, tick } from "./triggers";
-import { handleWhatsAppInbound } from "./whatsapp";
 
 export const TICK_MS = 60_000;
 
@@ -28,10 +29,10 @@ export async function handleJob(job: Job, deps: EngineDeps, capabilities: TickCa
       return processEvent(p.eventId, deps.enqueue);
     case "tick":
       return tick({ caps: capabilities, enqueue: deps.enqueue, notify: deps.notify });
+    case "process_webhook":
+      return processWebhook(p.receiptId, { enqueue: deps.enqueue, now: deps.now?.() });
     case "sync_connector":
       return syncConnector(p.integrationId, p.kind === "full" ? "full" : "incremental", { enqueue: deps.enqueue, now: deps.now?.() });
-    case "whatsapp_inbound":
-      return handleWhatsAppInbound(job.payload);
   }
 }
 
@@ -44,6 +45,7 @@ export async function workOnce(workerId: string, deps: EngineDeps, capabilities?
     await complete(job.id);
   } catch (e) {
     const r = await fail(job, e);
+    reportError(e, { job: job.kind, jobId: job.id, attempts: job.attempts, outcome: r });
     console.error(`[engine] job ${job.kind} ${job.id} ${r === "failed" ? "failed for good" : "will retry"}:`, e instanceof Error ? e.message : e);
   }
   return true;
@@ -97,6 +99,11 @@ export function startWorkers(opts: { deps: EngineDeps; concurrency?: number; pol
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (process.env.SENTRY_DSN) {
+    const Sentry = await import("@sentry/node");
+    Sentry.init({ dsn: process.env.SENTRY_DSN, sendDefaultPii: false, tracesSampleRate: Number(process.env.SENTRY_TRACES_SAMPLE_RATE ?? 0), environment: process.env.SENTRY_ENVIRONMENT ?? process.env.NODE_ENV });
+    setErrorReporter((e, extra) => void Sentry.captureException(e, { extra }));
+  }
   const w = startWorkers({ deps: { model: new AnthropicModel() } });
   for (const sig of ["SIGINT", "SIGTERM"] as const)
     process.once(sig, async () => {

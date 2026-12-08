@@ -3,10 +3,13 @@ import { formatMinor } from "@baseunicorn/core/money";
 
 export const money = (minor: number | null | undefined, currency: string) => (minor == null ? "—" : formatMinor(minor, currency));
 
-export function Tile({ label, value, hint }: { label: string; value: React.ReactNode; hint?: string }) {
+export function Tile({ label, value, hint, chip }: { label: string; value: React.ReactNode; hint?: string; chip?: React.ReactNode }) {
   return (
     <div className="border-b border-r border-line bg-white p-5">
-      <div className="label text-xs uppercase text-ink/45">{label}</div>
+      <div className="flex items-start justify-between gap-2">
+        <div className="label text-xs uppercase text-ink/45">{label}</div>
+        {chip}
+      </div>
       <div className="display mt-3 text-[24px] sm:text-[28px] leading-none text-ink">{value}</div>
       {hint && <div className="mt-2 text-xs text-ink/50">{hint}</div>}
     </div>
@@ -46,6 +49,19 @@ const STATUS: Record<string, string> = {
   revoked: "bg-paper-3 text-ink/50",
   expired: "bg-paper-3 text-ink/50",
 };
+const DATA_STATUS: Record<string, string> = {
+  verified: "bg-mint-soft text-mint",
+  estimated: "bg-amber-soft text-amber",
+  stale: "bg-paper-3 text-ink/70",
+  missing: "bg-rose-soft text-rose",
+  conflict: "bg-rose-soft text-rose",
+};
+/** Trust chip for a number (IDEA law 6). `why` lists its inputs; the link goes to where they can be fixed. */
+export function DataChip({ status, why, href }: { status: string; why: string; href?: string }) {
+  const chip = <span title={why} className={`label inline-block whitespace-nowrap px-1.5 py-0.5 text-[11px] ${DATA_STATUS[status] ?? "bg-paper-3 text-ink"}`}>{status}</span>;
+  return href ? <a href={href} aria-label={`${status}: ${why}`}>{chip}</a> : chip;
+}
+
 export function Status({ s }: { s: string }) {
   return <span className={`label inline-block whitespace-nowrap px-2 py-0.5 text-xs ${STATUS[s] ?? "bg-paper-3 text-ink"}`}>{s.replace("_", " ")}</span>;
 }

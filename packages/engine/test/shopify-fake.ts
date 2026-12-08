@@ -27,12 +27,25 @@ const KEY: Record<string, [keyof FakeState, string]> = { Variants: ["variants", 
 
 export function fakeShopify(get: () => FakeState, pageSize = 2) {
   const calls: { op: string; variables: Record<string, unknown> }[] = [];
+  /** What writes have done to the store, so read-backs see them. */
+  const writes = { prices: new Map<string, { price: string; compareAtPrice: string | null }>(), discounts: new Set<string>() };
   const f = async (_url: string | URL | Request, init?: RequestInit) => {
     const { query, variables = {} } = JSON.parse(String(init?.body));
     const op = /(?:query|mutation)\s+(\w+)/.exec(query)?.[1] ?? "";
     calls.push({ op, variables });
-    if (op === "UpdatePrice") return Response.json({ data: { productVariantsBulkUpdate: { productVariants: [{ id: "x", price: "1" }], userErrors: [] } } });
-    if (op === "CreateDiscount") return Response.json({ data: { discountCodeBasicCreate: { codeDiscountNode: { id: "gid://shopify/DiscountCodeNode/1" }, userErrors: [] } } });
+    if (op === "UpdatePrice") {
+      for (const v of variables.variants as { id: string; price: string; compareAtPrice?: string | null }[]) writes.prices.set(v.id, { price: v.price, compareAtPrice: v.compareAtPrice ?? null });
+      return Response.json({ data: { productVariantsBulkUpdate: { productVariants: [{ id: "x", price: "1" }], userErrors: [] } } });
+    }
+    if (op === "CreateDiscount") {
+      writes.discounts.add((variables.discount as { code: string }).code);
+      return Response.json({ data: { discountCodeBasicCreate: { codeDiscountNode: { id: "gid://shopify/DiscountCodeNode/1" }, userErrors: [] } } });
+    }
+    if (op === "VariantPrice") {
+      const w = writes.prices.get(String(variables.id));
+      return Response.json({ data: { productVariant: { id: variables.id, price: w?.price ?? "0.00", compareAtPrice: w?.compareAtPrice ?? null } } });
+    }
+    if (op === "DiscountByCode") return Response.json({ data: { codeDiscountNodeByCode: writes.discounts.has(String(variables.code)) ? { id: "gid://shopify/DiscountCodeNode/1" } : null } });
     if (op === "Hook") return Response.json({ data: { webhookSubscriptionCreate: { webhookSubscription: { id: "w" }, userErrors: [] } } });
     const [stateKey, field] = KEY[op] ?? [];
     if (!stateKey) return Response.json({ errors: [{ message: `fake: unknown op ${op}` }] });
@@ -43,5 +56,5 @@ export function fakeShopify(get: () => FakeState, pageSize = 2) {
     const next = start + pageSize < all.length;
     return Response.json({ data: { [field]: { pageInfo: { hasNextPage: next, endCursor: next ? String(start + pageSize) : null }, nodes } } });
   };
-  return { fetch: f as unknown as typeof fetch, calls };
+  return { fetch: f as unknown as typeof fetch, calls, writes };
 }

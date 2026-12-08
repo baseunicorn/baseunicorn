@@ -71,3 +71,18 @@ export function trustScore(metrics: Pick<MetricValue, "status">[]): number {
   if (metrics.length === 0) return 0;
   return Math.round((100 * metrics.filter((m) => m.status === "verified").length) / metrics.length);
 }
+
+/** Builds a metric: status from its inputs (worst wins), stamped with the formula version and time. */
+export function metric(
+  key: string,
+  value: number | null,
+  inputs: MetricInput[],
+  o: { formulaVersion: string; asOf: Date; currency?: string; freshForMs: number | null },
+): MetricValue {
+  return { key, value, ...(o.currency ? { currency: o.currency } : {}), status: value == null ? "missing" : metricStatus(inputs, { freshForMs: o.freshForMs, now: o.asOf }), inputs, formulaVersion: o.formulaVersion, asOf: o.asOf };
+}
+
+/** Re-checks a stored metric against the clock (a snapshot that was fresh at noon can be stale by night). */
+export function currentStatus(m: Pick<MetricValue, "value" | "inputs">, freshForMs: number | null, now = new Date()): DataStatus {
+  return m.value == null ? "missing" : metricStatus(m.inputs.map((i) => ({ ...i, asOf: i.asOf ? new Date(i.asOf) : undefined })), { freshForMs, now });
+}

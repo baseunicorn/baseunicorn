@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { costOverview } from "@baseunicorn/core/costs";
 import { db } from "@baseunicorn/core/db";
-import { inventory, localDay } from "@baseunicorn/core/ops";
+import { inventory, localDay, OPS_FRESH_MS } from "@baseunicorn/core/ops";
+import { currentStatus, type MetricValue } from "@baseunicorn/core/provenance";
 import { ApprovalCard } from "@/components/cockpit/approval-card";
-import { ago, Empty, money, Prose, Section, Status, Tile, Tiles } from "@/components/cockpit/ui";
+import { ago, DataChip, Empty, money, Prose, Section, Status, Tile, Tiles } from "@/components/cockpit/ui";
 import { pendingApprovals } from "@/lib/approvals";
 import { canManage, pageAccess } from "@/lib/cockpit";
 import { demoData, hireAction } from "./actions";
@@ -12,7 +13,7 @@ import { demoData, hireAction } from "./actions";
 export const metadata: Metadata = { title: "Today" };
 export const dynamic = "force-dynamic";
 
-type Kpis = { revenue?: number; orders?: number; aov?: number; cm2?: number; cm3?: number; ad_spend?: number; rto_pct?: number | null; cod_share_pct?: number | null };
+type Kpis = { revenue?: number; orders?: number; aov?: number; cm2?: number; cm3?: number; ad_spend?: number; rto_pct?: number | null; cod_share_pct?: number | null; metrics?: Record<string, MetricValue> };
 
 export default async function Today({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -44,6 +45,17 @@ export default async function Today({ params }: { params: Promise<{ id: string }
   const rtoPct30 = closed30 ? Math.round((1000 * rto30) / closed30) / 10 : null;
   const k = (snap?.data ?? {}) as Kpis;
   const cur = brand.currency;
+  // Status is re-checked now, so a number that was fresh at sync time shows stale once its data ages.
+  const chip = (key: string) => {
+    const m = k.metrics?.[key];
+    if (!m) return <DataChip status="missing" why="Snapshot written before numbers carried their sources; the next sync adds them." href={`/app/brand/${id}/data`} />;
+    const status = currentStatus(m, OPS_FRESH_MS);
+    const weak = m.inputs.filter((i) => i.kind !== "actual_provider_value" && i.kind !== "actual_manual_verified");
+    const why = status === "verified" ? `Verified from your connected data · formula ${m.formulaVersion}` : status === "stale" ? `Stale: no sync in over a day · formula ${m.formulaVersion}` : `${weak.map((i) => i.note ?? i.key).join("; ")} · formula ${m.formulaVersion}`;
+    // Send the founder to where the weakest input gets fixed.
+    const fix = weak.some((i) => i.key === "unit_cost") ? "costs" : weak.some((i) => i.key === "ad_spend") || status === "stale" ? "connections" : weak.length ? "settings" : "data";
+    return <DataChip status={status} why={why} href={`/app/brand/${id}/${fix}`} />;
+  };
   const questions = approvals.filter((a) => a.tool === "ask_founder");
   const decisions = approvals.filter((a) => a.tool !== "ask_founder");
 
@@ -52,10 +64,10 @@ export default async function Today({ params }: { params: Promise<{ id: string }
       <Section title={`Yesterday · ${yesterday}`} aside={<Link href={`/app/brand/${id}/data`} className="label text-xs text-ink/60 hover:text-ink">All numbers →</Link>}>
         {snap ? (
           <Tiles>
-            <Tile label="Net revenue" value={money(k.revenue, cur)} hint={`${k.orders ?? 0} orders · AOV ${money(k.aov, cur)}`} />
-            <Tile label="CM2" value={money(k.cm2, cur)} hint={k.revenue ? `${Math.round(((k.cm2 ?? 0) / k.revenue) * 100)}% of revenue` : undefined} />
-            <Tile label="Ad spend · CM3" value={money(k.ad_spend, cur)} hint={`CM3 ${money(k.cm3, cur)}`} />
-            <Tile label="RTO · last 30 days" value={rtoPct30 == null ? "—" : `${rtoPct30}%`} hint={`${rto30} returned of ${closed30} closed${k.cod_share_pct == null ? "" : ` · COD ${k.cod_share_pct}% yesterday`}`} />
+            <Tile label="Net revenue" chip={chip("revenue")} value={money(k.revenue, cur)} hint={`${k.orders ?? 0} orders · AOV ${money(k.aov, cur)}`} />
+            <Tile label="CM2" chip={chip("cm2")} value={money(k.cm2, cur)} hint={k.revenue ? `${Math.round(((k.cm2 ?? 0) / k.revenue) * 100)}% of revenue` : undefined} />
+            <Tile label="Ad spend · CM3" chip={chip("cm3")} value={money(k.ad_spend, cur)} hint={`CM3 ${money(k.cm3, cur)}`} />
+            <Tile label="RTO · last 30 days" chip={<DataChip status={closed30 ? "verified" : "missing"} why={closed30 ? `${closed30} closed shipments from your courier data` : "No delivered or returned shipments in 30 days"} />} value={rtoPct30 == null ? "—" : `${rtoPct30}%`} hint={`${rto30} returned of ${closed30} closed${k.cod_share_pct == null ? "" : ` · COD ${k.cod_share_pct}% yesterday`}`} />
           </Tiles>
         ) : (
           <Empty>No snapshot for yesterday yet. It is written after every store sync.</Empty>

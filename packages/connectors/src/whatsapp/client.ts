@@ -16,6 +16,10 @@ export class WhatsAppError extends Error {
   constructor(message: string, readonly kind: WhatsAppErrorKind, readonly status?: number, readonly code?: number) {
     super(message);
   }
+  /** Read by the engine's ledger (`isUnknownOutcome`, connectors/contract.ts): the message may have been accepted. */
+  get unknownOutcome() {
+    return this.kind === "unknown_outcome";
+  }
 }
 
 /** Meta error code → our error class. Codes from the Cloud API error-code reference. */

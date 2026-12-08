@@ -15,8 +15,8 @@ const J = (v: object) => v as Prisma.InputJsonValue;
 type Conn<N> = { pageInfo: { hasNextPage: boolean; endCursor: string | null }; nodes: N[] };
 const conn = <N>(key: string) => (d: Record<string, unknown>) => d[key] as Conn<N>;
 
-export function gqlFor(ctx: Pick<SyncCtx, "meta" | "token" | "fetch">): Gql {
-  return shopifyGql({ shop: String(ctx.meta.shop), token: ctx.token, apiVersion: ctx.meta.apiVersion as string | undefined, fetch: ctx.fetch });
+export function gqlFor(ctx: Pick<SyncCtx, "meta" | "token" | "fetch">, opts: { write?: boolean } = {}): Gql {
+  return shopifyGql({ shop: String(ctx.meta.shop), token: ctx.token, apiVersion: ctx.meta.apiVersion as string | undefined, fetch: ctx.fetch, write: opts.write });
 }
 
 const key = (brandId: string, externalId: string) => ({ brandId_source_externalId: { brandId, source: SOURCE, externalId } });

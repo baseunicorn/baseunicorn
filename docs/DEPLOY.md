@@ -49,6 +49,9 @@ queues the scheduler tick and works through due jobs for up to 200 seconds, then
    activity (re-enable under Actions). Any other scheduler works too (cron-job.org, Vercel Cron on Pro): call
    `https://baseunicorn.com/api/engine/run` with header `Authorization: Bearer <CRON_SECRET>`; it answers 202 at once.
    `?wait=1` waits and returns the counts, for a manual check.
+3. Only the Production deployment drains the queue (`lib/engine-guard.ts`). Preview shares the production database,
+   so on Preview the endpoint answers 503 and page loads don't start a drain. Set `ENGINE_ON_PREVIEW=1` on Preview
+   only after Preview has its own database.
 
 What wakes it, most reliable first: every cockpit action and Shopify webhook (work starts at once), brand page loads
 (at most once a minute per instance), Vercel's daily cron at 02:30 UTC / 08:00 IST (`apps/web/vercel.json`; Hobby runs it

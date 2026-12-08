@@ -2,7 +2,7 @@ import { createHmac } from "node:crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const queued: string[] = [];
-vi.mock("@baseunicorn/engine/whatsapp", () => ({ queueWhatsAppWebhook: async (raw: Buffer) => (queued.push(raw.toString()), 1) }));
+vi.mock("@baseunicorn/engine/inbox", () => ({ receiveWebhook: async (w: { provider: string; rawBody: Buffer }) => (queued.push(`${w.provider}:${w.rawBody.toString()}`), { receiptId: "r1", duplicate: false }) }));
 vi.mock("../lib/engine-kick", () => ({ kickEngine: () => {} }));
 const { GET, POST } = await import("../app/api/webhooks/whatsapp/route");
 
@@ -26,7 +26,7 @@ describe("WhatsApp webhook route", () => {
   it("queues a correctly signed post and acks", async () => {
     const res = await post({ "x-hub-signature-256": `sha256=${createHmac("sha256", SECRET).update(body).digest("hex")}` });
     expect(res.status).toBe(200);
-    expect(queued).toEqual([body]);
+    expect(queued).toEqual([`whatsapp:${body}`]);
   });
 
   it("is closed when the app secret isn't configured", async () => {

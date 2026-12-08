@@ -50,8 +50,8 @@ export const notify = (n: Notice) => notifier()(n);
 export type FounderTransport = (toE164: string, m: FounderMessage, idempotencyKey: string) => Promise<{ providerMessageId: string }>;
 
 /**
- * Persist-before-call record of every founder send (CLAUDE.md rule 12). Until S1's action ledger lands this is an
- * interface; S1 implements it on `ConnectorActionExecution` with the provider message id as the receipt.
+ * Persist-before-call record of every founder send (CLAUDE.md rule 12). The engine implements it on
+ * `ConnectorActionExecution` (`founderSendLedger` in engine/whatsapp.ts) with the provider message id as the receipt.
  */
 export interface SendLedger {
   /** Records intent. "succeeded" returns the earlier receipt; "pending" means an earlier try's outcome is unknown. */
