@@ -1,5 +1,7 @@
 # BaseUnicorn — Build Plan v2
 
+> **Until 28 Dec 2026 the phase order is replaced by `docs/LAUNCH_SPRINT.md`** (WhatsApp-first launch sprint). This file still holds each workflow's detail and the post-launch phases.
+
 Order of work after v1 Phases 0–5 (merged). The product is the workflow catalogue in `docs/WORKFLOWS.md` (W01…W24); each phase below ships connectors only together with the workflows that need them. Reasons: `docs/STRATEGY_REVIEW.md` §8. Spec sections are read by line range from `docs/spec/INDEX.md`.
 **One phase per Claude Code session.** Start each with the kickoff prompt, then the phase prompt. Stop at the phase's acceptance check and report.
 
@@ -129,7 +131,7 @@ Spec: §4 `206,376p`, §14.7 `1570,1588p`.
 ## V2-10 — Scale and ship · branch `v2/ship`
 - [ ] Workflow evals in `pnpm eval`; Playwright smoke of the Run Pack path
 - [ ] Postgres row-level security on brand-owned tables (cloud)
-- [ ] Billing on `core/plans.ts` + `UsageLedger` (Stripe global, Razorpay India)
+- [ ] Billing on `core/plans.ts` + `UsageLedger` (Razorpay Subscriptions, INR + international cards; moved to LAUNCH_SPRINT S12. Stripe dropped while invite-only in India)
 - [ ] SLO dashboard from `docs/TECH_STACK.md` §3
 
 ## Later (only with a real reason)
