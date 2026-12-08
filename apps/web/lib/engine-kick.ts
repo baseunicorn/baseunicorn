@@ -10,11 +10,15 @@ import { after } from "next/server";
 import { AnthropicModel } from "@baseunicorn/engine/model";
 import { drainQueue } from "@baseunicorn/engine/worker";
 import { webContent } from "@/lib/cockpit";
+import { engineGate } from "@/lib/engine-guard";
 
 /** Stop starting new jobs after this; the function limit (maxDuration 300) leaves room for the last one. */
 export const START_BUDGET_MS = 200_000;
 
 export function drainNow() {
+  // Preview shares the production database: only an allowed deployment may run jobs (lib/engine-guard.ts).
+  const gate = engineGate();
+  if (!gate.allowed) throw new Error(gate.reason);
   // company/ is not on disk in a Vercel function: agents read the compiled copy bundled into the build.
   return drainQueue({ deps: { model: new AnthropicModel(), content: webContent() }, startBudgetMs: START_BUDGET_MS });
 }
@@ -31,6 +35,7 @@ async function drainLogged() {
 let lastKick = 0;
 /** Queue a drain for after this response. `minGapMs` throttles per server instance (page loads poll every 3 s). */
 export function kickEngine(opts: { minGapMs?: number } = {}) {
+  if (!engineGate().allowed) return;
   const now = Date.now();
   if (opts.minGapMs && now - lastKick < opts.minGapMs) return;
   lastKick = now;
