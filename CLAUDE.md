@@ -3,7 +3,7 @@
 ## Start of every session (in this order, nothing more)
 1. `IDEA.md` — north star, problem, product laws. Short; read fully.
 2. This file.
-3. The **current phase only** in `docs/BUILD_PLAN_V2.md`, and the rows of `docs/WORKFLOWS.md` that phase builds.
+3. **Until launch (28 Dec 2026):** the current session block in `docs/LAUNCH_SPRINT.md` §9, and the rows of `docs/WORKFLOWS.md` that session builds. `docs/BUILD_PLAN_V2.md` is read only for a workflow's detail or post-launch phases.
 4. `tail -40 docs/DECISIONS.md`.
 Read anything else on demand: `docs/ARCHITECTURE.md` by section, `docs/spec/SPEC_v2.md` **only by line range from `docs/spec/INDEX.md`**. Each package has its own `CLAUDE.md`, which loads when you work there.
 
@@ -42,7 +42,7 @@ BaseUnicorn is the control plane a consumer brand runs on: brand memory, canonic
 
 ## Working agreement
 - Branch named in the phase. One commit per step, CI green on each (`pnpm typecheck && pnpm lint && pnpm test && pnpm content:check && pnpm build`). Never delete a test to pass CI.
-- Before a step, restate its acceptance check in one sentence; after it, tick the box in `docs/BUILD_PLAN_V2.md`.
+- Before a step, restate its acceptance check in one sentence; after it, tick the box in `docs/LAUNCH_SPRINT.md` (or `docs/BUILD_PLAN_V2.md` after launch).
 - Simplest thing that meets the check. A new library or service needs a `docs/DECISIONS.md` row first.
 - Undocumented choice → pick the simplest, record it in DECISIONS.md, continue. Stop for Varun only on money, legal, or irreversible matters.
 - If the design looks wrong, say so with a proposal before building around it.
