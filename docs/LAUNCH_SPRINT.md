@@ -173,7 +173,7 @@ Read IDEA.md, CLAUDE.md, the session block named below in docs/LAUNCH_SPRINT.md,
 ```
 
 **S1 · Truth-min** · branch `launch/truth-min`
-- [ ] Ops metrics return `{ value, status, inputs[], formulaVersion, asOf }` via `core/provenance.ts`; status chip in Today
+- [x] Ops metrics return `{ value, status, inputs[], formulaVersion, asOf }` via `core/provenance.ts`; status chip in Today
 - [ ] `WebhookReceipt` inbox (verify → persist + enqueue in one transaction → ack); Shopify webhooks moved onto it
 - [ ] `ConnectorActionExecution` ledger (idempotency key, payload hash, `unknown_outcome` → reconcile before retry); Shopify actions go through it with read-back
 - [ ] Brand-level "pause all external writes" switch enforced in the engine

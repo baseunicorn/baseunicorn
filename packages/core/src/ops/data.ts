@@ -6,6 +6,7 @@ import type { Prisma } from "@prisma/client";
 import { loadCostBook, unitCostFrom, type CostBook } from "../costs";
 import type { BrandDataPolicy } from "../data-policy";
 import { db } from "../db";
+import { metric, type MetricInput, type MetricValue } from "../provenance";
 import { loadDataPolicy } from "../reconcile";
 import { allocateMarketing, daysOfCover, opsAssumptions, orderMargin, payoutGap, round1, round2, rtoPct, salesVelocity, type Margin, type OpsAssumptions } from "./metrics";
 import { addDays, dayRange, localDay } from "./time";
@@ -53,7 +54,20 @@ async function marginsFor(brand: BrandRef, from: Date, to: Date, a: OpsAssumptio
   const spend = await adSpendByDay(brand.id, localDay(from, brand.timezone), addDays(localDay(new Date(to.getTime() - 1), brand.timezone), 1));
   const alloc = allocateMarketing(spend, days);
   const conflictLines = orders.filter((o) => o.status !== "cancelled").reduce((n, o) => n + o.lines.filter((l) => lineCost(o, l, book, policy).conflict).length, 0);
-  return { orders, spend, conflictLines, margins: new Map(orders.map((o) => [o.id, orderMargin(toMarginOrder(o, book, policy), a, alloc.get(o.id) ?? 0)])) };
+  // How each line's unit cost was known, for the metric's inputs (IDEA law 6: never hide an estimate in a clean number).
+  const cost = { verified: 0, estimated: 0, defaulted: 0, missing: 0, conflict: 0 };
+  for (const o of orders) {
+    if (o.status === "cancelled") continue;
+    for (const l of o.lines) {
+      const c = lineCost(o, l, book, policy);
+      if (c.conflict) cost.conflict++;
+      else if (c.unitCostMinor == null) cost[a.defaultCogsBps != null ? "defaulted" : "missing"]++;
+      else if (c.confidence === "estimated") cost.estimated++;
+      else cost.verified++;
+    }
+  }
+  const assumedShipping = orders.filter((o) => o.status !== "cancelled" && !o.shipments.some((s) => s.costMinor != null)).length;
+  return { orders, spend, conflictLines, cost, assumedShipping, margins: new Map(orders.map((o) => [o.id, orderMargin(toMarginOrder(o, book, policy), a, alloc.get(o.id) ?? 0)])) };
 }
 
 const SUM_KEYS = ["netRevenue", "cogs", "cm1", "shipping", "packaging", "paymentFee", "cm2", "marketing", "cm3", "missingCostLines"] as const;
@@ -67,13 +81,15 @@ function sumMargins(ms: Iterable<Margin>) {
 export async function pnl(brandId: string, from: Date, to: Date) {
   const brand = await loadBrand(brandId);
   const a = opsAssumptions(brand.profile);
-  const { orders, spend, margins, conflictLines } = await marginsFor(brand, from, to, a);
+  const { orders, spend, margins, conflictLines, cost, assumedShipping } = await marginsFor(brand, from, to, a);
   const live = orders.filter((o) => o.status !== "cancelled");
   const t = sumMargins(margins.values());
   const adSpend = [...spend.values()].reduce((s, x) => s + x, 0);
   const unallocated = adSpend - t.marketing;
   const grossSales = live.reduce((s, o) => s + o.totalMinor, 0);
   const cod = live.filter((o) => o.paymentMethod === "cod").length;
+  const cm3 = t.cm3 - unallocated;
+  const metrics = await pnlMetrics(brand, { orders: live.length, netRevenue: t.netRevenue, cm1: t.cm1, cm2: t.cm2, cm3, adSpend }, { cost, assumedShipping, adDays: spend.size, sources: [...new Set(orders.map((o) => o.source))] });
   return {
     currency: brand.currency,
     from: from.toISOString(),
@@ -92,16 +108,70 @@ export async function pnl(brandId: string, from: Date, to: Date) {
     paymentFeesMinor: t.paymentFee,
     cm2Minor: t.cm2,
     adSpendMinor: adSpend,
-    cm3Minor: t.cm3 - unallocated,
+    cm3Minor: cm3,
     roas: adSpend ? round2(t.netRevenue / adSpend) : null,
     rtoPct: rtoPct(orders.flatMap((o) => o.shipments)),
     rtoOrders: [...margins.values()].filter((m) => m.rto).length,
     missingCostLines: t.missingCostLines,
     costConflictLines: conflictLines,
+    /** The same numbers with status, inputs and formula version (core/provenance.ts). */
+    metrics,
     notes: [
       ...(t.missingCostLines ? [`${t.missingCostLines} order line(s) have no unit cost, so COGS is understated. Add them on the Costs page (or in Shopify).`] : []),
       ...(conflictLines ? [`${conflictLines} order line(s) use a cost where your cost book and Shopify disagree (conflict). COGS uses your cost book until you resolve it; see Tasks.`] : []),
     ],
+  };
+}
+
+/** Bump when a margin formula in ops/metrics.ts changes, so stored snapshots say which maths made them. */
+export const OPS_FORMULA_VERSION = "ops-margin.v1";
+/** Provider data older than this (last successful sync) makes a metric stale. */
+export const OPS_FRESH_MS = 26 * 60 * 60_000;
+
+type CostTally = { verified: number; estimated: number; defaulted: number; missing: number; conflict: number };
+
+/** Inputs behind each P&L number, and the numbers as MetricValues. Settings the founder never set count as estimates. */
+async function pnlMetrics(
+  brand: BrandRef,
+  v: { orders: number; netRevenue: number; cm1: number; cm2: number; cm3: number; adSpend: number },
+  f: { cost: CostTally; assumedShipping: number; adDays: number; sources: string[] },
+): Promise<Record<"orders" | "revenue" | "cm1" | "cm2" | "cm3" | "ad_spend", MetricValue>> {
+  const now = new Date();
+  const integrations = f.sources.length ? await db().integration.findMany({ where: { brandId: brand.id, key: { in: f.sources } }, select: { key: true, lastSyncAt: true } }) : [];
+  const set = (k: string) => {
+    const ops = brand.profile && typeof brand.profile === "object" ? (brand.profile as Record<string, unknown>).ops : undefined;
+    return Boolean(ops && typeof ops === "object" && k in (ops as object));
+  };
+  const orders: MetricInput[] = f.sources.length
+    ? f.sources.map((s) => ({ key: "orders", kind: "actual_provider_value", source: s, asOf: integrations.find((i) => i.key === s)?.lastSyncAt ?? undefined }))
+    : [{ key: "orders", kind: "actual_provider_value", note: "no orders in this period" }];
+  const c = f.cost;
+  const costLines = c.verified + c.estimated + c.defaulted + c.missing + c.conflict;
+  const unitCost: MetricInput[] = !costLines
+    ? []
+    : [
+        ...(c.conflict ? [{ key: "unit_cost", kind: "conflicting" as const, note: `${c.conflict} line(s): cost book and Shopify disagree` }] : []),
+        ...(c.missing ? [{ key: "unit_cost", kind: "missing" as const, note: `${c.missing} line(s) have no unit cost` }] : []),
+        ...(c.defaulted ? [{ key: "unit_cost", kind: "estimated_profile_default" as const, note: `${c.defaulted} line(s) use the default COGS %` }] : []),
+        ...(c.estimated ? [{ key: "unit_cost", kind: "estimated_profile_default" as const, source: "manual", note: `${c.estimated} line(s) use a cost marked as an estimate` }] : []),
+        ...(c.verified ? [{ key: "unit_cost", kind: "actual_manual_verified" as const, note: `${c.verified} line(s) with a known cost` }] : []),
+      ];
+  const setting = (key: string, label: string): MetricInput =>
+    set(key) ? { key, kind: "actual_manual_verified", source: "manual", note: `${label} from Settings` } : { key, kind: "estimated_profile_default", note: `${label}: default, not set in Settings` };
+  const shipping: MetricInput[] = f.assumedShipping
+    ? [{ ...setting("shippingPerOrderMinor", "shipping per order"), note: `${f.assumedShipping} order(s) use the per-order shipping assumption` }]
+    : [];
+  const cm2Extra = [...shipping, setting("packagingPerOrderMinor", "packaging per order"), setting("paymentFeeBps", "payment fee %")];
+  const ad: MetricInput[] = f.adDays ? [{ key: "ad_spend", kind: "actual_provider_value", source: "ads" }] : [{ key: "ad_spend", kind: "missing", note: "no ad spend recorded for this period" }];
+  const o = { formulaVersion: OPS_FORMULA_VERSION, asOf: now, freshForMs: OPS_FRESH_MS };
+  const m = { ...o, currency: brand.currency };
+  return {
+    orders: metric("orders", v.orders, orders, o),
+    revenue: metric("revenue", v.netRevenue, orders, m),
+    cm1: metric("cm1", v.cm1, [...orders, ...unitCost], m),
+    cm2: metric("cm2", v.cm2, [...orders, ...unitCost, ...cm2Extra], m),
+    cm3: metric("cm3", v.cm3, [...orders, ...unitCost, ...cm2Extra, ...ad], m),
+    ad_spend: metric("ad_spend", v.adSpend, ad, m),
   };
 }
 
@@ -239,6 +309,8 @@ export async function snapshotDay(brandId: string, day: string) {
     roas: p.roas,
     rto_pct: p.rtoPct,
     cod_share_pct: p.codSharePct,
+    /** Status, inputs and formula version per number (read back with currentStatus for staleness). */
+    metrics: JSON.parse(JSON.stringify(p.metrics)) as Prisma.InputJsonValue,
   };
   await db().kpiSnapshot.upsert({ where: { brandId_period: { brandId, period: day } }, update: { data }, create: { brandId, period: day, data } });
   return { period: day, ...data };

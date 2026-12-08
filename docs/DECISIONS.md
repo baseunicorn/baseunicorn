@@ -260,3 +260,8 @@
 | 2026-12-08 | New **Free** plan: Shopify-only daily WhatsApp brief + true P&L, no actions. Starter ₹999, Growth ₹4,999, Scale ₹14,999; first 100 paying brands lock price for 12 months | Acquisition hook that costs ~₹25/mo per founder; lets marketing start 28 Dec even if billing slips |
 | 2026-12-08 | Shopify: one custom-distribution app per design partner until the public unlisted app passes review (submit 14 Dec) | Unlisted public apps still need review; custom apps install on one merchant without it |
 | 2026-12-08 | Two parallel build lanes: A = data + workflows (core/engine), B = channel + connectors. If both touch `schema.prisma`, merge A first | Halves calendar time without file conflicts |
+
+## Launch S1 · Truth-min (9 Dec 2026)
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-09 | P&L numbers (orders, revenue, CM1–CM3, ad spend) are built as `MetricValue`s by `pnl()` (`OPS_FORMULA_VERSION = "ops-margin.v1"`) and stored in each `KpiSnapshot` under `metrics`. Inputs: orders = provider value dated by the integration's last sync; unit cost per line = verified / estimate / default COGS % / missing / conflict; shipping, packaging and payment fee = founder setting if set in Settings, else an estimate; ad spend = provider or missing. Today re-checks status at read time (`currentStatus`, stale after 26 h without a sync) and shows a chip per tile with the reason on hover | IDEA law 6. A default the founder never confirmed is an estimate, so most new brands see CM2 "estimated" until they fill Settings, which is honest |
