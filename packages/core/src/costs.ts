@@ -1,12 +1,15 @@
 /**
  * Product costs (V2-1; SPEC_v2 §6.2). The founder's or the books' per-unit cost of a SKU, effective-dated.
- * It wins over the store's unit-cost field: Shopify's cost never silently overwrites a finance-approved COGS.
- * Landed unit cost = the active `cogs` component (else the store's cost) + every other active per-unit kind.
+ * Shopify's cost field never silently overwrites it: a disagreement is decided by the brand's policy or flagged.
+ * Landed unit cost = the base COGS + every other active per-unit kind. When the book's COGS and the store's cost
+ * differ, the brand's data policy (`unitCost`) decides; with no deciding rule the book's figure is used and marked conflict.
  * All maths here is integer minor units; amounts are parsed from text without floats.
  */
 import { z } from "zod";
+import { type BrandDataPolicy, defaultPolicy, resolve } from "./data-policy";
 import { db } from "./db";
-import { minorExponent } from "./money";
+import { formatMinor, minorExponent } from "./money";
+import { type ConflictInput, loadDataPolicy, raiseConflictTasks } from "./reconcile";
 
 export const CostKind = z.enum(["cogs", "packaging", "inbound_freight", "other"]);
 export type CostKind = z.infer<typeof CostKind>;
@@ -132,7 +135,7 @@ export function parseCostCsv(text: string, brandCurrency: string) {
 }
 
 /** What `landedUnitCost` needs from a stored component. */
-export type CostEntry = { kind: CostKind; amountMinor: number; effectiveFrom: Date; effectiveTo: Date | null; confidence: CostConfidence };
+export type CostEntry = { kind: CostKind; amountMinor: number; effectiveFrom: Date; effectiveTo: Date | null; confidence: CostConfidence; updatedAt?: Date };
 
 /** For each kind, the component in force at `at` (latest start ≤ at, not yet ended). */
 export function activeComponents(entries: CostEntry[], at: Date): CostEntry[] {
@@ -145,24 +148,53 @@ export function activeComponents(entries: CostEntry[], at: Date): CostEntry[] {
   return [...best.values()];
 }
 
+/** The cost book's COGS and the store's cost disagree and the policy doesn't decide which wins. */
+export type CostConflict = { bookMinor: number; bookUpdatedAt: Date | null; storeMinor: number; reason: string };
+
 export type LandedCost = {
   unitCostMinor: number | null;
   /** Where the base cost came from: the cost book, the store's unit-cost field, or nowhere. */
   source: "cost_book" | "store" | null;
   confidence: CostConfidence | null;
+  /** Set when the two sources disagree with no policy decision; the cost book's figure is used meanwhile. */
+  conflict: CostConflict | null;
 };
 
-/** Landed per-unit cost at `at`: the cost book's COGS (else the store's), plus packaging, freight and other per-unit costs. */
-export function landedUnitCost(entries: CostEntry[], at: Date, storeCostMinor: number | null): LandedCost {
+/** Policy source names for unit cost (core/data-policy.ts MASTER_CHOICES.unitCost). */
+const BOOK = "baseunicorn";
+const STORE = "shopify";
+
+/**
+ * Landed per-unit cost at `at`: the base COGS plus packaging, freight and other per-unit costs.
+ * Base COGS: the book's when the store has none, the store's when the book has none; when both exist and differ,
+ * the brand's `unitCost` policy decides (prefer_master), else the book's figure with `conflict` set.
+ */
+export function landedUnitCost(entries: CostEntry[], at: Date, storeCostMinor: number | null, policy: BrandDataPolicy = defaultPolicy()): LandedCost {
   const active = activeComponents(entries, at);
   const cogs = active.find((e) => e.kind === "cogs");
-  const base = cogs?.amountMinor ?? storeCostMinor;
-  if (base == null) return { unitCostMinor: null, source: null, confidence: null };
+  let base: number | null = cogs?.amountMinor ?? storeCostMinor;
+  let source: LandedCost["source"] = cogs ? "cost_book" : storeCostMinor != null ? "store" : null;
+  let conflict: CostConflict | null = null;
+  if (cogs && storeCostMinor != null && cogs.amountMinor !== storeCostMinor) {
+    const r = resolve("unitCost", policy, [
+      { source: BOOK, value: cogs.amountMinor, sourceUpdatedAt: cogs.updatedAt ?? cogs.effectiveFrom },
+      { source: STORE, value: storeCostMinor, sourceUpdatedAt: at },
+    ], at);
+    if (r.status === "resolved" && r.source === STORE) {
+      base = storeCostMinor;
+      source = "store";
+    } else if (r.status === "conflict") {
+      conflict = { bookMinor: cogs.amountMinor, bookUpdatedAt: cogs.updatedAt ?? null, storeMinor: storeCostMinor, reason: r.reason };
+    }
+  }
+  if (base == null) return { unitCostMinor: null, source: null, confidence: null, conflict: null };
   const extras = active.filter((e) => e.kind !== "cogs").reduce((s, e) => s + e.amountMinor, 0);
+  const used = source === "store" ? active.filter((e) => e.kind !== "cogs") : active;
   return {
     unitCostMinor: base + extras,
-    source: cogs ? "cost_book" : "store",
-    confidence: active.some((e) => e.confidence === "estimated") ? "estimated" : "verified",
+    source,
+    confidence: used.some((e) => e.confidence === "estimated") ? "estimated" : "verified",
+    conflict,
   };
 }
 
@@ -172,7 +204,7 @@ export type CostBook = Map<string, CostEntry[]>;
 
 /** Every cost component of the brand, by SKU. Small (SKUs × kinds × price changes), so loaded once per calculation. */
 export async function loadCostBook(brandId: string): Promise<CostBook> {
-  const rows = await db().costComponent.findMany({ where: { brandId }, select: { sku: true, kind: true, amountMinor: true, effectiveFrom: true, effectiveTo: true, confidence: true } });
+  const rows = await db().costComponent.findMany({ where: { brandId }, select: { sku: true, kind: true, amountMinor: true, effectiveFrom: true, effectiveTo: true, confidence: true, updatedAt: true } });
   const book: CostBook = new Map();
   for (const r of rows) {
     const list = book.get(r.sku) ?? [];
@@ -182,8 +214,8 @@ export async function loadCostBook(brandId: string): Promise<CostBook> {
   return book;
 }
 
-export const unitCostFrom = (book: CostBook, sku: string | null | undefined, at: Date, storeCostMinor: number | null): LandedCost =>
-  landedUnitCost((sku && book.get(sku)) || [], at, storeCostMinor);
+export const unitCostFrom = (book: CostBook, sku: string | null | undefined, at: Date, storeCostMinor: number | null, policy?: BrandDataPolicy): LandedCost =>
+  landedUnitCost((sku && book.get(sku)) || [], at, storeCostMinor, policy);
 
 /**
  * Saves cost components. A new component closes the open one of the same SKU and kind that started earlier,
@@ -211,9 +243,10 @@ export async function saveCostComponents(brandId: string, input: CostComponentIn
 /** Per variant: the store's cost, today's landed cost and which components make it up. For the Costs screen. */
 export async function costOverview(brandId: string, at = new Date()) {
   const [variants, book] = await Promise.all([
-    db().variant.findMany({ where: { brandId, product: { status: { not: "archived" } } }, select: { id: true, sku: true, title: true, priceMinor: true, costMinor: true, product: { select: { title: true } } }, orderBy: [{ product: { title: "asc" } }, { sku: "asc" }] }),
+    db().variant.findMany({ where: { brandId, product: { status: { not: "archived" } } }, select: { id: true, sku: true, title: true, priceMinor: true, costMinor: true, updatedAt: true, product: { select: { title: true } } }, orderBy: [{ product: { title: "asc" } }, { sku: "asc" }] }),
     loadCostBook(brandId),
   ]);
+  const policy = await loadDataPolicy(brandId);
   const rows = variants.map((v) => {
     const entries = (v.sku && book.get(v.sku)) || [];
     return {
@@ -222,11 +255,38 @@ export async function costOverview(brandId: string, at = new Date()) {
       name: v.title && v.title !== "Default Title" ? `${v.product.title} — ${v.title}` : v.product.title,
       priceMinor: v.priceMinor,
       storeCostMinor: v.costMinor,
+      /** When the store's row last changed here (our sync time; Shopify doesn't date its cost field). */
+      storeSyncedAt: v.updatedAt,
       active: activeComponents(entries, at),
-      landed: landedUnitCost(entries, at, v.costMinor),
+      landed: landedUnitCost(entries, at, v.costMinor, policy),
     };
   });
   const known = new Set(variants.map((v) => v.sku));
   const orphans = [...book.keys()].filter((s) => !known.has(s));
-  return { rows, missing: rows.filter((r) => r.landed.unitCostMinor == null).length, orphanSkus: orphans };
+  return { rows, missing: rows.filter((r) => r.landed.unitCostMinor == null).length, conflicts: rows.filter((r) => r.landed.conflict).length, policy: policy.unitCost, orphanSkus: orphans };
+}
+
+/**
+ * Unit cost conflicts today (cost book COGS ≠ Shopify cost, policy undecided) → one reconciliation task each.
+ * Run after a sync and after costs or the policy change. Closes tasks whose conflict has gone.
+ */
+export async function detectCostConflicts(brandId: string, at = new Date()) {
+  const [o, brand] = await Promise.all([costOverview(brandId, at), db().brand.findUniqueOrThrow({ where: { id: brandId }, select: { currency: true } })]);
+  const bySku = new Map<string, ConflictInput>();
+  for (const r of o.rows) {
+    const c = r.landed.conflict;
+    if (!c || !r.sku || bySku.has(r.sku)) continue;
+    bySku.set(r.sku, {
+      domain: "unitCost",
+      subject: r.sku,
+      subjectLabel: `${r.name} (${r.sku})`,
+      sides: [
+        { source: "baseunicorn", label: "Your cost book (COGS)", display: formatMinor(c.bookMinor, brand.currency), at: c.bookUpdatedAt, atLabel: "saved" },
+        { source: "shopify", label: "Shopify unit cost", display: formatMinor(c.storeMinor, brand.currency), at: r.storeSyncedAt, atLabel: "synced" },
+      ],
+      reason: c.reason,
+      meanwhile: "margins use your cost book's figure, marked conflict.",
+    });
+  }
+  return raiseConflictTasks(brandId, "unitCost", [...bySku.values()]);
 }

@@ -1,6 +1,7 @@
 /** Product costs: exact amount parsing, the cost sheet, and landed cost over an effective-dated timeline. */
 import { describe, expect, it } from "vitest";
 import { activeComponents, landedUnitCost, parseAmount, parseCostCsv, type CostEntry } from "../src/costs";
+import { defaultPolicy, mergePolicy } from "../src/data-policy";
 
 const d = (s: string) => new Date(`${s}T00:00:00.000Z`);
 
@@ -48,12 +49,31 @@ describe("landed unit cost", () => {
 
   it("picks the component in force on the date", () => {
     expect(activeComponents(book, d("2026-03-01")).map((x) => x.amountMinor)).toEqual([100000]);
-    expect(landedUnitCost(book, d("2026-05-01"), 90000)).toEqual({ unitCostMinor: 104500, source: "cost_book", confidence: "estimated" });
-    expect(landedUnitCost(book, d("2026-06-01"), 90000)).toEqual({ unitCostMinor: 114500, source: "cost_book", confidence: "estimated" });
+    expect(landedUnitCost(book, d("2026-05-01"), 100000)).toEqual({ unitCostMinor: 104500, source: "cost_book", confidence: "estimated", conflict: null });
+    expect(landedUnitCost(book, d("2026-06-01"), null)).toEqual({ unitCostMinor: 114500, source: "cost_book", confidence: "estimated", conflict: null });
   });
-  it("cost book beats the store's cost; store cost is the fallback; nothing = missing", () => {
-    expect(landedUnitCost([], d("2026-05-01"), 90000)).toEqual({ unitCostMinor: 90000, source: "store", confidence: "verified" });
-    expect(landedUnitCost([e("packaging", 500, "2000-01-01")], d("2026-05-01"), 90000)).toEqual({ unitCostMinor: 90500, source: "store", confidence: "verified" });
-    expect(landedUnitCost([e("packaging", 500, "2000-01-01")], d("2026-05-01"), null)).toEqual({ unitCostMinor: null, source: null, confidence: null });
+  it("store cost is the fallback; nothing = missing", () => {
+    expect(landedUnitCost([], d("2026-05-01"), 90000)).toEqual({ unitCostMinor: 90000, source: "store", confidence: "verified", conflict: null });
+    expect(landedUnitCost([e("packaging", 500, "2000-01-01")], d("2026-05-01"), 90000)).toEqual({ unitCostMinor: 90500, source: "store", confidence: "verified", conflict: null });
+    expect(landedUnitCost([e("packaging", 500, "2000-01-01")], d("2026-05-01"), null)).toEqual({ unitCostMinor: null, source: null, confidence: null, conflict: null });
+  });
+
+  it("book and store disagree: default policy flags it and keeps the book's figure", () => {
+    const r = landedUnitCost(book, d("2026-05-01"), 90000);
+    expect(r).toMatchObject({ unitCostMinor: 104500, source: "cost_book" });
+    expect(r.conflict).toMatchObject({ bookMinor: 100000, storeMinor: 90000 });
+    expect(r.conflict!.reason).toMatch(/flag/);
+  });
+
+  it("a policy that decides settles the disagreement deterministically", () => {
+    const shopifyWins = mergePolicy(defaultPolicy(), { unitCost: { master: "shopify", onConflict: "prefer_master" } });
+    // Shopify's base + the book's packaging; the book's COGS is ignored, so is its confidence
+    expect(landedUnitCost(book, d("2026-05-01"), 90000, shopifyWins)).toEqual({ unitCostMinor: 94500, source: "store", confidence: "estimated", conflict: null });
+    expect(landedUnitCost([e("cogs", 100000, "2000-01-01", null, "estimated")], d("2026-05-01"), 90000, shopifyWins)).toEqual({ unitCostMinor: 90000, source: "store", confidence: "verified", conflict: null });
+    const bookWins = mergePolicy(defaultPolicy(), { unitCost: { onConflict: "prefer_master" } });
+    expect(landedUnitCost(book, d("2026-05-01"), 90000, bookWins)).toEqual({ unitCostMinor: 104500, source: "cost_book", confidence: "estimated", conflict: null });
+    // Shopify is master but the rule is flag: still a conflict, book shown
+    const shopifyFlag = mergePolicy(defaultPolicy(), { unitCost: { master: "shopify" } });
+    expect(landedUnitCost(book, d("2026-05-01"), 90000, shopifyFlag).conflict).not.toBeNull();
   });
 });

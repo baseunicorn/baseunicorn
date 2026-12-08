@@ -1,6 +1,8 @@
 /** Cost book against the database: a clean timeline when costs change, and P&L COGS follows the book. */
 import { beforeEach, describe, expect, it } from "vitest";
-import { CostError, costOverview, saveCostComponents } from "@baseunicorn/core/costs";
+import { CostError, costOverview, detectCostConflicts, saveCostComponents } from "@baseunicorn/core/costs";
+import { defaultPolicy } from "@baseunicorn/core/data-policy";
+import { loadDataPolicy, saveDataPolicy } from "@baseunicorn/core/reconcile";
 import { db } from "@baseunicorn/core/db";
 import { dayRange, pnl } from "@baseunicorn/core/ops";
 import { hasTestDb, resetDb } from "./db";
@@ -14,7 +16,7 @@ describe.skipIf(!hasTestDb)("cost book", () => {
   beforeEach(async () => {
     await resetDb();
     await seedDemo({ now: NOW, enqueue: async () => {}, hireAgents: false });
-  });
+  }, 30_000); // seeds 90 days of demo data each time
 
   it("keeps one timeline per SKU and kind, whatever order changes arrive in", async () => {
     await saveCostComponents(DEMO_BRAND_ID, [{ sku: SKU, amountMinor: 100000, currency: "INR", effectiveFrom: "2026-06-01" }], meta);
@@ -28,7 +30,7 @@ describe.skipIf(!hasTestDb)("cost book", () => {
       [120000, "2026-09-01", null],
     ]);
     const o = await costOverview(DEMO_BRAND_ID, NOW);
-    expect(o.rows.find((r) => r.sku === SKU)?.landed).toEqual({ unitCostMinor: 120000, source: "cost_book", confidence: "verified" });
+    expect(o.rows.find((r) => r.sku === SKU)?.landed).toMatchObject({ unitCostMinor: 120000, source: "cost_book", confidence: "verified" });
   });
 
   it("refuses another currency", async () => {
@@ -53,5 +55,56 @@ describe.skipIf(!hasTestDb)("cost book", () => {
     const after = await pnl(DEMO_BRAND_ID, from, to);
     expect(after.cogsMinor - before.cogsMinor).toBe(units * 12000);
     expect(after.cm1Minor).toBe(before.cm1Minor - units * 12000);
+  });
+
+  it("a brand without a stored policy gets the default; a saved one round-trips", async () => {
+    expect(await loadDataPolicy(DEMO_BRAND_ID)).toEqual(defaultPolicy());
+    await saveDataPolicy(DEMO_BRAND_ID, { unitCost: { master: "shopify", onConflict: "prefer_master" } });
+    expect((await loadDataPolicy(DEMO_BRAND_ID)).unitCost).toEqual({ master: "shopify", writeBack: "none", onConflict: "prefer_master" });
+    expect((await db().brand.findUniqueOrThrow({ where: { id: DEMO_BRAND_ID } })).dataPolicy).toMatchObject({ unitCost: { master: "shopify" } });
+  });
+
+  it("book vs Shopify cost: one reconciliation task per conflict, never repeated, closed when the policy decides", async () => {
+    const v = await db().variant.findFirstOrThrow({ where: { brandId: DEMO_BRAND_ID, sku: SKU } });
+    const book = v.costMinor! + 5000;
+    await saveCostComponents(DEMO_BRAND_ID, [{ sku: SKU, amountMinor: book, currency: "INR" }], meta);
+
+    expect(await detectCostConflicts(DEMO_BRAND_ID, NOW)).toEqual({ created: 1 });
+    expect(await detectCostConflicts(DEMO_BRAND_ID, NOW)).toEqual({ created: 0 }); // same conflict, no repeat
+    const tasks = await db().task.findMany({ where: { brandId: DEMO_BRAND_ID, dedupeKey: { startsWith: `conflict:${DEMO_BRAND_ID}:unitCost:` } } });
+    expect(tasks).toHaveLength(1);
+    expect(tasks[0]).toMatchObject({ origin: "system", status: "todo", agentId: null });
+    expect(tasks[0].body).toContain("Your cost book (COGS)");
+    expect(tasks[0].body).toContain("Shopify unit cost");
+    expect(tasks[0].body).toMatch(/saved \d{4}-\d{2}-\d{2}/);
+    expect(tasks[0].body).toMatch(/synced \d{4}-\d{2}-\d{2}/);
+
+    // The value shown is the cost book's, marked conflict; P&L says so
+    const row = (await costOverview(DEMO_BRAND_ID, NOW)).rows.find((r) => r.sku === SKU)!;
+    expect(row.landed.unitCostMinor).toBe(book);
+    expect(row.landed.conflict).toMatchObject({ bookMinor: book, storeMinor: v.costMinor });
+    const { from, to } = dayRange("2026-12-03", 30, "Asia/Kolkata");
+    const p = await pnl(DEMO_BRAND_ID, from, to);
+    expect(p.costConflictLines).toBeGreaterThan(0);
+    expect(p.notes.join(" ")).toMatch(/conflict/);
+
+    // Shopify wins by policy: Shopify's figure in margins, no conflict, the open task is closed
+    await saveDataPolicy(DEMO_BRAND_ID, { unitCost: { master: "shopify", onConflict: "prefer_master" } });
+    const after = (await costOverview(DEMO_BRAND_ID, NOW)).rows.find((r) => r.sku === SKU)!;
+    expect(after.landed).toMatchObject({ unitCostMinor: v.costMinor, source: "store", conflict: null });
+    expect(await detectCostConflicts(DEMO_BRAND_ID, NOW)).toEqual({ created: 0 });
+    expect((await db().task.findUniqueOrThrow({ where: { id: tasks[0].id } })).status).toBe("done");
+    expect((await pnl(DEMO_BRAND_ID, from, to)).costConflictLines).toBe(0);
+  });
+
+  it("a new disagreement (different values) raises a new task", async () => {
+    const v = await db().variant.findFirstOrThrow({ where: { brandId: DEMO_BRAND_ID, sku: SKU } });
+    await saveCostComponents(DEMO_BRAND_ID, [{ sku: SKU, amountMinor: v.costMinor! + 100, currency: "INR" }], meta);
+    await detectCostConflicts(DEMO_BRAND_ID, NOW);
+    await saveCostComponents(DEMO_BRAND_ID, [{ sku: SKU, amountMinor: v.costMinor! + 200, currency: "INR" }], meta);
+    expect(await detectCostConflicts(DEMO_BRAND_ID, NOW)).toEqual({ created: 1 });
+    const open = await db().task.findMany({ where: { brandId: DEMO_BRAND_ID, status: "todo", dedupeKey: { startsWith: "conflict:" } } });
+    expect(open).toHaveLength(1); // the old one is closed as stale
+    expect(open[0].body).toContain("₹");
   });
 });

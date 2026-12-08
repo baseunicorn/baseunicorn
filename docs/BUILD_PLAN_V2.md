@@ -40,7 +40,7 @@ Phase V2-0b from docs/BUILD_PLAN_V2.md on branch v1/ship: do old Phase 7 from do
 ## V2-1 — The truth layer · branch `v2/truth`
 Spec: §6.2–6.3 `492,558p`, §10.3–10.4 `983,1073p`, §12 `1195,1286p`, §15 `1589,1643p`.
 - [x] `CostComponent` model (brandId, skuOrVariant, kind: cogs|packaging|inbound_freight|other, amountMinor, currency, effectiveFrom/To, source, confidence) + onboarding cost step + CSV import
-- [ ] `BrandDataPolicy` stored on Brand (validated by `core/data-policy.ts`); conflicts create a reconciliation Task
+- [x] `BrandDataPolicy` stored on Brand (validated by `core/data-policy.ts`); conflicts create a reconciliation Task
 - [ ] Ops metrics return `{ value, status, inputs[], formulaVersion, asOf }` using `core/provenance.ts`; UI shows the status chip and "why"
 - [ ] Trust score per brand (share of key metrics verified + fresh); autonomy above `ask` only when trust ≥ threshold
 - [ ] `Integration`: add `externalAccountId`, `displayName`, `region`, `capabilities`, `errorCode`; unique `[brandId, key, externalAccountId]`

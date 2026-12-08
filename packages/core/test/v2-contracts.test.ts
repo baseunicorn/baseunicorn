@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { completenessLabel, metricStatus, trustScore, type MetricInput } from "../src/provenance";
-import { defaultPolicy, resolve } from "../src/data-policy";
+import { defaultPolicy, mergePolicy, PolicyError, policyFromStored, resolve } from "../src/data-policy";
 import { ChannelAccountInput, brandRevenueMeasure } from "../src/channels";
 import { REGISTRY, canShowConnected } from "../src/integrations";
 import { entryStage, stageProgress } from "../src/lifecycle";
@@ -40,6 +40,25 @@ describe("data policy", () => {
     expect(o).toMatchObject({ status: "resolved", value: 95, reason: "manual override" });
     const expired = resolve("unitCost", p, [{ source: "shopify", value: 120, sourceUpdatedAt: t }, { source: "manual", value: 95, sourceUpdatedAt: t, manualOverride: true, overrideExpiresAt: t }], now);
     expect(expired.status).toBe("conflict");
+  });
+});
+
+describe("stored data policy", () => {
+  it("a brand with nothing stored gets the default; bad or unknown entries fall back per domain", () => {
+    expect(policyFromStored({})).toEqual(defaultPolicy());
+    expect(policyFromStored(null)).toEqual(defaultPolicy());
+    const p = policyFromStored({ unitCost: { master: "shopify", onConflict: "prefer_master" }, inventory: { master: "my_spreadsheet" }, catalogue: 7, junk: {} });
+    expect(p.unitCost).toEqual({ master: "shopify", writeBack: "none", onConflict: "prefer_master" });
+    expect(p.inventory).toEqual(defaultPolicy().inventory);
+    expect(p.catalogue).toEqual(defaultPolicy().catalogue);
+  });
+  it("saving merges over the current policy and refuses masters that aren't allowed", () => {
+    const p = mergePolicy(defaultPolicy(), { unitCost: { onConflict: "prefer_master" } });
+    expect(p.unitCost).toEqual({ master: "baseunicorn", writeBack: "none", onConflict: "prefer_master" });
+    expect(p.inventory).toEqual(defaultPolicy().inventory);
+    expect(() => mergePolicy(defaultPolicy(), { unitCost: { master: "gpt" } })).toThrow(PolicyError);
+    expect(() => mergePolicy(defaultPolicy(), { unitCost: { onConflict: "whatever" } })).toThrow(PolicyError);
+    expect(() => mergePolicy(defaultPolicy(), { vibes: {} } as never)).toThrow(PolicyError);
   });
 });
 

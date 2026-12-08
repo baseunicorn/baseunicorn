@@ -245,6 +245,8 @@ model Brand {
   approvalThresholdMinor Int              @default(0)
   monthlyAiBudgetMinor   Int              @default(0)
   autonomy               Json             @default("{}")
+  /// Source-of-truth policy per data domain (core/data-policy.ts BrandDataPolicy). {} = the default policy.
+  dataPolicy             Json             @default("{}")
   status                 BrandStatus      @default(shaping)
   createdAt              DateTime         @default(now())
   updatedAt              DateTime         @updatedAt

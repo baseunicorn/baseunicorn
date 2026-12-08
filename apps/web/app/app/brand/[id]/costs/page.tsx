@@ -19,9 +19,9 @@ export default async function Costs({ params }: { params: Promise<{ id: string }
 
   return (
     <div>
-      <Section title="Product costs" aside={<span className="text-xs text-ink/50">{o.rows.length ? (o.missing ? `${o.missing} of ${o.rows.length} products have no cost` : "Every product has a cost") : ""}</span>}>
+      <Section title="Product costs" aside={<span className="text-xs text-ink/50">{o.rows.length ? [o.missing ? `${o.missing} of ${o.rows.length} products have no cost` : "Every product has a cost", o.conflicts ? `${o.conflicts} disagree with Shopify` : ""].filter(Boolean).join(" · ") : ""}</span>}>
         <p className="mb-4 max-w-2xl text-sm text-ink/70">
-          What one unit costs you, landed: product, packaging and inbound freight. Margins (CM1–CM3) use your figure first, then Shopify&apos;s cost field. A product with neither shows as <strong>missing</strong>, and the margin is marked as understated.
+          What one unit costs you, landed: product, packaging and inbound freight. Margins (CM1–CM3) use your figure, or Shopify&apos;s cost field when you have none. When both exist and differ, your <a className="underline" href={`/app/brand/${id}/settings`}>source-of-truth policy</a> decides; if it says flag, we use your figure, mark it <strong>conflict</strong> and open a task. A product with neither shows as <strong>missing</strong>, and the margin is marked as understated.
         </p>
         {o.rows.length === 0 ? (
           <Empty>No products yet. Connect Shopify or load demo data first (Connections).</Empty>
@@ -35,12 +35,17 @@ export default async function Costs({ params }: { params: Promise<{ id: string }
                 <td className="label whitespace-nowrap text-xs">
                   {r.landed.unitCostMinor == null ? <span className="text-rose">missing</span> : money(r.landed.unitCostMinor, cur)}
                   {r.landed.confidence === "estimated" && <span className="ml-2 text-gold">estimated</span>}
+                  {r.landed.conflict && <span className="ml-2 text-rose" title={`Shopify says ${money(r.landed.conflict.storeMinor, cur)}`}>conflict</span>}
                 </td>
                 <td className="text-xs text-ink/60">{r.landed.source ? SOURCE[r.landed.source] : "—"}</td>
                 <td className="text-xs text-ink/60">
-                  {r.active.length
-                    ? r.active.map((c) => `${COST_KIND_LABEL[c.kind]} ${money(c.amountMinor, cur)}`).join(" + ")
-                    : r.storeCostMinor != null ? "Shopify unit cost" : "—"}
+                  {(() => {
+                    // When Shopify's cost wins by policy, the book's COGS isn't part of the figure.
+                    const parts = r.active.filter((c) => r.landed.source !== "store" || c.kind !== "cogs").map((c) => `${COST_KIND_LABEL[c.kind]} ${money(c.amountMinor, cur)}`);
+                    if (r.landed.source === "store") parts.unshift(r.active.some((c) => c.kind === "cogs") ? "Shopify unit cost (wins by your policy)" : "Shopify unit cost");
+                    return parts.length ? parts.join(" + ") : "—";
+                  })()}
+                  {r.landed.conflict && <span className="block text-rose">Shopify says {money(r.landed.conflict.storeMinor, cur)} · see Tasks</span>}
                 </td>
               </tr>
             ))}

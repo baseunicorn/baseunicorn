@@ -6,8 +6,10 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { CostError, CostKind, parseAmount, parseCostCsv, saveCostComponents } from "@baseunicorn/core/costs";
+import { CostError, CostKind, detectCostConflicts, parseAmount, parseCostCsv, saveCostComponents } from "@baseunicorn/core/costs";
+import { ConflictRule, PolicyDomain, PolicyError } from "@baseunicorn/core/data-policy";
 import { db } from "@baseunicorn/core/db";
+import { saveDataPolicy } from "@baseunicorn/core/reconcile";
 import { registry } from "@baseunicorn/core/tools";
 import { addMember, cancelTask, CockpitError, commentOnTask, founderTask, hireTeam, runTriggerNow, setAgentEnabled, updateBrandSettings, useDemoData } from "@baseunicorn/engine/cockpit";
 import { decideApproval } from "@baseunicorn/engine/loop";
@@ -162,6 +164,28 @@ export async function saveSettings(form: FormData) {
   }, "Saved.");
 }
 
+/** Source-of-truth policy (Settings). Master and conflict rule per domain; validated in core/data-policy.ts. */
+export async function saveDataPolicyAction(form: FormData) {
+  const brandId = str(form, "brandId");
+  await act(brandId, "/settings", async () => {
+    await actionAccess(brandId, "admin");
+    const change: Partial<Record<PolicyDomain, unknown>> = {};
+    for (const d of PolicyDomain.options) {
+      const master = str(form, `${d}.master`);
+      const onConflict = ConflictRule.safeParse(str(form, `${d}.onConflict`));
+      if (master || onConflict.success) change[d] = { ...(master ? { master } : {}), ...(onConflict.success ? { onConflict: onConflict.data } : {}) };
+    }
+    try {
+      await saveDataPolicy(brandId, change);
+    } catch (e) {
+      if (e instanceof PolicyError) throw new CockpitError(e.message);
+      throw e;
+    }
+    // A new unit-cost rule can settle or raise cost conflicts straight away.
+    await detectCostConflicts(brandId);
+  }, "Source-of-truth policy saved.");
+}
+
 export async function invite(form: FormData) {
   const brandId = str(form, "brandId");
   await act(brandId, "/settings", async () => {
@@ -183,6 +207,7 @@ export async function saveCost(form: FormData) {
     await costsOrCockpitError(() =>
       saveCostComponents(brandId, [{ sku: str(form, "sku"), kind: CostKind.catch("cogs").parse(str(form, "kind")), amountMinor, currency: brand.currency, effectiveFrom: from ? new Date(`${from}T00:00:00.000Z`) : undefined, confidence: str(form, "confidence") === "estimated" ? "estimated" : "verified", note: str(form, "note") }], { source: "manual", createdBy: `user:${userId}` }),
     );
+    await detectCostConflicts(brandId);
   }, "Cost saved.");
 }
 
@@ -196,7 +221,10 @@ export async function importCosts(form: FormData) {
     const text = file instanceof File && file.size > 0 ? (file.size > 1_000_000 ? "" : await file.text()) : str(form, "csv");
     if (!text) throw new CockpitError("Choose a CSV file (under 1 MB) or paste the rows.");
     const { rows, errors } = parseCostCsv(text, brand.currency);
-    if (rows.length) await costsOrCockpitError(() => saveCostComponents(brandId, rows, { source: "csv", createdBy: `user:${userId}` }));
+    if (rows.length) {
+      await costsOrCockpitError(() => saveCostComponents(brandId, rows, { source: "csv", createdBy: `user:${userId}` }));
+      await detectCostConflicts(brandId);
+    }
     const bad = errors.slice(0, 3).map((e) => `line ${e.line}: ${e.message}`).join(" · ");
     msg = `${rows.length} cost${rows.length === 1 ? "" : "s"} saved.${errors.length ? ` ${errors.length} skipped — ${bad}${errors.length > 3 ? " …" : ""}` : ""}`;
     if (!rows.length) throw new CockpitError(msg);

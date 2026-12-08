@@ -1,9 +1,11 @@
 /**
- * sync_connector job: sync → derived events (§6.4) → process_event → triggers → tasks, then refresh KPI snapshots.
+ * sync_connector job: sync → derived events (§6.4) → process_event → triggers → tasks, then source conflicts
+ * (reconciliation tasks, core/reconcile.ts) and KPI snapshots.
  * Webhooks and polling both end here, so the same store changes raise the same events either way.
  */
 import type { Prisma } from "@prisma/client";
 import { integrationsDue, runSync } from "@baseunicorn/connectors";
+import { detectCostConflicts } from "@baseunicorn/core/costs";
 import { db } from "@baseunicorn/core/db";
 import { addDays, deriveEvents, localDay, snapshotDay, type DerivedEvent } from "@baseunicorn/core/ops";
 import type { Capabilities } from "@baseunicorn/core/runtime";
@@ -44,6 +46,7 @@ export async function syncConnector(integrationId: string, kind: "full" | "incre
   const result = await runSync(integrationId, kind, { fetch: opts.fetch, now });
   const { brandId } = await db().integration.findUniqueOrThrow({ where: { id: integrationId }, select: { brandId: true } });
   const events = await emitDerived(brandId, await deriveEvents(brandId, now), opts.enqueue);
+  await detectCostConflicts(brandId, now);
   const brand = await db().brand.findUniqueOrThrow({ where: { id: brandId }, select: { timezone: true } });
   const today = localDay(now, brand.timezone);
   // Yesterday is final once today starts; today's snapshot is partial and refreshed by every sync.

@@ -18,12 +18,16 @@ export const PolicyDomain = z.enum([
 ]);
 export type PolicyDomain = z.infer<typeof PolicyDomain>;
 
+/** prefer_master: the master's value wins a disagreement. flag: a disagreement is a conflict and raises a reconciliation task. */
+export const ConflictRule = z.enum(["prefer_master", "flag"]);
+export type ConflictRule = z.infer<typeof ConflictRule>;
+
 export const DomainPolicy = z.object({
   /** Provider key, "baseunicorn", or "per_record" (each shipment/payment/ad record is owned by its own provider). */
   master: z.string(),
   writeBack: z.enum(["none", "draft_only", "approved"]).default("none"),
   /** What to do when another source disagrees with the master. */
-  onConflict: z.enum(["prefer_master", "flag"]).default("flag"),
+  onConflict: ConflictRule.default("flag"),
 });
 export type DomainPolicy = z.infer<typeof DomainPolicy>;
 
@@ -73,4 +77,74 @@ export function resolve(domain: PolicyDomain, policy: BrandDataPolicy, candidate
   if (p && master && p.onConflict === "prefer_master")
     return { status: "resolved", value: master.value, source: master.source, reason: `policy: ${p.master} is master for ${domain}` };
   return { status: "conflict", candidates, reason: p ? `sources disagree on ${domain}; policy says flag` : `no policy for ${domain}` };
+}
+
+// ── Stored policy (Brand.dataPolicy, V2-1)
+
+/** Who may be master of each domain. Saving anything else is refused, so a typo can't silently move the source of truth. */
+export const MASTER_CHOICES: Record<PolicyDomain, readonly string[]> = {
+  catalogue: ["shopify"],
+  sellingPrice: ["shopify"],
+  productSpecification: ["baseunicorn"],
+  unitCost: ["baseunicorn", "shopify"],
+  inventory: ["shopify", "zoho_inventory", "baseunicorn"],
+  accountingLedger: ["none", "zoho_books", "tally"],
+  shipmentStatus: ["per_record"],
+  paymentStatus: ["per_record"],
+  adSpend: ["per_record"],
+  brandAssets: ["baseunicorn", "canva"],
+};
+
+export const POLICY_DOMAIN_LABEL: Record<PolicyDomain, string> = {
+  catalogue: "Product catalogue",
+  sellingPrice: "Selling price",
+  productSpecification: "Product specification",
+  unitCost: "Unit cost (COGS)",
+  inventory: "Stock levels",
+  accountingLedger: "Accounting ledger",
+  shipmentStatus: "Shipment status",
+  paymentStatus: "Payment status",
+  adSpend: "Ad spend",
+  brandAssets: "Brand assets",
+};
+
+export const MASTER_LABEL: Record<string, string> = {
+  baseunicorn: "BaseUnicorn (your entries)",
+  shopify: "Shopify",
+  zoho_inventory: "Zoho Inventory",
+  zoho_books: "Zoho Books",
+  tally: "Tally",
+  canva: "Canva",
+  none: "Not chosen yet",
+  per_record: "Each provider, for its own records",
+};
+
+export class PolicyError extends Error {}
+
+/**
+ * The brand's effective policy: the stored domains that are valid, the default for the rest.
+ * `{}` (a brand that never saved one) and anything unreadable give the default policy, so reads never fail.
+ */
+export function policyFromStored(raw: unknown): BrandDataPolicy {
+  const out = defaultPolicy();
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  for (const domain of PolicyDomain.options) {
+    const p = DomainPolicy.safeParse((raw as Record<string, unknown>)[domain]);
+    if (p.success && MASTER_CHOICES[domain].includes(p.data.master)) out[domain] = p.data;
+  }
+  return out;
+}
+
+/** Validates a full or partial policy for saving and merges it over `current`. Throws PolicyError on a master that isn't allowed. */
+export function mergePolicy(current: BrandDataPolicy, change: Partial<Record<PolicyDomain, unknown>>): BrandDataPolicy {
+  const next = { ...current };
+  for (const [domain, value] of Object.entries(change)) {
+    const d = PolicyDomain.safeParse(domain);
+    if (!d.success) throw new PolicyError(`Unknown data domain "${domain}".`);
+    const p = DomainPolicy.safeParse({ ...current[d.data], ...(value as object) });
+    if (!p.success) throw new PolicyError(`${POLICY_DOMAIN_LABEL[d.data]}: ${p.error.issues[0]?.message ?? "invalid"}.`);
+    if (!MASTER_CHOICES[d.data].includes(p.data.master)) throw new PolicyError(`${POLICY_DOMAIN_LABEL[d.data]} can't be mastered by "${p.data.master}".`);
+    next[d.data] = p.data;
+  }
+  return BrandDataPolicy.parse(next);
 }
