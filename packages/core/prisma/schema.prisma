@@ -247,6 +247,9 @@ model Brand {
   autonomy               Json             @default("{}")
   /// Source-of-truth policy per data domain (core/data-policy.ts BrandDataPolicy). {} = the default policy.
   dataPolicy             Json             @default("{}")
+  /// Brand-level "pause all external writes" switch (launch S1). Set = the engine refuses every connector action.
+  writesPausedAt         DateTime?
+  writesPausedBy         String?
   status                 BrandStatus      @default(shaping)
   createdAt              DateTime         @default(now())
   updatedAt              DateTime         @updatedAt
@@ -279,6 +282,7 @@ model Brand {
   tickets                Ticket[]
   purchaseOrders         PurchaseOrder[]
   costComponents         CostComponent[]
+  actionExecutions       ConnectorActionExecution[]
 
   @@index([workspaceId])
 }
@@ -1091,4 +1095,46 @@ model WebhookReceipt {
   @@unique([provider, deliveryId])
   @@index([status, receivedAt])
   @@index([brandId, receivedAt])
+}
+
+// ───────────────────────── Launch S1: external write ledger (idempotency key → provider call → read-back)
+
+enum ActionExecutionStatus {
+  pending // persisted before the provider call; still pending after a crash = outcome unknown
+  succeeded // provider confirmed and read-back matched (or a reconcile found it applied)
+  failed // provider refused, or a reconcile found it was not applied
+  unknown_outcome // timeout / no answer / read-back didn't match: reconcile before any retry
+  blocked // brand's external writes were paused; nothing was sent
+}
+
+/// One row per external write a tool asks a connector to make. The idempotency key (run + tool call + n) is written
+/// before the provider is called; the same key never calls twice once succeeded, and an unknown outcome is read back
+/// from the provider before anything is sent again (packages/engine/src/actions.ts).
+model ConnectorActionExecution {
+  id             String                @id @default(cuid())
+  brandId        String
+  brand          Brand                 @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  provider       String
+  action         String
+  idempotencyKey String
+  /// SHA-256 of provider + action + input; the same key with a different payload is refused.
+  payloadHash    String
+  payload        Json
+  status         ActionExecutionStatus @default(pending)
+  attempts       Int                   @default(0)
+  result         Json?
+  /// What the read-back saw (provider's current state) the last time we checked.
+  readBack       Json?
+  error          String?
+  runId          String?
+  toolUseId      String?
+  approvalId     String?
+  verifiedAt     DateTime?
+  reconciledAt   DateTime?
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+
+  @@unique([brandId, idempotencyKey])
+  @@index([brandId, status])
+  @@index([brandId, payloadHash])
 }

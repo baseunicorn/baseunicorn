@@ -175,8 +175,8 @@ Read IDEA.md, CLAUDE.md, the session block named below in docs/LAUNCH_SPRINT.md,
 **S1 · Truth-min** · branch `launch/truth-min`
 - [x] Ops metrics return `{ value, status, inputs[], formulaVersion, asOf }` via `core/provenance.ts`; status chip in Today
 - [x] `WebhookReceipt` inbox (verify → persist + enqueue in one transaction → ack); Shopify webhooks moved onto it
-- [ ] `ConnectorActionExecution` ledger (idempotency key, payload hash, `unknown_outcome` → reconcile before retry); Shopify actions go through it with read-back
-- [ ] Brand-level "pause all external writes" switch enforced in the engine
+- [x] `ConnectorActionExecution` ledger (idempotency key, payload hash, `unknown_outcome` → reconcile before retry); Shopify actions go through it with read-back
+- [x] Brand-level "pause all external writes" switch enforced in the engine
 - [ ] `UsageLedger` rows for every model call and sync; Sentry in web + engine
 - Deferred to after launch (note in DECISIONS): trust score, Integration multi-account fields beyond `externalAccountId`, RLS.
 - Acceptance: duplicate/out-of-order webhook fixtures safe; a timed-out write is reconciled, not retried blind; paused brand → no external write.

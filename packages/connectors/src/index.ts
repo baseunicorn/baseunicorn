@@ -78,6 +78,13 @@ export function connectorFor(brandId: string, opts: { fetch?: typeof fetch; now?
         if (!fn) throw new Error(`${key} has no action "${action}"`);
         return fn(ctx, input);
       },
+      verify: connector.verify
+        ? async (action, input, result) => {
+            const fn = connector.verify?.[action];
+            if (!fn) throw new Error(`${key} has no read-back for "${action}"`);
+            return fn(ctx, input, result);
+          }
+        : undefined,
     };
   };
 }
