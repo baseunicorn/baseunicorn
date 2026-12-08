@@ -5,7 +5,7 @@
 import { db } from "@baseunicorn/core/db";
 import type { Prisma } from "@prisma/client";
 
-export type JobKind = "run_task" | "resume_run" | "sync_connector" | "process_event" | "tick";
+export type JobKind = "run_task" | "resume_run" | "sync_connector" | "process_event" | "tick" | "whatsapp_inbound";
 export type Job = { id: string; kind: JobKind; payload: Record<string, unknown>; attempts: number; maxAttempts: number; dedupeKey: string | null };
 
 export const STALE_LOCK_MS = 10 * 60_000;

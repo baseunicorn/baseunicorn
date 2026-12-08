@@ -11,6 +11,7 @@ import { AnthropicModel } from "./model";
 import { claim, complete, enqueue, fail, type Job } from "./queue";
 import { syncConnector } from "./sync";
 import { processEvent, tick } from "./triggers";
+import { handleWhatsAppInbound } from "./whatsapp";
 
 export const TICK_MS = 60_000;
 
@@ -29,6 +30,8 @@ export async function handleJob(job: Job, deps: EngineDeps, capabilities: TickCa
       return tick({ caps: capabilities, enqueue: deps.enqueue, notify: deps.notify });
     case "sync_connector":
       return syncConnector(p.integrationId, p.kind === "full" ? "full" : "incremental", { enqueue: deps.enqueue, now: deps.now?.() });
+    case "whatsapp_inbound":
+      return handleWhatsAppInbound(job.payload);
   }
 }
 

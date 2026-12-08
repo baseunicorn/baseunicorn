@@ -182,10 +182,10 @@ Read IDEA.md, CLAUDE.md, the session block named below in docs/LAUNCH_SPRINT.md,
 - Acceptance: duplicate/out-of-order webhook fixtures safe; a timed-out write is reconciled, not retried blind; paused brand → no external write.
 
 **S2 · WhatsApp channel** · branch `launch/whatsapp`
-- [ ] `packages/connectors/whatsapp`: Cloud API client (templates, text, interactive buttons), `X-Hub-Signature-256` check, delivery/read statuses, verify-token GET handshake; fixtures from Meta's sample payloads
-- [ ] `FounderChannel` model + `wa.me` START-code opt-in; `notify.ts` whatsapp transport with email fallback; `FounderMessage` type (channel-agnostic)
-- [ ] Template registry in code (names, params, category=utility) matching §4.2; send only through the action ledger with the provider message id as receipt
-- [ ] Quiet hours, the 6/day cap, mute 24h
+- [x] `packages/connectors/whatsapp`: Cloud API client (templates, text, interactive buttons), `X-Hub-Signature-256` check, delivery/read statuses, verify-token GET handshake; fixtures from Meta's sample payloads
+- [x] `FounderChannel` model + `wa.me` START-code opt-in; `notify.ts` whatsapp transport with email fallback; `FounderMessage` type (channel-agnostic)
+- [x] Template registry in code (names, params, category=utility) matching §4.2; send only through the action ledger with the provider message id as receipt (behind `SendLedger` until S1 lands)
+- [x] Quiet hours, the 6/day cap, mute 24h
 - Acceptance: opt-in fixture binds a phone; unsigned webhook rejected; send to a non-opted-in number impossible; cap and quiet hours tested.
 
 **S3 · Runner + scaffold + W10 + W01** · branch `launch/runner`
