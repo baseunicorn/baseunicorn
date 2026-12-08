@@ -83,6 +83,7 @@ export default async function Data({ params, searchParams }: { params: Promise<{
             </div>
             <p className="mt-3 text-xs text-ink/55">RTO {p.rtoPct ?? "—"}% ({p.rtoOrders} orders) · COD {p.codSharePct ?? "—"}% of orders · {p.cancelled} cancelled</p>
             {p.notes.map((n) => <p key={n} className="mt-2 text-xs text-amber">{n}</p>)}
+            {p.missingCostLines > 0 && <Link href={`/app/brand/${id}/costs`} className="label mt-1 inline-block text-xs text-ink/60 hover:text-ink">Add costs →</Link>}
           </div>
         </div>
       </Section>

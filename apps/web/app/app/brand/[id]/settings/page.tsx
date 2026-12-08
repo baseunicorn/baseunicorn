@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MASTER_CHOICES, MASTER_LABEL, POLICY_DOMAIN_LABEL, PolicyDomain, policyFromStored } from "@baseunicorn/core/data-policy";
 import { db } from "@baseunicorn/core/db";
 import { fromMinor } from "@baseunicorn/core/money";
 import { opsAssumptions } from "@baseunicorn/core/ops";
@@ -6,7 +7,9 @@ import { entitlements } from "@baseunicorn/core/plans";
 import { caps } from "@baseunicorn/core/runtime";
 import { Section, Table } from "@/components/cockpit/ui";
 import { canManage, pageAccess } from "@/lib/cockpit";
-import { invite, saveSettings } from "../actions";
+import { invite, saveDataPolicyAction, saveSettings } from "../actions";
+
+const WRITE_BACK: Record<string, string> = { none: "Read only", draft_only: "Drafts only", approved: "With your approval" };
 
 export const metadata: Metadata = { title: "Settings" };
 export const dynamic = "force-dynamic";
@@ -18,6 +21,7 @@ export default async function Settings({ params }: { params: Promise<{ id: strin
   const ent = entitlements(workspace, { billing: caps().billing });
   const ops = opsAssumptions(brand.profile);
   const members = await db().membership.findMany({ where: { workspaceId: workspace.id }, include: { user: { select: { email: true } } }, orderBy: { createdAt: "asc" } });
+  const policy = policyFromStored(brand.dataPolicy);
   const cur = brand.currency;
   const major = (m: number) => fromMinor(m, cur);
   const field = (name: string, label: string, value: string | number, hint?: string, type = "text") => (
@@ -64,6 +68,46 @@ export default async function Settings({ params }: { params: Promise<{ id: strin
           </div>
         </Section>
         {manage && <button className="btn btn-ink mt-5">Save settings</button>}
+      </form>
+
+      <form action={saveDataPolicyAction}>
+        <input type="hidden" name="brandId" value={id} />
+        <Section title="Source of truth" aside={<span className="text-xs text-ink/50">Which tool we believe when two disagree</span>}>
+          <p className="mb-4 max-w-2xl text-sm text-ink/70">
+            For each kind of data, pick the tool that is the master. When another source disagrees, either the master wins, or we flag it: the number is marked <strong>conflict</strong> and you get a task showing both values. We never overwrite silently.
+          </p>
+          <Table head={["Data", "Master", "When another source disagrees", "Changes back to the tool"]}>
+            {PolicyDomain.options.map((d) => {
+              const p = policy[d];
+              const choices = MASTER_CHOICES[d];
+              return (
+                <tr key={d}>
+                  <td className="min-w-40">{POLICY_DOMAIN_LABEL[d]}</td>
+                  <td>
+                    {choices.length > 1 ? (
+                      <select name={`${d}.master`} defaultValue={p.master} className="field min-w-44" disabled={!manage} aria-label={`${POLICY_DOMAIN_LABEL[d]} master`}>
+                        {choices.map((c) => <option key={c} value={c}>{MASTER_LABEL[c] ?? c}</option>)}
+                      </select>
+                    ) : (
+                      <span className="text-sm">{MASTER_LABEL[p.master] ?? p.master}</span>
+                    )}
+                  </td>
+                  <td>
+                    <select name={`${d}.onConflict`} defaultValue={p.onConflict} className="field min-w-48" disabled={!manage} aria-label={`${POLICY_DOMAIN_LABEL[d]} conflict rule`}>
+                      <option value="flag">Flag it and give me a task</option>
+                      <option value="prefer_master">The master wins</option>
+                    </select>
+                  </td>
+                  <td className="text-xs text-ink/60">{WRITE_BACK[p.writeBack] ?? p.writeBack}</td>
+                </tr>
+              );
+            })}
+          </Table>
+          <p className="mt-2 text-xs text-ink/50">
+            Unit cost compares your Costs page with Shopify&apos;s cost field. Until you decide, margins use your Costs page and mark the line conflict. Shipments, payments and ad spend always belong to the tool that created them.
+          </p>
+        </Section>
+        {manage ? <button className="btn btn-ink mt-5">Save source of truth</button> : <p className="mt-3 text-sm text-ink/60">Only the brand&apos;s owner or an admin can change this.</p>}
       </form>
 
       <Section title={`Members (${members.length}${ent.seats != null ? ` of ${ent.seats}` : ""})`}>

@@ -6,7 +6,10 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { CostError, CostKind, detectCostConflicts, parseAmount, parseCostCsv, saveCostComponents } from "@baseunicorn/core/costs";
+import { ConflictRule, PolicyDomain, PolicyError } from "@baseunicorn/core/data-policy";
 import { db } from "@baseunicorn/core/db";
+import { saveDataPolicy } from "@baseunicorn/core/reconcile";
 import { registry } from "@baseunicorn/core/tools";
 import { addMember, cancelTask, CockpitError, commentOnTask, founderTask, hireTeam, runTriggerNow, setAgentEnabled, updateBrandSettings, useDemoData } from "@baseunicorn/engine/cockpit";
 import { decideApproval } from "@baseunicorn/engine/loop";
@@ -161,6 +164,28 @@ export async function saveSettings(form: FormData) {
   }, "Saved.");
 }
 
+/** Source-of-truth policy (Settings). Master and conflict rule per domain; validated in core/data-policy.ts. */
+export async function saveDataPolicyAction(form: FormData) {
+  const brandId = str(form, "brandId");
+  await act(brandId, "/settings", async () => {
+    await actionAccess(brandId, "admin");
+    const change: Partial<Record<PolicyDomain, unknown>> = {};
+    for (const d of PolicyDomain.options) {
+      const master = str(form, `${d}.master`);
+      const onConflict = ConflictRule.safeParse(str(form, `${d}.onConflict`));
+      if (master || onConflict.success) change[d] = { ...(master ? { master } : {}), ...(onConflict.success ? { onConflict: onConflict.data } : {}) };
+    }
+    try {
+      await saveDataPolicy(brandId, change);
+    } catch (e) {
+      if (e instanceof PolicyError) throw new CockpitError(e.message);
+      throw e;
+    }
+    // A new unit-cost rule can settle or raise cost conflicts straight away.
+    await detectCostConflicts(brandId);
+  }, "Source-of-truth policy saved.");
+}
+
 export async function invite(form: FormData) {
   const brandId = str(form, "brandId");
   await act(brandId, "/settings", async () => {
@@ -169,4 +194,50 @@ export async function invite(form: FormData) {
     if (!email.success) throw new CockpitError("Enter a valid email");
     await addMember(workspace.id, email.data, str(form, "role") === "admin" ? "admin" : "member");
   }, "Member added. They sign in with that email.");
+}
+
+/** One cost from the Costs page. Amount in major units, parsed exactly (core/costs.ts). */
+export async function saveCost(form: FormData) {
+  const brandId = str(form, "brandId");
+  await act(brandId, "/costs", async () => {
+    const { brand, userId } = await actionAccess(brandId, "admin");
+    const amountMinor = parseAmount(str(form, "amount"), brand.currency);
+    if (amountMinor == null) throw new CockpitError(`"${str(form, "amount")}" is not an amount in ${brand.currency}.`);
+    const from = str(form, "effectiveFrom");
+    await costsOrCockpitError(() =>
+      saveCostComponents(brandId, [{ sku: str(form, "sku"), kind: CostKind.catch("cogs").parse(str(form, "kind")), amountMinor, currency: brand.currency, effectiveFrom: from ? new Date(`${from}T00:00:00.000Z`) : undefined, confidence: str(form, "confidence") === "estimated" ? "estimated" : "verified", note: str(form, "note") }], { source: "manual", createdBy: `user:${userId}` }),
+    );
+    await detectCostConflicts(brandId);
+  }, "Cost saved.");
+}
+
+/** A cost sheet (CSV file or pasted text). Saves the good rows; reports the first bad lines. */
+export async function importCosts(form: FormData) {
+  const brandId = str(form, "brandId");
+  let msg = "";
+  await act(brandId, "/costs", async () => {
+    const { brand, userId } = await actionAccess(brandId, "admin");
+    const file = form.get("file");
+    const text = file instanceof File && file.size > 0 ? (file.size > 1_000_000 ? "" : await file.text()) : str(form, "csv");
+    if (!text) throw new CockpitError("Choose a CSV file (under 1 MB) or paste the rows.");
+    const { rows, errors } = parseCostCsv(text, brand.currency);
+    if (rows.length) {
+      await costsOrCockpitError(() => saveCostComponents(brandId, rows, { source: "csv", createdBy: `user:${userId}` }));
+      await detectCostConflicts(brandId);
+    }
+    const bad = errors.slice(0, 3).map((e) => `line ${e.line}: ${e.message}`).join(" · ");
+    msg = `${rows.length} cost${rows.length === 1 ? "" : "s"} saved.${errors.length ? ` ${errors.length} skipped — ${bad}${errors.length > 3 ? " …" : ""}` : ""}`;
+    if (!rows.length) throw new CockpitError(msg);
+  }, undefined);
+  if (msg) redirect(`${base(brandId)}/costs?msg=${encodeURIComponent(msg)}`);
+}
+
+async function costsOrCockpitError<T>(fn: () => Promise<T>) {
+  try {
+    return await fn();
+  } catch (e) {
+    if (e instanceof CostError) throw new CockpitError(e.message);
+    if (e instanceof z.ZodError) throw new CockpitError(`Check the row: ${e.issues[0]?.message ?? "invalid"}`);
+    throw e;
+  }
 }
