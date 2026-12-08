@@ -261,6 +261,11 @@
 | 2026-12-08 | Shopify: one custom-distribution app per design partner until the public unlisted app passes review (submit 14 Dec) | Unlisted public apps still need review; custom apps install on one merchant without it |
 | 2026-12-08 | Two parallel build lanes: A = data + workflows (core/engine), B = channel + connectors. If both touch `schema.prisma`, merge A first | Halves calendar time without file conflicts |
 
+## Engine: preview deployments never drain the queue (8 Dec 2026)
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-08 | Only Vercel Production (or anything not on Vercel: local, self-host, Docker) drains the engine queue. `apps/web/lib/engine-guard.ts` `engineGate()` is checked in `drainNow`, `kickEngine` (page loads, cockpit actions, webhooks) and `/api/engine/run` (503 with the reason). A Preview may opt in with `ENGINE_ON_PREVIEW=1`, to be set only once Preview has its own database (Neon branch). Preview can still read and write the shared database through pages and actions; this guard stops it *executing* jobs | Preview shares the production `DATABASE_URL`, so any branch's preview code was draining production jobs: running agents, resuming approvals and calling Shopify with untested code |
+
 ## Launch S1 · Truth-min (9 Dec 2026)
 | Date | Decision | Why |
 |---|---|---|

@@ -8,6 +8,7 @@
 import { after } from "next/server";
 import { cronAuthorized } from "@/lib/cron-auth";
 import { drainNow } from "@/lib/engine-kick";
+import { engineGate } from "@/lib/engine-guard";
 import { fail, json } from "@/lib/http";
 
 export const runtime = "nodejs";
@@ -17,6 +18,8 @@ export const maxDuration = 300;
 async function run(req: Request) {
   if (!process.env.CRON_SECRET) return fail("The engine endpoint is off: set CRON_SECRET on this deployment", 503);
   if (!cronAuthorized(req)) return fail("Unauthorized", 401);
+  const gate = engineGate();
+  if (!gate.allowed) return fail(gate.reason, 503);
   if (new URL(req.url).searchParams.get("wait") === "1") return json(await drainNow());
   after(async () => {
     try {
