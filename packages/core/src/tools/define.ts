@@ -24,7 +24,14 @@ export type ToolCtx = {
   connector?: (key: string) => Promise<ConnectorActions>;
 };
 
-export type ConnectorActions = { act: (action: string, input: unknown) => Promise<unknown> };
+/** What a read-back saw: whether the provider's current state shows the action applied, and the state itself. */
+export type ReadBack = { applied: boolean; observed?: unknown };
+
+export type ConnectorActions = {
+  act: (action: string, input: unknown) => Promise<unknown>;
+  /** Reads the provider's current state for an action (no write). Absent = the action has no read-back yet. */
+  verify?: (action: string, input: unknown, result?: unknown) => Promise<ReadBack>;
+};
 
 export type Tool<I = unknown> = {
   name: string;
