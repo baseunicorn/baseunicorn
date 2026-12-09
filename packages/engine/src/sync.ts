@@ -7,9 +7,10 @@ import type { Prisma } from "@prisma/client";
 import { integrationsDue, runSync } from "@baseunicorn/connectors";
 import { detectCostConflicts } from "@baseunicorn/core/costs";
 import { db } from "@baseunicorn/core/db";
-import { addDays, deriveEvents, localDay, snapshotDay, type DerivedEvent } from "@baseunicorn/core/ops";
+import { deriveEvents, type DerivedEvent } from "@baseunicorn/core/ops";
 import type { Capabilities } from "@baseunicorn/core/runtime";
 import { enqueue as queueEnqueue, type EnqueueInput } from "./queue";
+import { RUNNERS, runWorkflow, startWorkflow } from "./workflows";
 
 type Enqueue = (j: EnqueueInput) => Promise<unknown>;
 
@@ -47,12 +48,11 @@ export async function syncConnector(integrationId: string, kind: "full" | "incre
   const { brandId } = await db().integration.findUniqueOrThrow({ where: { id: integrationId }, select: { brandId: true } });
   const events = await emitDerived(brandId, await deriveEvents(brandId, now), opts.enqueue);
   await detectCostConflicts(brandId, now);
-  const brand = await db().brand.findUniqueOrThrow({ where: { id: brandId }, select: { timezone: true } });
-  const today = localDay(now, brand.timezone);
-  // Yesterday is final once today starts; today's snapshot is partial and refreshed by every sync.
-  await snapshotDay(brandId, addDays(today, -1));
-  await snapshotDay(brandId, today);
-  return { ...result, events: events.map((e) => e.type) };
+  // W10 (finance.daily-pnl): yesterday is final once today starts; today's snapshot is partial and refreshed by every
+  // sync. It runs inline so the numbers are fresh when this job ends; the queued job is the safety net if we crash here.
+  const { runId } = await startWorkflow({ brandId, key: "finance.daily-pnl", dedupeKey: `finance.daily-pnl:${brandId}:sync:${now.toISOString()}`, trigger: { kind: "event", eventType: "sync.completed", integrationId } }, opts.enqueue);
+  await runWorkflow(runId, RUNNERS, { now: () => now, enqueue: opts.enqueue });
+  return { ...result, events: events.map((e) => e.type), workflowRunId: runId };
 }
 
 /** Called from tick: queue syncs that are due (every pollEvery when webhooks are off, else a 6-hourly reconcile). */

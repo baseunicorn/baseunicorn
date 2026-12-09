@@ -6,7 +6,8 @@ import type { Prisma } from "@prisma/client";
 import { loadCostBook, unitCostFrom, type CostBook } from "../costs";
 import type { BrandDataPolicy } from "../data-policy";
 import { db } from "../db";
-import { metric, type MetricInput, type MetricValue } from "../provenance";
+import { metric, type InputKind, type MetricInput, type MetricValue } from "../provenance";
+import { BREAKDOWN_FORMULA_VERSION, pnlBreakdown, type BreakdownOrder, type CostKnown } from "../workflows/finance-daily-pnl/compute";
 import { loadDataPolicy } from "../reconcile";
 import { allocateMarketing, daysOfCover, opsAssumptions, orderMargin, payoutGap, round1, round2, rtoPct, salesVelocity, type Margin, type OpsAssumptions } from "./metrics";
 import { addDays, dayRange, localDay } from "./time";
@@ -67,7 +68,7 @@ async function marginsFor(brand: BrandRef, from: Date, to: Date, a: OpsAssumptio
     }
   }
   const assumedShipping = orders.filter((o) => o.status !== "cancelled" && !o.shipments.some((s) => s.costMinor != null)).length;
-  return { orders, spend, conflictLines, cost, assumedShipping, margins: new Map(orders.map((o) => [o.id, orderMargin(toMarginOrder(o, book, policy), a, alloc.get(o.id) ?? 0)])) };
+  return { orders, spend, conflictLines, cost, assumedShipping, book, policy, margins: new Map(orders.map((o) => [o.id, orderMargin(toMarginOrder(o, book, policy), a, alloc.get(o.id) ?? 0)])) };
 }
 
 const SUM_KEYS = ["netRevenue", "cogs", "cm1", "shipping", "packaging", "paymentFee", "cm2", "marketing", "cm3", "missingCostLines"] as const;
@@ -289,11 +290,36 @@ export async function payoutGaps(brandId: string, from: Date, to: Date) {
   return payouts.map((p) => ({ id: p.id, externalId: p.externalId, provider: p.provider, settledAt: p.settledAt.toISOString(), ...payoutGap({ amountMinor: p.amountMinor, feesMinor: p.feesMinor, orderRefs: (p.orderRefs as string[]) ?? [] }, byExt) }));
 }
 
+const costKnown = (c: ReturnType<typeof unitCostFrom>, a: OpsAssumptions): CostKnown =>
+  c.conflict ? "conflict" : c.unitCostMinor == null ? (a.defaultCogsBps != null ? "defaulted" : "missing") : c.confidence === "estimated" ? "estimated" : "verified";
+
+/** W10: CM1–CM3 per SKU × channel for [from, to), each row with a status (workflows/finance-daily-pnl). */
+export async function pnlBySkuChannel(brandId: string, from: Date, to: Date) {
+  const brand = await loadBrand(brandId);
+  const a = opsAssumptions(brand.profile);
+  const { orders, margins, spend, book, policy } = await marginsFor(brand, from, to, a);
+  const ops = brand.profile && typeof brand.profile === "object" ? ((brand.profile as Record<string, unknown>).ops as Record<string, unknown> | undefined) : undefined;
+  const setting = (k: string): InputKind => (ops && typeof ops === "object" && k in ops ? "actual_manual_verified" : "estimated_profile_default");
+  const input: BreakdownOrder[] = orders.map((o) => ({
+    id: o.id,
+    channel: o.channel,
+    margin: margins.get(o.id)!,
+    shippingAssumed: !o.shipments.some((s) => s.costMinor != null),
+    lines: o.lines.map((l) => {
+      const c = lineCost(o, l, book, policy);
+      return { sku: l.sku || l.variant?.sku || l.title || "unknown", quantity: l.quantity, priceMinor: l.priceMinor, discountMinor: l.discountMinor, unitCostMinor: c.unitCostMinor, cost: costKnown(c, a) };
+    }),
+  }));
+  const settings = { shipping: setting("shippingPerOrderMinor"), packaging: setting("packagingPerOrderMinor"), paymentFee: setting("paymentFeeBps"), adSpend: (spend.size ? "actual_provider_value" : "missing") as InputKind };
+  return { currency: brand.currency, formulaVersion: BREAKDOWN_FORMULA_VERSION, marginFloorBps: a.marginFloorBps, rows: pnlBreakdown(input, settings, a) };
+}
+
 /** Writes the KPI snapshot for one local day (period "YYYY-MM-DD"). Idempotent. */
 export async function snapshotDay(brandId: string, day: string) {
   const brand = await loadBrand(brandId);
   const { from, to } = dayRange(day, 1, brand.timezone);
   const p = await pnl(brandId, from, to);
+  const b = await pnlBySkuChannel(brandId, from, to);
   const data = {
     source: "ops",
     currency: p.currency,
@@ -311,6 +337,8 @@ export async function snapshotDay(brandId: string, day: string) {
     cod_share_pct: p.codSharePct,
     /** Status, inputs and formula version per number (read back with currentStatus for staleness). */
     metrics: JSON.parse(JSON.stringify(p.metrics)) as Prisma.InputJsonValue,
+    /** W10: one row per SKU × channel with CM1–CM3 and a status each. */
+    breakdown: { formulaVersion: b.formulaVersion, marginFloorBps: b.marginFloorBps, rows: b.rows } as unknown as Prisma.InputJsonValue,
   };
   await db().kpiSnapshot.upsert({ where: { brandId_period: { brandId, period: day } }, update: { data }, create: { brandId, period: day, data } });
   return { period: day, ...data };

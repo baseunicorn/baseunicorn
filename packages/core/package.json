@@ -12,6 +12,8 @@
     "./content": "./src/content/index.ts",
     "./suppliers": "./src/suppliers/index.ts",
     "./ops": "./src/ops/index.ts",
+    "./workflows": "./src/workflows/index.ts",
+    "./workflows/*": "./src/workflows/*.ts",
     "./generated/*": "./generated/*",
     "./*": "./src/*.ts"
   },
