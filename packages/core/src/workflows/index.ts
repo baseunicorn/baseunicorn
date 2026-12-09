@@ -31,7 +31,7 @@ export function workflowStatus(def: WorkflowDefinition, setting: WorkflowSetting
   const mode: WorkflowMode = card?.foundation ? "on" : ((setting?.mode as WorkflowMode | undefined) ?? card?.defaults.mode ?? "off");
   const chosen = (setting?.autonomy as Autonomy | undefined) ?? card?.defaults.autonomy ?? "ask";
   const autonomy = card ? effectiveAutonomy(card, chosen) : chosen;
-  const status: WorkflowStatus = !card ? "coming_soon" : missing.length ? "needs_connection" : mode;
+  const status: WorkflowStatus = !card || !card.ready ? "coming_soon" : missing.length ? "needs_connection" : mode;
   return { key: def.key, card, status, mode, autonomy, missing };
 }
 

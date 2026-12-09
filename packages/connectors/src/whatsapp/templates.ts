@@ -56,6 +56,9 @@ export const TEMPLATES: Record<TemplateName, TemplateDef> = {
   }),
 };
 
+/** Which template carries each proactive founder message kind (a workflow card's `tell.message`). */
+export const KIND_TEMPLATE = { brief_daily: "bu_brief_daily", alert: "bu_alert", approval: "bu_approval", weekly: "bu_weekly" } as const satisfies Record<string, TemplateName>;
+
 /** Meta rejects template params with newlines, tabs or 4+ spaces in a row; join lines with " · " instead. */
 export const cleanParam = (s: string) =>
   s

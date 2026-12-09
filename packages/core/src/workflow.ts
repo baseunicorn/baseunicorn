@@ -160,6 +160,8 @@ export const WorkflowCard = z
       lateByMinutes: z.number().int().positive().default(240),
     }),
     defaults: z.object({ mode: WorkflowMode, autonomy: Autonomy }),
+    /** False while a scaffolded workflow is being built: it shows as "coming soon" and never runs. */
+    ready: z.boolean().default(true),
     /** Foundation workflows (W10) can't be switched off: other workflows read what they write. */
     foundation: z.boolean().default(false),
     /** An agent routine (content trigger) this workflow replaces: while the workflow is on, the routine doesn't fire. */

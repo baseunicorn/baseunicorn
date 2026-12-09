@@ -8,6 +8,7 @@ import type { Notice } from "@baseunicorn/core/notify";
 import { RUN_PACK_V1 } from "@baseunicorn/core/workflow-catalog";
 import { CARDS } from "@baseunicorn/core/workflows";
 import { numbersIn } from "@baseunicorn/core/workflows/brief-morning/compose";
+import { KIND_TEMPLATE, TEMPLATES } from "@baseunicorn/connectors/whatsapp";
 import { hasTestDb, resetDb } from "./db";
 import { say, ScriptedModel } from "../src/model";
 import { claim, releaseStale, STALE_LOCK_MS } from "../src/queue";
@@ -58,6 +59,8 @@ describe.skipIf(!hasTestDb)("workflow runner (launch S3)", () => {
       const def = RUN_PACK_V1.find((w) => w.key === c.key);
       expect(def, c.key).toBeTruthy();
       for (const s of def!.steps) expect(RUNNERS[c.key]?.[s.key], `${c.key}.${s.key}`).toBeTypeOf("function");
+      // The WhatsApp template it tells the founder with exists in the registry.
+      if (c.tell.message) expect(TEMPLATES[KIND_TEMPLATE[c.tell.message]], c.key).toBeTruthy();
     }
   });
 
