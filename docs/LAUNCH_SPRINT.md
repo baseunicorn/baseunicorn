@@ -189,10 +189,10 @@ Read IDEA.md, CLAUDE.md, the session block named below in docs/LAUNCH_SPRINT.md,
 - Acceptance: opt-in fixture binds a phone; unsigned webhook rejected; send to a non-opted-in number impossible; cap and quiet hours tested.
 
 **S3 · Runner + scaffold + W10 + W01** · branch `launch/runner`
-- [ ] `WorkflowRun` + `OutcomeLedger` on `core/workflow.ts` (steps reuse Task/Run/Approval)
-- [ ] `pnpm new:workflow <key>` scaffold (card, fixtures dir, test, template mapping, dashboard card)
-- [ ] W10 daily P&L snapshot per SKU/channel with provenance; W01 brief = deterministic template from snapshots + one smart-tier "today" line → WhatsApp + dashboard
-- [ ] Workflows screen: status (needs connection / manual / on), autonomy, last runs, ₹ outcomes
+- [x] `WorkflowRun` + `OutcomeLedger` on `core/workflow.ts` (steps reuse Task/Run/Approval)
+- [x] `pnpm new:workflow <key>` scaffold (card, fixtures dir, test, template mapping, dashboard card)
+- [x] W10 daily P&L snapshot per SKU/channel with provenance; W01 brief = deterministic template from snapshots + one smart-tier "today" line → WhatsApp + dashboard
+- [x] Workflows screen: status (needs connection / manual / on), autonomy, last runs, ₹ outcomes
 - Acceptance: W10 matches hand-calculated fixtures; W01 contains only snapshot numbers (eval: no number absent from the snapshot); a run survives a worker restart.
 
 **S4 · WhatsApp approvals + Q&A** · branch `launch/wa-actions`
