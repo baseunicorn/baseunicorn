@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { waApproveLimitMinor } from "@baseunicorn/core/approval-token";
 import { MASTER_CHOICES, MASTER_LABEL, POLICY_DOMAIN_LABEL, PolicyDomain, policyFromStored } from "@baseunicorn/core/data-policy";
 import { db } from "@baseunicorn/core/db";
 import { fromMinor } from "@baseunicorn/core/money";
@@ -72,6 +73,7 @@ export default async function Settings({ params }: { params: Promise<{ id: strin
             {field("timezone", "Timezone", brand.timezone, "Routines run on this clock, e.g. Asia/Kolkata")}
             {field("approvalThreshold", `Ask me before any spend above (${cur})`, major(brand.approvalThresholdMinor), "Writes with money above this always wait for you. Irreversible actions always wait, whatever the amount.")}
             {field("monthlyAiBudget", `Monthly AI budget (${cur})`, major(brand.monthlyAiBudgetMinor), "Agents stop when this month's AI cost reaches it. 0 = no cap.")}
+            {field("waApproveLimit", `Approve on WhatsApp up to (${cur})`, major(waApproveLimitMinor(brand.profile)), "Above this per action, the WhatsApp Approve button opens the app to confirm instead.")}
           </div>
         </Section>
         <Section title="Margin assumptions" aside={<span className="text-xs text-ink/50">Used for CM2 when the store doesn&apos;t know the real cost</span>}>

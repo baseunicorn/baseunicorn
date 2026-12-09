@@ -153,6 +153,7 @@ export async function saveSettings(form: FormData) {
       timezone: str(form, "timezone") || undefined,
       approvalThresholdMinor: minor(form, "approvalThreshold"),
       monthlyAiBudgetMinor: minor(form, "monthlyAiBudget"),
+      waApproveLimitMinor: minor(form, "waApproveLimit"),
       ops: {
         ...(minor(form, "shippingPerOrder") != null ? { shippingPerOrderMinor: minor(form, "shippingPerOrder") } : {}),
         ...(minor(form, "rtoReturnShipping") != null ? { rtoReturnShippingMinor: minor(form, "rtoReturnShipping") } : {}),

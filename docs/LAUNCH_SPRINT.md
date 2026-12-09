@@ -196,9 +196,9 @@ Read IDEA.md, CLAUDE.md, the session block named below in docs/LAUNCH_SPRINT.md,
 - Acceptance: W10 matches hand-calculated fixtures; W01 contains only snapshot numbers (eval: no number absent from the snapshot); a run survives a worker restart.
 
 **S4 · WhatsApp approvals + Q&A** · branch `launch/wa-actions`
-- [ ] `bu_approval` with Approve/Reject buttons → signed single-use token bound to the phone → `Approval` decided → run resumes; above-threshold → web confirm link
-- [ ] Inbound intents (Haiku classifier, fixed list: sales, orders, stock, cash/payouts, rto, approvals, pause, help) → deterministic query tools → templated answers with status chips; Sonnet fallback with tool access for open questions; "open in dashboard" deep links
-- [ ] "PAUSE" → write switch; decision log rows for every inbound action
+- [x] `bu_approval` with Approve/Reject buttons → signed single-use token bound to the phone → `Approval` decided → run resumes; above-threshold → web confirm link
+- [x] Inbound intents (Haiku classifier, fixed list: sales, orders, stock, cash/payouts, rto, approvals, pause, help) → deterministic query tools → templated answers with status chips; Sonnet fallback with tool access for open questions; "open in dashboard" deep links
+- [x] "PAUSE" → write switch; decision log rows for every inbound action
 - Acceptance: replayed button token rejected; other member's phone cannot approve; Q&A eval: 20 fixture questions answered with numbers matching snapshots, 0 invented numbers.
 
 **S5 · Shiprocket connector** · branch `launch/shiprocket`

@@ -13,7 +13,14 @@ const Url = z.string().url();
 export const FounderMessage = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("brief_daily"), brandId: z.string(), brandName: Text, date: Text, summary: Text, url: Url }),
   z.object({ kind: z.literal("alert"), brandId: z.string(), brandName: Text, alertKey: z.string(), alert: Text, url: Url }),
-  z.object({ kind: z.literal("approval"), brandId: z.string(), brandName: Text, approvalId: z.string(), action: Text, reason: Text, url: Url }),
+  /**
+   * `tokens` are the signed, phone-bound Approve/Reject button payloads (core/approval-token.ts). `sendToFounder`
+   * fills them from the recipient's channel row; the WhatsApp transport refuses an approval without them.
+   */
+  z.object({
+    kind: z.literal("approval"), brandId: z.string(), brandName: Text, approvalId: z.string(), action: Text, reason: Text, url: Url,
+    tokens: z.object({ approve: z.string().max(128), reject: z.string().max(128) }).optional(),
+  }),
   z.object({ kind: z.literal("weekly"), brandId: z.string(), brandName: Text, week: Text, summary: Text, url: Url }),
   /** An answer to something the founder just sent us (inside WhatsApp's 24 h service window): not proactive. */
   z.object({ kind: z.literal("reply"), brandId: z.string().optional(), text: z.string().trim().min(1).max(4000), url: Url.optional() }),

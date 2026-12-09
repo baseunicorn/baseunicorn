@@ -14,3 +14,10 @@ export const fromMinor = (minor: number, currency: string) => minor / 10 ** mino
 export function formatMinor(minor: number, currency: string, locale = currency === "INR" ? "en-IN" : "en-US") {
   return new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: minorExponent(currency) }).format(fromMinor(minor, currency));
 }
+
+/** Like formatMinor, without a ".00" on whole amounts (₹6,210, ₹6,210.50): for chat messages. */
+export function formatMoney(minor: number, currency: string, locale = currency === "INR" ? "en-IN" : "en-US") {
+  const exp = minorExponent(currency);
+  const digits = minor % 10 ** exp === 0 ? 0 : exp;
+  return new Intl.NumberFormat(locale, { style: "currency", currency, minimumFractionDigits: digits, maximumFractionDigits: digits }).format(fromMinor(minor, currency));
+}

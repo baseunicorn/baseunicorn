@@ -1,0 +1,44 @@
+{
+  "brandName": "Cold Brew Co",
+  "currency": "INR",
+  "sales": {
+    "today": { "orders": 38, "revenueMinor": 4120050, "cm2Minor": 1230000, "revenueStatus": "verified", "cm2Status": "estimated" },
+    "yesterday": { "orders": 142, "revenueMinor": 15890000, "cm2Minor": 3840000, "revenueStatus": "verified", "cm2Status": "verified" },
+    "last_7_days": { "orders": 901, "revenueMinor": 98765400, "cm2Minor": 21000000, "revenueStatus": "stale", "cm2Status": "stale" },
+    "last_30_days": { "orders": 3870, "revenueMinor": 412000000, "cm2Minor": 90100000, "revenueStatus": "verified", "cm2Status": "estimated" },
+    "this_month": { "orders": 3210, "revenueMinor": 350000000, "cm2Minor": 77000000, "revenueStatus": "verified", "cm2Status": "conflict" }
+  },
+  "orders": {
+    "today": { "total": 38, "cod": 21, "prepaid": 17, "cancelled": 2, "status": "verified" },
+    "yesterday": { "total": 142, "cod": 80, "prepaid": 62, "cancelled": 5, "status": "verified" },
+    "last_7_days": { "total": 901, "cod": 512, "prepaid": 389, "cancelled": 33, "status": "stale" },
+    "last_30_days": { "total": 3870, "cod": 2100, "prepaid": 1770, "cancelled": 120, "status": "verified" },
+    "this_month": { "total": 3210, "cod": 1800, "prepaid": 1410, "cancelled": 98, "status": "verified" }
+  },
+  "order": { "1041": { "number": "#1041", "status": "open", "totalMinor": 149900, "paymentMethod": "cod", "fulfillmentStatus": "shipped", "rto": false } },
+  "stock": {
+    "status": "verified",
+    "lowCoverDays": 7,
+    "rows": [
+      { "sku": "CB-250", "name": "Cold Brew 250ml", "available": 84, "daysOfCover": 3.5, "low": true },
+      { "sku": "CB-1L", "name": "Cold Brew 1L", "available": 40, "daysOfCover": 6.2, "low": true },
+      { "sku": "VAN-250", "name": "Vanilla Cold Brew 250ml", "available": 610, "daysOfCover": 21.4, "low": false },
+      { "sku": "MUG", "name": "Steel Mug", "available": 12, "daysOfCover": null, "low": false }
+    ]
+  },
+  "cash": {
+    "today": { "status": "missing", "payouts": 0, "settledMinor": 0, "gapMinor": 0, "shortPayouts": 0 },
+    "yesterday": { "status": "verified", "payouts": 2, "settledMinor": 8800000, "gapMinor": 0, "shortPayouts": 0 },
+    "last_7_days": { "status": "verified", "payouts": 6, "settledMinor": 61200000, "gapMinor": 1284000, "shortPayouts": 3 },
+    "last_30_days": { "status": "verified", "payouts": 24, "settledMinor": 280000000, "gapMinor": 2500000, "shortPayouts": 5 },
+    "this_month": { "status": "verified", "payouts": 20, "settledMinor": 240000000, "gapMinor": 2300000, "shortPayouts": 4 }
+  },
+  "rto": {
+    "today": { "status": "missing", "rtoPct": null, "rtoOrders": 0, "orders": 0 },
+    "yesterday": { "status": "verified", "rtoPct": 8.4, "rtoOrders": 12, "orders": 142 },
+    "last_7_days": { "status": "verified", "rtoPct": 9.1, "rtoOrders": 82, "orders": 901 },
+    "last_30_days": { "status": "estimated", "rtoPct": 10.3, "rtoOrders": 399, "orders": 3870 },
+    "this_month": { "status": "verified", "rtoPct": 10.1, "rtoOrders": 324, "orders": 3210 }
+  },
+  "approvals": { "rows": [ { "summary": "Hold 4 COD orders #1041–#1044", "amountMinor": 621000 }, { "summary": "Draft PO for 2,000 units of Cold Brew 250ml", "amountMinor": 46000000 } ] }
+}
