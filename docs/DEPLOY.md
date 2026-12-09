@@ -43,19 +43,22 @@ back up or migrate the affected data, apply it, then redeploy. Missing database 
 The engine can also run without its own machine. `GET /api/engine/run` (with `Authorization: Bearer <CRON_SECRET>`)
 queues the scheduler tick and works through due jobs for up to 200 seconds, then returns.
 1. Vercel → Settings → Environment Variables: `CRON_SECRET` (at least 32 characters, e.g. `openssl rand -hex 32`), Production. Redeploy.
-2. Something calls it on a schedule. The repo does this itself: `.github/workflows/engine-tick.yml` sends one
-   authenticated POST every 5 minutes (repo secret `CRON_SECRET`, same value as on Vercel). The work runs on Vercel;
-   GitHub only sends the request. GitHub can start scheduled runs late and pauses them after 60 days without repo
-   activity (re-enable under Actions). Any other scheduler works too (cron-job.org, Vercel Cron on Pro): call
-   `https://baseunicorn.com/api/engine/run` with header `Authorization: Bearer <CRON_SECRET>`; it answers 202 at once.
-   `?wait=1` waits and returns the counts, for a manual check.
+2. Something calls it on a schedule. **Primary: a free Cloudflare Worker** (`deploy/cloudflare-engine-tick/`) sends one
+   authenticated POST every minute; its README has the deploy steps (`npx wrangler login`, `secret put CRON_SECRET`
+   with the same value as on Vercel, `deploy`). **Backup:** `.github/workflows/engine-tick.yml` does the same every
+   5 minutes (repo secret `CRON_SECRET`); GitHub can start scheduled runs late and pauses them after 60 days without
+   repo activity (re-enable under Actions). The work runs on Vercel either way; the schedulers only send the request,
+   and extra calls are harmless. Any other scheduler works too: call `https://baseunicorn.com/api/engine/run` with
+   header `Authorization: Bearer <CRON_SECRET>`; it answers 202 at once. `?wait=1` waits and returns the counts, for a
+   manual check.
 3. Only the Production deployment drains the queue (`lib/engine-guard.ts`). Preview shares the production database,
    so on Preview the endpoint answers 503 and page loads don't start a drain. Set `ENGINE_ON_PREVIEW=1` on Preview
    only after Preview has its own database.
 
-What wakes it, most reliable first: every cockpit action and Shopify webhook (work starts at once), brand page loads
-(at most once a minute per instance), Vercel's daily cron at 02:30 UTC / 08:00 IST (`apps/web/vercel.json`; Hobby runs it
-within that hour) for the morning brief, and the GitHub schedule (best effort: it may not fire at all). A drain always
+What wakes it, most reliable first: every cockpit action and Shopify webhook (work starts at once), the Cloudflare
+Worker every minute, brand page loads (at most once a minute per instance), Vercel's daily cron at 02:30 UTC / 08:00 IST
+(`apps/web/vercel.json`; Hobby runs it within that hour) as a second net for the morning brief, and the GitHub schedule
+every 5 minutes (best effort: it may not fire at all). A drain always
 catches up a routine whose slot passed since the last one. A run longer than the function limit resumes on a later call from
 its saved transcript. An always-on worker (Fly, Docker) can be added later; both share the queue safely.
 

@@ -296,3 +296,8 @@
 | Date | Decision | Why |
 |---|---|---|
 | 2026-12-09 | The loop saves `Run.pending` (index + results) before each call of a turn, not only when it parks, so a run resumed after a crash starts after the last finished call | Before, a turn's results lived in memory until it ended, so a crash replayed every call of the turn. External writes are already protected by the write ledger (`engine/src/actions.ts`); this stops internal writes (subtasks, POs, KPI notes) being repeated too |
+
+## Engine wake-up: Cloudflare cron (9 Dec 2026)
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-09 | A Cloudflare Worker on the free plan (`deploy/cloudflare-engine-tick/`, Cron Trigger `* * * * *`) wakes `/api/engine/run` every minute with `Authorization: Bearer <CRON_SECRET>`. It replaces cron-job.org as the primary scheduler (its sign-up rejected us, 2026-12-04 rows). The GitHub `engine-tick.yml` 5-minute workflow stays as a backup. Deployed by hand with `npx wrangler`; wrangler is not a repo dependency and the folder is outside the pnpm workspace, so CI is unchanged | The 08:00 WhatsApp brief and alerts need a reliable every-minute wake-up; GitHub schedules run late and pause after 60 idle days, and Vercel Hobby cron is daily only. Varun chose free Cloudflare over paying for Vercel Pro. Extra calls are harmless: jobs are claimed with `FOR UPDATE SKIP LOCKED` |
