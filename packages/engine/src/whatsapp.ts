@@ -1,8 +1,8 @@
 /**
  * WhatsApp founder channel, engine side.
  *  - Inbound: the route verifies the signature and stores the body in the webhook inbox (inbox.ts). process_webhook
- *    calls `processWhatsAppReceipt`: opt-in, STOP and mute here (Q&A and approvals arrive in S4), and delivery statuses
- *    land on the send's ledger row.
+ *    calls `processWhatsAppReceipt`: opt-in, STOP and mute (core), then approvals, links, PAUSE and Q&A
+ *    (founder-inbound.ts); delivery statuses land on the send's ledger row.
  *  - Outbound: `sendToFounder` is the one production entry point. It loads the founder's channel and email and calls
  *    core's `sendFounderMessage` with `founderSendLedger`, which records every brand-scoped send as a
  *    ConnectorActionExecution row (provider "whatsapp") with Meta's message id as the receipt.
@@ -10,12 +10,14 @@
  *    them (DECISIONS, Launch S2): a founder who paused writes still needs alerts and the PAUSE confirmation.
  */
 import type { Prisma } from "@prisma/client";
+import { approvalTokenSecret, signApprovalToken } from "@baseunicorn/core/approval-token";
 import { parseWebhook, whatsappClientFromEnv, founderWhatsAppTransport, type InboundEvent } from "@baseunicorn/connectors/whatsapp";
 import { db } from "@baseunicorn/core/db";
 import { handleFounderInbound, loadFounderChannel, saveChannelCounts } from "@baseunicorn/core/founder-channel";
 import type { FounderMessage } from "@baseunicorn/core/founder-message";
 import { sendFounderMessage, type FounderSendResult, type Notifier, type SendLedger } from "@baseunicorn/core/notify";
 import { payloadHash } from "./actions";
+import { handleFounderMessage, type InboundDeps } from "./founder-inbound";
 
 export const FOUNDER_SEND_ACTION = "send_founder_message";
 
@@ -53,6 +55,7 @@ export function founderSendLedger(): SendLedger {
 }
 
 export type FounderSendOpts = { fetch?: typeof fetch; email?: Notifier; now?: Date };
+export type FounderInboundOpts = FounderSendOpts & InboundDeps;
 
 /** Messages one workspace member. The phone always comes from their FounderChannel row, never from the caller. */
 export async function sendToFounder(m: FounderMessage, to: { workspaceId: string; memberId: string; idempotencyKey: string }, opts: FounderSendOpts = {}): Promise<FounderSendResult> {
@@ -60,7 +63,17 @@ export async function sendToFounder(m: FounderMessage, to: { workspaceId: string
   if (!member) throw new Error("Not a member of this workspace");
   if ("brandId" in m && m.brandId && !(await db().brand.findFirst({ where: { id: m.brandId, workspaceId: to.workspaceId }, select: { id: true } }))) throw new Error("Brand is not in this workspace");
   const channel = await loadFounderChannel(to.workspaceId, to.memberId);
-  const client = whatsappClientFromEnv(process.env, opts.fetch);
+  let client = whatsappClientFromEnv(process.env, opts.fetch);
+  // Approve/Reject buttons are signed for this member's phone, here, so no caller can choose the number they bind to.
+  // No signing secret → no buttons: the approval goes by email instead.
+  if (m.kind === "approval") {
+    const phone = channel?.state.phoneE164;
+    if (phone && approvalTokenSecret()) {
+      const approvalId = m.approvalId;
+      const sign = (decision: "approved" | "rejected") => signApprovalToken({ approvalId, decision, phoneE164: phone, now: opts.now });
+      m = { ...m, tokens: { approve: sign("approved"), reject: sign("rejected") } };
+    } else client = null;
+  }
   return sendFounderMessage(m, { memberId: to.memberId, idempotencyKey: to.idempotencyKey }, {
     channel: channel?.state ?? null,
     whatsapp: client ? founderWhatsAppTransport(client) : null,
@@ -84,7 +97,7 @@ async function recordStatus(e: Extract<InboundEvent, { kind: "status" }>) {
 }
 
 /** process_webhook for provider "whatsapp". Returns a short outcome for the receipt. Safe to run twice. */
-export async function processWhatsAppReceipt(payload: unknown, opts: FounderSendOpts = {}): Promise<string> {
+export async function processWhatsAppReceipt(payload: unknown, opts: FounderInboundOpts = {}): Promise<string> {
   const outcomes: string[] = [];
   for (const e of parseWebhook(payload)) {
     if (e.kind === "status") {
@@ -92,11 +105,19 @@ export async function processWhatsAppReceipt(payload: unknown, opts: FounderSend
       continue;
     }
     const out = await handleFounderInbound({ phoneE164: e.phoneE164, waUserId: e.waUserId, text: e.text, buttonId: e.buttonId, at: e.at });
-    outcomes.push(out.kind);
-    if (out.kind !== "opted_in" && out.kind !== "muted") continue; // the others have no opted-in number to answer
+    let reply: { text: string; brandId?: string } | null = null;
+    if (out.kind === "message") {
+      const r = await handleFounderMessage({ channelId: out.channelId, messageId: e.messageId, text: out.text, buttonId: out.buttonId, at: e.at }, opts);
+      outcomes.push(r.outcome);
+      if (r.reply) reply = { text: r.reply, brandId: r.brandId };
+    } else {
+      outcomes.push(out.kind);
+      if (out.kind === "opted_in" || out.kind === "muted") reply = { text: out.reply }; // the others have no opted-in number to answer
+    }
+    if (!reply || !("channelId" in out)) continue;
     const ch = await db().founderChannel.findUniqueOrThrow({ where: { id: out.channelId }, select: { workspaceId: true, memberId: true } });
     try {
-      const r = await sendToFounder({ kind: "reply", text: out.reply }, { ...ch, idempotencyKey: `wa-reply:${e.messageId}` }, opts);
+      const r = await sendToFounder({ kind: "reply", text: reply.text, ...(reply.brandId ? { brandId: reply.brandId } : {}) }, { ...ch, idempotencyKey: `wa-reply:${e.messageId}` }, opts);
       outcomes.push(`reply:${r.via}`);
     } catch (err) {
       outcomes.push(`reply_failed:${(err instanceof Error ? err.message : String(err)).slice(0, 80)}`);

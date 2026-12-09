@@ -1,0 +1,22 @@
+[
+  { "q": "sales yesterday", "intent": "sales", "expect": ["142 orders", "₹1,58,900", "(verified)", "CM2 ₹38,400"] },
+  { "q": "How much revenue today?", "intent": "sales", "expect": ["38 orders", "₹41,200.50", "CM2 ₹12,300 (estimated)"] },
+  { "q": "what's my margin this week", "intent": "sales", "expect": ["901 orders", "₹9,87,654", "(stale)"] },
+  { "q": "Sales this month", "intent": "sales", "expect": ["3,210 orders", "₹35,00,000", "(conflict)"] },
+  { "q": "how many orders today", "intent": "orders", "expect": ["38 orders", "21 COD", "17 prepaid", "2 cancelled"] },
+  { "q": "orders yesterday", "intent": "orders", "expect": ["142 orders", "80 COD", "62 prepaid"] },
+  { "q": "COD orders last 30 days", "intent": "orders", "expect": ["3,870 orders", "2,100 COD"] },
+  { "q": "where is order #1041", "intent": "orders", "expect": ["Order #1041", "₹1,499", "COD", "shipped"] },
+  { "q": "order 9999 status", "intent": "orders", "expect": ["couldn't find order 9999"] },
+  { "q": "stock of cold brew 250ml", "intent": "stock", "expect": ["Cold Brew 250ml: 84 units", "3.5 days"] },
+  { "q": "what's running low?", "intent": "stock", "expect": ["2 under 7 days of cover", "Cold Brew 1L: 40 units"] },
+  { "q": "inventory for steel mug", "intent": "stock", "expect": ["Steel Mug: 12 units", "no recent sales"] },
+  { "q": "how much cash is stuck in COD payouts this week", "intent": "cash", "expect": ["6 payouts", "₹6,12,000", "Short by ₹12,840 across 3 payouts"] },
+  { "q": "razorpay settlements yesterday", "intent": "cash", "expect": ["2 payouts", "₹88,000", "No payout came in short"] },
+  { "q": "payouts today", "intent": "cash", "expect": ["no payouts recorded (missing)"] },
+  { "q": "RTO last 30 days", "intent": "rto", "expect": ["RTO 10.3%", "399 of 3,870", "(estimated)"] },
+  { "q": "what's my rto this week", "intent": "rto", "expect": ["RTO 9.1%", "82 of 901"] },
+  { "q": "any approvals waiting?", "intent": "approvals", "expect": ["2 waiting", "Hold 4 COD orders", "₹6,210", "₹4,60,000"] },
+  { "q": "help", "intent": "help", "expect": ["Ask me things like"] },
+  { "q": "PAUSE", "intent": "pause", "expect": [] }
+]

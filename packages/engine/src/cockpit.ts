@@ -7,11 +7,14 @@ import type { Prisma } from "@prisma/client";
 import { countryByCode } from "@baseunicorn/core/catalog";
 import type { ContentSource } from "@baseunicorn/core/content";
 import { db } from "@baseunicorn/core/db";
-import { formatMinor } from "@baseunicorn/core/money";
+import { formatMinor, formatMoney } from "@baseunicorn/core/money";
+import { isOptedIn } from "@baseunicorn/core/founder-message";
+import { loadFounderChannel } from "@baseunicorn/core/founder-channel";
 import { notify as coreNotify, type Notice } from "@baseunicorn/core/notify";
 import { entitlements } from "@baseunicorn/core/plans";
 import { caps, type Capabilities } from "@baseunicorn/core/runtime";
 import { seedDemo } from "./demo";
+import { sendToFounder, type FounderSendOpts } from "./whatsapp";
 import { hire } from "./hire";
 import { enqueue as queueEnqueue, type EnqueueInput } from "./queue";
 import { render } from "./condition";
@@ -106,7 +109,7 @@ export async function commentOnTask(brandId: string, taskId: string, body: strin
   }
 }
 
-export async function updateBrandSettings(brandId: string, s: { name?: string; timezone?: string; approvalThresholdMinor?: number; monthlyAiBudgetMinor?: number; ops?: Record<string, unknown> }) {
+export async function updateBrandSettings(brandId: string, s: { name?: string; timezone?: string; approvalThresholdMinor?: number; monthlyAiBudgetMinor?: number; ops?: Record<string, unknown>; waApproveLimitMinor?: number }) {
   const brand = await db().brand.findUniqueOrThrow({ where: { id: brandId } });
   if (s.timezone) {
     try {
@@ -115,7 +118,16 @@ export async function updateBrandSettings(brandId: string, s: { name?: string; t
       throw new CockpitError(`Unknown timezone "${s.timezone}"`);
     }
   }
-  const profile = s.ops ? { ...((brand.profile ?? {}) as Record<string, unknown>), ops: { ...(((brand.profile as Record<string, unknown>)?.ops ?? {}) as object), ...s.ops } } : undefined;
+  const prev = (brand.profile ?? {}) as Record<string, unknown>;
+  const profile =
+    s.ops || s.waApproveLimitMinor != null
+      ? {
+          ...prev,
+          ...(s.ops ? { ops: { ...((prev.ops ?? {}) as object), ...s.ops } } : {}),
+          // Above this per action, WhatsApp's Approve only links to the web confirm (core/approval-token.ts).
+          ...(s.waApproveLimitMinor != null ? { whatsapp: { ...((prev.whatsapp ?? {}) as object), approveLimitMinor: Math.max(0, Math.round(s.waApproveLimitMinor)) } } : {}),
+        }
+      : undefined;
   const data: Prisma.BrandUpdateInput = {
     ...(s.name ? { name: s.name.slice(0, 80) } : {}),
     ...(s.timezone ? { timezone: s.timezone } : {}),
@@ -147,12 +159,12 @@ export const DIGEST_SETTLE_MS = 2 * 60_000;
  * One notice per brand listing approvals and questions that haven't been notified yet (owners and admins).
  * Runs on every scheduler tick; each approval goes out once.
  */
-export async function sendDigests(opts: { now?: Date; notify?: (n: Notice) => Promise<void>; siteUrl?: string } = {}) {
+export async function sendDigests(opts: { now?: Date; notify?: (n: Notice) => Promise<void>; siteUrl?: string; whatsapp?: FounderSendOpts } = {}) {
   const now = opts.now ?? new Date();
   const send = opts.notify ?? coreNotify;
   const due = await db().approval.findMany({
     where: { status: "pending", notifiedAt: null, createdAt: { lte: new Date(now.getTime() - DIGEST_SETTLE_MS) } },
-    include: { brand: { select: { id: true, name: true, currency: true, workspaceId: true } }, task: { select: { agent: { select: { slug: true } } } } },
+    include: { brand: { select: { id: true, name: true, currency: true, workspaceId: true } }, task: { select: { title: true, agent: { select: { slug: true } } } } },
     orderBy: { createdAt: "asc" },
   });
   const byBrand = new Map<string, typeof due>();
@@ -175,6 +187,22 @@ export async function sendDigests(opts: { now?: Date; notify?: (n: Notice) => Pr
       } catch (e) {
         console.error("[engine] digest failed", e);
       }
+    // WhatsApp: one bu_approval per decision to each owner/admin who opted in, with Approve/Reject signed for their
+    // phone. Questions (ask_founder) need a typed answer, so they stay in the app. The email digest above is the
+    // record and the fallback, so a WhatsApp send that can't go (cap, quiet hours, failure) sends no second email.
+    for (const p of people) {
+      if (!isOptedIn((await loadFounderChannel(brand.workspaceId, p.userId))?.state)) continue;
+      for (const a of list.filter((x) => x.tool !== "ask_founder"))
+        try {
+          await sendToFounder(
+            { kind: "approval", brandId, brandName: brand.name, approvalId: a.id, action: `${a.summary}${a.amountMinor != null ? ` (${formatMoney(a.amountMinor, brand.currency)})` : ""}`, reason: a.task.title, url: `${site}/app/brand/${brandId}/approvals/${a.id}` },
+            { workspaceId: brand.workspaceId, memberId: p.userId, idempotencyKey: `wa-approval:${a.id}:${p.userId}` },
+            { ...opts.whatsapp, now, email: async () => {} },
+          );
+        } catch (e) {
+          console.error("[engine] whatsapp approval failed", e);
+        }
+    }
   }
   return { brands: byBrand.size, approvals: due.length, sent };
 }

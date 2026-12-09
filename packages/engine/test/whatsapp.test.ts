@@ -102,7 +102,7 @@ describe.skipIf(!hasTestDb)("WhatsApp founder channel", () => {
   it("STOP opts out, unknown senders are ignored, mute sets 24 h", async () => {
     await optIn();
     expect((await deliver(withText("sales yesterday", "919811111111", "wamid.x"))).outcome).toBe("unknown_sender");
-    expect((await deliver(withText("sales yesterday", "919800000001", "wamid.q"))).outcome).toBe("message");
+    expect((await deliver(withText("sales yesterday", "919800000001", "wamid.q"))).outcome).toBe("qa:sales,reply:whatsapp");
     expect((await deliver(fx("message-template-quick-reply"))).outcome).toBe("muted,reply:whatsapp");
     expect((await db().founderChannel.findFirstOrThrow()).mutedUntil).toEqual(new Date(1765181100_000 + 24 * 3600_000));
     expect((await deliver(withText("STOP", "919800000001", "wamid.stop"))).outcome).toBe("opted_out");
