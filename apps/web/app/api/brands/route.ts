@@ -1,5 +1,5 @@
 import { currentUserId } from "@/lib/auth";
-import { createBrandFromKit } from "@baseunicorn/core/brand";
+import { createBrandFromKit, PlanLimitError } from "@baseunicorn/core/brand";
 import { fail, json } from "@/lib/http";
 import { claimKit, getKit } from "@baseunicorn/core/kit/store";
 import { z } from "zod";
@@ -17,6 +17,11 @@ export async function POST(req: Request) {
   if (kit.userId && kit.userId !== userId) return fail("This kit belongs to someone else", 403);
   if (kit.status !== "complete") return fail("Wait for the kit to finish generating", 409);
   await claimKit(kit.id, userId);
-  const brand = await createBrandFromKit(kit, userId, parsed.data.name);
-  return json({ id: brand.id }, 201);
+  try {
+    const brand = await createBrandFromKit(kit, userId, parsed.data.name);
+    return json({ id: brand.id }, 201);
+  } catch (e) {
+    if (e instanceof PlanLimitError) return fail(e.message, 403);
+    throw e;
+  }
 }
