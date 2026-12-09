@@ -1,5 +1,5 @@
 import { defineConnector } from "../contract";
-import { createDiscount, updatePrice } from "./actions";
+import { createDiscount, updatePrice, verifyDiscount, verifyPrice } from "./actions";
 import { SHOPIFY_SCOPES } from "./oauth";
 import { syncShopify } from "./sync";
 import { SHOPIFY_WEBHOOK_TOPICS } from "./webhooks";
@@ -11,6 +11,7 @@ export const shopify = defineConnector({
   sync: { full: (ctx) => syncShopify(ctx, null), incremental: (ctx, since) => syncShopify(ctx, since) },
   webhookTopics: SHOPIFY_WEBHOOK_TOPICS,
   actions: { update_price: updatePrice, create_discount: createDiscount },
+  verify: { update_price: (ctx, i, r) => verifyPrice(ctx, i, r), create_discount: (ctx, i, r) => verifyDiscount(ctx, i, r) },
 });
 
 export * from "./client";

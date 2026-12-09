@@ -36,6 +36,8 @@ describe.skipIf(!hasTestDb)("agent loop", () => {
     expect(run.inputTokens).toBe(200);
     expect(Number(run.costMicroUsd)).toBeGreaterThan(0);
     expect(await db().usageLedger.count({ where: { brandId: brand.id } })).toBe(2);
+    // Every model call is metered against the run that made it.
+    expect(await db().usageLedger.count({ where: { brandId: brand.id, kind: "ai", ref: run.id, model: "scripted" } })).toBe(2);
     // The system prompt carries the agent's role and never a timestamp (cache-stable).
     expect(model.requests[0].system).toContain("ops-lead of Vitalo");
     expect(model.requests[0].system).toBe(model.requests[1].system);

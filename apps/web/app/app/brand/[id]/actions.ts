@@ -12,6 +12,7 @@ import { db } from "@baseunicorn/core/db";
 import { saveDataPolicy } from "@baseunicorn/core/reconcile";
 import { registry } from "@baseunicorn/core/tools";
 import { addMember, cancelTask, CockpitError, commentOnTask, founderTask, hireTeam, runTriggerNow, setAgentEnabled, updateBrandSettings, useDemoData } from "@baseunicorn/engine/cockpit";
+import { setWritesPaused } from "@baseunicorn/engine/actions";
 import { decideApproval } from "@baseunicorn/engine/loop";
 import { Level, setAutonomy } from "@baseunicorn/engine/policy";
 import { enqueue } from "@baseunicorn/engine/queue";
@@ -165,6 +166,15 @@ export async function saveSettings(form: FormData) {
 }
 
 /** Source-of-truth policy (Settings). Master and conflict rule per domain; validated in core/data-policy.ts. */
+/** Brand-level "pause all external writes" switch. Owners and admins. */
+export async function setWritesPausedAction(form: FormData) {
+  const brandId = str(form, "brandId");
+  await act(brandId, "/settings", async () => {
+    const { userId } = await actionAccess(brandId, "admin");
+    await setWritesPaused(brandId, str(form, "paused") === "1", `user:${userId}`);
+  });
+}
+
 export async function saveDataPolicyAction(form: FormData) {
   const brandId = str(form, "brandId");
   await act(brandId, "/settings", async () => {

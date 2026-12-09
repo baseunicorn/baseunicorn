@@ -138,6 +138,10 @@ model UsageLedger {
   kind         UsageKind
   units        Int
   costMicroUsd BigInt    @default(0)
+  /// What the row paid for: the Run id (ai) or SyncLog id (sync).
+  ref          String?
+  /// Model id that answered (ai rows).
+  model        String?
   at           DateTime  @default(now())
   workspace    Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
 
@@ -247,6 +251,9 @@ model Brand {
   autonomy               Json             @default("{}")
   /// Source-of-truth policy per data domain (core/data-policy.ts BrandDataPolicy). {} = the default policy.
   dataPolicy             Json             @default("{}")
+  /// Brand-level "pause all external writes" switch (launch S1). Set = the engine refuses every connector action.
+  writesPausedAt         DateTime?
+  writesPausedBy         String?
   status                 BrandStatus      @default(shaping)
   createdAt              DateTime         @default(now())
   updatedAt              DateTime         @updatedAt
@@ -262,7 +269,6 @@ model Brand {
   triggers               Trigger[]
   tasks                  Task[]
   approvals              Approval[]
-  actionLogs             ActionLog[]
   events                 Event[]
   integrations           Integration[]
   syncLogs               SyncLog[]
@@ -280,6 +286,7 @@ model Brand {
   tickets                Ticket[]
   purchaseOrders         PurchaseOrder[]
   costComponents         CostComponent[]
+  actionExecutions       ConnectorActionExecution[]
 
   @@index([workspaceId])
 }
@@ -560,7 +567,6 @@ model Run {
   startedAt       DateTime   @default(now())
   endedAt         DateTime?
   approvals       Approval[]
-  actionLogs      ActionLog[]
 
   @@index([taskId, startedAt])
 }
@@ -598,40 +604,6 @@ model Approval {
   @@index([brandId, status])
 }
 
-enum ActionStatus {
-  pending
-  ok
-  failed
-  unknown_outcome
-}
-
-/// One row per external write a run makes (CLAUDE.md rule 12), written before the provider call. A replayed call finds
-/// its row: `ok` returns the stored result without calling again; `pending` means the process stopped mid-call, so the
-/// outcome is unknown and the call is never repeated (the founder checks the provider).
-model ActionLog {
-  id             String       @id @default(cuid())
-  brandId        String
-  brand          Brand        @relation(fields: [brandId], references: [id], onDelete: Cascade)
-  runId          String
-  run            Run          @relation(fields: [runId], references: [id], onDelete: Cascade)
-  toolUseId      String
-  tool           String
-  /// Sent to providers that accept one; stable for this call across retries.
-  idempotencyKey String       @unique
-  input          Json
-  status         ActionStatus @default(pending)
-  /// The tool's output (what the model was told), set when status is ok.
-  result         Json?
-  error          String?
-  /// When the provider's own read-back confirmed the change.
-  verifiedAt     DateTime?
-  createdAt      DateTime     @default(now())
-  updatedAt      DateTime     @updatedAt
-
-  @@unique([runId, toolUseId])
-  @@index([brandId, status])
-}
-
 model Event {
   id          String    @id @default(cuid())
   brandId     String
@@ -653,6 +625,7 @@ enum JobKind {
   sync_connector
   process_event
   tick
+  process_webhook
 }
 
 enum JobStatus {
@@ -1093,4 +1066,79 @@ model CostComponent {
 
   @@unique([brandId, sku, kind, effectiveFrom])
   @@index([brandId, sku])
+}
+
+// ───────────────────────── Launch S1: webhook inbox (verify → persist + enqueue in one transaction → ack)
+
+enum WebhookStatus {
+  received
+  processed
+  ignored
+  failed
+}
+
+/// Every verified provider webhook, stored before it is acknowledged and processed later by the queue
+/// (process_webhook job). The provider's delivery id is unique, so a retried or duplicated delivery is a no-op.
+/// brandId is resolved when processed (null for an unknown account). Privacy topics have their payload cleared once handled.
+model WebhookReceipt {
+  id          String        @id @default(cuid())
+  provider    String // "shopify", "whatsapp", "razorpay", …
+  deliveryId  String // provider's delivery id (X-Shopify-Webhook-Id), else a hash of topic + body
+  topic       String
+  account     String // shop domain / account the provider names
+  brandId     String?
+  payload     Json
+  /// When the provider says the event happened (X-Shopify-Triggered-At); used to spot out-of-order deliveries.
+  triggeredAt DateTime?
+  receivedAt  DateTime      @default(now())
+  status      WebhookStatus @default(received)
+  outcome     String?
+  error       String?
+  processedAt DateTime?
+
+  @@unique([provider, deliveryId])
+  @@index([status, receivedAt])
+  @@index([brandId, receivedAt])
+}
+
+// ───────────────────────── Launch S1: external write ledger (idempotency key → provider call → read-back)
+
+enum ActionExecutionStatus {
+  pending // persisted before the provider call; still pending after a crash = outcome unknown
+  succeeded // provider confirmed and read-back matched (or a reconcile found it applied)
+  failed // provider refused, or a reconcile found it was not applied
+  unknown_outcome // timeout / no answer / read-back didn't match: reconcile before any retry
+  blocked // brand's external writes were paused; nothing was sent
+}
+
+/// One row per external write a tool asks a connector to make. The idempotency key (run + tool call + n) is written
+/// before the provider is called; the same key never calls twice once succeeded, and an unknown outcome is read back
+/// from the provider before anything is sent again (packages/engine/src/actions.ts).
+model ConnectorActionExecution {
+  id             String                @id @default(cuid())
+  brandId        String
+  brand          Brand                 @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  provider       String
+  action         String
+  idempotencyKey String
+  /// SHA-256 of provider + action + input; the same key with a different payload is refused.
+  payloadHash    String
+  payload        Json
+  status         ActionExecutionStatus @default(pending)
+  attempts       Int                   @default(0)
+  result         Json?
+  /// What the read-back saw (provider's current state) the last time we checked.
+  readBack       Json?
+  error          String?
+  runId          String?
+  toolUseId      String?
+  approvalId     String?
+  verifiedAt     DateTime?
+  reconciledAt   DateTime?
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+
+  @@unique([brandId, idempotencyKey])
+  @@index([brandId, status])
+  @@index([brandId, payloadHash])
 }

@@ -2,7 +2,11 @@
  * Shopify Admin GraphQL client: one POST per call, waits and retries when throttled (HTTP 429 or a THROTTLED error),
  * cursor pagination. API version from meta.apiVersion or SHOPIFY_API_VERSION (default 2026-10).
  */
+import { UnknownOutcome } from "../contract";
+
 export const DEFAULT_API_VERSION = "2026-10";
+/** A write that hasn't answered by then is treated as an unknown outcome, never retried blind. */
+export const WRITE_TIMEOUT_MS = 20_000;
 
 export class ShopifyError extends Error {
   constructor(message: string, readonly status?: number) {
@@ -20,7 +24,11 @@ export function normaliseShop(raw: string) {
 
 export type Gql = <T = Record<string, unknown>>(query: string, variables?: Record<string, unknown>) => Promise<T>;
 
-export function shopifyGql(opts: { shop: string; token: string; apiVersion?: string; fetch?: typeof fetch; sleep?: (ms: number) => Promise<void>; maxRetries?: number }): Gql {
+/**
+ * `write: true` is for mutations: a timeout, dropped connection or 5xx throws UnknownOutcome instead of retrying,
+ * because the write may have been applied. 429 and THROTTLED are still retried (Shopify rejected those before acting).
+ */
+export function shopifyGql(opts: { shop: string; token: string; apiVersion?: string; fetch?: typeof fetch; sleep?: (ms: number) => Promise<void>; maxRetries?: number; write?: boolean; timeoutMs?: number }): Gql {
   const shop = normaliseShop(opts.shop);
   const url = `https://${shop}/admin/api/${opts.apiVersion ?? process.env.SHOPIFY_API_VERSION ?? DEFAULT_API_VERSION}/graphql.json`;
   const f = opts.fetch ?? fetch;
@@ -29,7 +37,16 @@ export function shopifyGql(opts: { shop: string; token: string; apiVersion?: str
 
   return async function gql<T>(query: string, variables: Record<string, unknown> = {}): Promise<T> {
     for (let attempt = 0; ; attempt++) {
-      const res = await f(url, { method: "POST", headers: { "Content-Type": "application/json", "X-Shopify-Access-Token": opts.token }, body: JSON.stringify({ query, variables }) });
+      const init: RequestInit = { method: "POST", headers: { "Content-Type": "application/json", "X-Shopify-Access-Token": opts.token }, body: JSON.stringify({ query, variables }) };
+      let res: Response;
+      if (opts.write) {
+        try {
+          res = await f(url, { ...init, signal: AbortSignal.timeout(opts.timeoutMs ?? WRITE_TIMEOUT_MS) });
+        } catch (e) {
+          throw new UnknownOutcome(`Shopify didn't answer (${e instanceof Error ? e.name : "error"}); the change may or may not have been made`);
+        }
+        if (res.status >= 500) throw new UnknownOutcome(`Shopify answered ${res.status}; the change may or may not have been made`);
+      } else res = await f(url, init);
       if (res.status === 429 || res.status >= 500) {
         if (attempt >= maxRetries) throw new ShopifyError(`Shopify answered ${res.status} after ${attempt + 1} tries`, res.status);
         await sleep(Number(res.headers.get("retry-after") ?? 0) * 1000 || 1000 * 2 ** attempt);

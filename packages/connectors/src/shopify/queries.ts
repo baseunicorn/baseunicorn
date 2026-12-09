@@ -70,21 +70,18 @@ export const CREATE_DISCOUNT_MUTATION = `mutation CreateDiscount($discount: Disc
   }
 }`;
 
-/** Read-backs after a write (CLAUDE.md rule 12): the change counts as done only when Shopify shows it. */
-export const VARIANT_PRICE_QUERY = `query VariantPrice($id: ID!) {
-  productVariant(id: $id) { id price compareAtPrice }
-}`;
-
-export const DISCOUNT_QUERY = `query DiscountNode($id: ID!) {
-  codeDiscountNode(id: $id) {
-    id
-    codeDiscount { ... on DiscountCodeBasic { status codes(first: 5) { nodes { code } } } }
-  }
-}`;
-
 export const WEBHOOK_CREATE_MUTATION = `mutation Hook($topic: WebhookSubscriptionTopic!, $url: String!) {
   webhookSubscriptionCreate(topic: $topic, webhookSubscription: { uri: $url, format: JSON }) {
     webhookSubscription { id }
     userErrors { field message }
   }
+}`;
+
+/** Read-backs for the write actions (verify after write; reconcile an unknown outcome). */
+export const VARIANT_PRICE_QUERY = `query VariantPrice($id: ID!) {
+  productVariant(id: $id) { id price compareAtPrice }
+}`;
+
+export const DISCOUNT_BY_CODE_QUERY = `query DiscountByCode($code: String!) {
+  codeDiscountNodeByCode(code: $code) { id }
 }`;

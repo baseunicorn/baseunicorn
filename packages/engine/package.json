@@ -18,17 +18,18 @@
     "shopify:connect": "tsx --env-file-if-exists=../../.env scripts/shopify-connect.ts"
   },
   "dependencies": {
-    "@baseunicorn/core": "workspace:*",
-    "@baseunicorn/connectors": "workspace:*",
     "@anthropic-ai/sdk": "^1.16.0",
+    "@baseunicorn/connectors": "workspace:*",
+    "@baseunicorn/core": "workspace:*",
     "@prisma/client": "^6.19.3",
+    "@sentry/node": "^10.78.0",
     "croner": "^9.1.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22",
+    "tsx": "^4.23.15",
     "typescript": "^5",
-    "vitest": "^5.1.2",
-    "tsx": "^4.23.15"
+    "vitest": "^5.1.2"
   }
 }

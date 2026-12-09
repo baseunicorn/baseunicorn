@@ -25,30 +25,27 @@ export function applyUpdate(s: FakeState): FakeState {
 
 const KEY: Record<string, [keyof FakeState, string]> = { Variants: ["variants", "productVariants"], Inventory: ["inventory", "inventoryItems"], Customers: ["customers", "customers"], Orders: ["orders", "orders"] };
 
-/** Writes are remembered so read-backs (VariantPrice, DiscountNode) return what was written; `opts.ignoreWrites` simulates a lost write. */
-export function fakeShopify(get: () => FakeState, pageSize = 2, opts: { ignoreWrites?: boolean } = {}) {
+export function fakeShopify(get: () => FakeState, pageSize = 2) {
   const calls: { op: string; variables: Record<string, unknown> }[] = [];
-  const prices = new Map<string, string>();
-  const discounts = new Map<string, string>();
+  /** What writes have done to the store, so read-backs see them. */
+  const writes = { prices: new Map<string, { price: string; compareAtPrice: string | null }>(), discounts: new Set<string>() };
   const f = async (_url: string | URL | Request, init?: RequestInit) => {
     const { query, variables = {} } = JSON.parse(String(init?.body));
     const op = /(?:query|mutation)\s+(\w+)/.exec(query)?.[1] ?? "";
     calls.push({ op, variables });
     if (op === "UpdatePrice") {
-      const vs = variables.variants as { id: string; price: string }[];
-      if (!opts.ignoreWrites) for (const v of vs) prices.set(v.id, v.price);
-      return Response.json({ data: { productVariantsBulkUpdate: { productVariants: vs.map((v) => ({ id: v.id, price: v.price })), userErrors: [] } } });
+      for (const v of variables.variants as { id: string; price: string; compareAtPrice?: string | null }[]) writes.prices.set(v.id, { price: v.price, compareAtPrice: v.compareAtPrice ?? null });
+      return Response.json({ data: { productVariantsBulkUpdate: { productVariants: [{ id: "x", price: "1" }], userErrors: [] } } });
     }
-    if (op === "VariantPrice") return Response.json({ data: { productVariant: { id: variables.id, price: prices.get(String(variables.id)) ?? "0.00", compareAtPrice: null } } });
     if (op === "CreateDiscount") {
-      const id = `gid://shopify/DiscountCodeNode/${discounts.size + 1}`;
-      if (!opts.ignoreWrites) discounts.set(id, String((variables.discount as { code: string }).code));
-      return Response.json({ data: { discountCodeBasicCreate: { codeDiscountNode: { id }, userErrors: [] } } });
+      writes.discounts.add((variables.discount as { code: string }).code);
+      return Response.json({ data: { discountCodeBasicCreate: { codeDiscountNode: { id: "gid://shopify/DiscountCodeNode/1" }, userErrors: [] } } });
     }
-    if (op === "DiscountNode") {
-      const code = discounts.get(String(variables.id));
-      return Response.json({ data: { codeDiscountNode: code ? { id: variables.id, codeDiscount: { status: "ACTIVE", codes: { nodes: [{ code }] } } } : null } });
+    if (op === "VariantPrice") {
+      const w = writes.prices.get(String(variables.id));
+      return Response.json({ data: { productVariant: { id: variables.id, price: w?.price ?? "0.00", compareAtPrice: w?.compareAtPrice ?? null } } });
     }
+    if (op === "DiscountByCode") return Response.json({ data: { codeDiscountNodeByCode: writes.discounts.has(String(variables.code)) ? { id: "gid://shopify/DiscountCodeNode/1" } : null } });
     if (op === "Hook") return Response.json({ data: { webhookSubscriptionCreate: { webhookSubscription: { id: "w" }, userErrors: [] } } });
     const [stateKey, field] = KEY[op] ?? [];
     if (!stateKey) return Response.json({ errors: [{ message: `fake: unknown op ${op}` }] });
@@ -59,5 +56,5 @@ export function fakeShopify(get: () => FakeState, pageSize = 2, opts: { ignoreWr
     const next = start + pageSize < all.length;
     return Response.json({ data: { [field]: { pageInfo: { hasNextPage: next, endCursor: next ? String(start + pageSize) : null }, nodes } } });
   };
-  return { fetch: f as unknown as typeof fetch, calls };
+  return { fetch: f as unknown as typeof fetch, calls, writes };
 }
