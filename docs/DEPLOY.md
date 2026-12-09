@@ -1,8 +1,8 @@
 # Deploying BaseUnicorn
 
 Three pieces: **Postgres**, the **web app** and the **engine** (the agent worker). They share one database and
-the same secrets. Self-host runs all three with Docker Compose; the hosted service runs web on Vercel, the engine
-on Fly.io and Postgres on Neon.
+the same secrets. Self-host runs all three with Docker Compose; the hosted service runs web on Vercel, Postgres on Neon,
+and the engine inside the web app as a queue drain (no separate machine; see below). An always-on Fly worker is optional.
 
 ## Self-host (any machine with Docker)
 ```bash
@@ -21,7 +21,7 @@ engine reads them, so it must match), `ANTHROPIC_API_KEY`, `AUTH_SECRET`, `AUTH_
 
 1. **Postgres (Neon).** Create a project in `aws-ap-south-1` with a `main` branch for production and a separate
    branch for development. Never point `pnpm eval`, tests or local dev at `main`.
-2. **Engine (Fly.io).** Steps at the top of `deploy/fly.engine.toml`. One `shared-cpu-1x` 1 GB machine
+2. **Engine.** Production runs it inside the web app (next section). Optional always-on worker on Fly.io: steps at the top of `deploy/fly.engine.toml`. One `shared-cpu-1x` 1 GB machine
    (about $5–7/month) runs four job loops plus the 60-second scheduler tick. It applies the schema on start.
 3. **Web (Vercel).** Import the repo, root directory `apps/web`, add the env vars above, then
    Settings → Domains → add `baseunicorn.com` and `www.baseunicorn.com` and set the DNS records Vercel shows at your

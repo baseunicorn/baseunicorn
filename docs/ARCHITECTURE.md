@@ -320,7 +320,7 @@ Verticals: packs can add operating rules (perishables: FEFO and expiry events; a
 | AI key | Ours, metered by plan | Theirs (stored in OS keychain) | Ours | Theirs |
 | Connectors | OAuth + webhooks | OAuth via our broker, then **polling** (no webhooks reach a laptop) | OAuth + webhooks | Their own apps/keys + webhooks |
 | Price | Plans | Free | Plans | Free |
-| How it starts | Vercel (web) + Railway/Fly (engine) | Electron starts Postgres, app server, engine | Electron window loads `app.baseunicorn.com` | `docker compose up` |
+| How it starts | Vercel (web + engine queue drain), optional Fly worker | Electron starts Postgres, app server, engine | Electron window loads `app.baseunicorn.com` | `docker compose up` |
 
 Desktop Cloud mode is just a window onto the Cloud web app, so it needs no extra code beyond the shell. Local mode runs the same `apps/web` (Next.js standalone build) and `packages/engine` on the laptop.
 
@@ -355,7 +355,7 @@ Rules: features read capabilities, never `mode`. A new mode difference means a n
 - **Move to Cloud (later):** export a brand as a bundle (data + assets) and import it in Cloud. The same bundle works in the other direction, so no one is locked in.
 
 ### 10.4 Cloud
-Vercel serves `apps/web` (marketing, free tools, app). Engine workers run on Railway/Fly and scale by adding instances (the queue is safe across processes). Neon Postgres. Webhooks land on `/api/hooks/<connector>`, are HMAC-verified, stored as events and queued. Web never runs agents.
+Vercel serves `apps/web` (marketing, free tools, app). The engine runs inside the web app as a time-boxed queue drain (`/api/engine/run`, woken by founder activity, webhooks and a daily cron); optional always-on workers (Fly, Docker) can be added and share the queue safely. Neon Postgres. Webhooks land on `/api/hooks/<connector>`, are HMAC-verified, stored as events and queued. Webhook handlers never run agents inline; agents run only from the queue.
 
 ### 10.5 Self-host
 One Docker image with two commands (`web`, `engine`) + Postgres in `docker compose`. Same capabilities as Local mode except webhooks are on and auth is email.
