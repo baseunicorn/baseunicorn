@@ -17,7 +17,7 @@ import { handleFounderInbound, loadFounderChannel, saveChannelCounts } from "@ba
 import type { FounderMessage } from "@baseunicorn/core/founder-message";
 import { sendFounderMessage, type FounderSendResult, type Notifier, type SendLedger } from "@baseunicorn/core/notify";
 import { payloadHash } from "./actions";
-import { handleFounderMessage, type InboundDeps, type InboundResult, type Sender } from "./founder-inbound";
+import { handleFounderMessage, type InboundDeps } from "./founder-inbound";
 
 export const FOUNDER_SEND_ACTION = "send_founder_message";
 
@@ -55,7 +55,7 @@ export function founderSendLedger(): SendLedger {
 }
 
 export type FounderSendOpts = { fetch?: typeof fetch; email?: Notifier; now?: Date };
-export type FounderInboundOpts = FounderSendOpts & InboundDeps & { answer?: (s: Sender, text: string, at: Date) => Promise<InboundResult> };
+export type FounderInboundOpts = FounderSendOpts & InboundDeps;
 
 /** Messages one workspace member. The phone always comes from their FounderChannel row, never from the caller. */
 export async function sendToFounder(m: FounderMessage, to: { workspaceId: string; memberId: string; idempotencyKey: string }, opts: FounderSendOpts = {}): Promise<FounderSendResult> {
@@ -107,7 +107,7 @@ export async function processWhatsAppReceipt(payload: unknown, opts: FounderInbo
     const out = await handleFounderInbound({ phoneE164: e.phoneE164, waUserId: e.waUserId, text: e.text, buttonId: e.buttonId, at: e.at });
     let reply: { text: string; brandId?: string } | null = null;
     if (out.kind === "message") {
-      const r = await handleFounderMessage({ channelId: out.channelId, text: out.text, buttonId: out.buttonId, at: e.at }, opts);
+      const r = await handleFounderMessage({ channelId: out.channelId, messageId: e.messageId, text: out.text, buttonId: out.buttonId, at: e.at }, opts);
       outcomes.push(r.outcome);
       if (r.reply) reply = { text: r.reply, brandId: r.brandId };
     } else {

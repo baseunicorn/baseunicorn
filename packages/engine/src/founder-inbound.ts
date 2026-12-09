@@ -11,10 +11,11 @@
 import { isApprovalToken, needsWebConfirm, verifyApprovalToken, waApproveLimitMinor } from "@baseunicorn/core/approval-token";
 import { db } from "@baseunicorn/core/db";
 import { formatMoney } from "@baseunicorn/core/money";
+import { answerQuestion, type QaDeps } from "./founder-qa";
 import { decideApproval } from "./loop";
 import { enqueue as queueEnqueue, type EnqueueInput } from "./queue";
 
-export type InboundDeps = { now?: Date; enqueue?: (j: EnqueueInput) => Promise<unknown>; siteUrl?: string };
+export type InboundDeps = { now?: Date; enqueue?: (j: EnqueueInput) => Promise<unknown>; siteUrl?: string; qa?: QaDeps };
 export type InboundResult = { outcome: string; reply: string | null; brandId?: string };
 
 export const siteUrl = (s?: string) => (s ?? process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
@@ -93,7 +94,7 @@ export function handleLinkButton(s: Sender, buttonId: string, deps: InboundDeps 
 }
 
 /** Entry point for one ordinary inbound message (after opt-in/STOP/mute were handled in core). */
-export async function handleFounderMessage(m: { channelId: string; text: string | null; buttonId: string | null; at: Date }, deps: InboundDeps & { answer?: (s: Sender, text: string, at: Date) => Promise<InboundResult> } = {}): Promise<InboundResult> {
+export async function handleFounderMessage(m: { channelId: string; messageId: string; text: string | null; buttonId: string | null; at: Date }, deps: InboundDeps = {}): Promise<InboundResult> {
   const s = await loadSender(m.channelId);
   if (m.buttonId && isApprovalToken(m.buttonId)) return handleApprovalButton(s, m.buttonId, m.at, deps);
   if (m.buttonId?.startsWith("approve:") || m.buttonId?.startsWith("reject:")) return { outcome: "approval_refused:unsigned", reply: REPLY.badToken };
@@ -103,6 +104,11 @@ export async function handleFounderMessage(m: { channelId: string; text: string 
   }
   const text = (m.text ?? "").trim();
   if (!text) return { outcome: "empty", reply: null };
-  if (deps.answer) return deps.answer(s, text, m.at);
-  return { outcome: "unanswered", reply: null };
+  try {
+    return await answerQuestion(s, text, m.at, `wa-qa:${m.messageId}`, { siteUrl: deps.siteUrl, ...deps.qa });
+  } catch (e) {
+    // Answer with the link rather than fail the receipt: a retry would only re-bill the classifier.
+    console.error("[engine] qa failed", e);
+    return { outcome: "qa:error", reply: `Something went wrong reading your numbers. Open in dashboard: ${siteUrl(deps.siteUrl)}/app`, brandId: s.brands[0]?.id };
+  }
 }
