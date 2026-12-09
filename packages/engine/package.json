@@ -21,7 +21,7 @@
     "@anthropic-ai/sdk": "^1.16.0",
     "@baseunicorn/connectors": "workspace:*",
     "@baseunicorn/core": "workspace:*",
-    "@prisma/client": "^6.19.3",
+    "@prisma/client": "^7.10.1",
     "@sentry/node": "^10.78.0",
     "croner": "^9.1.0",
     "zod": "^4.6.7"
