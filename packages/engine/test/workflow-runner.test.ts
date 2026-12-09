@@ -16,6 +16,7 @@ import { tick } from "../src/triggers";
 import { workOnce } from "../src/worker";
 import { RUNNERS, runWorkflow, startWorkflow, type WorkflowSteps } from "../src/workflows";
 import { scheduleWorkflows } from "../src/workflows/schedule";
+import { runWorkflowNow, saveWorkflowSetting } from "../src/workflows/settings";
 
 const NOW = new Date("2026-12-10T02:35:00Z"); // 08:05 IST, five minutes after the brief slot
 const SLOT = "2026-12-10T02:30:00.000Z";
@@ -162,5 +163,18 @@ describe.skipIf(!hasTestDb)("workflow runner (launch S3)", () => {
     const row = await db().workflowRun.findUniqueOrThrow({ where: { id: runId } });
     expect(row.state).toBe("failed_terminal");
     expect(calls).toBe(2);
+  });
+
+  it("founder controls: W10 can't be switched off, manual runs need a connection, unknown or unbuilt workflows refuse", async () => {
+    const { brand } = await seed({ shopify: false });
+    await expect(saveWorkflowSetting(brand.id, "finance.daily-pnl", { mode: "off", autonomy: "auto" }, "u")).rejects.toThrow("can't be switched off");
+    await expect(saveWorkflowSetting(brand.id, "orders.cod-risk", { mode: "on", autonomy: "auto" }, "u")).rejects.toThrow("isn't built yet");
+    await expect(runWorkflowNow(brand.id, "brief.morning", "u", queueAll().enqueue)).rejects.toThrow("Connect shopify first");
+    await db().integration.create({ data: { brandId: brand.id, key: "shopify", ciphertext: "x" } });
+    expect(await saveWorkflowSetting(brand.id, "brief.morning", { mode: "manual", autonomy: "notify" }, "u")).toEqual({ mode: "manual", autonomy: "notify", clamped: false });
+    expect(await scheduleWorkflows(NOW, {})).toEqual({ started: 0 }); // manual: never on the schedule
+    const q = queueAll();
+    expect((await runWorkflowNow(brand.id, "brief.morning", "u", q.enqueue, NOW)).created).toBe(true);
+    expect(q.jobs).toHaveLength(1);
   });
 });
