@@ -14,6 +14,7 @@ import { enqueue as queueEnqueue, releaseStale, type EnqueueInput } from "./queu
 import { scheduleSyncs } from "./sync";
 import { sendDigests } from "./cockpit";
 import { recoverStrandedTasks } from "./recover";
+import { replacedRoutines, scheduleWorkflows } from "./workflows/schedule";
 
 type Enqueue = (j: EnqueueInput) => Promise<unknown>;
 /** How late a cron slot may fire when catch-up is off (one missed tick plus slack). */
@@ -80,6 +81,7 @@ export async function tick(opts: { now?: Date; caps: Pick<Capabilities, "catchUp
   const recovered = await recoverStrandedTasks(now, enqueue).catch((e) => (console.error("[engine] task recovery failed", e), null));
   const syncs = await scheduleSyncs(now, opts.caps, enqueue);
   const digests = await sendDigests({ now, notify: opts.notify }).catch((e) => (console.error("[engine] digests failed", e), null));
+  const workflows = await scheduleWorkflows(now, opts.caps, enqueue).catch((e) => (console.error("[engine] workflow scheduling failed", e), null));
 
   const fresh = await db().trigger.findMany({ where: { kind: "cron", enabled: true, nextRunAt: null }, include: { brand: { select: { timezone: true } } } });
   for (const t of fresh) if (t.cron) await db().trigger.update({ where: { id: t.id }, data: { nextRunAt: nextSlot(t.cron, t.brand.timezone, now) } });
@@ -87,6 +89,7 @@ export async function tick(opts: { now?: Date; caps: Pick<Capabilities, "catchUp
   const due = await db().trigger.findMany({ where: { kind: "cron", enabled: true, nextRunAt: { lte: now } }, include: { brand: { select: { timezone: true } } } });
   let fired = 0;
   let skipped = 0;
+  const replaced = due.length ? await replacedRoutines(due.map((t) => t.brandId)) : new Set<string>();
   for (const t of due) {
     if (!t.cron || !t.nextRunAt) continue;
     const tz = t.brand.timezone;
@@ -95,9 +98,10 @@ export async function tick(opts: { now?: Date; caps: Pick<Capabilities, "catchUp
     // Advance first so a crash mid-way can't fire the same slot twice (the task dedupe key also guards it).
     const moved = await db().trigger.updateMany({ where: { id: t.id, nextRunAt: t.nextRunAt }, data: { nextRunAt: nextSlot(t.cron, tz, now) } });
     if (!moved.count) continue; // another scheduler took it
-    if (onTime || opts.caps.catchUp) {
+    if (t.key && replaced.has(`${t.brandId}:${t.agentSlug}:${t.title}`)) skipped++; // a workflow does this job now
+    else if (onTime || opts.caps.catchUp) {
       if (await createTriggeredTask(t, `trigger:${t.id}:cron:${slot.toISOString()}`, { slot: slot.toISOString() }, undefined, enqueue)) fired++;
     } else skipped++;
   }
-  return { fired, skipped, released, recovered, syncs, digests };
+  return { fired, skipped, released, recovered, syncs, digests, workflows };
 }

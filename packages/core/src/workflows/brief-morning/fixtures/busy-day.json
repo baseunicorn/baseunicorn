@@ -1,0 +1,21 @@
+{
+  "about": "Yesterday's snapshot with an estimated CM2, one SKU below the margin floor, low stock and approvals waiting.",
+  "day": "2026-12-09",
+  "currency": "INR",
+  "snapshot": {
+    "currency": "INR", "orders": 14, "revenue": 2340000, "cm2": 610050, "ad_spend": 300000, "rto_pct": 12.5,
+    "breakdown": { "rows": [
+      { "sku": "WPI-1KG-CHOC", "channel": "online_store", "cm2Minor": 520000, "revenueMinor": 1800000, "belowFloor": false },
+      { "sku": "SKU-B", "channel": "pos", "cm2Minor": -11137, "revenueMinor": 0, "belowFloor": true }
+    ] }
+  },
+  "status": { "orders": "verified", "revenue": "verified", "cm2": "estimated", "ad_spend": "verified" },
+  "lowStock": [ { "name": "WPI-1KG-CHOC", "daysCover": 4.5 } ],
+  "pendingApprovals": 2,
+  "expectedLines": [
+    "9 Dec: 14 orders ✓, revenue ₹23,400 ✓, CM2 ₹6,101 (est.), RTO 12.5%, ad spend ₹3,000 ✓",
+    "Below your margin floor: SKU-B on pos (CM2 −₹111)",
+    "Low stock: WPI-1KG-CHOC (4.5 days left)",
+    "Waiting for you: 2 approvals"
+  ]
+}

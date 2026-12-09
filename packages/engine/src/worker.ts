@@ -13,6 +13,7 @@ import { AnthropicModel } from "./model";
 import { claim, complete, enqueue, fail, type Job } from "./queue";
 import { syncConnector } from "./sync";
 import { processEvent, tick } from "./triggers";
+import { RUNNERS, runWorkflow } from "./workflows";
 
 export const TICK_MS = 60_000;
 
@@ -31,6 +32,8 @@ export async function handleJob(job: Job, deps: EngineDeps, capabilities: TickCa
       return tick({ caps: capabilities, enqueue: deps.enqueue, notify: deps.notify });
     case "process_webhook":
       return processWebhook(p.receiptId, { enqueue: deps.enqueue, now: deps.now?.() });
+    case "run_workflow":
+      return runWorkflow(p.runId, RUNNERS, { model: deps.model, enqueue: deps.enqueue, now: deps.now, email: deps.notify }, { final: job.attempts >= job.maxAttempts });
     case "sync_connector":
       return syncConnector(p.integrationId, p.kind === "full" ? "full" : "incremental", { enqueue: deps.enqueue, now: deps.now?.() });
   }

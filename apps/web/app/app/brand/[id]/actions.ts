@@ -17,6 +17,7 @@ import { decideApproval } from "@baseunicorn/engine/loop";
 import { Level, setAutonomy } from "@baseunicorn/engine/policy";
 import { enqueue } from "@baseunicorn/engine/queue";
 import { syncJob } from "@baseunicorn/engine/sync";
+import { runWorkflowNow, saveWorkflowSetting } from "@baseunicorn/engine/workflows/settings";
 import { actionAccess, webContent } from "@/lib/cockpit";
 import { kickEngine } from "@/lib/engine-kick";
 
@@ -251,4 +252,23 @@ async function costsOrCockpitError<T>(fn: () => Promise<T>) {
     if (e instanceof z.ZodError) throw new CockpitError(`Check the row: ${e.issues[0]?.message ?? "invalid"}`);
     throw e;
   }
+}
+
+/** Workflows screen: on/manual/off and autonomy (owners and admins). Clamped in the engine. */
+export async function saveWorkflowSettingAction(form: FormData) {
+  const brandId = str(form, "brandId");
+  await act(brandId, "/workflows", async () => {
+    const { userId } = await actionAccess(brandId, "admin");
+    const r = await saveWorkflowSetting(brandId, str(form, "key"), { mode: str(form, "mode"), autonomy: str(form, "autonomy") }, `user:${userId}`);
+    if (r.clamped) throw new CockpitError(`Saved. Autonomy is ${r.autonomy}: workflows that move money or touch legal always tell you.`);
+  }, "Saved");
+}
+
+/** Workflows screen: start a run now. */
+export async function runWorkflowNowAction(form: FormData) {
+  const brandId = str(form, "brandId");
+  await act(brandId, "/workflows", async () => {
+    const { userId } = await actionAccess(brandId, "admin");
+    await runWorkflowNow(brandId, str(form, "key"), `user:${userId}`);
+  }, "Started. It shows below in a few seconds.");
 }

@@ -289,6 +289,9 @@ model Brand {
   purchaseOrders         PurchaseOrder[]
   costComponents         CostComponent[]
   actionExecutions       ConnectorActionExecution[]
+  workflowRuns           WorkflowRun[]
+  outcomes               OutcomeLedger[]
+  workflowSettings       WorkflowSetting[]
 
   @@index([workspaceId])
 }
@@ -628,6 +631,7 @@ enum JobKind {
   process_event
   tick
   process_webhook
+  run_workflow
 }
 
 enum JobStatus {
@@ -1179,4 +1183,77 @@ model FounderChannel {
   member             Membership @relation(fields: [workspaceId, memberId], references: [workspaceId, userId], onDelete: Cascade)
 
   @@unique([workspaceId, memberId])
+}
+
+// ───────────────────────── Workflow runs (launch S3, appended). Steps that need an agent, a person or an approval
+// reuse Task/Run/Approval through `taskId`; this table only records where a workflow run is.
+
+/// One run of a workflow definition (core/workflow.ts, core/workflow-catalog.ts). Steps run in order; each finished
+/// step's output is saved before the next starts, so a run picked up after a worker restart continues, never repeats.
+model WorkflowRun {
+  id          String          @id @default(cuid())
+  brandId     String
+  brand       Brand           @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  workflowKey String
+  version     Int
+  /// core/workflow.ts WorkflowState
+  state       String          @default("ready")
+  /// What started it: { kind: "schedule", slot } | { kind: "event", ... } | { kind: "manual", by }
+  trigger     Json            @default("{}")
+  input       Json            @default("{}")
+  /// [{ key, state, output?, error?, startedAt, endedAt? }] (core/workflow.ts StepRecord)
+  steps       Json            @default("[]")
+  output      Json?
+  error       String?
+  /// Set when a step handed work to an agent, a person or an approval (Task/Run/Approval).
+  taskId      String?
+  /// One run per slot/event, e.g. "brief.morning:<brandId>:<slot>".
+  dedupeKey   String          @unique
+  startedAt   DateTime        @default(now())
+  endedAt     DateTime?
+  updatedAt   DateTime        @updatedAt
+  outcomes    OutcomeLedger[]
+
+  @@index([brandId, workflowKey, startedAt])
+  @@index([state])
+}
+
+/// What a workflow run achieved, in ₹ where it has a value (IDEA north-star: ₹ recovered or saved, verified).
+model OutcomeLedger {
+  id            String      @id @default(cuid())
+  brandId       String
+  brand         Brand       @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  workflowRunId String
+  run           WorkflowRun @relation(fields: [workflowRunId], references: [id], onDelete: Cascade)
+  workflowKey   String
+  /// e.g. "snapshot_written", "brief_delivered", "short_remittance_recovered"
+  kind          String
+  /// Minor units; null when the outcome has no money value.
+  valueMinor    Int?
+  currency      String?
+  /// "verified" (provider confirmed) | "estimated"
+  status        String
+  /// How the value was computed (the card's `value` method).
+  method        String
+  evidence      Json        @default("{}")
+  createdAt     DateTime    @default(now())
+
+  @@unique([workflowRunId, kind])
+  @@index([brandId, createdAt])
+}
+
+/// Per-brand choice for one workflow. No row = the card's defaults.
+model WorkflowSetting {
+  id          String   @id @default(cuid())
+  brandId     String
+  brand       Brand    @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  workflowKey String
+  /// "on" | "manual" (runs only when started by hand) | "off"
+  mode        String
+  /// "ask" | "notify" | "auto" (LAUNCH_SPRINT §2); money and legal never go below "notify"
+  autonomy    String
+  updatedBy   String?
+  updatedAt   DateTime @updatedAt
+
+  @@unique([brandId, workflowKey])
 }

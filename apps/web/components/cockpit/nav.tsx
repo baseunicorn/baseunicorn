@@ -4,6 +4,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 
 const TABS = [
   ["", "Today"],
+  ["/workflows", "Workflows"],
   ["/tasks", "Tasks"],
   ["/team", "Team"],
   ["/runs", "Runs"],

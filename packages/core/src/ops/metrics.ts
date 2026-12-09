@@ -32,6 +32,8 @@ export const OpsAssumptions = z.object({
   /** payout.mismatch when |expected − paid| exceeds this. */
   payoutGapToleranceMinor: z.number().int().nonnegative().default(100),
   adSpikeRatio: z.number().positive().default(1.5),
+  /** W10 flags a SKU × channel whose CM2 is below this share of its net revenue (1000 = 10%). */
+  marginFloorBps: z.number().int().default(1000),
   roasDropRatio: z.number().positive().default(0.7),
 });
 export type OpsAssumptions = z.infer<typeof OpsAssumptions>;
@@ -70,6 +72,10 @@ export type Margin = {
   missingCostLines: number;
 };
 
+/** COGS of one line: its unit cost, else the default COGS % of its price, else null (missing). */
+export const lineCogs = (l: { quantity: number; priceMinor: number; unitCostMinor: number | null }, a: Pick<OpsAssumptions, "defaultCogsBps">): number | null =>
+  l.unitCostMinor != null ? l.quantity * l.unitCostMinor : a.defaultCogsBps != null ? Math.round((l.quantity * l.priceMinor * a.defaultCogsBps) / 10_000) : null;
+
 export function orderMargin(o: MarginOrder, a: OpsAssumptions, marketingMinor = 0): Margin {
   const cancelled = o.status === "cancelled";
   const rto = o.shipments.some((s) => s.rto);
@@ -81,9 +87,9 @@ export function orderMargin(o: MarginOrder, a: OpsAssumptions, marketingMinor = 
   let cogs = 0;
   if (!cancelled && !rto)
     for (const l of o.lines) {
-      if (l.unitCostMinor != null) cogs += l.quantity * l.unitCostMinor;
-      else if (a.defaultCogsBps != null) cogs += Math.round((l.quantity * l.priceMinor * a.defaultCogsBps) / 10_000);
-      else missingCostLines++;
+      const c = lineCogs(l, a);
+      if (c == null) missingCostLines++;
+      else cogs += c;
     }
   const cm1 = netRevenue - cogs;
 

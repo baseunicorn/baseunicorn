@@ -1,0 +1,24 @@
+{
+  "about": "Hand-calculated day: prepaid 2-line order (assumed shipping, ad spend), COD order with a real courier cost, a POS order that went RTO, and a cancelled order that never shipped. Worked figures in docs/verification/w10-daily-pnl.md.",
+  "assumptions": { "shippingPerOrderMinor": 6000, "rtoReturnShippingMinor": 4000, "packagingPerOrderMinor": 1500, "paymentFeeBps": 200, "codFeeMinor": 3000, "defaultCogsBps": null, "marginFloorBps": 1000 },
+  "settings": { "shipping": "estimated_profile_default", "packaging": "actual_manual_verified", "paymentFee": "actual_manual_verified", "adSpend": "actual_provider_value" },
+  "orders": [
+    { "id": "A", "channel": "online_store", "status": "paid", "paymentMethod": "prepaid", "totalMinor": 118000, "taxMinor": 18000, "refundedMinor": 0, "marketingMinor": 10000, "shipments": [],
+      "lines": [ { "sku": "SKU-A", "quantity": 2, "priceMinor": 40000, "discountMinor": 0, "unitCostMinor": 15000, "cost": "verified" },
+                 { "sku": "SKU-B", "quantity": 1, "priceMinor": 20000, "discountMinor": 0, "unitCostMinor": 6000, "cost": "estimated" } ] },
+    { "id": "B", "channel": "online_store", "status": "paid", "paymentMethod": "cod", "totalMinor": 23600, "taxMinor": 3600, "refundedMinor": 0, "marketingMinor": 5000, "shipments": [ { "costMinor": 7000, "rto": false } ],
+      "lines": [ { "sku": "SKU-A", "quantity": 1, "priceMinor": 20000, "discountMinor": 0, "unitCostMinor": 15000, "cost": "verified" } ] },
+    { "id": "C", "channel": "pos", "status": "paid", "paymentMethod": "prepaid", "totalMinor": 31860, "taxMinor": 4860, "refundedMinor": 0, "marketingMinor": 0, "shipments": [ { "costMinor": 9000, "rto": true } ],
+      "lines": [ { "sku": "SKU-B", "quantity": 3, "priceMinor": 10000, "discountMinor": 3000, "unitCostMinor": 6000, "cost": "estimated" } ] },
+    { "id": "D", "channel": "online_store", "status": "cancelled", "paymentMethod": "prepaid", "totalMinor": 23600, "taxMinor": 3600, "refundedMinor": 0, "marketingMinor": 0, "shipments": [],
+      "lines": [ { "sku": "SKU-B", "quantity": 1, "priceMinor": 20000, "discountMinor": 0, "unitCostMinor": 6000, "cost": "estimated" } ] }
+  ],
+  "expected": [
+    { "sku": "SKU-A", "channel": "online_store", "orders": 2, "units": 3, "revenueMinor": 100000, "cogsMinor": 45000, "cm1Minor": 55000, "shippingMinor": 11800, "packagingMinor": 2700, "paymentFeeMinor": 4888, "cm2Minor": 35612, "marketingMinor": 13000, "cm3Minor": 22612, "cm2Bps": 3561,
+      "status": { "cm1": "verified", "cm2": "estimated", "cm3": "estimated" }, "weak": ["shipping"], "belowFloor": false },
+    { "sku": "SKU-B", "channel": "online_store", "orders": 1, "units": 1, "revenueMinor": 20000, "cogsMinor": 6000, "cm1Minor": 14000, "shippingMinor": 1200, "packagingMinor": 300, "paymentFeeMinor": 472, "cm2Minor": 12028, "marketingMinor": 2000, "cm3Minor": 10028, "cm2Bps": 6014,
+      "status": { "cm1": "estimated", "cm2": "estimated", "cm3": "estimated" }, "weak": ["unit_cost", "shipping"], "belowFloor": false },
+    { "sku": "SKU-B", "channel": "pos", "orders": 1, "units": 3, "revenueMinor": 0, "cogsMinor": 0, "cm1Minor": 0, "shippingMinor": 9000, "packagingMinor": 1500, "paymentFeeMinor": 637, "cm2Minor": -11137, "marketingMinor": 0, "cm3Minor": -11137, "cm2Bps": null,
+      "status": { "cm1": "verified", "cm2": "verified", "cm3": "verified" }, "weak": [], "belowFloor": true }
+  ]
+}

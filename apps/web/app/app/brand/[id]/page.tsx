@@ -5,6 +5,7 @@ import { db } from "@baseunicorn/core/db";
 import { inventory, localDay, OPS_FRESH_MS } from "@baseunicorn/core/ops";
 import { currentStatus, type MetricValue } from "@baseunicorn/core/provenance";
 import { ApprovalCard } from "@/components/cockpit/approval-card";
+import { BriefCard } from "@/components/workflows/cards/brief";
 import { ago, DataChip, Empty, money, Prose, Section, Status, Tile, Tiles } from "@/components/cockpit/ui";
 import { pendingApprovals } from "@/lib/approvals";
 import { canManage, pageAccess } from "@/lib/cockpit";
@@ -32,9 +33,10 @@ export default async function Today({ params }: { params: Promise<{ id: string }
 
   const yesterday = localDay(new Date(Date.now() - 86_400_000), brand.timezone);
   const since30 = new Date(Date.now() - 30 * 86_400_000);
-  const [snap, brief, approvals, recent, stock, rto30, closed30] = await Promise.all([
+  const [snap, brief, wfBrief, approvals, recent, stock, rto30, closed30] = await Promise.all([
     db().kpiSnapshot.findUnique({ where: { brandId_period: { brandId: id, period: yesterday } } }),
     db().task.findFirst({ where: { brandId: id, title: "Morning brief", status: "done" }, orderBy: { updatedAt: "desc" } }),
+    db().workflowRun.findFirst({ where: { brandId: id, workflowKey: "brief.morning" }, orderBy: { startedAt: "desc" }, select: { startedAt: true } }),
     pendingApprovals(id),
     db().task.findMany({ where: { brandId: id }, orderBy: { updatedAt: "desc" }, take: 8, include: { agent: { select: { slug: true } } } }),
     inventory(id, new Date(), { lowOnly: true }),
@@ -87,9 +89,16 @@ export default async function Today({ params }: { params: Promise<{ id: string }
       </Section>
 
       <div className="mt-12 grid items-start gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <Section title="Morning brief" aside={brief && <span className="label text-xs text-ink/50">{ago(brief.updatedAt)} · chief of staff</span>}>
-          <div className="border border-line bg-white p-6">{brief?.result ? <Prose text={brief.result} /> : <p className="text-sm text-ink/60">The Chief of Staff writes it at 08:00 ({brand.timezone}). To see one now: Team → Morning brief → Run now.</p>}</div>
-        </Section>
+        {/* W01 (workflow) once it has run for this brand; until then the Chief of Staff's routine brief. */}
+        {wfBrief && (!brief || wfBrief.startedAt >= brief.updatedAt) ? (
+          <Section title="Morning brief" aside={<Link href={`/app/brand/${id}/workflows`} className="label text-xs text-ink/60 hover:text-ink">Workflows →</Link>}>
+            <BriefCard brandId={id} currency={cur} timezone={brand.timezone} workflowKey="brief.morning" />
+          </Section>
+        ) : (
+          <Section title="Morning brief" aside={brief && <span className="label text-xs text-ink/50">{ago(brief.updatedAt)} · chief of staff</span>}>
+            <div className="border border-line bg-white p-6">{brief?.result ? <Prose text={brief.result} /> : <p className="text-sm text-ink/60">It arrives at 08:00 ({brand.timezone}) on WhatsApp or by email, and shows here.</p>}</div>
+          </Section>
+        )}
         <div>
           <Section title="Stock alerts">
             {stock.rows.length === 0 ? (
