@@ -109,7 +109,7 @@ export async function commentOnTask(brandId: string, taskId: string, body: strin
   }
 }
 
-export async function updateBrandSettings(brandId: string, s: { name?: string; timezone?: string; approvalThresholdMinor?: number; monthlyAiBudgetMinor?: number; ops?: Record<string, unknown> }) {
+export async function updateBrandSettings(brandId: string, s: { name?: string; timezone?: string; approvalThresholdMinor?: number; monthlyAiBudgetMinor?: number; ops?: Record<string, unknown>; waApproveLimitMinor?: number }) {
   const brand = await db().brand.findUniqueOrThrow({ where: { id: brandId } });
   if (s.timezone) {
     try {
@@ -118,7 +118,16 @@ export async function updateBrandSettings(brandId: string, s: { name?: string; t
       throw new CockpitError(`Unknown timezone "${s.timezone}"`);
     }
   }
-  const profile = s.ops ? { ...((brand.profile ?? {}) as Record<string, unknown>), ops: { ...(((brand.profile as Record<string, unknown>)?.ops ?? {}) as object), ...s.ops } } : undefined;
+  const prev = (brand.profile ?? {}) as Record<string, unknown>;
+  const profile =
+    s.ops || s.waApproveLimitMinor != null
+      ? {
+          ...prev,
+          ...(s.ops ? { ops: { ...((prev.ops ?? {}) as object), ...s.ops } } : {}),
+          // Above this per action, WhatsApp's Approve only links to the web confirm (core/approval-token.ts).
+          ...(s.waApproveLimitMinor != null ? { whatsapp: { ...((prev.whatsapp ?? {}) as object), approveLimitMinor: Math.max(0, Math.round(s.waApproveLimitMinor)) } } : {}),
+        }
+      : undefined;
   const data: Prisma.BrandUpdateInput = {
     ...(s.name ? { name: s.name.slice(0, 80) } : {}),
     ...(s.timezone ? { timezone: s.timezone } : {}),

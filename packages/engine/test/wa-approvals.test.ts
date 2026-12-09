@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { signApprovalToken } from "@baseunicorn/core/approval-token";
 import { db } from "@baseunicorn/core/db";
 import { hasTestDb, resetDb } from "./db";
-import { sendDigests } from "../src/cockpit";
+import { sendDigests, updateBrandSettings } from "../src/cockpit";
 import { processWebhook, receiveWebhook } from "../src/inbox";
 
 const fx = readFileSync(new URL("../../connectors/test/fixtures/whatsapp/message-template-quick-reply.json", import.meta.url), "utf8");
@@ -120,7 +120,9 @@ describe.skipIf(!hasTestDb)("WhatsApp approvals", () => {
   });
 
   it("above the brand's WhatsApp limit Approve only returns the web confirm link; Reject still works", async () => {
-    await db().brand.update({ where: { id: "b1" }, data: { profile: { whatsapp: { approveLimitMinor: 1_000_000 } } } });
+    await db().brand.update({ where: { id: "b1" }, data: { profile: { ops: { codFeeMinor: 3000 } } } });
+    await updateBrandSettings("b1", { waApproveLimitMinor: 1_000_000 }); // Settings → "Approve on WhatsApp up to"
+    expect((await db().brand.findUniqueOrThrow({ where: { id: "b1" } })).profile).toEqual({ ops: { codFeeMinor: 3000 }, whatsapp: { approveLimitMinor: 1_000_000 } });
     expect((await deliver(tap(token("apbig")))).outcome).toBe("approval_web_confirm,reply:whatsapp");
     expect(await status("apbig")).toBe("pending");
     expect(texts().at(-1)).toMatch(/above your ₹10,000 WhatsApp limit.*\n.*\/app\/brand\/b1\/approvals\/apbig$/s);
