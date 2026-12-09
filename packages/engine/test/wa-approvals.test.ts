@@ -137,3 +137,47 @@ describe.skipIf(!hasTestDb)("WhatsApp approvals", () => {
     expect((await deliver(tap(token("apsmall")))).outcome).toBe("approval_refused:not_found,reply:whatsapp");
   });
 });
+
+describe.skipIf(!hasTestDb)("WhatsApp PAUSE", () => {
+  const text = (body: string, phone: string, id: string) =>
+    JSON.stringify({ object: "whatsapp_business_account", entry: [{ id: "1", changes: [{ field: "messages", value: { messaging_product: "whatsapp", metadata: { phone_number_id: "106540352242922" }, contacts: [{ wa_id: phone.slice(1) }], messages: [{ from: phone.slice(1), id, timestamp: String(AT.getTime() / 1000), type: "text", text: { body } }] } }] }] });
+
+  beforeEach(async () => {
+    await resetDb();
+    await db().decision.deleteMany();
+    await db().founderChannel.deleteMany();
+    vi.stubGlobal("fetch", (async () => new Response(JSON.stringify({ messages: [{ id: "wamid.OUT" }] }), { status: 200 })) as unknown as typeof fetch);
+    process.env.WHATSAPP_PHONE_NUMBER_ID = "106540352242922";
+    process.env.WHATSAPP_ACCESS_TOKEN = "test-token";
+    await db().user.createMany({ data: [{ id: "u1", email: "owner@example.com" }, { id: "u2", email: "member@example.com" }] });
+    await db().workspace.create({ data: { id: "w1", name: "Cold Brew Co" } });
+    await db().membership.createMany({ data: [{ workspaceId: "w1", userId: "u1", role: "owner" }, { workspaceId: "w1", userId: "u2", role: "member" }] });
+    await db().brand.createMany({ data: [{ id: "b1", workspaceId: "w1", name: "Cold Brew Co", country: "IN", category: "beverages", currency: "INR" }, { id: "b2", workspaceId: "w1", name: "Tea Co", country: "IN", category: "beverages", currency: "INR" }] });
+    await db().founderChannel.createMany({ data: [{ workspaceId: "w1", memberId: "u1", phoneE164: PHONE1, optedInAt: AT, verifiedAt: AT }, { workspaceId: "w1", memberId: "u2", phoneE164: PHONE2, optedInAt: AT, verifiedAt: AT }] });
+  });
+  afterEach(() => {
+    delete process.env.WHATSAPP_PHONE_NUMBER_ID;
+    delete process.env.WHATSAPP_ACCESS_TOKEN;
+    vi.unstubAllGlobals();
+  });
+  const paused = async () => (await db().brand.findMany({ orderBy: { id: "asc" } })).map((b) => b.writesPausedAt?.toISOString() ?? null);
+
+  it("an owner's PAUSE trips the write switch for every brand, logged once per brand", async () => {
+    expect((await deliver(text("PAUSE", PHONE1, "wamid.P1"))).outcome).toBe("paused:2,reply:whatsapp");
+    expect(await paused()).toEqual([AT.toISOString(), AT.toISOString()]);
+    expect((await db().brand.findUniqueOrThrow({ where: { id: "b1" } })).writesPausedBy).toBe("user:u1");
+    expect(await db().decision.count()).toBe(2);
+    expect((await deliver(text("pause all", PHONE1, "wamid.P2"))).outcome).toBe("paused:0,reply:whatsapp");
+    expect(await db().decision.count()).toBe(2);
+    // RESUME never turns writes back on from WhatsApp.
+    expect((await deliver(text("resume", PHONE1, "wamid.P3"))).outcome).toBe("resume:link,reply:whatsapp");
+    expect(await paused()).toEqual([AT.toISOString(), AT.toISOString()]);
+  });
+
+  it("a plain member can't pause; a sentence mentioning pause is a question, not a command", async () => {
+    expect((await deliver(text("PAUSE", PHONE2, "wamid.P4"))).outcome).toBe("pause_refused:role,reply:whatsapp");
+    expect((await deliver(text("should I pause ads?", PHONE1, "wamid.P5"))).outcome).not.toMatch(/^paused/);
+    expect(await paused()).toEqual([null, null]);
+    expect(await db().decision.count()).toBe(0);
+  });
+});

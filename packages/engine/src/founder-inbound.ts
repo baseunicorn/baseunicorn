@@ -4,13 +4,15 @@
  *    approval's workspace decide, and only from the phone the token was signed for. A replayed token finds the
  *    Approval already decided and is refused. Above the brand's WhatsApp limit, Approve only returns the web link.
  *  - "Open …" and alert buttons answer with a deep link.
- *  - Free text goes to Q&A (founder-qa.ts); PAUSE trips the brand write switch.
+ *  - Free text goes to Q&A (founder-qa.ts); PAUSE trips the write switch for the workspace's brands.
  * Every decision made here is written to the brand's decision log (`Decision`); every inbound message is already a
  * WebhookReceipt whose outcome says what we did with it.
  */
 import { isApprovalToken, needsWebConfirm, verifyApprovalToken, waApproveLimitMinor } from "@baseunicorn/core/approval-token";
 import { db } from "@baseunicorn/core/db";
 import { formatMoney } from "@baseunicorn/core/money";
+import { ruleClassify } from "@baseunicorn/core/founder-qa";
+import { setWritesPaused } from "./actions";
 import { answerQuestion, type QaDeps } from "./founder-qa";
 import { decideApproval } from "./loop";
 import { enqueue as queueEnqueue, type EnqueueInput } from "./queue";
@@ -93,6 +95,31 @@ export function handleLinkButton(s: Sender, buttonId: string, deps: InboundDeps 
   return null;
 }
 
+/**
+ * "PAUSE" (exact command, never a model's reading): owners and admins stop all external writes for every brand in
+ * the workspace, through S1's switch. Founder messages keep flowing. "RESUME" only links to Settings: turning writes
+ * back on needs a signed-in session.
+ */
+export async function handlePause(s: Sender, resume: boolean, at: Date, deps: InboundDeps = {}): Promise<InboundResult> {
+  const site = siteUrl(deps.siteUrl);
+  const first = s.brands[0];
+  const settings = first ? `${site}/app/brand/${first.id}/settings` : `${site}/app`;
+  if (resume) return { outcome: "resume:link", reply: `To turn writes back on, open Settings → External writes:\n${settings}`, brandId: first?.id };
+  if (!canDecide(s)) return { outcome: "pause_refused:role", reply: "Only an owner or admin can pause writes. Nothing was changed.", brandId: first?.id };
+  if (!first) return { outcome: "pause:no_brand", reply: "You don't have a brand set up yet, so there is nothing to pause." };
+  const brands = await db().brand.findMany({ where: { workspaceId: s.workspaceId }, select: { id: true, name: true, writesPausedAt: true } });
+  for (const b of brands.filter((x) => !x.writesPausedAt)) {
+    await setWritesPaused(b.id, true, `user:${s.memberId}`, at);
+    await logDecision(b.id, s, "Paused all external writes from WhatsApp", "Pause all external writes", at);
+  }
+  const names = brands.map((b) => b.name).join(", ");
+  return {
+    outcome: `paused:${brands.filter((x) => !x.writesPausedAt).length}`,
+    reply: `Paused. Nothing will be written to your store or tools for ${names} until you resume. You'll still get alerts and approvals here.\nResume in Settings: ${settings}`,
+    brandId: first.id,
+  };
+}
+
 /** Entry point for one ordinary inbound message (after opt-in/STOP/mute were handled in core). */
 export async function handleFounderMessage(m: { channelId: string; messageId: string; text: string | null; buttonId: string | null; at: Date }, deps: InboundDeps = {}): Promise<InboundResult> {
   const s = await loadSender(m.channelId);
@@ -104,6 +131,8 @@ export async function handleFounderMessage(m: { channelId: string; messageId: st
   }
   const text = (m.text ?? "").trim();
   if (!text) return { outcome: "empty", reply: null };
+  const command = ruleClassify(text);
+  if (command.intent === "pause") return handlePause(s, !!command.resume, m.at, deps);
   try {
     return await answerQuestion(s, text, m.at, `wa-qa:${m.messageId}`, { siteUrl: deps.siteUrl, ...deps.qa });
   } catch (e) {
