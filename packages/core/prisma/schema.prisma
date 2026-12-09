@@ -79,25 +79,27 @@ enum MemberRole {
 }
 
 model Workspace {
-  id            String         @id @default(cuid())
-  name          String
-  plan          Plan           @default(free)
-  trialEndsAt   DateTime?
-  createdAt     DateTime       @default(now())
-  memberships   Membership[]
-  subscriptions Subscription[]
-  usage         UsageLedger[]
-  brands        Brand[]
-  kits          Kit[]
+  id              String           @id @default(cuid())
+  name            String
+  plan            Plan             @default(free)
+  trialEndsAt     DateTime?
+  createdAt       DateTime         @default(now())
+  memberships     Membership[]
+  subscriptions   Subscription[]
+  usage           UsageLedger[]
+  brands          Brand[]
+  kits            Kit[]
+  founderChannels FounderChannel[]
 }
 
 model Membership {
-  workspaceId String
-  userId      String
-  role        MemberRole @default(member)
-  createdAt   DateTime   @default(now())
-  workspace   Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
-  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspaceId    String
+  userId         String
+  role           MemberRole      @default(member)
+  createdAt      DateTime        @default(now())
+  workspace      Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  founderChannel FounderChannel?
 
   @@id([workspaceId, userId])
   @@index([userId])
@@ -234,29 +236,29 @@ enum BrandStatus {
 }
 
 model Brand {
-  id                     String           @id @default(cuid())
+  id                     String                     @id @default(cuid())
   workspaceId            String
-  workspace              Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
-  kitId                  String?          @unique
-  kit                    Kit?             @relation(fields: [kitId], references: [id], onDelete: SetNull)
+  workspace              Workspace                  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  kitId                  String?                    @unique
+  kit                    Kit?                       @relation(fields: [kitId], references: [id], onDelete: SetNull)
   name                   String
   country                String
   category               String
   currency               String
-  timezone               String           @default("UTC")
-  channels               String[]         @default([])
-  profile                Json             @default("{}")
-  approvalThresholdMinor Int              @default(0)
-  monthlyAiBudgetMinor   Int              @default(0)
-  autonomy               Json             @default("{}")
+  timezone               String                     @default("UTC")
+  channels               String[]                   @default([])
+  profile                Json                       @default("{}")
+  approvalThresholdMinor Int                        @default(0)
+  monthlyAiBudgetMinor   Int                        @default(0)
+  autonomy               Json                       @default("{}")
   /// Source-of-truth policy per data domain (core/data-policy.ts BrandDataPolicy). {} = the default policy.
-  dataPolicy             Json             @default("{}")
+  dataPolicy             Json                       @default("{}")
   /// Brand-level "pause all external writes" switch (launch S1). Set = the engine refuses every connector action.
   writesPausedAt         DateTime?
   writesPausedBy         String?
-  status                 BrandStatus      @default(shaping)
-  createdAt              DateTime         @default(now())
-  updatedAt              DateTime         @updatedAt
+  status                 BrandStatus                @default(shaping)
+  createdAt              DateTime                   @default(now())
+  updatedAt              DateTime                   @updatedAt
   skus                   Sku[]
   suppliers              Supplier[]
   rfqs                   Rfq[]
@@ -1141,4 +1143,40 @@ model ConnectorActionExecution {
   @@unique([brandId, idempotencyKey])
   @@index([brandId, status])
   @@index([brandId, payloadHash])
+}
+
+// ───────────────────────── Founder channel: WhatsApp on one central BaseUnicorn number (LAUNCH_SPRINT §4, appended)
+
+/// A workspace member's WhatsApp channel. The phone is bound only by the founder sending START-<code> from it
+/// (proves ownership, records consent). Sends are allowed only when phoneE164, optedInAt and verifiedAt are set.
+model FounderChannel {
+  id                 String     @id @default(cuid())
+  workspaceId        String
+  /// Membership.userId
+  memberId           String
+  phoneE164          String?    @unique
+  /// Meta's business-scoped user id; set when Meta sends it.
+  waUserId           String?
+  optInCode          String?    @unique
+  optInCodeExpiresAt DateTime?
+  optedInAt          DateTime?
+  verifiedAt         DateTime?
+  optedOutAt         DateTime?
+  /// { start: "22:00", end: "07:30", timezone: "Asia/Kolkata" } (core/founder-message.ts QuietHours)
+  quietHours         Json       @default("{\"start\":\"22:00\",\"end\":\"07:30\",\"timezone\":\"Asia/Kolkata\"}")
+  language           String     @default("en")
+  /// Alerts roll into the next brief until this time ("Mute 24h").
+  mutedUntil         DateTime?
+  /// Proactive-message counters for one local day (cap: 6, of which 4 alerts/approvals).
+  capDay             String?
+  proactiveCount     Int        @default(0)
+  alertCount         Int        @default(0)
+  /// Last message from the founder: WhatsApp's 24 h free-text window runs from here.
+  lastInboundAt      DateTime?
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+  workspace          Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  member             Membership @relation(fields: [workspaceId, memberId], references: [workspaceId, userId], onDelete: Cascade)
+
+  @@unique([workspaceId, memberId])
 }

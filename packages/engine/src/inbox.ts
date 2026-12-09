@@ -12,6 +12,7 @@ import { handleShopifyWebhook } from "@baseunicorn/connectors";
 import { db } from "@baseunicorn/core/db";
 import { enqueue as queueEnqueue, type EnqueueInput } from "./queue";
 import { requestSync } from "./sync";
+import { processWhatsAppReceipt } from "./whatsapp";
 
 export type IncomingWebhook = {
   provider: string;
@@ -61,6 +62,11 @@ export async function processWebhook(receiptId: string, opts: { enqueue?: Enqueu
   if (!r || r.status === "processed" || r.status === "ignored") return { status: "skipped" as const };
   const now = opts.now ?? new Date();
   try {
+    if (r.provider === "whatsapp") {
+      const outcome = await processWhatsAppReceipt(r.payload, { now });
+      await db().webhookReceipt.update({ where: { id: r.id }, data: { status: "processed", outcome: outcome.slice(0, 500), processedAt: now, error: null } });
+      return { status: "processed" as const };
+    }
     if (r.provider !== "shopify") {
       await db().webhookReceipt.update({ where: { id: r.id }, data: { status: "ignored", outcome: "no handler for this provider", processedAt: now } });
       return { status: "ignored" as const };
