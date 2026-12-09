@@ -18,7 +18,7 @@
     "shopify:connect": "tsx --env-file-if-exists=../../.env scripts/shopify-connect.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.16.0",
+    "@anthropic-ai/sdk": "^1.17.0",
     "@baseunicorn/connectors": "workspace:*",
     "@baseunicorn/core": "workspace:*",
     "@prisma/client": "^6.19.3",
