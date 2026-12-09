@@ -109,9 +109,11 @@ describe("client", () => {
 describe("founder transport", () => {
   const url = "https://app.baseunicorn.com/b/1";
   it("maps each FounderMessage kind to its template, replies to text", () => {
-    expect(toWhatsApp({ kind: "approval", brandId: "b1", brandName: "Cold Brew Co", approvalId: "apr_1", action: "Hold 4 COD orders (₹6,210)", reason: "pincode RTO 41%", url })).toEqual({
-      type: "template", name: "bu_approval", language: "en", bodyParams: ["Cold Brew Co", "Hold 4 COD orders (₹6,210)", "pincode RTO 41%"], buttonPayloads: ["approve:apr_1", "reject:apr_1", "open:approval:apr_1"],
+    const approval = { kind: "approval", brandId: "b1", brandName: "Cold Brew Co", approvalId: "apr_1", action: "Hold 4 COD orders (₹6,210)", reason: "pincode RTO 41%", url } as const;
+    expect(toWhatsApp({ ...approval, tokens: { approve: "ap1.apr_1.a.x.sig", reject: "ap1.apr_1.r.x.sig" } })).toEqual({
+      type: "template", name: "bu_approval", language: "en", bodyParams: ["Cold Brew Co", "Hold 4 COD orders (₹6,210)", "pincode RTO 41%"], buttonPayloads: ["ap1.apr_1.a.x.sig", "ap1.apr_1.r.x.sig", "open:approval:apr_1"],
     });
+    expect(() => toWhatsApp(approval)).toThrow(/signed tokens/); // never plain approve:<id> buttons
     expect(toWhatsApp({ kind: "brief_daily", brandId: "b1", brandName: "B", date: "Mon 28 Dec", summary: "Orders 142", url })).toMatchObject({ name: "bu_brief_daily" });
     expect(toWhatsApp({ kind: "weekly", brandId: "b1", brandName: "B", week: "21–27 Dec", summary: "₹4,200 recovered", url })).toMatchObject({ name: "bu_weekly" });
     expect(toWhatsApp({ kind: "alert", brandId: "b1", brandName: "B", alertKey: "k", alert: "a", url })).toMatchObject({ name: "bu_alert", buttonPayloads: ["alert:k", "mute24h"] });
