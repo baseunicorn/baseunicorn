@@ -155,7 +155,9 @@ async function driveLeased(runId: string, env: Env): Promise<RunOutcome> {
 
   for (;;) {
     if (pending) {
-      const r = await processCalls(pending, { byName, brand, ctxBase, env, runId, taskId: task.id });
+      // Saved after each call, so a crash mid-turn never repeats the calls that already ran.
+      const checkpoint = (p: Pending) => db().run.update({ where: { id: runId }, data: { pending: p as unknown as Prisma.InputJsonValue, leaseUntil: new Date(env.now().getTime() + RUN_LEASE_MS) } });
+      const r = await processCalls(pending, { byName, brand, ctxBase, env, runId, taskId: task.id, checkpoint });
       if (r.parked) {
         await save({ pending: r.pending as unknown as Prisma.InputJsonValue, status: "waiting_approval" });
         await db().task.update({ where: { id: task.id }, data: { status: "waiting_approval" } });
@@ -189,12 +191,21 @@ async function driveLeased(runId: string, env: Env): Promise<RunOutcome> {
   }
 }
 
-type CallEnv = { byName: Map<string, AnyTool>; brand: { autonomy: unknown; approvalThresholdMinor: number; workspaceId: string; name: string }; ctxBase: ToolCtx; env: Env; runId: string; taskId: string };
+type CallEnv = {
+  byName: Map<string, AnyTool>;
+  brand: { autonomy: unknown; approvalThresholdMinor: number; workspaceId: string; name: string };
+  ctxBase: ToolCtx;
+  env: Env;
+  runId: string;
+  taskId: string;
+  checkpoint: (p: Pending) => Promise<unknown>;
+};
 
 /** Works through a turn's tool calls in order. Stops (parks) at the first call that still waits for the founder. */
 async function processCalls(p: Pending, c: CallEnv): Promise<{ parked: false; results: ToolResult[] } | { parked: true; pending: Pending; approvalId: string }> {
   const results = [...p.results];
   for (let i = p.index; i < p.calls.length; i++) {
+    if (i > p.index) await c.checkpoint({ calls: p.calls, index: i, results });
     const call = p.calls[i];
     const tool = c.byName.get(call.name);
     const parsed = tool?.input.safeParse(call.input);
